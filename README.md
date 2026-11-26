@@ -3,6 +3,7 @@
 Audio editor for Android, `net.bitplane.android.resample`.
 
 - `app/` - the app. Only a placeholder so far.
+- `docs/design.md` - what it's for and how it works.
 - `scratchpad/` - scratch space. Not committed.
 - `build-env/` - local JDK, SDK and Gradle home. Not committed. `. build-env/env.sh` to use it.
 - `RELEASING.md` - how releases work.
