@@ -2,7 +2,7 @@
 
 Audio editor for Android, `net.bitplane.android.resample`.
 
-- `app/` - the app. Only a placeholder so far.
+- `app/` - the app.
 - `docs/design.md` - what it's for and how it works.
 - `scratchpad/` - scratch space. Not committed.
 - `tools/` - fixture generation and the remote build script.
