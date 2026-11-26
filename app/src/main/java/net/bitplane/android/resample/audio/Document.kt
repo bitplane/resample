@@ -1,0 +1,146 @@
+package net.bitplane.android.resample.audio
+
+import kotlin.math.abs
+import kotlin.math.floor
+import kotlin.math.max
+
+/** [frames] frames of [source], starting at [start]. */
+data class Piece(val source: Source, val start: Long, val frames: Long) {
+    init {
+        require(start >= 0 && frames >= 0 && start + frames <= source.frames) { "$this" }
+    }
+}
+
+/**
+ * What's being edited: a list of pieces of sources, played one after another. Edits make a new
+ * document rather than change this one, so the undo history is just a list of documents, and
+ * cutting or pasting only rearranges pieces however long the audio is.
+ */
+class Document(val sampleRate: Int, override val channels: Int, val pieces: List<Piece>) : Samples {
+    /** Where each piece starts in the document. */
+    private val starts = LongArray(pieces.size + 1).also {
+        for (i in pieces.indices) it[i + 1] = it[i] + pieces[i].frames
+    }
+
+    override val frames = starts[pieces.size]
+
+    init {
+        for (p in pieces) require(p.source.channels == channels && p.source.sampleRate == sampleRate) { "$p" }
+    }
+
+    /** The index of the piece holding [frame], which must be in range. */
+    private fun pieceAt(frame: Long): Int {
+        var lo = 0
+        var hi = pieces.size - 1
+        while (lo < hi) {
+            val mid = (lo + hi + 1) ushr 1
+            if (starts[mid] <= frame) lo = mid else hi = mid - 1
+        }
+        return lo
+    }
+
+    override fun read(start: Long, count: Int, out: FloatArray, offset: Int) =
+        readClipped(start, count, out, offset) { from, n, at ->
+            var i = pieceAt(from)
+            var f = from
+            var done = 0
+            while (done < n) {
+                val p = pieces[i]
+                val within = f - starts[i]
+                val m = minOf((n - done).toLong(), p.frames - within).toInt()
+                p.source.read(p.start + within, m, out, at + done * channels)
+                done += m
+                f += m
+                i++
+            }
+        }
+
+    /** Widens [out] to cover frames [start, end) of [channel]. */
+    fun minMax(channel: Int, start: Long, end: Long, out: MinMax) {
+        val a = start.coerceAtLeast(0)
+        val b = end.coerceAtMost(frames)
+        if (a >= b) return
+        var i = pieceAt(a)
+        while (i < pieces.size && starts[i] < b) {
+            val p = pieces[i]
+            val from = max(a, starts[i]) - starts[i]
+            val to = minOf(b, starts[i + 1]) - starts[i]
+            p.source.peaks.minMax(channel, p.start + from, p.start + to, out)
+            i++
+        }
+    }
+
+    /**
+     * Fills [out] with the min and max of [channel] for [count] columns of [perColumn] frames from
+     * [start]: column i's min at 2i, max at 2i + 1. Columns with no audio get NaN.
+     */
+    fun columns(channel: Int, start: Double, perColumn: Double, count: Int, out: FloatArray, scratch: MinMax) {
+        var a = floor(start).toLong()
+        for (i in 0 until count) {
+            val b = max(a + 1, floor(start + (i + 1) * perColumn).toLong())
+            scratch.reset()
+            minMax(channel, a, b, scratch)
+            out[2 * i] = if (scratch.isEmpty) Float.NaN else scratch.min
+            out[2 * i + 1] = if (scratch.isEmpty) Float.NaN else scratch.max
+            a = b
+        }
+    }
+
+    /** The largest magnitude anywhere in the document. */
+    val peak: Float by lazy {
+        val m = MinMax()
+        for (c in 0 until channels) minMax(c, 0, frames, m)
+        if (m.isEmpty) 0f else max(-m.min, m.max)
+    }
+
+    /**
+     * The stretch of sound, or of silence, around [frame]: what a double-tap selects. Sound can
+     * have gaps shorter than [gap] frames in it. Silence is anything more than 36 dB below the
+     * document's peak. Looks no further than [limit] frames either way.
+     */
+    fun stretchAround(frame: Long, gap: Long = sampleRate / 6L, limit: Long = sampleRate * 600L): LongRange {
+        if (frames == 0L) return LongRange.EMPTY
+        val window = WINDOW
+        val threshold = max(peak * 0.0158f, 1e-4f)
+        val m = MinMax()
+        fun quiet(w: Long): Boolean {
+            m.reset()
+            for (c in 0 until channels) minMax(c, w * window, (w + 1) * window, m)
+            return m.isEmpty || max(abs(m.min), abs(m.max)) < threshold
+        }
+        val lastWindow = (frames - 1) / window
+        val here = frame.coerceIn(0, frames - 1) / window
+        val span = limit / window
+        val minRun = (gap + window - 1) / window
+        val silent = quiet(here)
+
+        // Walks from here in direction d; returns the last window that's still part of the stretch.
+        fun walk(d: Long): Long {
+            var w = here
+            var run = 0L
+            while (true) {
+                val next = w + d * (run + 1)
+                if (next < 0 || next > lastWindow || abs(next - here) > span) return w
+                if (silent) {
+                    if (!quiet(next)) return w
+                    w = next
+                } else if (quiet(next)) {
+                    if (++run >= minRun) return w
+                } else {
+                    w = next
+                    run = 0
+                }
+            }
+        }
+        val first = walk(-1)
+        val last = walk(1)
+        return first * window until minOf((last + 1) * window, frames)
+    }
+
+    companion object {
+        /** Frames per step when looking for silence: a level-1 peaks bucket, about 20 ms. */
+        private const val WINDOW = Peaks.BASE * Peaks.FANOUT.toLong()
+
+        fun of(source: Source) = Document(source.sampleRate, source.channels, listOf(Piece(source, 0, source.frames)))
+    }
+}
