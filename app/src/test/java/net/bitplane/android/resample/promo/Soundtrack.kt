@@ -65,13 +65,13 @@ class Soundtrack {
         assumeTrue("Only when asked for, with -Ppromo", System.getProperty("promo") != null)
         store = Store(tmp.root)
 
-        val george = voice("kokoro/george_resample")
-        val (re, sample) = split(george)
-        cue(0.0, bar, "voice", "kokoro george")
+        val lead = voice("kokoro/emma_resample")
+        val (re, sample) = split(lead)
+        cue(0.0, bar, "voice", "kokoro emma")
 
         // Bar 1: the word, as recorded.
-        place(george, at = 0.2)
-        cue(1.4, bar, "select", "sample ${secs(re.frames)} ${secs(george.frames)}")
+        place(lead, at = 0.2)
+        cue(1.4, bar, "select", "sample ${secs(re.frames)} ${secs(lead.frames)}")
 
         // Bars 2-5: "sample" on every beat, a new effect every two beats.
         val loopFx: List<Pair<String, (Samples) -> Samples>> = listOf(
@@ -94,9 +94,8 @@ class Soundtrack {
 
         // Bars 6-9: "re" takes over, voice to voice: quarters, eighths, sixteenths, then a stutter
         // climbing an octave, and a beat of silence.
-        val voices = listOf("kokoro/george_resample", "kokoro/emma_resample", "google/en-gb-x-gbd-local_resample",
-            "kokoro/lily_resample", "kokoro/daniel_resample", "google/en-gb-x-gbb-local_resample", "kokoro/fable_resample",
-            "kokoro/isabella_resample", "google/en-gb-x-rjs-local_resample", "kokoro/lewis_resample", "kokoro/alice_resample")
+        val voices = listOf("kokoro/emma_resample", "kokoro/fable_resample", "flite/resample",
+            "google/en-gb-x-gba-local_resample")
         val res = voices.map { split(voice(it)).first }
         cue(5 * bar, 4 * bar, "effect", "re-re-re")
         var hit = 0
@@ -112,9 +111,9 @@ class Soundtrack {
 
         // Bars 10-11: the drop. Each voice: "re-re-Resample!", through its own effect.
         val drop: List<Triple<String, String, (Samples) -> Samples>> = listOf(
-            Triple("kokoro/lewis_resample_excited", "distortion") { x -> fx(x, Distortion, "drive" to 24.0) },
+            Triple("kokoro/fable_resample_excited", "distortion") { x -> fx(x, Distortion, "drive" to 24.0) },
             Triple("google/en-gb-x-gba-local_resample_excited", "wah") { x -> fx(x, WahWah, "depth" to 90.0) },
-            Triple("kokoro/alice_resample_excited", "phaser") { x -> fx(x, Phaser, "depth" to 90.0, "feedback" to 60.0) },
+            Triple("kokoro/emma_resample_excited", "phaser") { x -> fx(x, Phaser, "depth" to 90.0, "feedback" to 60.0) },
             Triple("flite/resample", "ring_mod") { x -> fx(x, RingModulator, "freq" to 220.0) },
         )
         for ((i, d) in drop.withIndex()) {
@@ -131,13 +130,13 @@ class Soundtrack {
         }
 
         // Bar 12: the whole word stretched into a wash.
-        val wash = fx(fx(george, Paulstretch, "stretch" to 3.0, "window" to 0.25), Reverb, "room" to 90.0, "wet" to 0.0, "dry" to -12.0)
+        val wash = fx(fx(lead, Paulstretch, "stretch" to 3.0, "window" to 0.25), Reverb, "room" to 90.0, "wet" to 0.0, "dry" to -12.0)
         cue(11 * bar, bar, "effect", "paulstretch")
         place(wash, at = 11 * bar, maxSeconds = bar, gainDb = -3.0)
 
         // Bar 13: the word again, as it was.
         cue(12 * bar, bar, "effect", "original")
-        place(george, at = 12 * bar + 0.2)
+        place(lead, at = 12 * bar + 0.2)
 
         master()
     }
