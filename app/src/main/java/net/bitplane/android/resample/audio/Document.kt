@@ -1,6 +1,8 @@
 package net.bitplane.android.resample.audio
 
+import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.max
 
@@ -84,7 +86,77 @@ class Document(val sampleRate: Int, override val channels: Int, pieces: List<Pie
                 f += m
                 i++
             }
+            crossfade(from, n, out, at)
         }
+
+    /**
+     * A blend where two pieces meet that weren't next to each other in the first place: over the
+     * window, the audio before carries on past the join and fades out while the audio after fades
+     * in, so there's no step to click. Nothing moves; the document's length and timings are the
+     * same. Where a side has no audio beyond its piece (the start or end of a recording, say), that
+     * side's carry-on is silence: a quick fade. Joins next to effect output stay hard.
+     */
+    private class Join(val at: Long, val a: Piece, val aStart: Long, val b: Piece, val bStart: Long, val half: Int)
+
+    private val joins: List<Join> by lazy {
+        // this.pieces: the merged list. Plain "pieces" here would be the constructor's, unmerged.
+        val list = this.pieces
+        val seconds = crossfadeSeconds
+        if (seconds <= 0 || list.size < 2) return@lazy emptyList()
+        val want = (seconds * sampleRate / 2).toLong()
+        (1 until list.size).mapNotNull { i ->
+            val a = list[i - 1]
+            val b = list[i]
+            if (a.source?.effect == true || b.source?.effect == true) return@mapNotNull null
+            // No more than half of either piece, so windows from both ends never overlap.
+            val half = minOf(want, a.frames / 2, b.frames / 2).toInt()
+            if (half < 1) null else Join(starts[i], a, starts[i - 1], b, starts[i], half)
+        }
+    }
+
+    private var fadeA = FloatArray(0)
+    private var fadeB = FloatArray(0)
+
+    private fun crossfade(from: Long, n: Int, out: FloatArray, at: Int) {
+        if (joins.isEmpty()) return
+        val to = from + n
+        // The first join whose window reaches this read.
+        var lo = 0
+        var hi = joins.size
+        while (lo < hi) {
+            val mid = (lo + hi) ushr 1
+            if (joins[mid].at + joins[mid].half <= from) lo = mid + 1 else hi = mid
+        }
+        synchronized(this) {
+            var k = lo
+            while (k < joins.size && joins[k].at - joins[k].half < to) {
+                val j = joins[k++]
+                val w0 = maxOf(from, j.at - j.half)
+                val w1 = minOf(to, j.at + j.half)
+                val len = (w1 - w0).toInt()
+                if (len <= 0) continue
+                if (fadeA.size < len * channels) {
+                    fadeA = FloatArray(len * channels)
+                    fadeB = FloatArray(len * channels)
+                }
+                extended(j.a, w0 - j.aStart, len, fadeA)
+                extended(j.b, w0 - j.bStart, len, fadeB)
+                val width = 2.0 * j.half
+                for (f in 0 until len) {
+                    val t = (w0 + f - (j.at - j.half) + 0.5) / width
+                    val g = (0.5 - 0.5 * cos(PI * t)).toFloat()
+                    val o = at + ((w0 - from + f) * channels).toInt()
+                    for (c in 0 until channels) out[o + c] = fadeA[f * channels + c] * (1 - g) + fadeB[f * channels + c] * g
+                }
+            }
+        }
+    }
+
+    /** [n] frames of [p] from [offset] (which may run off either end) into [out]: its source's audio, or silence. */
+    private fun extended(p: Piece, offset: Long, n: Int, out: FloatArray) {
+        val s = p.source
+        if (s == null) out.fill(0f, 0, n * channels) else s.read(p.start + offset, n, out, 0)
+    }
 
     /** Widens [out] to cover frames [start, end) of [channel]. */
     fun minMax(channel: Int, start: Long, end: Long, out: MinMax) {
@@ -192,6 +264,9 @@ class Document(val sampleRate: Int, override val channels: Int, pieces: List<Pie
     }
 
     companion object {
+        /** How long a blend at a join is, in seconds; 0 for hard joins. Set from the settings. */
+        @Volatile var crossfadeSeconds = 0.01
+
         /** Frames per step when looking for silence: a level-1 peaks bucket, about 20 ms. */
         private const val WINDOW = Peaks.BASE * Peaks.FANOUT.toLong()
 

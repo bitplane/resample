@@ -9,6 +9,7 @@ class ResampleApp : Application() {
     override fun onCreate() {
         super.onCreate()
         net.bitplane.android.resample.ml.Models.open = { path -> assets.open(path) }
+        net.bitplane.android.resample.audio.Document.crossfadeSeconds = settings.crossfadeMs / 1000.0
     }
 
     val settings by lazy { Settings(this) }

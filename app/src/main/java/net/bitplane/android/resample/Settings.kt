@@ -64,6 +64,16 @@ class Settings(private val context: Context) {
     var autoGain by boolPref("autoGain", false)
     var keepScreenOn by boolPref("keepScreenOn", false)
     var soundActivated by boolPref("soundActivated", false)
+    private var crossfadeStored by intPref("crossfadeMs", 10)
+
+    /** Blend at edit joins, in milliseconds; 0 for hard joins. */
+    var crossfadeMs: Int
+        get() = crossfadeStored
+        set(v) {
+            crossfadeStored = v
+            net.bitplane.android.resample.audio.Document.crossfadeSeconds = v / 1000.0
+        }
+
     /** The editor shows a spectrogram instead of the waveform. */
     var spectrogram by boolPref("spectrogram", false)
     /** The level that starts sound-activated recording, in dBFS. */
@@ -167,5 +177,6 @@ class Settings(private val context: Context) {
         val RATES = listOf(16000, 22050, 32000, 44100, 48000, 96000)
         val TRIGGER_LEVELS = listOf(-60, -50, -45, -40, -35, -30, -25, -20)
         val HANG_TENTHS = listOf(5, 10, 20, 30, 50, 100)
+        val CROSSFADES = listOf(0, 5, 10, 20, 50)
     }
 }

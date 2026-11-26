@@ -219,6 +219,13 @@ noise suppression and automatic gain on/off, default export format, theme.
   a quarter of the one below), 16-bit and rounded outwards, in a file beside it. The waveform draws
   from the level nearest the zoom, or from the samples themselves when zoomed right in. RAM use
   doesn't grow with length.
+- **Crossfades at joins.** Where two pieces meet that weren't next to each other in their source, reads
+  blend them over 10 ms (a setting, or off): the audio before carries on past the join and fades out
+  as the audio after fades in. Nothing in the document changes, so undo, length and timings are
+  untouched, and it applies everywhere audio is read: playback, effects, export. Joins next to an
+  effect's output stay hard, since what carries on past them is the unprocessed audio. Snapping to
+  zero crossings was considered and not done: it can't suit both stereo channels, moves the edit,
+  and still leaves slope kinks.
 - **Autosave.** The history, clipboard and any recording under way are saved as text after every
   change, and restored on launch. Audio nothing refers to is deleted. A recording cut off by a
   crash keeps every frame that reached the file and comes back as a step.

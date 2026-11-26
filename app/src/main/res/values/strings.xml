@@ -772,4 +772,12 @@
     <string-array name="fx_pan_keywords">
         <item>balance</item><item>left</item><item>right</item><item>position</item><item>stereo</item><item>panning</item>
     </string-array>
+    <string name="s_editing">Editing</string>
+    <string name="s_crossfade">Crossfade at edits</string>
+    <string name="s_crossfade_about">Blends the audio where a cut, paste or delete joins two parts, so joins don’t click.</string>
+    <string-array name="s_crossfade_keywords">
+        <item>click</item><item>pop</item><item>join</item><item>splice</item><item>smooth</item><item>fade</item><item>zero crossing</item>
+    </string-array>
+    <string name="off">Off</string>
+    <string name="ms_value">%1$d ms</string>
 </resources>

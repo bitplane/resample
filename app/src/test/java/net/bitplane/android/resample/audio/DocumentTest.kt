@@ -13,6 +13,15 @@ import kotlin.random.Random
 class DocumentTest {
     @get:Rule val tmp = TemporaryFolder()
 
+    // These check the pieces exactly: hard joins. Crossfades have their own tests.
+    @org.junit.Before fun hardJoins() {
+        Document.crossfadeSeconds = 0.0
+    }
+
+    @org.junit.After fun defaultJoins() {
+        Document.crossfadeSeconds = 0.01
+    }
+
     private fun source(data: FloatArray, channels: Int = 1, rate: Int = 48000): Source =
         Store(tmp.root).writer(channels, rate, Encoding.F32).apply { write(data, data.size / channels) }.finish()
 
@@ -105,5 +114,51 @@ class DocumentTest {
         assertEquals(1, cutAndPutBack.pieces.size)
         assertEquals(1, Document(48000, 1, listOf(Piece.silence(2), Piece.silence(3))).pieces.size)
         assertEquals(0, doc.delete(0, 10).pieces.size)
+    }
+
+    @Test fun joinsBlendInsteadOfStepping() {
+        Document.crossfadeSeconds = 0.01 // 480 frames at 48 kHz: 240 either side.
+        val a = source(FloatArray(10000) { 0.5f })
+        val b = source(FloatArray(10000) { -0.5f })
+        // Half of a then half of b: a join from 0.5 to -0.5 at frame 5000.
+        val doc = Document(48000, 1, listOf(Piece(a, 0, 5000), Piece(b, 5000, 5000)))
+        val x = doc.all()
+        assertEquals(10000, x.size)
+        // Untouched outside the window.
+        assertEquals(0.5f, x[4759], 0f)
+        assertEquals(-0.5f, x[5240], 0f)
+        // Through it, a smooth fall with no step bigger than a small fraction of the jump.
+        val steps = (4760..5240).map { abs(x[it] - x[it - 1]) }
+        assertTrue("largest step ${steps.max()}", steps.max() < 0.01f)
+        assertEquals(0f, x[5000], 0.01f)
+        // Reading in odd pieces gives the same.
+        val part = FloatArray(37)
+        doc.read(4990, 37, part)
+        for (i in 0 until 37) assertEquals(x[4990 + i], part[i], 0f)
+    }
+
+    @Test fun contiguousAudioIsUntouchedAndEffectJoinsStayHard() {
+        Document.crossfadeSeconds = 0.01
+        val s = source(FloatArray(10000) { it / 10000f })
+        // Cut and put back: one piece again, nothing to blend.
+        val doc = Document.of(s)
+        val back = doc.delete(3000, 4000).insert(3000, doc.slice(3000, 4000))
+        assertArrayEquals(doc.all(), back.all(), 0f)
+        // Next to an effect's output, the join stays as it is.
+        val fx = Store(tmp.root).writer(1, 48000, Encoding.F32, effect = true).apply { write(FloatArray(1000) { -1f }, 1000) }.finish()
+        val withFx = Document(48000, 1, listOf(Piece(s, 0, 5000), Piece(fx, 0, 1000)))
+        val x = withFx.all()
+        assertEquals(4999 / 10000f, x[4999], 0f)
+        assertEquals(-1f, x[5000], 0f)
+    }
+
+    @Test fun aJoinIntoSilenceFadesOut() {
+        Document.crossfadeSeconds = 0.01
+        val s = source(FloatArray(10000) { 0.8f })
+        val doc = Document(48000, 1, listOf(Piece(s, 0, 5000), Piece.silence(5000)))
+        val x = doc.all()
+        assertEquals(0.8f, x[4700], 0f)
+        assertEquals(0.4f, x[5000], 0.02f)
+        assertEquals(0f, x[5300], 0f)
     }
 }

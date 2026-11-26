@@ -428,7 +428,7 @@ class Editor(
      * Writes [samples] to a new source in the background, with progress and cancel, then calls
      * [done] with it on the main thread.
      */
-    private fun render(samples: Samples, rate: Int, done: (Source) -> Unit) {
+    private fun render(samples: Samples, rate: Int, effect: Boolean = false, done: (Source) -> Unit) {
         stop()
         busy = 0f
         job = scope.launch {
@@ -436,7 +436,7 @@ class Editor(
             val progress = progress(me)
             try {
                 val source = withContext(Dispatchers.Default) {
-                    store.writer(samples.channels, rate, Encoding.F32).use { w ->
+                    store.writer(samples.channels, rate, Encoding.F32, effect).use { w ->
                         val chunk = 8192
                         val buffer = FloatArray(chunk * samples.channels)
                         var at = 0L
@@ -830,7 +830,8 @@ class Editor(
         // Freeze the values: the sliders can move while it renders.
         val frozen = v.copy()
         val built = build(e, frozen)
-        render(built.output, built.rate) { source ->
+        // Generators make new audio rather than replace what's there, so their joins can blend.
+        render(built.output, built.rate, effect = e.kind != Kind.Generate) { source ->
             val piece = listOf(Piece(source, 0, source.frames))
             val a = built.a
             val next = when (e.kind) {

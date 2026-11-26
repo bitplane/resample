@@ -751,4 +751,12 @@
     <string-array name="fx_pan_keywords">
         <item>バランス</item><item>左</item><item>右</item><item>定位</item><item>ステレオ</item><item>パンニング</item>
     </string-array>
+    <string name="s_editing">編集</string>
+    <string name="s_crossfade">編集点のクロスフェード</string>
+    <string name="s_crossfade_about">カット、貼り付け、削除でつながる部分をなめらかにつなぎ、プチッという音を防ぎます。</string>
+    <string-array name="s_crossfade_keywords">
+        <item>クリック</item><item>プチッ</item><item>つなぎ目</item><item>なめらか</item><item>フェード</item><item>ゼロクロス</item>
+    </string-array>
+    <string name="off">オフ</string>
+    <string name="ms_value">%1$d ms</string>
 </resources>

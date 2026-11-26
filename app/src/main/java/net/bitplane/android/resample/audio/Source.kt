@@ -33,6 +33,11 @@ class Source private constructor(
     override val channels: Int,
     val sampleRate: Int,
     val encoding: Encoding,
+    /**
+     * Made by an effect, to replace audio that was there. Joins next to it stay hard: what carries on
+     * past them is the unprocessed audio, and blending that in would undo some of the effect.
+     */
+    val effect: Boolean = false,
 ) : Samples {
     /** Where the files are: moved between kept and cache storage as the history changes. */
     @Volatile var dir = dir
@@ -125,8 +130,8 @@ class Source private constructor(
      * are built as it goes. Writes go straight to the file, so a crash loses little: [Store]
      * recovers sources that were never finished.
      */
-    class Writer internal constructor(dir: File, channels: Int, sampleRate: Int, encoding: Encoding) : Closeable {
-        val source = Source(dir, UUID.randomUUID().toString(), channels, sampleRate, encoding)
+    class Writer internal constructor(dir: File, channels: Int, sampleRate: Int, encoding: Encoding, effect: Boolean = false) : Closeable {
+        val source = Source(dir, UUID.randomUUID().toString(), channels, sampleRate, encoding, effect)
         private val out: FileChannel
         private var bytes = ByteBuffer.allocate(0)
         private var stored = FloatArray(0)
@@ -207,6 +212,7 @@ class Source private constructor(
             p["channels"] = s.channels.toString()
             p["rate"] = s.sampleRate.toString()
             p["encoding"] = s.encoding.name
+            if (s.effect) p["effect"] = "true"
             info(dir, s.id).outputStream().use { p.store(it, null) }
         }
 
@@ -219,7 +225,7 @@ class Source private constructor(
             info(dir, id).inputStream().use { p.load(it) }
             val s = Source(
                 dir, id, p.getProperty("channels").toInt(), p.getProperty("rate").toInt(),
-                Encoding.valueOf(p.getProperty("encoding")),
+                Encoding.valueOf(p.getProperty("encoding")), p.getProperty("effect") == "true",
             )
             s.frames = pcm(dir, id).length() / s.frameBytes
             s.map()
@@ -253,8 +259,8 @@ class Store(val data: File, val cache: File = File(data, "history")) {
         cache.mkdirs()
     }
 
-    fun writer(channels: Int, sampleRate: Int, encoding: Encoding) = synchronized(open) {
-        Source.Writer(data, channels, sampleRate, encoding).also {
+    fun writer(channels: Int, sampleRate: Int, encoding: Encoding, effect: Boolean = false) = synchronized(open) {
+        Source.Writer(data, channels, sampleRate, encoding, effect).also {
             open[it.source.id] = it.source
             pinned += it.source.id
         }
