@@ -136,6 +136,9 @@ abstract class Effect(
     /** Whether the panel shows [p], given whether there's a selection. */
     open fun shows(p: Param, selection: Boolean) = true
 
+    /** Whether the panel shows [p], given the selection and the other settings. */
+    open fun shows(p: Param, selection: Boolean, values: Values) = shows(p, selection)
+
     /** The document's sample rate after a [Kind.Format] effect. */
     open fun outRate(inRate: Int, values: Values) = inRate
 

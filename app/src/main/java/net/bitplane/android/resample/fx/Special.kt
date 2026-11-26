@@ -82,13 +82,6 @@ object Repeat : Effect(
     }
 }
 
-object Invert : Effect(
-    "invert", R.string.fx_invert, R.string.fx_invert_about, R.array.fx_invert_keywords, Category.Channels,
-) {
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?) =
-        Mapped(input) { buf, o, _, n -> for (i in o until o + n * input.channels) buf[i] = -buf[i] }
-}
-
 /** A level as a fraction: 0% is silence. Shaped in decibels it'd never get there, so stop at -60. */
 private fun fadeLevel(from: Double, to: Double, t: Double, shape: Int): Double = when (shape) {
     0 -> from + (to - from) * t

@@ -258,7 +258,7 @@ private fun ColumnScope.Panel(editor: Editor, settings: Settings, e: Effect) {
             Text(stringResource(e.about), color = Studio.dim, modifier = Modifier.padding(vertical = 12.dp))
         }
         val selected = editor.selection != null
-        for (p in e.params) if (e.shows(p, selected)) {
+        for (p in e.params) if (e.shows(p, selected, values)) {
             if (p is TextParam) TextRow(p, values.text(p.id)) { editor.setText(p.id, it) }
             else ParamRow(p, values.number(p.id)) { editor.setValue(p.id, it) }
         }

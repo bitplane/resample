@@ -77,6 +77,7 @@ The browser is a sheet: a search box, then Recent and Favourites, then categorie
 | Channels | To mono, Swap, Pan, Invert |
 | Generate | Silence, Tone, Noise |
 | *(first batch done)* | Amplify, Normalise, Fades, Reverse, Speed, Echo, Reverb, Mono, Stereo, Sample rate, Tone, Noise, Silence |
+| *(channels)* | Mono from both (with balance), left or right; Invert one channel or both; Mid/side; Pan; Subtract channels (auto-matched) |
 | *(third batch done)* | Chorus, Flanger, Phaser, Tremolo, Vibrato, Wah-wah, Ring modulator, Robot voice, Distortion, Bitcrush, Clip fix, Click removal, Repair, Remove vocals, Repeat, Invert, Adjustable fade, Studio fade out, Paulstretch, Chirp, Phone tones, Metronome |
 | *(second batch done)* | Loudness normalise, Compressor, Limiter, Noise gate, Tempo, Pitch shift, Shorten pauses, Bass and treble, Graphic EQ, High/Low/Band-pass, Notch, Noise reduction, DC offset |
 | Smart | Later: small on-device models for splitting, voice cleaning and so on |
@@ -138,9 +139,19 @@ no Google dependency, and tested on the JVM against the official model's own out
   cores, each piece warmed up on the second before. 32x real time on a Pixel 8a; an hour in two
   minutes. Used by Find speech; later by markers and sound-activated recording.
 
-Larger models (speech enhancement, transcription, separation) would need a real runtime for
-NEON/threads/accelerators; see the open questions. Several of them (separation, subtitles, notes)
-also need more than one track, so the app's future shape comes first.
+No ML framework for now. Anything up to about ten times Silero's compute is hand-ported the same
+way. When a model needs more (NEON, quantised weights, threads, the GPU or NPU), ExecuTorch (Meta,
+BSD, about 1 MB) is the first choice, if it benchmarks well against ONNX Runtime on the phone; ggml
+for Whisper specifically. None of them depend on Google; all mean adding the NDK.
+
+## The app's shape
+
+A single sample editor by default, and staying one. Multitrack comes later as its own editor
+pane, more like Audacity's several tracks in view at once, with track types (audio, and later
+others such as subtitles or notes) designed in properly: undo, saving, export and the UI reworked
+for it, not bolted on. So: no annotation layer alongside the audio in the meantime, which would be
+a second, parallel system. Features that need tracks (separation into stems, transcripts as
+subtitles, notes and pitch correction) wait for that pane.
 
 ## Recording
 

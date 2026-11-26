@@ -17,7 +17,7 @@ object Effects {
             Chorus, Flanger, Phaser, Tremolo, Vibrato, WahWah, RingModulator, RobotVoice,
             Distortion, Bitcrush,
             NoiseReduction, FindSpeech, ClickRemoval, ClipFix, Repair, DcOffset,
-            RemoveVocals, Invert, ToMono, ToStereo, ChangeRate,
+            RemoveVocals, MidSide, SubtractChannels, Pan, Invert, ToMono, ToStereo, ChangeRate,
             Tone, Chirp, Noise, Dtmf, Metronome, Silence,
         )
     }
@@ -162,29 +162,6 @@ object Reverb : Effect(
     override fun tail(values: Values, rate: Int) = Freeverb.tail(values, rate)
     override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?) =
         Streamed(input, input.frames + tail) { Freeverb(input.channels, rate, values) }
-}
-
-object ToMono : Effect(
-    "to_mono", R.string.fx_to_mono, R.string.fx_to_mono_about, R.array.fx_to_mono_keywords, Category.Channels,
-) {
-    override val kind = Kind.Format
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?): Samples {
-        val ch = input.channels
-        return object : Samples, RandomAccess {
-            override val channels = 1
-            override val frames = input.frames
-            private var buf = FloatArray(0)
-            override fun read(start: Long, count: Int, out: FloatArray, offset: Int) = synchronized(this) {
-                if (buf.size < count * ch) buf = FloatArray(count * ch)
-                input.read(start, count, buf)
-                for (f in 0 until count) {
-                    var sum = 0f
-                    for (c in 0 until ch) sum += buf[f * ch + c]
-                    out[offset + f] = sum / ch
-                }
-            }
-        }
-    }
 }
 
 object ToStereo : Effect(

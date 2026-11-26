@@ -715,4 +715,40 @@
     <string name="pr_remove_talking">話し声を除去</string>
     <string name="info_no_speech">話し声は見つかりませんでした</string>
     <string name="info_speech">%1$.0f%%に話し声があります</string>
+    <string name="p_take">取り出す</string>
+    <string name="o_both_mixed">両方をミックス</string>
+    <string name="o_left_only">左のみ</string>
+    <string name="o_right_only">右のみ</string>
+    <string name="o_both">両方</string>
+    <string name="p_balance">バランス（左から右）</string>
+    <string name="p_channels_which">チャンネル</string>
+    <string name="p_middle">中央</string>
+    <string name="p_sides">左右の広がり</string>
+    <string name="p_pan">パン（左から右）</string>
+    <string name="p_subtract_order">引き算</string>
+    <string name="o_left_minus_right">左から右を引く</string>
+    <string name="o_right_minus_left">右から左を引く</string>
+    <string name="p_match_automatically">自動で合わせる</string>
+    <string name="p_amount">量</string>
+    <string name="p_offset">時間のずれ</string>
+    <string name="pr_remove_centre">中央を除去</string>
+    <string name="pr_remove_sides">左右の差を除去（モノラル）</string>
+    <string name="pr_wider">広く</string>
+    <string name="pr_narrower">狭く</string>
+    <string name="info_subtract_match">最適：%1$.0f%%、ずれ %2$.2f ms、%3$.1f dB 打ち消し</string>
+    <string name="fx_mid_side">ミッド/サイド</string>
+    <string name="fx_mid_side_about">ステレオの中央と左右の広がりを調整：広く、狭く、中央を除去</string>
+    <string-array name="fx_mid_side_keywords">
+        <item>ステレオ幅</item><item>広げる</item><item>狭める</item><item>中央</item><item>M/S</item><item>カラオケ</item><item>位相</item>
+    </string-array>
+    <string name="fx_subtract">チャンネルの引き算</string>
+    <string name="fx_subtract_about">片方のチャンネルからもう片方を引き、2本目のマイクが拾ったノイズを打ち消します</string>
+    <string-array name="fx_subtract_keywords">
+        <item>打ち消し</item><item>ノイズキャンセル</item><item>参照マイク</item><item>差分</item><item>位相</item><item>反転</item>
+    </string-array>
+    <string name="fx_pan">パン</string>
+    <string name="fx_pan_about">音を左右に動かします</string>
+    <string-array name="fx_pan_keywords">
+        <item>バランス</item><item>左</item><item>右</item><item>定位</item><item>ステレオ</item><item>パンニング</item>
+    </string-array>
 </resources>

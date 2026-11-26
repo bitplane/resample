@@ -734,4 +734,42 @@
     <string name="pr_remove_talking">Remove the talking</string>
     <string name="info_no_speech">No speech found</string>
     <string name="info_speech">Speech in %1$.0f%% of it</string>
+    <string name="p_take">Take</string>
+    <string name="o_both_mixed">Both, mixed</string>
+    <string name="o_left_only">Left only</string>
+    <string name="o_right_only">Right only</string>
+    <string name="o_both">Both</string>
+    <string name="p_balance">Balance (left to right)</string>
+    <string name="p_channels_which">Channels</string>
+    <string name="p_middle">Middle</string>
+    <string name="p_sides">Sides</string>
+    <string name="p_pan">Pan (left to right)</string>
+    <string name="p_subtract_order">Subtract</string>
+    <string name="o_left_minus_right">Right from left</string>
+    <string name="o_right_minus_left">Left from right</string>
+    <string name="p_match_automatically">Match automatically</string>
+    <string name="p_amount">Amount</string>
+    <string name="p_offset">Offset</string>
+    <string name="pr_remove_centre">Remove the centre</string>
+    <string name="pr_remove_sides">Remove the sides (mono)</string>
+    <string name="pr_wider">Wider</string>
+    <string name="pr_narrower">Narrower</string>
+    <string name="info_subtract_match">Best match: %1$.0f%%, offset %2$.2f ms, cancels %3$.1f dB</string>
+    <string name="fx_mid_side">Mid/side</string>
+    <string name="fx_mid_side_about">Turns the middle and sides of stereo up or down: widen, narrow, or remove the centre</string>
+    <string-array name="fx_mid_side_keywords">
+        <item>stereo width</item><item>wider</item><item>narrower</item><item>centre</item><item>center</item><item>m/s</item>
+        <item>mid side</item><item>karaoke</item><item>phase</item><item>cancel</item><item>spread</item>
+    </string-array>
+    <string name="fx_subtract">Subtract channels</string>
+    <string name="fx_subtract_about">One channel minus the other: cancels noise a second mic picked up alone</string>
+    <string-array name="fx_subtract_keywords">
+        <item>cancel</item><item>noise cancelling</item><item>reference mic</item><item>difference</item><item>phase</item>
+        <item>subtract</item><item>invert</item><item>common noise</item><item>hum</item>
+    </string-array>
+    <string name="fx_pan">Pan</string>
+    <string name="fx_pan_about">Moves the sound to the left or right</string>
+    <string-array name="fx_pan_keywords">
+        <item>balance</item><item>left</item><item>right</item><item>position</item><item>stereo</item><item>panning</item>
+    </string-array>
 </resources>
