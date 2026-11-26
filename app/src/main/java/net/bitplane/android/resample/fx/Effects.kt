@@ -17,7 +17,7 @@ object Effects {
             Chorus, Flanger, Phaser, Tremolo, Vibrato, WahWah, RingModulator, RobotVoice,
             Distortion, Bitcrush,
             NoiseReduction, FindSpeech, ClickRemoval, ClipFix, Repair, DcOffset,
-            RemoveVocals, MidSide, SubtractChannels, Pan, Invert, ToMono, ToStereo, ChangeRate,
+            MidSide, SubtractChannels, Pan, Invert, ToMono, ToStereo, ChangeRate,
             Tone, Chirp, Noise, Dtmf, Metronome, Silence,
         )
     }

@@ -540,7 +540,6 @@
     <string name="p_end_freq">End frequency</string>
     <string name="p_end_level">End level</string>
     <string name="p_gap">Gap</string>
-    <string name="p_keep_bass">Keep bass below</string>
     <string name="p_make_room">Turn down to make room</string>
     <string name="p_max_width">Longest click</string>
     <string name="p_mix">Mix</string>
@@ -551,7 +550,6 @@
     <string name="p_stages">Stages</string>
     <string name="p_start_freq">Start frequency</string>
     <string name="p_start_level">Start level</string>
-    <string name="p_strength">Strength</string>
     <string name="p_stretch">Stretch by</string>
     <string name="p_sweep">Sweep</string>
     <string name="p_times">Times through</string>
@@ -663,11 +661,6 @@
     <string-array name="fx_repair_keywords">
         <item>glitch</item><item>dropout</item><item>click</item><item>pop</item><item>gap</item><item>fix</item><item>patch</item><item>interpolate</item>
     </string-array>
-    <string name="fx_remove_vocals">Remove vocals</string>
-    <string name="fx_remove_vocals_about">Karaoke: takes out what’s in the middle of a stereo mix</string>
-    <string-array name="fx_remove_vocals_keywords">
-        <item>karaoke</item><item>vocals</item><item>voice</item><item>singer</item><item>instrumental</item><item>backing track</item><item>center</item><item>centre</item>
-    </string-array>
     <string name="fx_invert">Invert</string>
     <string name="fx_invert_about">Flips the waveform upside down</string>
     <string-array name="fx_invert_keywords">
@@ -759,7 +752,7 @@
     <string name="fx_mid_side_about">Turns the middle and sides of stereo up or down: widen, narrow, or remove the centre</string>
     <string-array name="fx_mid_side_keywords">
         <item>stereo width</item><item>wider</item><item>narrower</item><item>centre</item><item>center</item><item>m/s</item>
-        <item>mid side</item><item>karaoke</item><item>phase</item><item>cancel</item><item>spread</item>
+        <item>mid side</item><item>karaoke</item><item>vocals</item><item>remove vocals</item><item>phase</item><item>cancel</item><item>spread</item>
     </string-array>
     <string name="fx_subtract">Subtract channels</string>
     <string name="fx_subtract_about">One channel minus the other: cancels noise a second mic picked up alone</string>

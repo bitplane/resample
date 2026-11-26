@@ -9,51 +9,6 @@ import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-/**
- * Takes out what's in the middle of a stereo mix, usually the lead vocal, by subtracting one side
- * from the other, then puts the bass back (it's usually in the middle too, and wanted). Leaves
- * mono alone: there's nothing to subtract.
- */
-object RemoveVocals : Effect(
-    "remove_vocals", R.string.fx_remove_vocals, R.string.fx_remove_vocals_about, R.array.fx_remove_vocals_keywords, Category.Channels,
-    listOf(
-        NumberParam("strength", R.string.p_strength, 0.0, 100.0, 100.0, Units.Percent, decimals = 0),
-        NumberParam("bass", R.string.p_keep_bass, 0.0, 400.0, 150.0, Units.Hertz, decimals = 0),
-    ),
-) {
-    override fun info(analysis: Any?, rate: Int, channels: Int) = if (channels != 2) Info(R.string.info_needs_stereo) else null
-
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?): Samples {
-        if (input.channels != 2) return input
-        return Streamed(input, input.frames) {
-            val bassFilter = FilterBlock(1) {
-                val f = values.number("bass").coerceAtLeast(20.0)
-                Biquad.butterworth(4).map { q -> Biquad.of(Shape.LowPass, f, rate, q) }
-            }
-            var mid = FloatArray(0)
-            var low = FloatArray(0)
-            Block { inBuf, outBuf, count ->
-                if (mid.size < count) {
-                    mid = FloatArray(count)
-                    low = FloatArray(count)
-                }
-                for (f in 0 until count) mid[f] = (inBuf[2 * f] + inBuf[2 * f + 1]) / 2
-                bassFilter.process(mid, low, count)
-                val s = (values.number("strength") / 100).toFloat()
-                val keepBass = values.number("bass") > 0
-                for (f in 0 until count) {
-                    val l = inBuf[2 * f]
-                    val r = inBuf[2 * f + 1]
-                    val side = (l - r) / 2
-                    val bass = if (keepBass) low[f] else 0f
-                    outBuf[2 * f] = l * (1 - s) + (side + bass) * s
-                    outBuf[2 * f + 1] = r * (1 - s) + (-side + bass) * s
-                }
-            }
-        }
-    }
-}
-
 object Repeat : Effect(
     "repeat", R.string.fx_repeat, R.string.fx_repeat_about, R.array.fx_repeat_keywords, Category.TimePitch,
     listOf(NumberParam("times", R.string.p_times, 2.0, 50.0, 2.0, Units.None, decimals = 0)),

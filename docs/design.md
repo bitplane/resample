@@ -78,7 +78,7 @@ The browser is a sheet: a search box, then Recent and Favourites, then categorie
 | Generate | Silence, Tone, Noise |
 | *(first batch done)* | Amplify, Normalise, Fades, Reverse, Speed, Echo, Reverb, Mono, Stereo, Sample rate, Tone, Noise, Silence |
 | *(channels)* | Mono from both (with balance), left or right; Invert one channel or both; Mid/side; Pan; Subtract channels (auto-matched) |
-| *(third batch done)* | Chorus, Flanger, Phaser, Tremolo, Vibrato, Wah-wah, Ring modulator, Robot voice, Distortion, Bitcrush, Clip fix, Click removal, Repair, Remove vocals, Repeat, Invert, Adjustable fade, Studio fade out, Paulstretch, Chirp, Phone tones, Metronome |
+| *(third batch done)* | Chorus, Flanger, Phaser, Tremolo, Vibrato, Wah-wah, Ring modulator, Robot voice, Distortion, Bitcrush, Clip fix, Click removal, Repair, Repeat, Invert, Adjustable fade, Studio fade out, Paulstretch, Chirp, Phone tones, Metronome |
 | *(second batch done)* | Loudness normalise, Compressor, Limiter, Noise gate, Tempo, Pitch shift, Shorten pauses, Bass and treble, Graphic EQ, High/Low/Band-pass, Notch, Noise reduction, DC offset |
 | Smart | Later: small on-device models for splitting, voice cleaning and so on |
 
@@ -150,7 +150,9 @@ A single sample editor by default, and staying one. Multitrack comes later as it
 pane, more like Audacity's several tracks in view at once, with track types (audio, and later
 others such as subtitles or notes) designed in properly: undo, saving, export and the UI reworked
 for it, not bolted on. So: no annotation layer alongside the audio in the meantime, which would be
-a second, parallel system. Features that need tracks (separation into stems, transcripts as
+a second, parallel system. Vocal removal by cancelling the centre was tried and taken out: it hollows out everything else in
+the middle, leaves the vocal's reverb as a ghost, and collapses the stereo; Mid/side's "Remove the
+centre" does that trick under its own name. Features that need tracks (separation into stems, transcripts as
 subtitles, notes and pitch correction) wait for that pane.
 
 ## Recording

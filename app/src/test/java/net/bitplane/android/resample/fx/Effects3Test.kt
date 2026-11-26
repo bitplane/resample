@@ -142,20 +142,6 @@ class Effects3Test {
         assertTrue("error $err", err < 0.02)
     }
 
-    @Test fun removeVocalsTakesOutTheMiddleAndKeepsTheSides() {
-        // A "vocal" at 1 kHz in the middle, a "guitar" at 700 Hz on the left only.
-        val st = FloatArray(2 * rate) { i ->
-            val f = i / 2
-            val vocal = 0.4 * sin(2 * PI * 1000 * f / rate)
-            val guitar = if (i % 2 == 0) 0.3 * sin(2 * PI * 700 * f / rate) else 0.0
-            (vocal + guitar).toFloat()
-        }
-        val out = RemoveVocals.output(range(st, 2), rate, values(RemoveVocals, "bass" to 0.0), 0).all()
-        val left = { x: FloatArray, hz: Double -> tone(x, hz, rate / 4, rate, 2, 0) }
-        assertTrue(left(out, 1000.0) < 0.01)
-        assertTrue(left(out, 700.0) > 0.1)
-    }
-
     @Test fun repeatInvertAndFades() {
         val input = FloatArray(100) { it / 100f }
         val rep = Repeat.output(range(input), rate, values(Repeat, "times" to 3.0), 0).all()

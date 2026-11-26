@@ -521,7 +521,6 @@
     <string name="p_end_freq">終了周波数</string>
     <string name="p_end_level">終了レベル</string>
     <string name="p_gap">間隔</string>
-    <string name="p_keep_bass">この周波数以下の低音を残す</string>
     <string name="p_make_room">余裕を作るため下げる量</string>
     <string name="p_max_width">最長のクリック</string>
     <string name="p_mix">ミックス</string>
@@ -532,7 +531,6 @@
     <string name="p_stages">段数</string>
     <string name="p_start_freq">開始周波数</string>
     <string name="p_start_level">開始レベル</string>
-    <string name="p_strength">強さ</string>
     <string name="p_stretch">引き伸ばし倍率</string>
     <string name="p_sweep">スイープ</string>
     <string name="p_times">繰り返し回数</string>
@@ -644,11 +642,6 @@
     <string-array name="fx_repair_keywords">
         <item>グリッチ</item><item>音飛び</item><item>プチ</item><item>修正</item><item>補間</item>
     </string-array>
-    <string name="fx_remove_vocals">ボーカル除去</string>
-    <string name="fx_remove_vocals_about">カラオケ：ステレオの中央にある音を取り除きます</string>
-    <string-array name="fx_remove_vocals_keywords">
-        <item>カラオケ</item><item>ボーカル</item><item>歌</item><item>声</item><item>伴奏</item><item>インスト</item>
-    </string-array>
     <string name="fx_invert">反転</string>
     <string name="fx_invert_about">波形を上下反転します</string>
     <string-array name="fx_invert_keywords">
@@ -739,7 +732,7 @@
     <string name="fx_mid_side">ミッド/サイド</string>
     <string name="fx_mid_side_about">ステレオの中央と左右の広がりを調整：広く、狭く、中央を除去</string>
     <string-array name="fx_mid_side_keywords">
-        <item>ステレオ幅</item><item>広げる</item><item>狭める</item><item>中央</item><item>M/S</item><item>カラオケ</item><item>位相</item>
+        <item>ステレオ幅</item><item>広げる</item><item>狭める</item><item>中央</item><item>M/S</item><item>カラオケ</item><item>ボーカル除去</item><item>位相</item>
     </string-array>
     <string name="fx_subtract">チャンネルの引き算</string>
     <string name="fx_subtract_about">片方のチャンネルからもう片方を引き、2本目のマイクが拾ったノイズを打ち消します</string>
