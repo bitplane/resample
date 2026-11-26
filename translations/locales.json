@@ -1,0 +1,542 @@
+{
+ "source": "Play Console store listing languages, https://support.google.com/googleplay/android-developer/answer/9844778, read 2026-11-26: 86 codes. One translation per distinct language: Persian fa/fa-AE/fa-AF/fa-IR share one; Malay ms/ms-MY share one; Spanish (US) uses Latin American Spanish; English (UK) is the source, and the English variants other than US fall back to it.",
+ "locales": [
+  {
+   "code": "af",
+   "name": "Afrikaans",
+   "android": [
+    "af"
+   ]
+  },
+  {
+   "code": "sq",
+   "name": "Albanian",
+   "android": [
+    "sq"
+   ]
+  },
+  {
+   "code": "am",
+   "name": "Amharic",
+   "android": [
+    "am"
+   ]
+  },
+  {
+   "code": "ar",
+   "name": "Arabic",
+   "android": [
+    "ar"
+   ]
+  },
+  {
+   "code": "hy-AM",
+   "name": "Armenian",
+   "android": [
+    "hy"
+   ]
+  },
+  {
+   "code": "az-AZ",
+   "name": "Azerbaijani",
+   "android": [
+    "az"
+   ]
+  },
+  {
+   "code": "bn-BD",
+   "name": "Bangla",
+   "android": [
+    "bn"
+   ]
+  },
+  {
+   "code": "eu-ES",
+   "name": "Basque",
+   "android": [
+    "eu"
+   ]
+  },
+  {
+   "code": "be",
+   "name": "Belarusian",
+   "android": [
+    "be"
+   ]
+  },
+  {
+   "code": "bg",
+   "name": "Bulgarian",
+   "android": [
+    "bg"
+   ]
+  },
+  {
+   "code": "my-MM",
+   "name": "Burmese",
+   "android": [
+    "my"
+   ]
+  },
+  {
+   "code": "ca",
+   "name": "Catalan",
+   "android": [
+    "ca"
+   ]
+  },
+  {
+   "code": "zh-CN",
+   "name": "Chinese (Simplified)",
+   "android": [
+    "zh",
+    "zh-rCN"
+   ]
+  },
+  {
+   "code": "zh-TW",
+   "name": "Chinese (Traditional)",
+   "android": [
+    "zh-rTW"
+   ]
+  },
+  {
+   "code": "zh-HK",
+   "name": "Chinese (Hong Kong)",
+   "android": [
+    "zh-rHK"
+   ]
+  },
+  {
+   "code": "hr",
+   "name": "Croatian",
+   "android": [
+    "hr"
+   ]
+  },
+  {
+   "code": "cs-CZ",
+   "name": "Czech",
+   "android": [
+    "cs"
+   ]
+  },
+  {
+   "code": "da-DK",
+   "name": "Danish",
+   "android": [
+    "da"
+   ]
+  },
+  {
+   "code": "nl-NL",
+   "name": "Dutch",
+   "android": [
+    "nl"
+   ]
+  },
+  {
+   "code": "en-US",
+   "name": "English (United States)",
+   "android": [
+    "en-rUS"
+   ]
+  },
+  {
+   "code": "et",
+   "name": "Estonian",
+   "android": [
+    "et"
+   ]
+  },
+  {
+   "code": "fil",
+   "name": "Filipino",
+   "android": [
+    "fil",
+    "tl"
+   ]
+  },
+  {
+   "code": "fi-FI",
+   "name": "Finnish",
+   "android": [
+    "fi"
+   ]
+  },
+  {
+   "code": "fr-FR",
+   "name": "French (France)",
+   "android": [
+    "fr"
+   ]
+  },
+  {
+   "code": "fr-CA",
+   "name": "French (Canada)",
+   "android": [
+    "fr-rCA"
+   ]
+  },
+  {
+   "code": "gl-ES",
+   "name": "Galician",
+   "android": [
+    "gl"
+   ]
+  },
+  {
+   "code": "ka-GE",
+   "name": "Georgian",
+   "android": [
+    "ka"
+   ]
+  },
+  {
+   "code": "de-DE",
+   "name": "German",
+   "android": [
+    "de"
+   ]
+  },
+  {
+   "code": "el-GR",
+   "name": "Greek",
+   "android": [
+    "el"
+   ]
+  },
+  {
+   "code": "gu",
+   "name": "Gujarati",
+   "android": [
+    "gu"
+   ]
+  },
+  {
+   "code": "iw-IL",
+   "name": "Hebrew",
+   "android": [
+    "iw"
+   ]
+  },
+  {
+   "code": "hi-IN",
+   "name": "Hindi",
+   "android": [
+    "hi"
+   ]
+  },
+  {
+   "code": "hu-HU",
+   "name": "Hungarian",
+   "android": [
+    "hu"
+   ]
+  },
+  {
+   "code": "is-IS",
+   "name": "Icelandic",
+   "android": [
+    "is"
+   ]
+  },
+  {
+   "code": "id",
+   "name": "Indonesian",
+   "android": [
+    "in"
+   ]
+  },
+  {
+   "code": "it-IT",
+   "name": "Italian",
+   "android": [
+    "it"
+   ]
+  },
+  {
+   "code": "ja-JP",
+   "name": "Japanese",
+   "android": [
+    "ja"
+   ]
+  },
+  {
+   "code": "kn-IN",
+   "name": "Kannada",
+   "android": [
+    "kn"
+   ]
+  },
+  {
+   "code": "kk",
+   "name": "Kazakh",
+   "android": [
+    "kk"
+   ]
+  },
+  {
+   "code": "km-KH",
+   "name": "Khmer",
+   "android": [
+    "km"
+   ]
+  },
+  {
+   "code": "ko-KR",
+   "name": "Korean",
+   "android": [
+    "ko"
+   ]
+  },
+  {
+   "code": "ky-KG",
+   "name": "Kyrgyz",
+   "android": [
+    "ky"
+   ]
+  },
+  {
+   "code": "lo-LA",
+   "name": "Lao",
+   "android": [
+    "lo"
+   ]
+  },
+  {
+   "code": "lv",
+   "name": "Latvian",
+   "android": [
+    "lv"
+   ]
+  },
+  {
+   "code": "lt",
+   "name": "Lithuanian",
+   "android": [
+    "lt"
+   ]
+  },
+  {
+   "code": "mk-MK",
+   "name": "Macedonian",
+   "android": [
+    "mk"
+   ]
+  },
+  {
+   "code": "ms",
+   "name": "Malay",
+   "android": [
+    "ms"
+   ]
+  },
+  {
+   "code": "ml-IN",
+   "name": "Malayalam",
+   "android": [
+    "ml"
+   ]
+  },
+  {
+   "code": "mr-IN",
+   "name": "Marathi",
+   "android": [
+    "mr"
+   ]
+  },
+  {
+   "code": "mn-MN",
+   "name": "Mongolian",
+   "android": [
+    "mn"
+   ]
+  },
+  {
+   "code": "ne-NP",
+   "name": "Nepali",
+   "android": [
+    "ne"
+   ]
+  },
+  {
+   "code": "no-NO",
+   "name": "Norwegian",
+   "android": [
+    "nb",
+    "no"
+   ]
+  },
+  {
+   "code": "fa",
+   "name": "Persian",
+   "android": [
+    "fa"
+   ]
+  },
+  {
+   "code": "pl-PL",
+   "name": "Polish",
+   "android": [
+    "pl"
+   ]
+  },
+  {
+   "code": "pt-BR",
+   "name": "Portuguese (Brazil)",
+   "android": [
+    "pt",
+    "pt-rBR"
+   ]
+  },
+  {
+   "code": "pt-PT",
+   "name": "Portuguese (Portugal)",
+   "android": [
+    "pt-rPT"
+   ]
+  },
+  {
+   "code": "pa",
+   "name": "Punjabi",
+   "android": [
+    "pa"
+   ]
+  },
+  {
+   "code": "ro",
+   "name": "Romanian",
+   "android": [
+    "ro"
+   ]
+  },
+  {
+   "code": "rm",
+   "name": "Romansh",
+   "android": [
+    "rm"
+   ]
+  },
+  {
+   "code": "ru-RU",
+   "name": "Russian",
+   "android": [
+    "ru"
+   ]
+  },
+  {
+   "code": "sr",
+   "name": "Serbian (Cyrillic)",
+   "android": [
+    "sr"
+   ]
+  },
+  {
+   "code": "si-LK",
+   "name": "Sinhala",
+   "android": [
+    "si"
+   ]
+  },
+  {
+   "code": "sk",
+   "name": "Slovak",
+   "android": [
+    "sk"
+   ]
+  },
+  {
+   "code": "sl",
+   "name": "Slovenian",
+   "android": [
+    "sl"
+   ]
+  },
+  {
+   "code": "es-419",
+   "name": "Spanish (Latin America)",
+   "android": [
+    "b+es+419",
+    "es-rUS"
+   ]
+  },
+  {
+   "code": "es-ES",
+   "name": "Spanish (Spain)",
+   "android": [
+    "es"
+   ]
+  },
+  {
+   "code": "sw",
+   "name": "Swahili",
+   "android": [
+    "sw"
+   ]
+  },
+  {
+   "code": "sv-SE",
+   "name": "Swedish",
+   "android": [
+    "sv"
+   ]
+  },
+  {
+   "code": "ta-IN",
+   "name": "Tamil",
+   "android": [
+    "ta"
+   ]
+  },
+  {
+   "code": "te-IN",
+   "name": "Telugu",
+   "android": [
+    "te"
+   ]
+  },
+  {
+   "code": "th",
+   "name": "Thai",
+   "android": [
+    "th"
+   ]
+  },
+  {
+   "code": "tr-TR",
+   "name": "Turkish",
+   "android": [
+    "tr"
+   ]
+  },
+  {
+   "code": "uk",
+   "name": "Ukrainian",
+   "android": [
+    "uk"
+   ]
+  },
+  {
+   "code": "ur",
+   "name": "Urdu",
+   "android": [
+    "ur"
+   ]
+  },
+  {
+   "code": "vi",
+   "name": "Vietnamese",
+   "android": [
+    "vi"
+   ]
+  },
+  {
+   "code": "zu",
+   "name": "Zulu",
+   "android": [
+    "zu"
+   ]
+  }
+ ]
+}

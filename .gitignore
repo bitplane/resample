@@ -15,3 +15,10 @@ local.properties
 
 # Local SDK, emulator and Gradle home.
 /build-env/
+
+# Translation work files: made by tools/translations.py export, consumed by import.
+/translations/work/
+/buildSrc/build
+/buildSrc/.gradle
+/buildSrc/.kotlin
+__pycache__/

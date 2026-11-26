@@ -126,7 +126,12 @@ History steps are stored as keys and shown in the current language. Numbers use 
 point. Android 13+ can set the app's language separately; language splits are off in the bundle so
 every install has every language.
 
-Languages: British English, and a Japanese first draft that needs checking by a fluent speaker.
+Languages: British English as the source; Play Console's store listing languages (76 translations
+for 86 codes) by the pipeline in `translations/README.md`. Translations are data stamped with the
+English they came from; the build generates resources from current ones only, so stale ones never
+ship and editing English costs nothing until the job runs again. Releases fail unless every language
+is complete (overridable). The job translates, back-translates blind, compares meaning, and fixes,
+after settling a glossary per language; what it's unsure of goes in a report for a person.
 
 ## Built-in models
 

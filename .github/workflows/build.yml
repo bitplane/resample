@@ -21,6 +21,13 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
+      - name: Check translations
+        # Rejects malformed translation files; reports what's stale or missing without failing.
+        run: |
+          python3 -I -m unittest discover -s tools -p 'test_*.py'
+          python3 tools/translations.py check
+          python3 tools/translations.py status || true
+
       - name: Test, lint and build
         # assembleRelease runs R8 and release-only tasks; unsigned here since CI has no keys.
         run: ./gradlew --console=plain testDebugUnitTest lintDebug assembleDebug assembleRelease

@@ -4,4 +4,7 @@
     <issue id="InconsistentArrays">
         <ignore regexp="_keywords" />
     </issue>
+    <!-- Translations come from translations/*.json, checked by tools/translations.py (status, check):
+         a missing or stale one shows in English, by design, until the translation job runs. -->
+    <issue id="MissingTranslation" severity="ignore" />
 </lint>

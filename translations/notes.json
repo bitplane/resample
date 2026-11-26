@@ -1,0 +1,198 @@
+{
+ "patterns": [
+  {
+   "match": "fx_[a-z0-9_]+_keywords",
+   "note": "SEARCH WORDS, not a translation: the words someone using this language would type when looking for this effect (see its name and description). Write your language's own list, as many as it needs; include common English studio terms if people there use them. Single words or short phrases, lower case unless always capitalised."
+  },
+  {
+   "match": "s_[a-z0-9_]+_keywords",
+   "note": "SEARCH WORDS, not a translation: the words someone using this language would type when looking for this setting in the settings search. Write your language's own list; include English terms people there use."
+  },
+  {
+   "match": "fx_[a-z0-9_]+_about",
+   "note": "One-line description of an audio effect, shown under its name in the effects list. Plain, friendly, no full stop. Say what it does to the sound, not how."
+  },
+  {
+   "match": "fx_[a-z0-9_]+",
+   "note": "Name of an audio effect, shown in the effects list and as the effect panel's title. Short: one to three words. Use the term audio people in this language use, if there's an established one."
+  },
+  {
+   "match": "p_[a-z0-9_]+",
+   "note": "Label for one setting of an audio effect, shown beside its slider, switch or choice. Short: one to four words. The unit (dB, %, Hz, ms) is shown separately; don't include it."
+  },
+  {
+   "match": "o_rate_.*",
+   "note": "A sample rate choice in a list. Keep the number and kHz; translate only the words in brackets (what it's typically used for)."
+  },
+  {
+   "match": "o_[a-z0-9_]+",
+   "note": "One choice in a drop-down list for an effect setting. Short: one to three words."
+  },
+  {
+   "match": "pr_[a-z0-9_]+",
+   "note": "Name of a preset: a saved set of settings for an effect, picked from a menu. Short and descriptive; may be playful."
+  },
+  {
+   "match": "cat_[a-z0-9_]+",
+   "note": "Name of a category of audio effects, on a tile in the effects browser. Short: one to three words."
+  },
+  {
+   "match": "eq_[a-z0-9_]+",
+   "note": "Frequency label under one fader of the graphic equaliser. Keep it as is, using the local decimal style if needed. Very short."
+  },
+  {
+   "match": "s_[a-z0-9_]+_about",
+   "note": "Explanation under a setting's title in the settings screen. One or two short sentences."
+  },
+  {
+   "match": "s_[a-z0-9_]+",
+   "note": "Title of a setting, or a section heading, in the settings screen. Short."
+  },
+  {
+   "match": "info_[a-z0-9_]+",
+   "note": "A line shown at the top of an effect's panel: what it measured or found, or what to do next. One short sentence."
+  },
+  {
+   "match": "error_[a-z0-9_]+",
+   "note": "An error message shown in a dialog. Plain and calm; say what happened. %1$s is a technical detail from the system, in English."
+  },
+  {
+   "match": "mic_[a-z0-9_]+_about",
+   "note": "Explanation of a microphone mode, under its name in settings. One short sentence."
+  },
+  {
+   "match": "mic_[a-z0-9_]+",
+   "note": "Name of a microphone mode (how the phone processes the microphone), in a settings list. One or two words."
+  },
+  {
+   "match": "ef_[a-z0-9_]+",
+   "note": "An export file format in a list: the format's name stays as is; translate the description in brackets."
+  },
+  {
+   "match": "stat_[a-z0-9_]+",
+   "note": "Label for one measurement in the Analyse sheet, beside its value. Short."
+  },
+  {
+   "match": "h_[a-z0-9_]+",
+   "note": "Label of a step in the undo history list: what that edit did. Short, like a menu item."
+  },
+  {
+   "match": "note_[a-z0-9_]+",
+   "note": "A brief confirmation that pops up for two seconds after an action. Short."
+  },
+  {
+   "match": "menu_[a-z0-9_]+",
+   "note": "An item in the app's main menu (top right). Short; keep the … if there is one, as it means a screen or dialog follows."
+  },
+  {
+   "match": "target_[a-z0-9_]+",
+   "note": "Shown under an effect's name in its panel: what part of the audio it will change. Short."
+  },
+  {
+   "match": "export_[a-z0-9_]+",
+   "note": "Label on the Export screen, where audio is saved to a file. Short."
+  }
+ ],
+ "strings": {
+  "untitled": "Title shown for a recording or document that has no file name yet.",
+  "ok": "Button that closes a dialog, accepting it. Very short.",
+  "cancel": "Button that closes a dialog or stops a job without doing it. Very short.",
+  "done": "Button that closes a sheet or dialog when finished with it. Very short.",
+  "back": "Accessibility label for the back arrow button. Short.",
+  "close": "Accessibility label for a close (X) button. Short.",
+  "more": "Accessibility label for the ⋮ menu button. Short.",
+  "automatic": "A setting's value: the app decides by itself. One word if possible.",
+  "automatic_value": "A setting's value: the app decides, and %1$s is what it decided, e.g. \"Automatic (48 kHz)\". Keep %1$s.",
+  "mono": "Describes audio with one channel, lower case as it appears mid-sentence, e.g. \"48 kHz mono\".",
+  "stereo": "Describes audio with two channels, lower case as it appears mid-sentence, e.g. \"48 kHz stereo\".",
+  "n_channels": "Describes audio with more than two channels, e.g. \"6 channels\". %1$d is the number.",
+  "khz": "A sample rate: %1$s is a number like 48 or 44.1. Keep kHz.",
+  "format_line": "An audio format, e.g. \"48 kHz stereo\": %1$s is the rate's number, %2$s is mono, stereo or a channel count.",
+  "blank_hint": "Shown in the middle of an empty editor. ● is the record button's symbol and ⋮ the menu's; keep both symbols. Two short lines.",
+  "undo": "Accessibility label for the undo button. One word.",
+  "redo": "Accessibility label for the redo button. One word.",
+  "cursor": "Label above the cursor's time in the editor: the point where playback, recording and pasting happen. One word.",
+  "length": "Label above a duration: how long the audio or the selection is. One word.",
+  "start": "Label above the time where the selection starts. One word.",
+  "end": "Label above the time where the selection ends. One word.",
+  "selection_start": "Title of a dialog to type the time the selection starts.",
+  "selection_end": "Title of a dialog to type the time the selection ends.",
+  "selection_length": "Title of a dialog to type how long the selection is.",
+  "time_hint": "Hint under a box for typing a time. 1:02.5 is an example (one minute, 2.5 seconds); keep it, using the local decimal mark.",
+  "history": "Title of the undo history list.",
+  "go_to_start": "Accessibility label for the button that moves to the start.",
+  "play": "Accessibility label and notification button: start playback. One word.",
+  "pause": "Accessibility label and notification button: pause playback or recording. One word.",
+  "stop": "Notification button that stops recording. One word.",
+  "resume": "Button that carries on a paused recording. One word.",
+  "loop": "Accessibility label for the button that makes playback repeat. One word.",
+  "record": "The record button's label, and an undo history step for a recording. One word: the verb or noun used on recorders.",
+  "record_over": "Accessibility label for the record button when there's a selection: recording will replace the selected audio.",
+  "stop_recording": "Accessibility label for the button that ends a recording.",
+  "keep_screen_on": "Checkbox while recording: don't let the screen turn off. Short.",
+  "time_left_hours": "Storage left for recording, e.g. \"2h 13m left\". %1$d is hours, %2$d minutes. Use the local short forms for hours and minutes.",
+  "time_left_minutes": "Storage left for recording, e.g. \"13m left\". %1$d is minutes. Use the local short form for minutes.",
+  "clip": "Tiny warning light on the level meter: the sound got too loud and was cut off (clipped). Very short, capitals if your script has them; the established studio word if there is one.",
+  "edit": "Tab in the bottom bar opening the editing menu (cut, copy, paste). One word.",
+  "effects": "Tab in the bottom bar opening the effects browser. One word.",
+  "view": "Tab in the bottom bar opening the view menu (zoom, spectrogram). One word.",
+  "cut": "Edit menu item, and an undo history step: remove the selection and keep it to paste. The standard word in this language's apps.",
+  "copy": "Edit menu item: keep the selection to paste. The standard word in this language's apps.",
+  "paste": "Edit menu item, and an undo history step: put copied audio in. The standard word in this language's apps.",
+  "paste_over": "Edit menu item when there's a selection: paste, replacing the selected audio.",
+  "delete": "Edit menu item, and an undo history step: remove the selection. The standard word in this language's apps.",
+  "trim": "Edit menu item, and an undo history step: keep only the selection, deleting everything else.",
+  "insert_silence": "Title of a dialog asking how long a silence to insert.",
+  "insert_silence_menu": "Edit menu item opening that dialog. Keep the …",
+  "select_all": "Edit menu item. The standard phrase in this language's apps.",
+  "zoom_selection": "View menu item: zoom so the selection fills the screen.",
+  "zoom_fit": "View menu item: zoom out to show the whole recording.",
+  "channel_audio": "Name of the notification channel, in the phone's notification settings: notifications shown while recording or playing.",
+  "recording": "Notification title while recording. One word or two.",
+  "recording_paused": "Notification title while a recording is paused.",
+  "search_settings": "Placeholder in the settings search box.",
+  "no_settings_found": "Shown when a settings search finds nothing.",
+  "input_builtin": "A recording input: the phone's built-in microphone.",
+  "input_headset": "A recording input: a wired headset's microphone.",
+  "input_usb": "A recording input: a USB microphone or audio interface; %1$s is its product name.",
+  "bits_16": "A recording or file format option: 16-bit audio. Keep the number.",
+  "bits_16_about": "Explains the 16-bit option. One sentence.",
+  "bits_32f": "A recording or file format option: 32-bit floating-point audio. Keep the number; \"float\" may stay as the technical term if that's usual.",
+  "bits_32f_about": "Explains the 32-bit float option. One or two short sentences.",
+  "bits_n": "A bit depth option, e.g. \"24-bit\". %1$d is the number.",
+  "search_effects": "Placeholder in the effects search box.",
+  "no_effects_found": "Shown when an effects search finds nothing.",
+  "recent": "Label for a row of recently used effects. One word.",
+  "star": "Accessibility label: mark this effect as a favourite.",
+  "unstar": "Accessibility label: unmark this effect as a favourite.",
+  "presets": "Button opening the list of presets (saved settings) for an effect. One word.",
+  "preset_default": "Preset list item that puts the effect's settings back to their defaults. One word.",
+  "preview": "Button that plays the selection through the effect, before applying it. One word.",
+  "ab_effect": "Button state while previewing: you're hearing the audio with the effect. Tap to switch. Short.",
+  "ab_original": "Button state while previewing: you're hearing the original audio without the effect. Short.",
+  "apply": "Button that applies the effect to the audio. One word.",
+  "share_target": "Shown in other apps' share menus: open the shared audio or video in this app. \"Resample\" is the app's name; don't translate it.",
+  "insert_file": "Edit menu item: put a whole audio file in at the cursor. Keep the …",
+  "h_insert": "Undo history step for inserting a file.",
+  "kbps": "A quality option for compressed audio, e.g. \"192 kbps\". %1$d is the number; kbps stays.",
+  "same_as_file": "A format option meaning no change; %1$s is the current value, e.g. \"Same as now (48 kHz)\".",
+  "share": "Button that exports and opens the phone's share menu. One word.",
+  "save": "Button that exports to a file the user picks. One word.",
+  "measuring": "Shown while an effect measures the audio before it can work. Keep the …",
+  "learn_from_selection": "Button: listen to the selected audio (just the noise) to learn what to remove.",
+  "use_automatic": "Button: forget the learned noise and work the noise out from the audio instead. Short.",
+  "waiting_for_sound": "Shown while sound-activated recording waits for sound to start.",
+  "sound_activated": "Checkbox while recording: only record while there's sound. Short.",
+  "db_value": "A level, e.g. \"-40 dB\". %1$d is the number; dB stays.",
+  "seconds_value": "A duration in seconds, e.g. \"2.0 s\". Use the local short form for seconds.",
+  "show_spectrogram": "View menu item: show the audio's frequencies over time instead of the waveform.",
+  "show_waveform": "View menu item: go back to showing the waveform.",
+  "menu_analyse": "View menu item opening measurements of the audio. Keep the …",
+  "analyse_selection": "Title of the Analyse sheet when it measures the selection.",
+  "analyse_whole": "Title of the Analyse sheet when it measures the whole recording.",
+  "spectrum_line": "Toggle choice: show the frequency spectrum as a line graph. One word.",
+  "spectrum_bars": "Toggle choice: show the spectrum as bars, each a third of an octave wide. Short.",
+  "off": "A setting's value: switched off. One word.",
+  "ms_value": "A duration in milliseconds, e.g. \"10 ms\". %1$d is the number; ms stays."
+ }
+}

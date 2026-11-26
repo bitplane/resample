@@ -5,7 +5,7 @@
     as many or as few as it needs, including common English studio terms if people use them.
 -->
 <resources>
-    <string name="app_name">Resample</string>
+    <string name="app_name" translatable="false">Resample</string>
     <string name="untitled">Untitled</string>
 
     <!-- Common -->

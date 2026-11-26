@@ -71,6 +71,19 @@ android {
     kotlin { compilerOptions { jvmTarget = JvmTarget.JVM_21 } }
 }
 
+val generateTranslations = tasks.register<GenerateTranslations>("generateTranslations") {
+    translations.set(rootProject.layout.projectDirectory.dir("translations"))
+    english.set(layout.projectDirectory.file("src/main/res/values/strings.xml"))
+    script.set(rootProject.layout.projectDirectory.file("tools/translations.py"))
+    output.set(layout.buildDirectory.dir("generated/translations/res"))
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.res?.addGeneratedSourceDirectory(generateTranslations, GenerateTranslations::output)
+    }
+}
+
 dependencies {
     implementation(libs.core.ktx)
     implementation(libs.activity.compose)

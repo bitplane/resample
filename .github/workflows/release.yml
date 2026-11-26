@@ -30,6 +30,12 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
+      # Releases ship complete translations. To ship anyway (the gaps show in English), set the
+      # repository variable ALLOW_INCOMPLETE_TRANSLATIONS to true. See translations/README.md.
+      - name: Translations complete
+        if: vars.ALLOW_INCOMPLETE_TRANSLATIONS != 'true'
+        run: python3 tools/translations.py status --strict
+
       - name: Work out version from tag
         id: version
         run: |

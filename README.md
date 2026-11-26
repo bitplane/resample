@@ -5,7 +5,9 @@ Audio editor for Android, `net.bitplane.android.resample`.
 - `app/` - the app.
 - `docs/design.md` - what it's for and how it works.
 - `scratchpad/` - scratch space. Not committed.
-- `tools/` - fixture generation and the remote build script.
+- `tools/` - fixture generation, the remote build script, and the translations tool.
+- `translations/` - every language but English, as data. See `translations/README.md`.
+- `buildSrc/` - the build's own code: the task that makes resources from translations.
 - `build-env/` - local JDK, SDK and Gradle home. Not committed. `. build-env/env.sh` to use it.
 - `RELEASING.md` - how releases work.
 
