@@ -1,0 +1,2726 @@
+{
+ "code": "ro",
+ "strings": {
+  "ab_effect": {
+   "en": "8adc6d6b13bdcc68",
+   "value": "Asculți: cu efect"
+  },
+  "ab_original": {
+   "en": "def940054e920571",
+   "value": "Asculți: originalul"
+  },
+  "analyse_selection": {
+   "en": "c7c30798be4c08b5",
+   "value": "Selecția"
+  },
+  "analyse_whole": {
+   "en": "77e2fd7fd5fd9d3d",
+   "value": "Tot fișierul"
+  },
+  "apply": {
+   "en": "417cf9c08b0b8d6c",
+   "value": "Aplică"
+  },
+  "automatic": {
+   "en": "d18036b75b2c3e4f",
+   "value": "Automat"
+  },
+  "automatic_value": {
+   "en": "1bf7f27e9eb615e9",
+   "value": "Automat (%1$s)"
+  },
+  "back": {
+   "en": "7ceade8f25b58fe9",
+   "value": "Înapoi"
+  },
+  "bits_16": {
+   "en": "0800e6e29cb624ab",
+   "value": "16 biți"
+  },
+  "bits_16_about": {
+   "en": "6b9d2b3f99d20e47",
+   "value": "Ocupă jumătate din spațiu. Mai mult decât suficient pentru microfonul telefonului."
+  },
+  "bits_32f": {
+   "en": "d5c6efaa67598757",
+   "value": "32 biți în virgulă mobilă"
+  },
+  "bits_32f_about": {
+   "en": "d645d1aa3c289550",
+   "value": "Păstrează și semnalele care depășesc scara maximă, și pe cele foarte slabe. Ocupă de două ori mai mult spațiu."
+  },
+  "bits_n": {
+   "en": "bc0d93d6936a8885",
+   "value": "%1$d biți"
+  },
+  "blank_hint": {
+   "en": "3421df91b261b385",
+   "value": "Apasă ● pentru a înregistra\nsau deschide un fișier din meniul ⋮."
+  },
+  "cancel": {
+   "en": "c0774c185060fc13",
+   "value": "Anulează"
+  },
+  "cat_channels": {
+   "en": "e02e0e33baa8bf30",
+   "value": "Canale și format"
+  },
+  "cat_distortion": {
+   "en": "fb766753dec5d221",
+   "value": "Distorsiune"
+  },
+  "cat_filter": {
+   "en": "320f0bf9f139fe4f",
+   "value": "EQ și filtre"
+  },
+  "cat_generate": {
+   "en": "6de6232584a0e498",
+   "value": "Generare"
+  },
+  "cat_modulation": {
+   "en": "ae4acabc326ab26d",
+   "value": "Modulație"
+  },
+  "cat_repair": {
+   "en": "b2d092f7055bcc9d",
+   "value": "Reparare"
+  },
+  "cat_space": {
+   "en": "82dd231086d87f3b",
+   "value": "Spațiu"
+  },
+  "cat_time_pitch": {
+   "en": "78bd87503dd3477c",
+   "value": "Timp și înălțime tonală"
+  },
+  "cat_volume": {
+   "en": "429bd43d726de417",
+   "value": "Volum"
+  },
+  "channel_audio": {
+   "en": "e5672dc7caf5e929",
+   "value": "Înregistrare și redare"
+  },
+  "clip": {
+   "en": "e9460c035b2c3ba9",
+   "value": "CLIP"
+  },
+  "close": {
+   "en": "d7cf5045c01b2eb9",
+   "value": "Închide"
+  },
+  "copy": {
+   "en": "4f60d1e142affa9c",
+   "value": "Copiază"
+  },
+  "cursor": {
+   "en": "0bda315bcee009e9",
+   "value": "Cursor"
+  },
+  "cut": {
+   "en": "fa4b97d3aa600bcd",
+   "value": "Decupează"
+  },
+  "db_value": {
+   "en": "bd06cba5b095ba36",
+   "value": "%1$d dB"
+  },
+  "delete": {
+   "en": "b26de372b4b0eaac",
+   "value": "Șterge"
+  },
+  "done": {
+   "en": "16552c2580bbe8b8",
+   "value": "Gata"
+  },
+  "edit": {
+   "en": "f7e6729d30cf78fb",
+   "value": "Editare"
+  },
+  "ef_flac": {
+   "en": "e66e9606c3914bab",
+   "value": "FLAC (fără pierderi, mai mic)"
+  },
+  "ef_m4a": {
+   "en": "07a911ae75f92d1e",
+   "value": "M4A / AAC (mic, redabil oriunde)"
+  },
+  "ef_opus": {
+   "en": "819004a03e8467a9",
+   "value": "Opus (cel mai mic la aceeași calitate)"
+  },
+  "ef_wav": {
+   "en": "43bf62369a99fe72",
+   "value": "WAV (necomprimat)"
+  },
+  "effects": {
+   "en": "a15abcea22e43bd9",
+   "value": "Efecte"
+  },
+  "end": {
+   "en": "135874d189176d13",
+   "value": "Sfârșit"
+  },
+  "eq_125": {
+   "en": "0fa03deff82af288",
+   "value": "125 Hz"
+  },
+  "eq_16k": {
+   "en": "7956f303daf1bac2",
+   "value": "16 kHz"
+  },
+  "eq_1k": {
+   "en": "d24b470cfcf5ada6",
+   "value": "1 kHz"
+  },
+  "eq_250": {
+   "en": "a51038db2046f4de",
+   "value": "250 Hz"
+  },
+  "eq_2k": {
+   "en": "251923dc6ff10fe2",
+   "value": "2 kHz"
+  },
+  "eq_31": {
+   "en": "8674da312c5a6240",
+   "value": "31 Hz"
+  },
+  "eq_4k": {
+   "en": "0d4b804d24773e1b",
+   "value": "4 kHz"
+  },
+  "eq_500": {
+   "en": "ebdcfaa65ad6d7cb",
+   "value": "500 Hz"
+  },
+  "eq_62": {
+   "en": "a80c85a690721ad1",
+   "value": "62 Hz"
+  },
+  "eq_8k": {
+   "en": "cb4312d716638d7d",
+   "value": "8 kHz"
+  },
+  "error_busy_open": {
+   "en": "dc7c2fd0aad4e4d6",
+   "value": "Termină înregistrarea sau așteaptă să se încheie operația curentă înainte de a deschide alt fișier."
+  },
+  "error_cant_decode": {
+   "en": "5ed478ce7730f8e2",
+   "value": "Telefonul nu poate decoda %1$s."
+  },
+  "error_export": {
+   "en": "54e3ecdcf14e831b",
+   "value": "Nu s-a putut exporta: %1$s"
+  },
+  "error_mic_busy": {
+   "en": "a9e7c331f13fb42a",
+   "value": "Microfonul este ocupat sau indisponibil."
+  },
+  "error_mic_failed": {
+   "en": "d7e9c43c745e83ed",
+   "value": "Microfonul nu mai funcționează (eroarea %1$d)."
+  },
+  "error_mic_permission": {
+   "en": "402285be32b551ed",
+   "value": "Pentru a înregistra e nevoie de permisiunea de a folosi microfonul."
+  },
+  "error_no_audio": {
+   "en": "cb87603f1260037e",
+   "value": "Acest fișier nu conține audio."
+  },
+  "error_open": {
+   "en": "5a68ac77423394d8",
+   "value": "Fișierul nu s-a putut deschide: %1$s"
+  },
+  "error_record_format": {
+   "en": "7a941ae209a98dfd",
+   "value": "Telefonul nu poate înregistra în acel format."
+  },
+  "error_record_start": {
+   "en": "758db8b791b6e838",
+   "value": "Înregistrarea nu a putut porni: %1$s"
+  },
+  "error_record_stopped": {
+   "en": "c63fca63943d234e",
+   "value": "Înregistrarea s-a oprit: %1$s"
+  },
+  "export_bits": {
+   "en": "051002756d722108",
+   "value": "Adâncime de biți"
+  },
+  "export_format": {
+   "en": "cf36dd0bba1ca6bb",
+   "value": "Format"
+  },
+  "export_name": {
+   "en": "6cc5df35f0338e23",
+   "value": "Nume"
+  },
+  "export_quality": {
+   "en": "bfeb28708d3d10ce",
+   "value": "Calitate"
+  },
+  "export_selection": {
+   "en": "221ca7dd94bc86ff",
+   "value": "Doar selecția"
+  },
+  "export_size": {
+   "en": "0e07d51856bef35a",
+   "value": "Aproximativ %1$s"
+  },
+  "export_title": {
+   "en": "99926cd22134f3db",
+   "value": "Export"
+  },
+  "export_what": {
+   "en": "e64c3b72966fbce1",
+   "value": "Ce se exportă"
+  },
+  "format_line": {
+   "en": "d11453c26ce7492a",
+   "value": "%1$s kHz %2$s"
+  },
+  "fx_adjustable_fade": {
+   "en": "aebbea6fc90fbd88",
+   "value": "Estompare reglabilă"
+  },
+  "fx_adjustable_fade_about": {
+   "en": "557f6c59a4a157e2",
+   "value": "Trece treptat între oricare două niveluri, pentru estompări parțiale sau atenuarea fundalului"
+  },
+  "fx_adjustable_fade_keywords": {
+   "en": "89d4ed2ceb055dc0",
+   "value": [
+    "fade parțial",
+    "tranziție de volum",
+    "ducking",
+    "atenuează fundalul",
+    "fade"
+   ]
+  },
+  "fx_amplify": {
+   "en": "d08a199a500b6fed",
+   "value": "Amplifică"
+  },
+  "fx_amplify_about": {
+   "en": "9674dc9e4c18c519",
+   "value": "Întărește sau atenuează sunetul"
+  },
+  "fx_amplify_keywords": {
+   "en": "7713b3d31717605e",
+   "value": [
+    "mai tare",
+    "mai încet",
+    "amplificare",
+    "volum",
+    "gain"
+   ]
+  },
+  "fx_band_pass": {
+   "en": "939c2c7821d2534f",
+   "value": "Trece-bandă"
+  },
+  "fx_band_pass_about": {
+   "en": "714a9ef5c8619e36",
+   "value": "Păstrează doar o bandă de frecvențe"
+  },
+  "fx_band_pass_keywords": {
+   "en": "a8e20e170ecd2f03",
+   "value": [
+    "filtru trece bandă",
+    "bandă de frecvențe",
+    "sunet de telefon",
+    "bpf"
+   ]
+  },
+  "fx_bass_treble": {
+   "en": "59da158281cd24cf",
+   "value": "Joase și înalte"
+  },
+  "fx_bass_treble_about": {
+   "en": "215dc397f07aecec",
+   "value": "Ridică sau coboară nivelul frecvențelor joase și înalte"
+  },
+  "fx_bass_treble_keywords": {
+   "en": "932e4ae5eb95bcf0",
+   "value": [
+    "bas",
+    "treble",
+    "reglaj ton",
+    "mai multe joase",
+    "mai puține înalte"
+   ]
+  },
+  "fx_bitcrush": {
+   "en": "e86cadc3d87a66f4",
+   "value": "Bitcrush"
+  },
+  "fx_bitcrush_about": {
+   "en": "8053b8f74a732517",
+   "value": "Mai puțini biți și o rată de eșantionare mai mică, pentru sunetul jocurilor și samplerelor vechi"
+  },
+  "fx_bitcrush_keywords": {
+   "en": "ce3a8847d8d67c15",
+   "value": [
+    "bitcrusher",
+    "8 biți",
+    "jocuri retro",
+    "lo-fi",
+    "chiptune"
+   ]
+  },
+  "fx_chirp": {
+   "en": "975ba3def98f36a4",
+   "value": "Ton cu baleiaj"
+  },
+  "fx_chirp_about": {
+   "en": "1175f68d82a95888",
+   "value": "Un ton care alunecă de la o înălțime la alta"
+  },
+  "fx_chirp_keywords": {
+   "en": "3f2c0e4792b6b714",
+   "value": [
+    "chirp",
+    "baleiaj de frecvență",
+    "semnal de test",
+    "sirenă"
+   ]
+  },
+  "fx_chorus": {
+   "en": "66295998f44907cb",
+   "value": "Chorus"
+  },
+  "fx_chorus_about": {
+   "en": "985039ebe2d6f963",
+   "value": "Îngroașă sunetul, ca și cum s-ar auzi mai multe surse deodată"
+  },
+  "fx_chorus_keywords": {
+   "en": "f15522881011309a",
+   "value": [
+    "dublare",
+    "sunet mai plin",
+    "ansamblu",
+    "chorus"
+   ]
+  },
+  "fx_click_removal": {
+   "en": "aff93df581ba7fc1",
+   "value": "Elimină clicurile"
+  },
+  "fx_click_removal_about": {
+   "en": "aed525786a01fddf",
+   "value": "Înlătură clicuri și pocnituri, de exemplu de la vinil sau de la gură"
+  },
+  "fx_click_removal_keywords": {
+   "en": "6b38b1ec04673d8d",
+   "value": [
+    "declick",
+    "pocnituri de vinil",
+    "pocnituri ale gurii",
+    "scoate clicuri"
+   ]
+  },
+  "fx_clip_fix": {
+   "en": "385465f326e7c335",
+   "value": "Repară clippingul"
+  },
+  "fx_clip_fix_about": {
+   "en": "f4cac02d587c9e4b",
+   "value": "Reface vârfurile prea tari care au fost aplatizate"
+  },
+  "fx_clip_fix_keywords": {
+   "en": "701ca8d93996e29e",
+   "value": [
+    "declip",
+    "vârfuri plate",
+    "suprasarcină",
+    "reface vârfuri"
+   ]
+  },
+  "fx_compressor": {
+   "en": "dc4da0617916895f",
+   "value": "Compresor"
+  },
+  "fx_compressor_about": {
+   "en": "0985ae4d3f0606fd",
+   "value": "Apropie nivelurile sunetelor tari și slabe"
+  },
+  "fx_compressor_keywords": {
+   "en": "79abfe00eb1083d2",
+   "value": [
+    "compresie",
+    "dinamică",
+    "uniformizare volum",
+    "compressor"
+   ]
+  },
+  "fx_dc_offset": {
+   "en": "f1f8391bcbd047aa",
+   "value": "Elimină decalajul DC"
+  },
+  "fx_dc_offset_about": {
+   "en": "a6a37d8d569b1811",
+   "value": "Recentrează forma de undă deplasată față de mijloc"
+  },
+  "fx_dc_offset_keywords": {
+   "en": "c1386f66b676dab3",
+   "value": [
+    "offset DC",
+    "decalaj DC",
+    "componentă continuă",
+    "centrează unda"
+   ]
+  },
+  "fx_distortion": {
+   "en": "fb766753dec5d221",
+   "value": "Distorsiune"
+  },
+  "fx_distortion_about": {
+   "en": "590700bd3c8b82f8",
+   "value": "Overdrive, fuzz și clipping"
+  },
+  "fx_distortion_keywords": {
+   "en": "e46ef3a1bc21967e",
+   "value": [
+    "distorsiune chitară",
+    "saturație",
+    "overdrive",
+    "fuzz",
+    "clipping"
+   ]
+  },
+  "fx_dtmf": {
+   "en": "07d91ce72fc197b7",
+   "value": "Tonuri de telefon"
+  },
+  "fx_dtmf_about": {
+   "en": "01f40f88e6e408bf",
+   "value": "Tonurile tastelor unui telefon (DTMF)"
+  },
+  "fx_dtmf_keywords": {
+   "en": "21d251c24ca0811c",
+   "value": [
+    "DTMF",
+    "taste telefon",
+    "apelare",
+    "bip tastă"
+   ]
+  },
+  "fx_echo": {
+   "en": "85811ed2aeaf4095",
+   "value": "Ecou"
+  },
+  "fx_echo_about": {
+   "en": "e6229c2de2462511",
+   "value": "Repetiții care se sting treptat"
+  },
+  "fx_echo_keywords": {
+   "en": "890eeeceeadcefa3",
+   "value": [
+    "repetiții",
+    "ecou scurt",
+    "delay",
+    "echo",
+    "slapback"
+   ]
+  },
+  "fx_fade_in": {
+   "en": "baf93eb4a5f48a59",
+   "value": "Creștere treptată"
+  },
+  "fx_fade_in_about": {
+   "en": "63873977e2e46b2b",
+   "value": "Sunetul crește treptat din tăcere"
+  },
+  "fx_fade_in_keywords": {
+   "en": "8dd17e3a97e9e976",
+   "value": [
+    "intrare lină",
+    "creștere de volum",
+    "fade in"
+   ]
+  },
+  "fx_fade_out": {
+   "en": "ccff6d79d669057f",
+   "value": "Estompare"
+  },
+  "fx_fade_out_about": {
+   "en": "b479402adf103a85",
+   "value": "Sunetul se stinge treptat până la tăcere"
+  },
+  "fx_fade_out_keywords": {
+   "en": "6c505ee10ce77a38",
+   "value": [
+    "ieșire lină",
+    "scădere de volum",
+    "fade out"
+   ]
+  },
+  "fx_find_speech": {
+   "en": "2b5909da3b17d105",
+   "value": "Găsește vorbirea"
+  },
+  "fx_find_speech_about": {
+   "en": "6f79c4b4bdbfa925",
+   "value": "Găsește vorbirea și decupează sau atenuează ce se aude între fragmentele vorbite ori vorbirea însăși"
+  },
+  "fx_find_speech_keywords": {
+   "en": "bd58d488fc86d17e",
+   "value": [
+    "detectare voce",
+    "detecție vorbire",
+    "vad",
+    "taie pauzele",
+    "curățare podcast"
+   ]
+  },
+  "fx_flanger": {
+   "en": "baacd786ab40ef53",
+   "value": "Flanger"
+  },
+  "fx_flanger_about": {
+   "en": "dfd3c8ac49f4a43a",
+   "value": "O trecere șuierătoare ca a unui avion cu reacție"
+  },
+  "fx_flanger_keywords": {
+   "en": "00bac7350d284601",
+   "value": [
+    "flanger",
+    "avion cu reacție",
+    "șuierat",
+    "filtru pieptene"
+   ]
+  },
+  "fx_gate": {
+   "en": "e9d87178fc503297",
+   "value": "Poartă de zgomot"
+  },
+  "fx_gate_about": {
+   "en": "fff9900d2160ebe2",
+   "value": "Atenuează porțiunile liniștite dintre sunete"
+  },
+  "fx_gate_keywords": {
+   "en": "ce0d7d0a4f872677",
+   "value": [
+    "noise gate",
+    "poartă",
+    "zgomot de fond",
+    "prag"
+   ]
+  },
+  "fx_graphic_eq": {
+   "en": "bc66990657957599",
+   "value": "EQ grafic"
+  },
+  "fx_graphic_eq_about": {
+   "en": "9364be35b80b926e",
+   "value": "Reglează tonul pe zece benzi de frecvență"
+  },
+  "fx_graphic_eq_keywords": {
+   "en": "a4b974fdc5a8fab9",
+   "value": [
+    "egalizator grafic",
+    "10 benzi",
+    "eq",
+    "reglaj tonal"
+   ]
+  },
+  "fx_high_pass": {
+   "en": "5aeec6eb9c944b38",
+   "value": "Trece-sus"
+  },
+  "fx_high_pass_about": {
+   "en": "9836e394e4babf7c",
+   "value": "Elimină ce se află sub o anumită frecvență, cum ar fi huruitul, vântul sau zgomotul de manipulare"
+  },
+  "fx_high_pass_keywords": {
+   "en": "af722af105deb853",
+   "value": [
+    "filtru trece sus",
+    "taie joasele",
+    "vânt",
+    "huruit",
+    "hpf",
+    "low cut"
+   ]
+  },
+  "fx_invert": {
+   "en": "57a101a63fcc1d52",
+   "value": "Inversează polaritatea"
+  },
+  "fx_invert_about": {
+   "en": "b8c47dbbd8bdf316",
+   "value": "Întoarce forma de undă cu susul în jos"
+  },
+  "fx_invert_keywords": {
+   "en": "d22b73728b371ade",
+   "value": [
+    "polaritate",
+    "inversare fază",
+    "răstoarnă unda",
+    "invert"
+   ]
+  },
+  "fx_limiter": {
+   "en": "07e904dfd81f9e97",
+   "value": "Limitator"
+  },
+  "fx_limiter_about": {
+   "en": "e86a332dcb4e43ca",
+   "value": "Nu lasă vârfurile să depășească plafonul și ridică nivelul general"
+  },
+  "fx_limiter_keywords": {
+   "en": "ee1d19a953718da6",
+   "value": [
+    "limitare de vârf",
+    "plafon",
+    "protecție la suprasarcină",
+    "brickwall"
+   ]
+  },
+  "fx_loudness": {
+   "en": "28ec7ec0b2dd5de3",
+   "value": "Normalizează sonoritatea"
+  },
+  "fx_loudness_about": {
+   "en": "723e5d30adf962b1",
+   "value": "Reglează în LUFS cât de tare se aude sunetul"
+  },
+  "fx_loudness_keywords": {
+   "en": "7d7ce02627e77f75",
+   "value": [
+    "LUFS",
+    "loudness",
+    "nivel podcast",
+    "nivel emisie"
+   ]
+  },
+  "fx_low_pass": {
+   "en": "86b4f032c2f4a1ab",
+   "value": "Trece-jos"
+  },
+  "fx_low_pass_about": {
+   "en": "514f0aba4397c9fe",
+   "value": "Elimină ce se află peste o anumită frecvență, cum ar fi fâșâitul sau sunetele stridente"
+  },
+  "fx_low_pass_keywords": {
+   "en": "a7c6cfb947cdcbcf",
+   "value": [
+    "filtru trece jos",
+    "taie înaltele",
+    "fâșâit",
+    "lpf",
+    "high cut"
+   ]
+  },
+  "fx_metronome": {
+   "en": "54344efa00cb4d33",
+   "value": "Metronom"
+  },
+  "fx_metronome_about": {
+   "en": "abc42f05468a75a6",
+   "value": "Un clic la fiecare timp"
+  },
+  "fx_metronome_keywords": {
+   "en": "0af2496621ce6b56",
+   "value": [
+    "ritm",
+    "bătăi",
+    "bpm",
+    "click track"
+   ]
+  },
+  "fx_mid_side": {
+   "en": "9f09d1808a1ed98f",
+   "value": "Centru/lateral"
+  },
+  "fx_mid_side_about": {
+   "en": "58a945d0ca8d0cd9",
+   "value": "Ridică sau coboară nivelul componentelor centrală și laterală pentru a lărgi sau îngusta imaginea stereo ori a elimina centrul"
+  },
+  "fx_mid_side_keywords": {
+   "en": "b78dcf0a99b53558",
+   "value": [
+    "m/s",
+    "mid side",
+    "lățime stereo",
+    "elimină centrul",
+    "karaoke"
+   ]
+  },
+  "fx_noise": {
+   "en": "39a3d782138bef7f",
+   "value": "Zgomot"
+  },
+  "fx_noise_about": {
+   "en": "30636704795e4d67",
+   "value": "Zgomot alb, roz sau maro"
+  },
+  "fx_noise_keywords": {
+   "en": "958821ce69411685",
+   "value": [
+    "zgomot alb",
+    "zgomot roz",
+    "zgomot maro",
+    "generator de zgomot"
+   ]
+  },
+  "fx_noise_reduction": {
+   "en": "be1f1749dc03768d",
+   "value": "Reducerea zgomotului"
+  },
+  "fx_noise_reduction_about": {
+   "en": "593d79f4941c25a0",
+   "value": "Învață un zgomot și apoi îl scoate din sunet"
+  },
+  "fx_noise_reduction_keywords": {
+   "en": "74d24769e021dcd7",
+   "value": [
+    "denoise",
+    "profil de zgomot",
+    "curățare audio",
+    "elimină fâșâitul"
+   ]
+  },
+  "fx_normalize": {
+   "en": "ed2d6edfb1839577",
+   "value": "Normalizează"
+  },
+  "fx_normalize_about": {
+   "en": "c410fd0ccaa9c4ee",
+   "value": "Aduce cel mai înalt vârf la un nivel stabilit"
+  },
+  "fx_normalize_keywords": {
+   "en": "3fa9728c91b6d913",
+   "value": [
+    "nivel de vârf",
+    "normalizare",
+    "peak normalize"
+   ]
+  },
+  "fx_notch": {
+   "en": "9e76508c7871dd42",
+   "value": "Filtru notch"
+  },
+  "fx_notch_about": {
+   "en": "c8ee5c5e11cc18ed",
+   "value": "Elimină o frecvență, cum ar fi zumzetul de rețea"
+  },
+  "fx_notch_keywords": {
+   "en": "58941da4c1c92443",
+   "value": [
+    "filtru notch",
+    "elimină brumul",
+    "50 Hz",
+    "60 Hz",
+    "oprește bandă"
+   ]
+  },
+  "fx_pan": {
+   "en": "101b6a54c377049a",
+   "value": "Panoramare"
+  },
+  "fx_pan_about": {
+   "en": "59156715b0c45493",
+   "value": "Mută sunetul spre stânga sau spre dreapta"
+  },
+  "fx_pan_keywords": {
+   "en": "2e688e4f851df71c",
+   "value": [
+    "pan",
+    "poziție stereo",
+    "mută în stânga",
+    "mută în dreapta",
+    "panoramare"
+   ]
+  },
+  "fx_paulstretch": {
+   "en": "90436526bdcb0509",
+   "value": "Paulstretch"
+  },
+  "fx_paulstretch_about": {
+   "en": "96dc94cfc997f981",
+   "value": "Întinde enorm sunetul până devine un val lent și sclipitor"
+  },
+  "fx_paulstretch_keywords": {
+   "en": "bd24dfe824d1f6a0",
+   "value": [
+    "Paulstretch",
+    "întindere extremă",
+    "ambient",
+    "time stretch"
+   ]
+  },
+  "fx_phaser": {
+   "en": "b11e2e2d9ae0825e",
+   "value": "Phaser"
+  },
+  "fx_phaser_about": {
+   "en": "79d668b699f8d920",
+   "value": "Un sunet care se învârte și alunecă"
+  },
+  "fx_phaser_keywords": {
+   "en": "252de27a9b5fcee5",
+   "value": [
+    "phaser",
+    "baleiaj de fază",
+    "sunet rotitor",
+    "modulație"
+   ]
+  },
+  "fx_pitch": {
+   "en": "df18a2f4a3f57b1a",
+   "value": "Schimbă înălțimea tonală"
+  },
+  "fx_pitch_about": {
+   "en": "5bff27055d6723bb",
+   "value": "Înalță sau coboară sunetul fără a schimba durata"
+  },
+  "fx_pitch_keywords": {
+   "en": "08dbf392a89249b9",
+   "value": [
+    "pitch shift",
+    "transpunere",
+    "semiton",
+    "voce mai gravă"
+   ]
+  },
+  "fx_repair": {
+   "en": "b2d092f7055bcc9d",
+   "value": "Repară"
+  },
+  "fx_repair_about": {
+   "en": "41729ab36e313315",
+   "value": "Umple o scurtă imperfecțiune cu sunetul de dinainte și de după ea"
+  },
+  "fx_repair_keywords": {
+   "en": "f07c18a5c30370cc",
+   "value": [
+    "glitch",
+    "cădere de semnal",
+    "gol audio",
+    "interpolare"
+   ]
+  },
+  "fx_repeat": {
+   "en": "da8cb6d87f3d83f1",
+   "value": "Repetă"
+  },
+  "fx_repeat_about": {
+   "en": "989bdbbb7f952182",
+   "value": "Redă selecția de mai multe ori"
+  },
+  "fx_repeat_keywords": {
+   "en": "d956061b55e7cedc",
+   "value": [
+    "repetă fragmentul",
+    "buclă",
+    "duplică fragmentul",
+    "loop"
+   ]
+  },
+  "fx_reverb": {
+   "en": "16c6a9d2f7b0a444",
+   "value": "Reverberație"
+  },
+  "fx_reverb_about": {
+   "en": "db9d27ea2c837d7c",
+   "value": "Face sunetul să pară că vine dintr-o cameră sau o sală"
+  },
+  "fx_reverb_keywords": {
+   "en": "9d9692328a27f3dd",
+   "value": [
+    "ambianță",
+    "acustică de cameră",
+    "sală",
+    "reverb",
+    "Freeverb"
+   ]
+  },
+  "fx_reverse": {
+   "en": "6acca1dd2338c730",
+   "value": "Redă invers"
+  },
+  "fx_reverse_about": {
+   "en": "2d60ff4697e8b91d",
+   "value": "Redă sunetul de la sfârșit spre început"
+  },
+  "fx_reverse_keywords": {
+   "en": "8fd6f3c5bd46c409",
+   "value": [
+    "redare inversă",
+    "sunet pe dos",
+    "reverse"
+   ]
+  },
+  "fx_ring_mod": {
+   "en": "7372813d09b4bbed",
+   "value": "Modulator în inel"
+  },
+  "fx_ring_mod_about": {
+   "en": "80344780fcb61f6d",
+   "value": "Tonuri metalice, robotice sau de clopot"
+  },
+  "fx_ring_mod_keywords": {
+   "en": "14d37e5138e35e60",
+   "value": [
+    "ring mod",
+    "sunet metalic",
+    "sunet robotic",
+    "clopot"
+   ]
+  },
+  "fx_robot": {
+   "en": "fbb26e469ed0c787",
+   "value": "Voce de robot"
+  },
+  "fx_robot_about": {
+   "en": "025926d065c55d01",
+   "value": "Transformă vorbirea în voce de robot sau în șoaptă (vocoder)"
+  },
+  "fx_robot_keywords": {
+   "en": "84e8d8fd2f2ea570",
+   "value": [
+    "voce robotică",
+    "vocoder",
+    "șoaptă",
+    "schimbă vocea"
+   ]
+  },
+  "fx_sample_rate": {
+   "en": "89207b47e50a7535",
+   "value": "Schimbă rata de eșantionare"
+  },
+  "fx_sample_rate_about": {
+   "en": "ad230c2010b766a4",
+   "value": "Convertește la altă rată de eșantionare fără a schimba sunetul"
+  },
+  "fx_sample_rate_keywords": {
+   "en": "68dcfe54130d3e00",
+   "value": [
+    "reeșantionare",
+    "frecvență de eșantionare",
+    "44,1 kHz",
+    "48 kHz",
+    "resample"
+   ]
+  },
+  "fx_silence": {
+   "en": "7f35f4119918d6bf",
+   "value": "Tăcere"
+  },
+  "fx_silence_about": {
+   "en": "ee8bd0e929e3b7ca",
+   "value": "O porțiune fără niciun sunet"
+  },
+  "fx_silence_keywords": {
+   "en": "f7bcd926d2746dd8",
+   "value": [
+    "gol",
+    "porțiune mută",
+    "inserează pauză"
+   ]
+  },
+  "fx_speed": {
+   "en": "3b006be0b1f0493f",
+   "value": "Viteză"
+  },
+  "fx_speed_about": {
+   "en": "fa680cf96a7121a1",
+   "value": "Ca la un disc, redarea mai rapidă crește înălțimea sunetului, iar cea mai lentă o scade"
+  },
+  "fx_speed_keywords": {
+   "en": "dbe1cdbe71add68b",
+   "value": [
+    "viteză redare",
+    "accelerează",
+    "încetinește",
+    "pick-up",
+    "varispeed"
+   ]
+  },
+  "fx_studio_fade": {
+   "en": "0978834b85d21871",
+   "value": "Estompare de studio"
+  },
+  "fx_studio_fade_about": {
+   "en": "e2bc43b818ae52c0",
+   "value": "O estompare muzicală în care înaltele se sting primele, ca o trupă la final de piesă"
+  },
+  "fx_studio_fade_keywords": {
+   "en": "57b788a91ec7a54a",
+   "value": [
+    "final de piesă",
+    "fade out",
+    "estompare de studio",
+    "outro"
+   ]
+  },
+  "fx_subtract": {
+   "en": "f56255db88eab3b8",
+   "value": "Scade canalele"
+  },
+  "fx_subtract_about": {
+   "en": "78259dc896d01321",
+   "value": "Scade un canal din celălalt și anulează zgomotul captat doar de al doilea microfon"
+  },
+  "fx_subtract_keywords": {
+   "en": "71db27edb8cdd9c0",
+   "value": [
+    "diferență de canale",
+    "microfon de referință",
+    "anulare zgomot",
+    "anulare de fază",
+    "subtract"
+   ]
+  },
+  "fx_tempo": {
+   "en": "3c5e9572363560b7",
+   "value": "Tempo"
+  },
+  "fx_tempo_about": {
+   "en": "bf7e78f6fdc15fb6",
+   "value": "Accelerează sau încetinește fără a schimba înălțimea sunetului"
+  },
+  "fx_tempo_keywords": {
+   "en": "05e2ff70bf743f0b",
+   "value": [
+    "schimbă tempoul",
+    "aceeași înălțime",
+    "time stretch",
+    "tempo"
+   ]
+  },
+  "fx_to_mono": {
+   "en": "bf07cf2c8fdcd6fa",
+   "value": "Convertește în mono"
+  },
+  "fx_to_mono_about": {
+   "en": "91039c66252476a4",
+   "value": "Amestecă toate canalele într-unul singur"
+  },
+  "fx_to_mono_keywords": {
+   "en": "3f515e8350a4e739",
+   "value": [
+    "fă mono",
+    "un singur canal",
+    "combină canalele",
+    "downmix"
+   ]
+  },
+  "fx_to_stereo": {
+   "en": "22b8dadce1b64a18",
+   "value": "Convertește în stereo"
+  },
+  "fx_to_stereo_about": {
+   "en": "df6e5e62c726e06f",
+   "value": "Pune același sunet în stânga și în dreapta"
+  },
+  "fx_to_stereo_keywords": {
+   "en": "7799a8718bfe42a5",
+   "value": [
+    "fă stereo",
+    "două canale",
+    "duplică un canal",
+    "dual mono"
+   ]
+  },
+  "fx_tone": {
+   "en": "984ede66dea3cc8e",
+   "value": "Ton"
+  },
+  "fx_tone_about": {
+   "en": "5246fefafbab1568",
+   "value": "Notă continuă: undă sinusoidală, pătrată, de fierăstrău sau triunghiulară"
+  },
+  "fx_tone_keywords": {
+   "en": "f108785a56c00cba",
+   "value": [
+    "generator de semnal",
+    "ton de test",
+    "bip",
+    "oscilator",
+    "sinus"
+   ]
+  },
+  "fx_tremolo": {
+   "en": "8cb03f7a2788e5a2",
+   "value": "Tremolo"
+  },
+  "fx_tremolo_about": {
+   "en": "b0122ae349131f80",
+   "value": "Ridică și coboară volumul ritmic, în pulsații"
+  },
+  "fx_tremolo_keywords": {
+   "en": "69a0c1f6e701c32f",
+   "value": [
+    "tremolo",
+    "volum pulsatoriu",
+    "modulație amplitudine"
+   ]
+  },
+  "fx_truncate_silence": {
+   "en": "323a922793fd164f",
+   "value": "Scurtează pauzele"
+  },
+  "fx_truncate_silence_about": {
+   "en": "7bee05d956aa9617",
+   "value": "Scurtează porțiunile lungi de tăcere"
+  },
+  "fx_truncate_silence_keywords": {
+   "en": "1b4b95f21e8bb019",
+   "value": [
+    "taie tăcerea",
+    "scurtează golurile",
+    "pauze lungi",
+    "elimină pauzele lungi"
+   ]
+  },
+  "fx_vibrato": {
+   "en": "98ea310c27724a5e",
+   "value": "Vibrato"
+  },
+  "fx_vibrato_about": {
+   "en": "8e4ff9e617905e63",
+   "value": "Face înălțimea sunetului să oscileze"
+  },
+  "fx_vibrato_keywords": {
+   "en": "92edd377345aad0a",
+   "value": [
+    "vibrato",
+    "oscilație de ton",
+    "modulație de înălțime"
+   ]
+  },
+  "fx_wah": {
+   "en": "76e746f4753da0a0",
+   "value": "Wah-wah"
+  },
+  "fx_wah_about": {
+   "en": "4449cc91b4f51330",
+   "value": "Un filtru care schimbă frecvența și imită vorbirea"
+  },
+  "fx_wah_keywords": {
+   "en": "ab0654a7b33a4fbc",
+   "value": [
+    "wah",
+    "pedală de chitară",
+    "filtru vorbitor",
+    "auto wah"
+   ]
+  },
+  "go_to_start": {
+   "en": "3f4052b8a620eec2",
+   "value": "Mergi la început"
+  },
+  "h_insert": {
+   "en": "db7cdc7573e1b6b9",
+   "value": "Inserează fișier"
+  },
+  "h_new": {
+   "en": "e9f7cceb39860c56",
+   "value": "Nou"
+  },
+  "h_open": {
+   "en": "3e52f04f92e08070",
+   "value": "Deschide"
+  },
+  "h_recovered": {
+   "en": "97b5ada78afacad6",
+   "value": "Înregistrare (recuperată)"
+  },
+  "h_silence": {
+   "en": "7f35f4119918d6bf",
+   "value": "Tăcere"
+  },
+  "history": {
+   "en": "4a420f71fffa9e49",
+   "value": "Istoric"
+  },
+  "info_dc": {
+   "en": "bfba91a8804f3a14",
+   "value": "Decalaj de %1$.0f dB"
+  },
+  "info_estimated_noise": {
+   "en": "5ea7f246c746654e",
+   "value": "Am estimat zgomotul din cele mai liniștite momente. Pentru o potrivire mai bună, selectează o porțiune în care se aude doar zgomotul și lasă efectul să-l învețe."
+  },
+  "info_learn_noise": {
+   "en": "7cc1a9e4fc901bab",
+   "value": "Selectează o porțiune în care se aude doar zgomotul și lasă efectul să-l învețe. Apoi selectează ce vrei să cureți."
+  },
+  "info_learned_noise": {
+   "en": "1297f8e6b1bb4901",
+   "value": "Învățat din %1$.1f s de zgomot"
+  },
+  "info_lufs": {
+   "en": "d98de0ff1fe6753b",
+   "value": "Acum %1$.1f LUFS"
+  },
+  "info_needs_stereo": {
+   "en": "d2b9484d2c3fa96b",
+   "value": "E nevoie de audio stereo. Din mono nu ai ce scoate."
+  },
+  "info_no_dc": {
+   "en": "8dfbdc9bda2d527d",
+   "value": "Nu există decalaj de eliminat"
+  },
+  "info_no_pauses": {
+   "en": "7b542f4a3daadb8c",
+   "value": "Nu există pauze atât de lungi"
+  },
+  "info_no_speech": {
+   "en": "e49d273b9426e6f8",
+   "value": "Nu s-a găsit vorbire"
+  },
+  "info_pauses": {
+   "en": "8ae932919f114053",
+   "value": "Pauze găsite: %1$d. Economisești %2$.1f s."
+  },
+  "info_repair": {
+   "en": "a701716fe9e43887",
+   "value": "Golul a fost umplut cu sunet din ambele părți"
+  },
+  "info_repair_too_long": {
+   "en": "ed2f61de421b5568",
+   "value": "Selectează o imperfecțiune scurtă, sub un sfert de secundă."
+  },
+  "info_silent": {
+   "en": "a6c3d4370403150a",
+   "value": "E tăcere, nu avem ce măsura"
+  },
+  "info_speech": {
+   "en": "c2b3d10635efa537",
+   "value": "Vorbirea ocupă %1$.0f%%"
+  },
+  "info_subtract_match": {
+   "en": "4860e77d14fbcbe7",
+   "value": "Cea mai bună potrivire: %1$.0f%%, decalaj %2$.2f ms, anulează %3$.1f dB"
+  },
+  "input_builtin": {
+   "en": "f278a4ae9d2589a5",
+   "value": "Microfonul telefonului"
+  },
+  "input_headset": {
+   "en": "5f72da64f060b3a5",
+   "value": "Microfonul căștilor"
+  },
+  "input_usb": {
+   "en": "ce7a0e7e5ac719ee",
+   "value": "USB: %1$s"
+  },
+  "insert_file": {
+   "en": "765b04550c97bdb2",
+   "value": "Inserează fișier…"
+  },
+  "insert_silence": {
+   "en": "8d3268d0d1c41ded",
+   "value": "Inserează tăcere"
+  },
+  "insert_silence_menu": {
+   "en": "0f6c1ec3e8b7883b",
+   "value": "Inserează tăcere…"
+  },
+  "kbps": {
+   "en": "2f2b90b6b2f76255",
+   "value": "%1$d kbps"
+  },
+  "keep_screen_on": {
+   "en": "3bbc6a9cf04c274f",
+   "value": "Ține ecranul aprins"
+  },
+  "khz": {
+   "en": "527946b1aa0dcb68",
+   "value": "%1$s kHz"
+  },
+  "learn_from_selection": {
+   "en": "6299b16117a469f7",
+   "value": "Învață zgomotul din selecție"
+  },
+  "length": {
+   "en": "643687bc3adaac76",
+   "value": "Durată"
+  },
+  "loop": {
+   "en": "06064e8c514b058c",
+   "value": "Repetă în buclă"
+  },
+  "measuring": {
+   "en": "894bf8cc1f8a881b",
+   "value": "Se măsoară…"
+  },
+  "menu_analyse": {
+   "en": "b4a983b3c69cbcf8",
+   "value": "Analizează…"
+  },
+  "menu_export": {
+   "en": "e26befc88c232a9a",
+   "value": "Exportă…"
+  },
+  "menu_history": {
+   "en": "5b34129805d9dd6d",
+   "value": "Istoric…"
+  },
+  "menu_new": {
+   "en": "e9f7cceb39860c56",
+   "value": "Nou"
+  },
+  "menu_open": {
+   "en": "d464dd012d44dafc",
+   "value": "Deschide…"
+  },
+  "menu_settings": {
+   "en": "83909f82446ee9c3",
+   "value": "Setări"
+  },
+  "mic_camcorder": {
+   "en": "584754868fb6f7db",
+   "value": "Cameră video"
+  },
+  "mic_camcorder_about": {
+   "en": "3526519aba926618",
+   "value": "Reglat pentru microfonul orientat în aceeași direcție ca obiectivul."
+  },
+  "mic_standard": {
+   "en": "d998c212030bc7c2",
+   "value": "Standard"
+  },
+  "mic_standard_about": {
+   "en": "840028a91434a26b",
+   "value": "Reglajul obișnuit al telefonului pentru înregistrare."
+  },
+  "mic_unprocessed": {
+   "en": "3fb29ee322c15c66",
+   "value": "Neprocesat"
+  },
+  "mic_unprocessed_about": {
+   "en": "2951f30651b5d6f1",
+   "value": "Semnal brut, direct de la microfon. Ideal pentru muzică."
+  },
+  "mic_voice": {
+   "en": "75d5a120334e208c",
+   "value": "Voce"
+  },
+  "mic_voice_about": {
+   "en": "46ac59a2cd32e6b2",
+   "value": "Reglat pentru vorbire."
+  },
+  "mono": {
+   "en": "a7014c705fdd2baf",
+   "value": "mono"
+  },
+  "more": {
+   "en": "01c2cb66faeb38d5",
+   "value": "Mai multe"
+  },
+  "ms_value": {
+   "en": "a2f230a93b6015b7",
+   "value": "%1$d ms"
+  },
+  "n_channels": {
+   "en": "a6e7f2b458f9cbaa",
+   "value": {
+    "one": "%1$d canal",
+    "few": "%1$d canale",
+    "other": "%1$d de canale"
+   }
+  },
+  "no_effects_found": {
+   "en": "f1871d1dfe884ec6",
+   "value": "Nu am găsit niciun efect potrivit."
+  },
+  "no_settings_found": {
+   "en": "a5f2eda2927e188f",
+   "value": "Nu am găsit nicio setare potrivită."
+  },
+  "note_converted": {
+   "en": "7c0c72004cdf475b",
+   "value": "Convertit la %1$s"
+  },
+  "note_copied": {
+   "en": "07e04484867c17d3",
+   "value": "Copiat"
+  },
+  "note_learned": {
+   "en": "c3e17c387cf6fdea",
+   "value": "Învățat"
+  },
+  "note_recovered": {
+   "en": "3f00a5cc50ecfdee",
+   "value": "Am recuperat înregistrarea în curs"
+  },
+  "note_saved": {
+   "en": "1c4fc8c5ffba2b0b",
+   "value": "Am salvat %1$s"
+  },
+  "o_12": {
+   "en": "f9cacf3cb91a12e0",
+   "value": "12"
+  },
+  "o_4": {
+   "en": "2bf175f9655e7bb7",
+   "value": "4"
+  },
+  "o_6": {
+   "en": "92e9e7e5922d26e1",
+   "value": "6"
+  },
+  "o_8": {
+   "en": "ade1a1c2a61af0f2",
+   "value": "8"
+  },
+  "o_beep": {
+   "en": "b845f0274108a86c",
+   "value": "Bip"
+  },
+  "o_both": {
+   "en": "69578b7dd7723fa1",
+   "value": "Ambele"
+  },
+  "o_both_mixed": {
+   "en": "a491ca3e5a0d867e",
+   "value": "Ambele, amestecate"
+  },
+  "o_brown": {
+   "en": "df769e91953723fe",
+   "value": "Maro"
+  },
+  "o_buzz": {
+   "en": "145cc2d6447709c2",
+   "value": "Bâzâit"
+  },
+  "o_click": {
+   "en": "a18387bc0be54c32",
+   "value": "Clic"
+  },
+  "o_cut_out": {
+   "en": "5af05fb6661e4d6a",
+   "value": "Decupează"
+  },
+  "o_even_hertz": {
+   "en": "5b7a669a2fee0e30",
+   "value": "Pași egali în hertzi"
+  },
+  "o_even_loudness": {
+   "en": "bf8a927d0e44fe35",
+   "value": "Sonoritate uniformă"
+  },
+  "o_even_pitch": {
+   "en": "bfa4ed9f7a5f6d92",
+   "value": "Pași egali de înălțime"
+  },
+  "o_fast_start": {
+   "en": "d273dff2f9ed5253",
+   "value": "Început rapid"
+  },
+  "o_fuzz": {
+   "en": "795db18c71f1e8c6",
+   "value": "Fuzz"
+  },
+  "o_hard_clip": {
+   "en": "d15b234b20c53fc4",
+   "value": "Clipping dur"
+  },
+  "o_left_minus_right": {
+   "en": "9502ab62cc465336",
+   "value": "Dreapta din stânga"
+  },
+  "o_left_only": {
+   "en": "2bc90a5d5b97faa0",
+   "value": "Doar stânga"
+  },
+  "o_linear": {
+   "en": "d442a8d2da1d814b",
+   "value": "Liniar"
+  },
+  "o_mix_in": {
+   "en": "4ac84fc2e7502d85",
+   "value": "Amestecă"
+  },
+  "o_not_speech": {
+   "en": "e1ce32a135039e6f",
+   "value": "Porțiuni fără vorbire"
+  },
+  "o_overdrive": {
+   "en": "b593ed1491c58fbd",
+   "value": "Overdrive"
+  },
+  "o_pink": {
+   "en": "c22d32e96577651b",
+   "value": "Roz"
+  },
+  "o_rate_16k": {
+   "en": "8c1f73942112be98",
+   "value": "16 kHz (vorbire)"
+  },
+  "o_rate_22k": {
+   "en": "999bfa3c30764a50",
+   "value": "22,05 kHz"
+  },
+  "o_rate_32k": {
+   "en": "bc1e869f60fa11e6",
+   "value": "32 kHz"
+  },
+  "o_rate_44k": {
+   "en": "bf7b658cf3f52cf6",
+   "value": "44,1 kHz (CD)"
+  },
+  "o_rate_48k": {
+   "en": "0921c485db72176b",
+   "value": "48 kHz (video)"
+  },
+  "o_rate_8k": {
+   "en": "60ec7af5fe37aa14",
+   "value": "8 kHz (linie telefonică)"
+  },
+  "o_rate_96k": {
+   "en": "5c4f92ef875f99f5",
+   "value": "96 kHz"
+  },
+  "o_replace": {
+   "en": "b010c8a5dc2768ff",
+   "value": "Înlocuiește"
+  },
+  "o_right_minus_left": {
+   "en": "ecf65f617478791a",
+   "value": "Stânga din dreapta"
+  },
+  "o_right_only": {
+   "en": "d86ce3cb05bc7a68",
+   "value": "Doar dreapta"
+  },
+  "o_saw": {
+   "en": "543f4d4b40fc6d46",
+   "value": "Dinte de fierăstrău"
+  },
+  "o_sine": {
+   "en": "2a2586beab08bd28",
+   "value": "Sinusoidală"
+  },
+  "o_slope_12": {
+   "en": "4adb6b26d5545bfa",
+   "value": "Lină (12 dB/octavă)"
+  },
+  "o_slope_24": {
+   "en": "71710a05a781be01",
+   "value": "Pronunțată (24 dB/octavă)"
+  },
+  "o_slope_48": {
+   "en": "e1b180ca1f5e70a0",
+   "value": "Abruptă (48 dB/octavă)"
+  },
+  "o_slow_start": {
+   "en": "5670eaa7b1215872",
+   "value": "Început lent"
+  },
+  "o_smooth": {
+   "en": "354c8bc5c8da5a6e",
+   "value": "Lin"
+  },
+  "o_square": {
+   "en": "39287346366fc206",
+   "value": "Pătrată"
+  },
+  "o_the_speech": {
+   "en": "a094bf75afccb678",
+   "value": "Vorbirea"
+  },
+  "o_triangle": {
+   "en": "266246f09e1d9d73",
+   "value": "Triunghiulară"
+  },
+  "o_tube": {
+   "en": "7869ecd126c017fd",
+   "value": "Tub cu vid"
+  },
+  "o_turn_down": {
+   "en": "6ce65f223e443265",
+   "value": "Atenuează"
+  },
+  "o_whisper": {
+   "en": "6d013c3daaa98bde",
+   "value": "Șoaptă"
+  },
+  "o_white": {
+   "en": "44866e4d8a839726",
+   "value": "Alb"
+  },
+  "o_wood": {
+   "en": "d47b561414043c5a",
+   "value": "Bloc de percuție"
+  },
+  "off": {
+   "en": "50accd740fa2e736",
+   "value": "Dezactivat"
+  },
+  "ok": {
+   "en": "98c4922bb641c65c",
+   "value": "OK"
+  },
+  "p_accent": {
+   "en": "6741427f8cdadb9a",
+   "value": "Accentuează primul timp"
+  },
+  "p_amount": {
+   "en": "0c734d6891788564",
+   "value": "Proporție"
+  },
+  "p_attack": {
+   "en": "96540023dafdb96c",
+   "value": "Atac"
+  },
+  "p_balance": {
+   "en": "619ef58e1d896d5b",
+   "value": "Balans (stânga–dreapta)"
+  },
+  "p_base_freq": {
+   "en": "ade683f4f821c7e7",
+   "value": "Frecvența cea mai joasă"
+  },
+  "p_bass": {
+   "en": "d35775cbe73a6a25",
+   "value": "Joase"
+  },
+  "p_beats_per_bar": {
+   "en": "d0700ab06c53ad95",
+   "value": "Timpi pe măsură"
+  },
+  "p_bits": {
+   "en": "b560dec775a82651",
+   "value": "Biți"
+  },
+  "p_bpm": {
+   "en": "8dc61aed6f9a5104",
+   "value": "Timpi pe minut"
+  },
+  "p_carrier": {
+   "en": "75d5a120334e208c",
+   "value": "Voce"
+  },
+  "p_ceiling": {
+   "en": "4275c05172abd7fb",
+   "value": "Plafon"
+  },
+  "p_centre": {
+   "en": "b1e72573148f9b0e",
+   "value": "Centru"
+  },
+  "p_channels_which": {
+   "en": "dd66de3ebcac10f1",
+   "value": "Canale"
+  },
+  "p_clip_threshold": {
+   "en": "c39c32cee628092e",
+   "value": "Clipping peste acest nivel"
+  },
+  "p_colour": {
+   "en": "6171f3a02c02dd0b",
+   "value": "Culoare"
+  },
+  "p_cutoff": {
+   "en": "dc3b100b8cdb3a36",
+   "value": "Frecvență de tăiere"
+  },
+  "p_damping": {
+   "en": "afc3e5d6a751f581",
+   "value": "Amortizare"
+  },
+  "p_delay": {
+   "en": "4a400818d5d271ad",
+   "value": "Întârziere"
+  },
+  "p_depth": {
+   "en": "99ac4d03c3061f3a",
+   "value": "Profunzime"
+  },
+  "p_depth_ms": {
+   "en": "99ac4d03c3061f3a",
+   "value": "Profunzime"
+  },
+  "p_depth_semitones": {
+   "en": "99ac4d03c3061f3a",
+   "value": "Profunzime"
+  },
+  "p_digits": {
+   "en": "0e861fd3ad2071a4",
+   "value": "Cifre"
+  },
+  "p_downsample": {
+   "en": "a89404c814211cf2",
+   "value": "Împarte rata de eșantionare la"
+  },
+  "p_drive": {
+   "en": "5d8a71f71bc680c9",
+   "value": "Drive"
+  },
+  "p_dry": {
+   "en": "f57ad74be6b510fb",
+   "value": "Nivelul originalului"
+  },
+  "p_duration": {
+   "en": "643687bc3adaac76",
+   "value": "Durată"
+  },
+  "p_echo_level": {
+   "en": "a559ae6ed4ad0ca9",
+   "value": "Nivelul ecoului"
+  },
+  "p_end_freq": {
+   "en": "7f13a5171025012a",
+   "value": "Frecvență finală"
+  },
+  "p_end_level": {
+   "en": "5c1fc39bd0a2ab53",
+   "value": "Nivel final"
+  },
+  "p_feedback": {
+   "en": "ce7780b9cd7ed16a",
+   "value": "Feedback"
+  },
+  "p_frequency": {
+   "en": "4f05115238cf73e9",
+   "value": "Frecvență"
+  },
+  "p_gain": {
+   "en": "83889f2e8b7d42d7",
+   "value": "Câștig"
+  },
+  "p_gap": {
+   "en": "df708ece3529bcba",
+   "value": "Pauză"
+  },
+  "p_harmonics": {
+   "en": "aa6913813265c4c3",
+   "value": "Și armonicele sale"
+  },
+  "p_hold": {
+   "en": "ab0032a1fb28d37a",
+   "value": "Menținere"
+  },
+  "p_how": {
+   "en": "3762523ec9a7e4f1",
+   "value": "În selecție"
+  },
+  "p_input_gain": {
+   "en": "99cbc34f2be441ff",
+   "value": "Câștig la intrare"
+  },
+  "p_knee": {
+   "en": "a0712c8461bb0758",
+   "value": "Tranziție la prag"
+  },
+  "p_level": {
+   "en": "0608743fc1736d86",
+   "value": "Nivel"
+  },
+  "p_limit_peaks": {
+   "en": "3a822bc096f427fa",
+   "value": "Menține vârfurile sub −1 dB"
+  },
+  "p_make_room": {
+   "en": "9be1d1f797e4abed",
+   "value": "Atenuează ca să faci loc"
+  },
+  "p_makeup": {
+   "en": "59acdb75b68b3cbb",
+   "value": "Câștig de compensare"
+  },
+  "p_match_automatically": {
+   "en": "f760cfe7bb29d727",
+   "value": "Potrivește automat"
+  },
+  "p_max_width": {
+   "en": "fb1056e00a4be8ba",
+   "value": "Clicul cel mai lung"
+  },
+  "p_middle": {
+   "en": "23f876845c5fdc93",
+   "value": "Centru"
+  },
+  "p_mix": {
+   "en": "8f9aac5d060d23c2",
+   "value": "Amestec"
+  },
+  "p_narrowness": {
+   "en": "f9cbd7e42906b043",
+   "value": "Îngustime"
+  },
+  "p_offset": {
+   "en": "0f0e13abf9b2bb67",
+   "value": "Decalaj"
+  },
+  "p_padding": {
+   "en": "7b55f4b79a8e5633",
+   "value": "Păstrează în jurul vorbirii"
+  },
+  "p_pan": {
+   "en": "a541b5d06678a575",
+   "value": "Panoramare (stânga–dreapta)"
+  },
+  "p_pauses_longer": {
+   "en": "63db4335e1721dd7",
+   "value": "Pauze mai lungi de"
+  },
+  "p_peak": {
+   "en": "2d3d576dede9bf2d",
+   "value": "Nivel de vârf"
+  },
+  "p_rate": {
+   "en": "abd6544c587c1bc4",
+   "value": "Rată"
+  },
+  "p_ratio": {
+   "en": "a2564c658142815f",
+   "value": "Raport"
+  },
+  "p_reduction": {
+   "en": "cde1c92a97a787bb",
+   "value": "Redu cu"
+  },
+  "p_release": {
+   "en": "3c449ba17a333bf2",
+   "value": "Revenire"
+  },
+  "p_resonance": {
+   "en": "687f952941f5addb",
+   "value": "Rezonanță"
+  },
+  "p_ring_on": {
+   "en": "35a00084d89a042a",
+   "value": "Lasă sunetul să mai răsune"
+  },
+  "p_robot_pitch": {
+   "en": "a9224dbb7ef9dc53",
+   "value": "Înălțimea vocii robotului"
+  },
+  "p_room_size": {
+   "en": "5e5dd59429e19a1a",
+   "value": "Mărimea camerei"
+  },
+  "p_sample_rate": {
+   "en": "56d427a070ad46b2",
+   "value": "Rată de eșantionare"
+  },
+  "p_semitones": {
+   "en": "844f349cdae66781",
+   "value": "Semitonuri"
+  },
+  "p_sensitivity": {
+   "en": "37eaa09132c0b648",
+   "value": "Sensibilitate"
+  },
+  "p_separate_channels": {
+   "en": "46b1b4b352573767",
+   "value": "Fiecare canal separat"
+  },
+  "p_shape": {
+   "en": "85ea1d3c8b749680",
+   "value": "Formă"
+  },
+  "p_shorten_to": {
+   "en": "59f76ab05aaa7fe2",
+   "value": "Scurtează-le la"
+  },
+  "p_shortest_gap": {
+   "en": "c1f0a811c6dcb571",
+   "value": "Pauza minimă"
+  },
+  "p_sides": {
+   "en": "a3c72c286896ec04",
+   "value": "Componentă laterală"
+  },
+  "p_slope": {
+   "en": "e6d82e606b8c9301",
+   "value": "Pantă"
+  },
+  "p_smoothing": {
+   "en": "51dfcf0d4c8ad5e1",
+   "value": "Netezire"
+  },
+  "p_sound": {
+   "en": "4e1288ba9755d7cd",
+   "value": "Sunet"
+  },
+  "p_speech_act": {
+   "en": "807acbb7307555ca",
+   "value": "Acțiune"
+  },
+  "p_speech_which": {
+   "en": "b3214a20e45a7aed",
+   "value": "Asupra"
+  },
+  "p_speed": {
+   "en": "3b006be0b1f0493f",
+   "value": "Viteză"
+  },
+  "p_stages": {
+   "en": "12207bddf83de35c",
+   "value": "Etaje"
+  },
+  "p_start_freq": {
+   "en": "60be2e4455f977e5",
+   "value": "Frecvență inițială"
+  },
+  "p_start_level": {
+   "en": "44cbc2024ff57547",
+   "value": "Nivel inițial"
+  },
+  "p_stretch": {
+   "en": "0a5f867d58502797",
+   "value": "Întinde de"
+  },
+  "p_subtract_order": {
+   "en": "0ab775318887c560",
+   "value": "Scade"
+  },
+  "p_sweep": {
+   "en": "4e0f8b363503efff",
+   "value": "Baleiaj"
+  },
+  "p_take": {
+   "en": "380784056ec47a5e",
+   "value": "Preia"
+  },
+  "p_target": {
+   "en": "4eabc67ba8776d2f",
+   "value": "Țintă"
+  },
+  "p_tempo": {
+   "en": "3c5e9572363560b7",
+   "value": "Tempo"
+  },
+  "p_threshold": {
+   "en": "f165d6c05be2b651",
+   "value": "Prag"
+  },
+  "p_times": {
+   "en": "d60d1f8138a20711",
+   "value": "Număr de redări"
+  },
+  "p_tone": {
+   "en": "984ede66dea3cc8e",
+   "value": "Ton"
+  },
+  "p_tone_length": {
+   "en": "fbb3ebb7709357d6",
+   "value": "Durata tonului"
+  },
+  "p_treble": {
+   "en": "2b2f4a596d092b58",
+   "value": "Înalte"
+  },
+  "p_type": {
+   "en": "c44f7ab8bbd24858",
+   "value": "Tip"
+  },
+  "p_waveform": {
+   "en": "2ff5d5014cea45bc",
+   "value": "Formă de undă"
+  },
+  "p_wet": {
+   "en": "91a108c2d9f728cc",
+   "value": "Nivelul reverberației"
+  },
+  "p_width": {
+   "en": "3a0ccd6c46877a87",
+   "value": "Lățime"
+  },
+  "p_width_octaves": {
+   "en": "63c1c4388c86b783",
+   "value": "Lățime (octave)"
+  },
+  "p_window": {
+   "en": "aa3c35ed33e181e5",
+   "value": "Fereastră"
+  },
+  "paste": {
+   "en": "9f61e78a8d007103",
+   "value": "Lipește"
+  },
+  "paste_over": {
+   "en": "4642ced8eeeafc6e",
+   "value": "Lipește în locul selecției"
+  },
+  "pause": {
+   "en": "1550d72740e66f77",
+   "value": "Pauză"
+  },
+  "play": {
+   "en": "c7b10382e01914ad",
+   "value": "Redă"
+  },
+  "pr_ambient": {
+   "en": "0ed8ca0fd65435ea",
+   "value": "Ambiental"
+  },
+  "pr_bell": {
+   "en": "87cc64dbf5fb4ebd",
+   "value": "Clopot"
+  },
+  "pr_brighter": {
+   "en": "d566c5cd04eabfa2",
+   "value": "Mai strălucitor"
+  },
+  "pr_broadcast": {
+   "en": "08ca1fe568a242e8",
+   "value": "Emisie, EBU R128 (−23 LUFS)"
+  },
+  "pr_canyon": {
+   "en": "87ade08d112e565b",
+   "value": "Canion"
+  },
+  "pr_cathedral": {
+   "en": "7c13329022d5626c",
+   "value": "Catedrală"
+  },
+  "pr_chipmunk": {
+   "en": "4e316028adf8f747",
+   "value": "Veveriță dungată"
+  },
+  "pr_crunch": {
+   "en": "033148b07c3ab1fc",
+   "value": "Crunch"
+  },
+  "pr_dalek": {
+   "en": "c2f224c517c19caf",
+   "value": "Dalek"
+  },
+  "pr_deeper": {
+   "en": "d30c2947942ed44f",
+   "value": "Voce mai gravă"
+  },
+  "pr_double_speed": {
+   "en": "818478840402e739",
+   "value": "Viteză dublă"
+  },
+  "pr_duck": {
+   "en": "40e813a5e141b785",
+   "value": "Atenuează fundalul când se aude vocea"
+  },
+  "pr_duck_background": {
+   "en": "1f22c01f900d81b1",
+   "value": "Atenuează între cuvinte"
+  },
+  "pr_eight_bit": {
+   "en": "0f1fc8b3301d4dc7",
+   "value": "Joc pe 8 biți"
+  },
+  "pr_faster_speech": {
+   "en": "71634593949bbe8f",
+   "value": "Vorbire mai rapidă"
+  },
+  "pr_fuzz_box": {
+   "en": "4bda84df660f5ddc",
+   "value": "Pedală fuzz"
+  },
+  "pr_gentle": {
+   "en": "4bcd78036f113e8e",
+   "value": "Ușor"
+  },
+  "pr_half_speed": {
+   "en": "ce0b05ae5404f5cf",
+   "value": "Jumătate din viteză"
+  },
+  "pr_hall": {
+   "en": "a990937d4574c28a",
+   "value": "Sală"
+  },
+  "pr_heavy": {
+   "en": "fdebfac05413abcf",
+   "value": "Puternic"
+  },
+  "pr_helicopter": {
+   "en": "f345e9bd7721b67d",
+   "value": "Elicopter"
+  },
+  "pr_hiss": {
+   "en": "745113a8a2003df1",
+   "value": "Domolește fâșâitul"
+  },
+  "pr_hum_50": {
+   "en": "2e8a5df8850c9b0b",
+   "value": "Zumzet de rețea (50 Hz)"
+  },
+  "pr_hum_60": {
+   "en": "bfaf81649188976a",
+   "value": "Zumzet de rețea (60 Hz)"
+  },
+  "pr_jet": {
+   "en": "ccf34faf84595a11",
+   "value": "Avion cu reacție"
+  },
+  "pr_louder": {
+   "en": "f673b45c3e88c30d",
+   "value": "Mai tare"
+  },
+  "pr_loudness": {
+   "en": "9599dd0ae311defb",
+   "value": "Curbă de sonoritate"
+  },
+  "pr_lush": {
+   "en": "d8b804cadef17458",
+   "value": "Bogat"
+  },
+  "pr_megaphone": {
+   "en": "31606c7fd3a4a709",
+   "value": "Megafon"
+  },
+  "pr_more_bass": {
+   "en": "48afdc1bae1b1cea",
+   "value": "Mai mult bas"
+  },
+  "pr_mouth_clicks": {
+   "en": "f37ca0919a799c67",
+   "value": "Clicuri ale gurii"
+  },
+  "pr_muffled": {
+   "en": "c2b751b9bfe41a0f",
+   "value": "Înăbușit"
+  },
+  "pr_narrower": {
+   "en": "60982781d56f9978",
+   "value": "Mai îngust"
+  },
+  "pr_octave_down": {
+   "en": "13ff94f0330dc467",
+   "value": "O octavă mai jos"
+  },
+  "pr_octave_up": {
+   "en": "a0c571b76148caa7",
+   "value": "O octavă mai sus"
+  },
+  "pr_podcast": {
+   "en": "e40b504dbbda1a65",
+   "value": "Podcast (−16 LUFS)"
+  },
+  "pr_radio": {
+   "en": "f927fcc47232ce25",
+   "value": "Radio vechi"
+  },
+  "pr_remove_centre": {
+   "en": "d827f6dcc5f2c10d",
+   "value": "Elimină centrul"
+  },
+  "pr_remove_sides": {
+   "en": "905057a8d44bfda1",
+   "value": "Elimină componenta laterală (mono)"
+  },
+  "pr_remove_talking": {
+   "en": "8304472aad376f9e",
+   "value": "Elimină vorbirea"
+  },
+  "pr_robot_high": {
+   "en": "33449464f8994a33",
+   "value": "Robot mic"
+  },
+  "pr_robot_low": {
+   "en": "a2f5d868a8efcc70",
+   "value": "Robot mare"
+  },
+  "pr_rumble": {
+   "en": "4f8fd35539bd39f7",
+   "value": "Elimină huruitul"
+  },
+  "pr_slapback": {
+   "en": "66107937887ac38c",
+   "value": "Ecou scurt (slapback)"
+  },
+  "pr_slower_speech": {
+   "en": "6059c27975c6e661",
+   "value": "Vorbire mai lentă"
+  },
+  "pr_small_room": {
+   "en": "803decdfa55a0a4c",
+   "value": "Cameră mică"
+  },
+  "pr_streaming": {
+   "en": "527bef1c895b0f00",
+   "value": "Muzică în streaming (−14 LUFS)"
+  },
+  "pr_strong": {
+   "en": "f82927a01d4c5e45",
+   "value": "Pronunțat"
+  },
+  "pr_subtle": {
+   "en": "284ddd673188daf0",
+   "value": "Subtil"
+  },
+  "pr_sweep_test": {
+   "en": "180a6c9445fec950",
+   "value": "Baleiaj pe tot intervalul"
+  },
+  "pr_telephone": {
+   "en": "04ea324552de981b",
+   "value": "Telefon"
+  },
+  "pr_test_tone": {
+   "en": "24e6ff4a794e1f21",
+   "value": "Ton de test (1 kHz)"
+  },
+  "pr_tighten_talk": {
+   "en": "3e0b41f7354c25bf",
+   "value": "Scurtează pauzele din vorbire"
+  },
+  "pr_unduck": {
+   "en": "8e0df03545b8a3b1",
+   "value": "Ridică la loc nivelul"
+  },
+  "pr_vinyl": {
+   "en": "4c15c69620db6cb3",
+   "value": "Vinil"
+  },
+  "pr_voice": {
+   "en": "75d5a120334e208c",
+   "value": "Voce"
+  },
+  "pr_voice_clarity": {
+   "en": "e58a95cdd99466c6",
+   "value": "Voce mai clară"
+  },
+  "pr_voice_clean": {
+   "en": "ce9359cfec7d063b",
+   "value": "Curăță vocea"
+  },
+  "pr_warmer": {
+   "en": "42280d529306ddb1",
+   "value": "Mai cald"
+  },
+  "pr_whisper": {
+   "en": "6d013c3daaa98bde",
+   "value": "Șoaptă"
+  },
+  "pr_wider": {
+   "en": "37fb593a5c0977e1",
+   "value": "Mai larg"
+  },
+  "preset_default": {
+   "en": "4ca0e0e73229540c",
+   "value": "Implicit"
+  },
+  "presets": {
+   "en": "c87892627e37b582",
+   "value": "Presetări"
+  },
+  "preview": {
+   "en": "20226b68d5467072",
+   "value": "Ascultă înainte"
+  },
+  "recent": {
+   "en": "40dffab858cb0dde",
+   "value": "Recente"
+  },
+  "record": {
+   "en": "0ec585eb691c9a5b",
+   "value": "Înregistrează"
+  },
+  "record_over": {
+   "en": "346dbbc163b6cd6f",
+   "value": "Înlocuiește selecția prin înregistrare"
+  },
+  "recording": {
+   "en": "b35872b56f1995a5",
+   "value": "Se înregistrează"
+  },
+  "recording_paused": {
+   "en": "dcde8e1661d98586",
+   "value": "Înregistrare în pauză"
+  },
+  "redo": {
+   "en": "edbb8c17ae5dc86b",
+   "value": "Refă"
+  },
+  "resume": {
+   "en": "77f38f38bc77e26f",
+   "value": "Continuă"
+  },
+  "s_auto_gain": {
+   "en": "b15f559f5b46d714",
+   "value": "Câștig automat"
+  },
+  "s_auto_gain_about": {
+   "en": "2cf0412b76bb8998",
+   "value": "Apropie nivelul sunetelor tari și slabe. La muzică, nivelul poate fluctua."
+  },
+  "s_auto_gain_keywords": {
+   "en": "67b1add98aa84972",
+   "value": [
+    "agc",
+    "volum automat",
+    "nivel automat",
+    "control câștig"
+   ]
+  },
+  "s_channels": {
+   "en": "dd66de3ebcac10f1",
+   "value": "Canale"
+  },
+  "s_channels_about": {
+   "en": "a8eae46654f988c6",
+   "value": "Mono sau stereo."
+  },
+  "s_channels_keywords": {
+   "en": "e567c9faebe93eb1",
+   "value": [
+    "un canal",
+    "două canale",
+    "mono",
+    "stereo",
+    "stânga dreapta"
+   ]
+  },
+  "s_crossfade": {
+   "en": "a89097061fd9ae79",
+   "value": "Estompare încrucișată la îmbinări"
+  },
+  "s_crossfade_about": {
+   "en": "02e6d46c7283be7f",
+   "value": "Amestecă sunetul unde se îmbină două porțiuni după decupare, lipire sau ștergere, ca să nu se audă clicuri la îmbinări."
+  },
+  "s_crossfade_keywords": {
+   "en": "b8d7e25250a03b98",
+   "value": [
+    "crossfade",
+    "clic la îmbinare",
+    "îmbinare lină",
+    "tranziție lină",
+    "trecere prin zero"
+   ]
+  },
+  "s_editing": {
+   "en": "9bacee5dbd658209",
+   "value": "Editare"
+  },
+  "s_hang_time": {
+   "en": "09720f3d73107ca0",
+   "value": "Pauză după"
+  },
+  "s_hang_time_about": {
+   "en": "f296e21c213fa94a",
+   "value": "Cât trebuie să dureze tăcerea ca să revină în așteptare."
+  },
+  "s_input": {
+   "en": "16f5bcbec8284809",
+   "value": "Intrare"
+  },
+  "s_input_about": {
+   "en": "f977aaf5cc004498",
+   "value": "Microfonul folosit pentru înregistrare."
+  },
+  "s_input_keywords": {
+   "en": "e04a25187926abc0",
+   "value": [
+    "microfon extern",
+    "intrare audio",
+    "cască",
+    "sursă audio",
+    "usb",
+    "interfață audio"
+   ]
+  },
+  "s_keep_screen_on": {
+   "en": "3bbc6a9cf04c274f",
+   "value": "Ține ecranul aprins"
+  },
+  "s_keep_screen_on_about": {
+   "en": "25247cf55058a084",
+   "value": "În timpul înregistrării. Înregistrarea continuă și cu ecranul stins."
+  },
+  "s_keep_screen_on_keywords": {
+   "en": "710b87131dd8fa35",
+   "value": [
+    "afișaj",
+    "blocare ecran",
+    "nu stinge ecranul",
+    "repaus"
+   ]
+  },
+  "s_mic_mode": {
+   "en": "fc949827207adcc9",
+   "value": "Modul microfonului"
+  },
+  "s_mic_mode_about": {
+   "en": "54f0166feec1a078",
+   "value": "Cum reglează telefonul semnalul microfonului înainte de înregistrare."
+  },
+  "s_mic_mode_keywords": {
+   "en": "e2763be8aaca2bd7",
+   "value": [
+    "semnal brut",
+    "voce",
+    "filmare",
+    "muzică",
+    "procesare microfon",
+    "raw"
+   ]
+  },
+  "s_new_recordings": {
+   "en": "45e6dea5f672dc10",
+   "value": "Înregistrări noi"
+  },
+  "s_new_recordings_about": {
+   "en": "bbb0465b076b09b7",
+   "value": "Pentru a înregistra într-un document gol. Dacă înregistrezi în audio existent, se păstrează formatul acestuia."
+  },
+  "s_noise_suppression": {
+   "en": "d8ce80d839a5af73",
+   "value": "Suprimarea zgomotului"
+  },
+  "s_noise_suppression_about": {
+   "en": "7366669e0a913a38",
+   "value": "Telefonul folosește propria reducere a zgomotului în timpul înregistrării."
+  },
+  "s_noise_suppression_keywords": {
+   "en": "6ce945e596ba5e74",
+   "value": [
+    "zgomot de fond",
+    "fâșâit",
+    "eliminare zgomot",
+    "denoise"
+   ]
+  },
+  "s_recording": {
+   "en": "b35872b56f1995a5",
+   "value": "Înregistrare"
+  },
+  "s_sample_rate": {
+   "en": "56d427a070ad46b2",
+   "value": "Rată de eșantionare"
+  },
+  "s_sample_rate_about": {
+   "en": "ff987a5d086894ed",
+   "value": "De câte ori pe secundă se măsoară sunetul. 48 kHz e potrivit pentru aproape orice."
+  },
+  "s_sample_rate_keywords": {
+   "en": "7d69ff3fa89dac64",
+   "value": [
+    "frecvență de eșantionare",
+    "44,1",
+    "44100",
+    "48000",
+    "sample rate"
+   ]
+  },
+  "s_sound_activated": {
+   "en": "c670d9ffc850df0c",
+   "value": "Înregistrare pornită de sunet"
+  },
+  "s_sound_activated_about": {
+   "en": "cb36b232ef05e69c",
+   "value": "Înregistrează doar cât se aude ceva și face pauză în tăcere. Păstrează și clipa dinaintea fiecărui sunet."
+  },
+  "s_sound_activated_keywords": {
+   "en": "5012c8688f55e279",
+   "value": [
+    "pornire la sunet",
+    "activare vocală",
+    "vox",
+    "înregistrare automată",
+    "pauză la tăcere"
+   ]
+  },
+  "s_storage": {
+   "en": "d1596647cd84ade3",
+   "value": "Stocare"
+  },
+  "s_storage_about": {
+   "en": "3980d8e4c0ad8c0e",
+   "value": "Cum se păstrează înregistrările."
+  },
+  "s_storage_keywords": {
+   "en": "49eef5872232d802",
+   "value": [
+    "adâncime de biți",
+    "calitate audio",
+    "mărime fișier",
+    "16 biți",
+    "32 biți",
+    "float"
+   ]
+  },
+  "s_trigger_level": {
+   "en": "2e99c7ba19c6744e",
+   "value": "Pornește la"
+  },
+  "s_trigger_level_about": {
+   "en": "6dc5708229c08c70",
+   "value": "Nivelul sonor care pornește înregistrarea. E marcat cu o linie albă pe indicator."
+  },
+  "same_as_file": {
+   "en": "c4bef99371863cb4",
+   "value": "Ca acum (%1$s)"
+  },
+  "save": {
+   "en": "c1db83d165ed908a",
+   "value": "Salvează"
+  },
+  "search_effects": {
+   "en": "66275049f228fb94",
+   "value": "Caută efecte"
+  },
+  "search_settings": {
+   "en": "1ed7c56c02650ee7",
+   "value": "Caută în setări"
+  },
+  "seconds_value": {
+   "en": "3fd14fcaacbc9973",
+   "value": "%1$.1f s"
+  },
+  "select_all": {
+   "en": "e909b897a838f9c0",
+   "value": "Selectează tot"
+  },
+  "selection_end": {
+   "en": "3051d5ae2b4f6654",
+   "value": "Sfârșitul selecției"
+  },
+  "selection_length": {
+   "en": "eec5a5f6814f6c12",
+   "value": "Durata selecției"
+  },
+  "selection_start": {
+   "en": "e8aa1cb14e3150bc",
+   "value": "Începutul selecției"
+  },
+  "share": {
+   "en": "331e1584943b09b9",
+   "value": "Distribuie"
+  },
+  "share_target": {
+   "en": "2e46582557d2e157",
+   "value": "Editează în Resample"
+  },
+  "show_spectrogram": {
+   "en": "60b1bee8d8edfc08",
+   "value": "Afișează spectrograma"
+  },
+  "show_waveform": {
+   "en": "2bccc61a834151d3",
+   "value": "Afișează forma de undă"
+  },
+  "sound_activated": {
+   "en": "8202ba1c352ae871",
+   "value": "Pornire la sunet"
+  },
+  "spectrum_bars": {
+   "en": "9be4b68bff8c5238",
+   "value": "Bare la treimi de octavă"
+  },
+  "spectrum_line": {
+   "en": "5fa1ba25fa03d6af",
+   "value": "Spectru"
+  },
+  "star": {
+   "en": "88e833096e1e7bab",
+   "value": "Adaugă la favorite"
+  },
+  "start": {
+   "en": "0a26a1e61c825660",
+   "value": "Început"
+  },
+  "stat_clipped": {
+   "en": "6ecc9799baac07f2",
+   "value": "Eșantioane cu clipping"
+  },
+  "stat_dc": {
+   "en": "15180c9dad9e6036",
+   "value": "Decalaj DC"
+  },
+  "stat_loudness": {
+   "en": "797d48433099a877",
+   "value": "Sonoritate"
+  },
+  "stat_peak": {
+   "en": "450d6e41a21c9943",
+   "value": "Vârf"
+  },
+  "stat_rms": {
+   "en": "b4ea47ead94c2f9e",
+   "value": "Medie (RMS)"
+  },
+  "stereo": {
+   "en": "996b1c233c4b077b",
+   "value": "stereo"
+  },
+  "stop": {
+   "en": "4a784e3e95a08715",
+   "value": "Oprește"
+  },
+  "stop_recording": {
+   "en": "7b21d5ed3498ebfe",
+   "value": "Oprește înregistrarea"
+  },
+  "target_cursor": {
+   "en": "dff2f8dcf6204cc4",
+   "value": "La cursor"
+  },
+  "target_format": {
+   "en": "81a6b1c9f8fab08f",
+   "value": "Tot fișierul, acum %1$s"
+  },
+  "target_mix_selection": {
+   "en": "2fb9107d7eca313f",
+   "value": "Amestecat cu selecția"
+  },
+  "target_replace_selection": {
+   "en": "c9c3a1b3fd9da8ad",
+   "value": "În locul selecției"
+  },
+  "target_selection": {
+   "en": "67b5b9e17fa16ff7",
+   "value": "Selecția (%1$.1f s)"
+  },
+  "target_whole": {
+   "en": "77e2fd7fd5fd9d3d",
+   "value": "Tot fișierul"
+  },
+  "time_hint": {
+   "en": "711b70e89e64956b",
+   "value": "De exemplu 1:02,5 sau în secunde"
+  },
+  "time_left_hours": {
+   "en": "28447ceede311301",
+   "value": "Mai ai %1$d h %2$d min"
+  },
+  "time_left_minutes": {
+   "en": "0e4c54c336c4e21a",
+   "value": "Mai ai %1$d min"
+  },
+  "trim": {
+   "en": "297f4e727fa686ae",
+   "value": "Păstrează doar selecția"
+  },
+  "undo": {
+   "en": "675036bd3758c1f7",
+   "value": "Anulează"
+  },
+  "unstar": {
+   "en": "b67901e8746b2363",
+   "value": "Scoate din favorite"
+  },
+  "untitled": {
+   "en": "6547a4c0c368042a",
+   "value": "Fără titlu"
+  },
+  "use_automatic": {
+   "en": "228d0a33b683da03",
+   "value": "Treci la estimare automată"
+  },
+  "view": {
+   "en": "a5a22c78e84a093d",
+   "value": "Vizualizare"
+  },
+  "waiting_for_sound": {
+   "en": "ffacd413477170a3",
+   "value": "Se așteaptă sunetul"
+  },
+  "zoom_fit": {
+   "en": "c5d56d9a11d70789",
+   "value": "Încadrează tot pe ecran"
+  },
+  "zoom_selection": {
+   "en": "8b1a17dd8e31bd9b",
+   "value": "Încadrează selecția"
+  }
+ }
+}
