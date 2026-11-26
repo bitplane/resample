@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -49,6 +50,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -202,7 +204,10 @@ private fun Chips(label: String, effects: List<Effect>, onPick: (Effect) -> Unit
 
 @Composable
 private fun EffectList(effects: List<Effect>, onPick: (Effect) -> Unit) {
-    LazyColumn(Modifier.fillMaxWidth()) {
+    // Back to the top whenever the results change, so the best match is in view as you type.
+    val state = rememberLazyListState()
+    LaunchedEffect(effects) { state.scrollToItem(0) }
+    LazyColumn(Modifier.fillMaxWidth(), state) {
         items(effects, key = { it.id }) { e ->
             Column(Modifier.fillMaxWidth().clickable { onPick(e) }.padding(horizontal = 20.dp, vertical = 10.dp)) {
                 Text(stringResource(e.name), color = Studio.text, fontSize = 16.sp)

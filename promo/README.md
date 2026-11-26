@@ -14,3 +14,15 @@ rendered by the app's own effects.
   `tools/remote-build.sh testDebugUnitTest --tests '*Soundtrack*' -Ppromo --rerun`, then copy
   `promo/out/` back from the build host: `soundtrack.wav`, and `cues.tsv` saying what happens when,
   for cutting the video to.
+
+## The video
+
+1. `promo/phone.sh setup` (with `ADB_DEVICE` set): the phone at 9:16, kept on while charging, Do
+   Not Disturb, a tidy status bar. Unlock it first. `promo/phone.sh restore` puts it all back.
+2. Push the voices the scenes use to the app's external files, `promo-voices/` (`emma_resample`,
+   `emma_resample_excited`, `fable_resample_excited`, `flite_resample`, Google's are already there),
+   then film with the device task `PromoVideo`:
+   `am instrument -w -e class net.bitplane.android.resample.PromoVideo -e split SECONDS ...`, SECONDS
+   being where "re" ends in the lead voice (cues.tsv's `select` line). `-e scenes a,b` films only those.
+3. Pull `/sdcard/Movies/promo-*.mp4` into `promo/out/scenes/`, then `python3 promo/edit.py` cuts
+   them to the soundtrack: `promo/out/promo.mp4`.
