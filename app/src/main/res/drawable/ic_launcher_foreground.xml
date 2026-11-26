@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A waveform: bars inside the 66dp safe zone of the 108dp adaptive icon canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M31,50h4v8h-4z M38,42h4v24h-4z M45,34h4v40h-4z M52,44h4v20h-4z M59,30h4v48h-4z M66,40h4v28h-4z M73,48h4v12h-4z" />
+</vector>

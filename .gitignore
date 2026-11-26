@@ -1,0 +1,17 @@
+*.iml
+.gradle
+.kotlin
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Scratch space: experiments, downloads, notes. Never committed.
+/scratchpad/
+
+# Local SDK, emulator and Gradle home.
+/build-env/
