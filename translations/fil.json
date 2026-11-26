@@ -1,0 +1,2730 @@
+{
+ "code": "fil",
+ "strings": {
+  "ab_effect": {
+   "en": "8adc6d6b13bdcc68",
+   "value": "Pinakikinggan: may effect"
+  },
+  "ab_original": {
+   "en": "def940054e920571",
+   "value": "Pinakikinggan: orihinal"
+  },
+  "analyse_selection": {
+   "en": "c7c30798be4c08b5",
+   "value": "Napiling bahagi"
+  },
+  "analyse_whole": {
+   "en": "77e2fd7fd5fd9d3d",
+   "value": "Buong file"
+  },
+  "apply": {
+   "en": "417cf9c08b0b8d6c",
+   "value": "Ilapat"
+  },
+  "automatic": {
+   "en": "d18036b75b2c3e4f",
+   "value": "Awtomatiko"
+  },
+  "automatic_value": {
+   "en": "1bf7f27e9eb615e9",
+   "value": "Awtomatiko (%1$s)"
+  },
+  "back": {
+   "en": "7ceade8f25b58fe9",
+   "value": "Bumalik"
+  },
+  "bits_16": {
+   "en": "0800e6e29cb624ab",
+   "value": "16-bit"
+  },
+  "bits_16_about": {
+   "en": "6b9d2b3f99d20e47",
+   "value": "Kalahati lang ang espasyong kailangan. Sapat na sapat para sa mikropono ng telepono."
+  },
+  "bits_32f": {
+   "en": "d5c6efaa67598757",
+   "value": "32-bit float"
+  },
+  "bits_32f_about": {
+   "en": "d645d1aa3c289550",
+   "value": "May puwang para sa lampas sa full scale at sa napakahinang tunog. Doble ang espasyong kailangan."
+  },
+  "bits_n": {
+   "en": "bc0d93d6936a8885",
+   "value": "%1$d-bit"
+  },
+  "blank_hint": {
+   "en": "3421df91b261b385",
+   "value": "Pindutin ang ● para mag-record,\no magbukas ng file sa menu na ⋮."
+  },
+  "cancel": {
+   "en": "c0774c185060fc13",
+   "value": "Kanselahin"
+  },
+  "cat_channels": {
+   "en": "e02e0e33baa8bf30",
+   "value": "Mga channel at format"
+  },
+  "cat_distortion": {
+   "en": "fb766753dec5d221",
+   "value": "Distortion"
+  },
+  "cat_filter": {
+   "en": "320f0bf9f139fe4f",
+   "value": "EQ at mga filter"
+  },
+  "cat_generate": {
+   "en": "6de6232584a0e498",
+   "value": "Gumawa ng tunog"
+  },
+  "cat_modulation": {
+   "en": "ae4acabc326ab26d",
+   "value": "Modulation"
+  },
+  "cat_repair": {
+   "en": "b2d092f7055bcc9d",
+   "value": "Pagkukumpuni"
+  },
+  "cat_space": {
+   "en": "82dd231086d87f3b",
+   "value": "Espasyo"
+  },
+  "cat_time_pitch": {
+   "en": "78bd87503dd3477c",
+   "value": "Oras at pitch"
+  },
+  "cat_volume": {
+   "en": "429bd43d726de417",
+   "value": "Volume"
+  },
+  "channel_audio": {
+   "en": "e5672dc7caf5e929",
+   "value": "Pagrekord at pag-play"
+  },
+  "clip": {
+   "en": "e9460c035b2c3ba9",
+   "value": "CLIP"
+  },
+  "close": {
+   "en": "d7cf5045c01b2eb9",
+   "value": "Isara"
+  },
+  "copy": {
+   "en": "4f60d1e142affa9c",
+   "value": "Kopyahin"
+  },
+  "cursor": {
+   "en": "0bda315bcee009e9",
+   "value": "Cursor"
+  },
+  "cut": {
+   "en": "fa4b97d3aa600bcd",
+   "value": "Gupitin"
+  },
+  "db_value": {
+   "en": "bd06cba5b095ba36",
+   "value": "%1$d dB"
+  },
+  "delete": {
+   "en": "b26de372b4b0eaac",
+   "value": "Burahin"
+  },
+  "done": {
+   "en": "16552c2580bbe8b8",
+   "value": "Tapos na"
+  },
+  "edit": {
+   "en": "f7e6729d30cf78fb",
+   "value": "I-edit"
+  },
+  "ef_flac": {
+   "en": "e66e9606c3914bab",
+   "value": "FLAC (lossless, mas maliit)"
+  },
+  "ef_m4a": {
+   "en": "07a911ae75f92d1e",
+   "value": "M4A / AAC (maliit, napi-play kahit saan)"
+  },
+  "ef_opus": {
+   "en": "819004a03e8467a9",
+   "value": "Opus (pinakamaliit sa ganitong kalidad)"
+  },
+  "ef_wav": {
+   "en": "43bf62369a99fe72",
+   "value": "WAV (hindi compressed)"
+  },
+  "effects": {
+   "en": "a15abcea22e43bd9",
+   "value": "Mga effect"
+  },
+  "end": {
+   "en": "135874d189176d13",
+   "value": "Dulo"
+  },
+  "eq_125": {
+   "en": "0fa03deff82af288",
+   "value": "125 Hz"
+  },
+  "eq_16k": {
+   "en": "7956f303daf1bac2",
+   "value": "16 kHz"
+  },
+  "eq_1k": {
+   "en": "d24b470cfcf5ada6",
+   "value": "1 kHz"
+  },
+  "eq_250": {
+   "en": "a51038db2046f4de",
+   "value": "250 Hz"
+  },
+  "eq_2k": {
+   "en": "251923dc6ff10fe2",
+   "value": "2 kHz"
+  },
+  "eq_31": {
+   "en": "8674da312c5a6240",
+   "value": "31 Hz"
+  },
+  "eq_4k": {
+   "en": "0d4b804d24773e1b",
+   "value": "4 kHz"
+  },
+  "eq_500": {
+   "en": "ebdcfaa65ad6d7cb",
+   "value": "500 Hz"
+  },
+  "eq_62": {
+   "en": "a80c85a690721ad1",
+   "value": "62 Hz"
+  },
+  "eq_8k": {
+   "en": "cb4312d716638d7d",
+   "value": "8 kHz"
+  },
+  "error_busy_open": {
+   "en": "dc7c2fd0aad4e4d6",
+   "value": "Tapusin ang pagrekord o hintaying matapos ang kasalukuyang gawain bago magbukas ng ibang file."
+  },
+  "error_cant_decode": {
+   "en": "5ed478ce7730f8e2",
+   "value": "Hindi ma-decode ng teleponong ito ang %1$s."
+  },
+  "error_export": {
+   "en": "54e3ecdcf14e831b",
+   "value": "Hindi na-export: %1$s"
+  },
+  "error_mic_busy": {
+   "en": "a9e7c331f13fb42a",
+   "value": "Kasalukuyang ginagamit ang mikropono o hindi ito available."
+  },
+  "error_mic_failed": {
+   "en": "d7e9c43c745e83ed",
+   "value": "Huminto sa paggana ang mikropono (error %1$d)."
+  },
+  "error_mic_permission": {
+   "en": "402285be32b551ed",
+   "value": "Kailangan ng pahintulot na gamitin ang mikropono para makapag-record."
+  },
+  "error_no_audio": {
+   "en": "cb87603f1260037e",
+   "value": "Walang audio sa file na ito."
+  },
+  "error_open": {
+   "en": "5a68ac77423394d8",
+   "value": "Hindi mabuksan: %1$s"
+  },
+  "error_record_format": {
+   "en": "7a941ae209a98dfd",
+   "value": "Hindi makapag-record ang teleponong ito sa format na iyon."
+  },
+  "error_record_start": {
+   "en": "758db8b791b6e838",
+   "value": "Hindi masimulan ang pagrekord: %1$s"
+  },
+  "error_record_stopped": {
+   "en": "c63fca63943d234e",
+   "value": "Huminto ang pagrekord: %1$s"
+  },
+  "export_bits": {
+   "en": "051002756d722108",
+   "value": "Bit depth"
+  },
+  "export_format": {
+   "en": "cf36dd0bba1ca6bb",
+   "value": "Format"
+  },
+  "export_name": {
+   "en": "6cc5df35f0338e23",
+   "value": "Pangalan"
+  },
+  "export_quality": {
+   "en": "bfeb28708d3d10ce",
+   "value": "Kalidad"
+  },
+  "export_selection": {
+   "en": "221ca7dd94bc86ff",
+   "value": "Napiling bahagi lang"
+  },
+  "export_size": {
+   "en": "0e07d51856bef35a",
+   "value": "Tinatayang %1$s"
+  },
+  "export_title": {
+   "en": "99926cd22134f3db",
+   "value": "I-export"
+  },
+  "export_what": {
+   "en": "e64c3b72966fbce1",
+   "value": "Bahaging ie-export"
+  },
+  "format_line": {
+   "en": "d11453c26ce7492a",
+   "value": "%1$s kHz %2$s"
+  },
+  "fx_adjustable_fade": {
+   "en": "aebbea6fc90fbd88",
+   "value": "Naaayos na fade"
+  },
+  "fx_adjustable_fade_about": {
+   "en": "557f6c59a4a157e2",
+   "value": "Unti-unting lumilipat sa pagitan ng anumang dalawang antas, para sa bahagyang fade o paghina ng background"
+  },
+  "fx_adjustable_fade_keywords": {
+   "en": "89d4ed2ceb055dc0",
+   "value": [
+    "partial fade",
+    "ramp ng volume",
+    "ducking",
+    "hinaan ang background",
+    "fade"
+   ]
+  },
+  "fx_amplify": {
+   "en": "d08a199a500b6fed",
+   "value": "Ayusin ang gain"
+  },
+  "fx_amplify_about": {
+   "en": "9674dc9e4c18c519",
+   "value": "Pinapalakas o pinapahina ang tunog"
+  },
+  "fx_amplify_keywords": {
+   "en": "7713b3d31717605e",
+   "value": [
+    "palakasin",
+    "hinaan",
+    "volume",
+    "gain",
+    "amplify"
+   ]
+  },
+  "fx_band_pass": {
+   "en": "939c2c7821d2534f",
+   "value": "Band-pass"
+  },
+  "fx_band_pass_about": {
+   "en": "714a9ef5c8619e36",
+   "value": "Isang frequency band lang ang pinananatili"
+  },
+  "fx_band_pass_keywords": {
+   "en": "a8e20e170ecd2f03",
+   "value": [
+    "band-pass",
+    "bpf",
+    "frequency band",
+    "tunog ng telepono"
+   ]
+  },
+  "fx_bass_treble": {
+   "en": "59da158281cd24cf",
+   "value": "Bass at treble"
+  },
+  "fx_bass_treble_about": {
+   "en": "215dc397f07aecec",
+   "value": "Pinapalakas o pinapahina ang mababa at mataas na frequency"
+  },
+  "fx_bass_treble_keywords": {
+   "en": "932e4ae5eb95bcf0",
+   "value": [
+    "bass boost",
+    "treble cut",
+    "low end",
+    "high end",
+    "tono"
+   ]
+  },
+  "fx_bitcrush": {
+   "en": "e86cadc3d87a66f4",
+   "value": "Bitcrush"
+  },
+  "fx_bitcrush_about": {
+   "en": "8053b8f74a732517",
+   "value": "Mas kaunting bit at mas mababang sample rate para sa tunog ng lumang sampler at laro"
+  },
+  "fx_bitcrush_keywords": {
+   "en": "ce3a8847d8d67c15",
+   "value": [
+    "bitcrusher",
+    "8-bit",
+    "tunog ng lumang laro",
+    "lo-fi",
+    "chiptune"
+   ]
+  },
+  "fx_chirp": {
+   "en": "975ba3def98f36a4",
+   "value": "Dumadausdos na tone"
+  },
+  "fx_chirp_about": {
+   "en": "1175f68d82a95888",
+   "value": "Tonong dumadausdos mula sa isang pitch patungo sa iba"
+  },
+  "fx_chirp_keywords": {
+   "en": "3f2c0e4792b6b714",
+   "value": [
+    "chirp",
+    "frequency sweep",
+    "test signal",
+    "siren"
+   ]
+  },
+  "fx_chorus": {
+   "en": "66295998f44907cb",
+   "value": "Chorus"
+  },
+  "fx_chorus_about": {
+   "en": "985039ebe2d6f963",
+   "value": "Pinakakapal ang tunog, na parang maraming sabay-sabay na tumutugtog"
+  },
+  "fx_chorus_keywords": {
+   "en": "f15522881011309a",
+   "value": [
+    "pakapalin ang tunog",
+    "doubler",
+    "ensemble",
+    "chorus"
+   ]
+  },
+  "fx_click_removal": {
+   "en": "aff93df581ba7fc1",
+   "value": "Alisin ang mga klik"
+  },
+  "fx_click_removal_about": {
+   "en": "aed525786a01fddf",
+   "value": "Inaalis ang mga klik at putok, gaya ng mula sa vinyl o bibig"
+  },
+  "fx_click_removal_keywords": {
+   "en": "6b38b1ec04673d8d",
+   "value": [
+    "declick",
+    "putok ng vinyl",
+    "klik ng bibig",
+    "alis click"
+   ]
+  },
+  "fx_clip_fix": {
+   "en": "385465f326e7c335",
+   "value": "Ayusin ang clipping"
+  },
+  "fx_clip_fix_about": {
+   "en": "f4cac02d587c9e4b",
+   "value": "Binubuo ulit ang mga peak na napantay dahil sa sobrang lakas"
+  },
+  "fx_clip_fix_keywords": {
+   "en": "701ca8d93996e29e",
+   "value": [
+    "declip",
+    "clipping",
+    "flat peak",
+    "sobra sa lakas"
+   ]
+  },
+  "fx_compressor": {
+   "en": "dc4da0617916895f",
+   "value": "Compressor"
+  },
+  "fx_compressor_about": {
+   "en": "0985ae4d3f0606fd",
+   "value": "Pinaglalapit ang lakas ng malakas at mahinang tunog"
+  },
+  "fx_compressor_keywords": {
+   "en": "79abfe00eb1083d2",
+   "value": [
+    "compression",
+    "dynamic range",
+    "pantay na volume",
+    "compressor"
+   ]
+  },
+  "fx_dc_offset": {
+   "en": "f1f8391bcbd047aa",
+   "value": "Alisin ang DC offset"
+  },
+  "fx_dc_offset_about": {
+   "en": "a6a37d8d569b1811",
+   "value": "Ibinabalik sa gitna ang waveform na wala sa sentro"
+  },
+  "fx_dc_offset_keywords": {
+   "en": "c1386f66b676dab3",
+   "value": [
+    "DC offset",
+    "i-center ang waveform",
+    "dc bias"
+   ]
+  },
+  "fx_distortion": {
+   "en": "fb766753dec5d221",
+   "value": "Distortion"
+  },
+  "fx_distortion_about": {
+   "en": "590700bd3c8b82f8",
+   "value": "Overdrive, fuzz at clipping"
+  },
+  "fx_distortion_keywords": {
+   "en": "e46ef3a1bc21967e",
+   "value": [
+    "distortion ng gitara",
+    "saturation",
+    "overdrive",
+    "fuzz",
+    "clipping"
+   ]
+  },
+  "fx_dtmf": {
+   "en": "07d91ce72fc197b7",
+   "value": "Mga tono ng telepono"
+  },
+  "fx_dtmf_about": {
+   "en": "01f40f88e6e408bf",
+   "value": "Mga tono ng keypad ng telepono (DTMF)"
+  },
+  "fx_dtmf_keywords": {
+   "en": "21d251c24ca0811c",
+   "value": [
+    "DTMF",
+    "keypad ng telepono",
+    "tunog ng pag-dial",
+    "bip ng pindutan"
+   ]
+  },
+  "fx_echo": {
+   "en": "85811ed2aeaf4095",
+   "value": "Echo"
+  },
+  "fx_echo_about": {
+   "en": "e6229c2de2462511",
+   "value": "Paulit-ulit na tunog na unti-unting humihina"
+  },
+  "fx_echo_keywords": {
+   "en": "890eeeceeadcefa3",
+   "value": [
+    "paulit-ulit na tunog",
+    "delay",
+    "echo",
+    "slapback"
+   ]
+  },
+  "fx_fade_in": {
+   "en": "baf93eb4a5f48a59",
+   "value": "Fade in"
+  },
+  "fx_fade_in_about": {
+   "en": "63873977e2e46b2b",
+   "value": "Unti-unting lumalakas mula sa katahimikan"
+  },
+  "fx_fade_in_keywords": {
+   "en": "8dd17e3a97e9e976",
+   "value": [
+    "palakasin nang dahan-dahan",
+    "pasok ng tunog",
+    "ramp up",
+    "fade in"
+   ]
+  },
+  "fx_fade_out": {
+   "en": "ccff6d79d669057f",
+   "value": "Fade out"
+  },
+  "fx_fade_out_about": {
+   "en": "b479402adf103a85",
+   "value": "Unti-unting humihina hanggang sa tumahimik"
+  },
+  "fx_fade_out_keywords": {
+   "en": "6c505ee10ce77a38",
+   "value": [
+    "hinaan nang dahan-dahan",
+    "dulo ng kanta",
+    "ramp down",
+    "fade out"
+   ]
+  },
+  "fx_find_speech": {
+   "en": "2b5909da3b17d105",
+   "value": "Hanapin ang pagsasalita"
+  },
+  "fx_find_speech_about": {
+   "en": "6f79c4b4bdbfa925",
+   "value": "Hinahanap ang mga bahaging may pagsasalita. Pinuputol o pinapahina ang mga ito o ang tunog sa pagitan ng mga ito"
+  },
+  "fx_find_speech_keywords": {
+   "en": "bd58d488fc86d17e",
+   "value": [
+    "hanapin ang boses",
+    "speech detection",
+    "vad",
+    "alis dead air",
+    "linis podcast"
+   ]
+  },
+  "fx_flanger": {
+   "en": "baacd786ab40ef53",
+   "value": "Flanger"
+  },
+  "fx_flanger_about": {
+   "en": "dfd3c8ac49f4a43a",
+   "value": "Humahagibis na tunog na parang dumaraang jet"
+  },
+  "fx_flanger_keywords": {
+   "en": "00bac7350d284601",
+   "value": [
+    "flanger",
+    "tunog ng jet",
+    "whoosh",
+    "comb filter"
+   ]
+  },
+  "fx_gate": {
+   "en": "e9d87178fc503297",
+   "value": "Noise gate"
+  },
+  "fx_gate_about": {
+   "en": "fff9900d2160ebe2",
+   "value": "Pinapahina ang mahihinang bahagi sa pagitan ng mga tunog"
+  },
+  "fx_gate_keywords": {
+   "en": "ce0d7d0a4f872677",
+   "value": [
+    "gate",
+    "pigil ingay",
+    "background noise",
+    "threshold"
+   ]
+  },
+  "fx_graphic_eq": {
+   "en": "bc66990657957599",
+   "value": "Graphic EQ"
+  },
+  "fx_graphic_eq_about": {
+   "en": "9364be35b80b926e",
+   "value": "Inaayos ang timpla ng tunog sa sampung frequency band"
+  },
+  "fx_graphic_eq_keywords": {
+   "en": "a4b974fdc5a8fab9",
+   "value": [
+    "equalizer",
+    "eq",
+    "10 band",
+    "timpla ng tunog"
+   ]
+  },
+  "fx_high_pass": {
+   "en": "5aeec6eb9c944b38",
+   "value": "High-pass"
+  },
+  "fx_high_pass_about": {
+   "en": "9836e394e4babf7c",
+   "value": "Inaalis ang tunog sa ibaba ng itinakdang frequency, gaya ng dagundong, hangin, at ingay sa paghawak"
+  },
+  "fx_high_pass_keywords": {
+   "en": "af722af105deb853",
+   "value": [
+    "high-pass",
+    "low cut",
+    "hpf",
+    "bawas bass",
+    "ingay ng hangin"
+   ]
+  },
+  "fx_invert": {
+   "en": "57a101a63fcc1d52",
+   "value": "Baligtarin ang polarity"
+  },
+  "fx_invert_about": {
+   "en": "b8c47dbbd8bdf316",
+   "value": "Binabaligtad ang itaas at ibaba ng waveform"
+  },
+  "fx_invert_keywords": {
+   "en": "d22b73728b371ade",
+   "value": [
+    "invert",
+    "baligtad na waveform",
+    "phase invert",
+    "polarity"
+   ]
+  },
+  "fx_limiter": {
+   "en": "07e904dfd81f9e97",
+   "value": "Limiter"
+  },
+  "fx_limiter_about": {
+   "en": "e86a332dcb4e43ca",
+   "value": "Pinipigilang lumampas sa ceiling ang mga peak, habang pinapalakas ang kabuuan"
+  },
+  "fx_limiter_keywords": {
+   "en": "ee1d19a953718da6",
+   "value": [
+    "peak limit",
+    "limiter",
+    "ceiling",
+    "brickwall"
+   ]
+  },
+  "fx_loudness": {
+   "en": "28ec7ec0b2dd5de3",
+   "value": "I-normalize ang loudness"
+  },
+  "fx_loudness_about": {
+   "en": "723e5d30adf962b1",
+   "value": "Itinatakda sa LUFS kung gaano kalakas ang dating ng tunog"
+  },
+  "fx_loudness_keywords": {
+   "en": "7d7ce02627e77f75",
+   "value": [
+    "LUFS",
+    "loudness",
+    "lakas sa pandinig",
+    "podcast level",
+    "broadcast level"
+   ]
+  },
+  "fx_low_pass": {
+   "en": "86b4f032c2f4a1ab",
+   "value": "Low-pass"
+  },
+  "fx_low_pass_about": {
+   "en": "514f0aba4397c9fe",
+   "value": "Inaalis ang tunog sa itaas ng itinakdang frequency, gaya ng hiss at matatalas na tunog"
+  },
+  "fx_low_pass_keywords": {
+   "en": "a7c6cfb947cdcbcf",
+   "value": [
+    "low-pass",
+    "high cut",
+    "lpf",
+    "bawas treble",
+    "alis hiss"
+   ]
+  },
+  "fx_metronome": {
+   "en": "54344efa00cb4d33",
+   "value": "Metronome"
+  },
+  "fx_metronome_about": {
+   "en": "abc42f05468a75a6",
+   "value": "Isang klik sa bawat beat"
+  },
+  "fx_metronome_keywords": {
+   "en": "0af2496621ce6b56",
+   "value": [
+    "metronomo",
+    "bpm",
+    "ritmo",
+    "click track"
+   ]
+  },
+  "fx_mid_side": {
+   "en": "9f09d1808a1ed98f",
+   "value": "Mid/side"
+  },
+  "fx_mid_side_about": {
+   "en": "58a945d0ca8d0cd9",
+   "value": "Pinapalakas o pinapahina ang mid at side signal ng stereo para palaparin o pakitirin ang stereo, o alisin ang tunog sa gitna"
+  },
+  "fx_mid_side_keywords": {
+   "en": "b78dcf0a99b53558",
+   "value": [
+    "m/s",
+    "mid side",
+    "stereo width",
+    "alis gitna",
+    "karaoke"
+   ]
+  },
+  "fx_noise": {
+   "en": "39a3d782138bef7f",
+   "value": "Ingay"
+  },
+  "fx_noise_about": {
+   "en": "30636704795e4d67",
+   "value": "White, pink o brown noise"
+  },
+  "fx_noise_keywords": {
+   "en": "958821ce69411685",
+   "value": [
+    "white noise",
+    "pink noise",
+    "brown noise",
+    "static",
+    "noise generator"
+   ]
+  },
+  "fx_noise_reduction": {
+   "en": "be1f1749dc03768d",
+   "value": "Pagbawas ng ingay"
+  },
+  "fx_noise_reduction_about": {
+   "en": "593d79f4941c25a0",
+   "value": "Kumukuha ng profile ng ingay, saka inaalis ang ingay sa tunog"
+  },
+  "fx_noise_reduction_keywords": {
+   "en": "74d24769e021dcd7",
+   "value": [
+    "denoise",
+    "noise profile",
+    "linisin ang audio",
+    "alis ingay",
+    "bawas hiss"
+   ]
+  },
+  "fx_normalize": {
+   "en": "ed2d6edfb1839577",
+   "value": "I-normalize"
+  },
+  "fx_normalize_about": {
+   "en": "c410fd0ccaa9c4ee",
+   "value": "Itinatapat ang pinakamataas na peak sa itinakdang antas"
+  },
+  "fx_normalize_keywords": {
+   "en": "3fa9728c91b6d913",
+   "value": [
+    "pantayin ang peak",
+    "peak level",
+    "normalization",
+    "normalize"
+   ]
+  },
+  "fx_notch": {
+   "en": "9e76508c7871dd42",
+   "value": "Notch"
+  },
+  "fx_notch_about": {
+   "en": "c8ee5c5e11cc18ed",
+   "value": "Inaalis ang isang frequency, gaya ng ugong ng kuryente"
+  },
+  "fx_notch_keywords": {
+   "en": "58941da4c1c92443",
+   "value": [
+    "notch",
+    "alis ugong",
+    "hum",
+    "50 Hz",
+    "60 Hz"
+   ]
+  },
+  "fx_pan": {
+   "en": "101b6a54c377049a",
+   "value": "Pan"
+  },
+  "fx_pan_about": {
+   "en": "59156715b0c45493",
+   "value": "Inililipat ang tunog sa kaliwa o kanan"
+  },
+  "fx_pan_keywords": {
+   "en": "2e688e4f851df71c",
+   "value": [
+    "panning",
+    "stereo position",
+    "lipat sa kaliwa",
+    "lipat sa kanan"
+   ]
+  },
+  "fx_paulstretch": {
+   "en": "90436526bdcb0509",
+   "value": "Paulstretch"
+  },
+  "fx_paulstretch_about": {
+   "en": "96dc94cfc997f981",
+   "value": "Lubhang inuunat ang tunog para maging mabagal at kumikislap na agos ng tunog"
+  },
+  "fx_paulstretch_keywords": {
+   "en": "bd24dfe824d1f6a0",
+   "value": [
+    "Paulstretch",
+    "matinding pag-unat",
+    "ambient",
+    "extreme stretch"
+   ]
+  },
+  "fx_phaser": {
+   "en": "b11e2e2d9ae0825e",
+   "value": "Phaser"
+  },
+  "fx_phaser_about": {
+   "en": "79d668b699f8d920",
+   "value": "Umiikot na tunog na dumadausdos"
+  },
+  "fx_phaser_keywords": {
+   "en": "252de27a9b5fcee5",
+   "value": [
+    "phaser",
+    "phase sweep",
+    "umiikot na tunog",
+    "modulation"
+   ]
+  },
+  "fx_pitch": {
+   "en": "df18a2f4a3f57b1a",
+   "value": "Baguhin ang pitch"
+  },
+  "fx_pitch_about": {
+   "en": "5bff27055d6723bb",
+   "value": "Itinataas o ibinababa ang pitch nang hindi nagbabago ang haba"
+  },
+  "fx_pitch_keywords": {
+   "en": "08dbf392a89249b9",
+   "value": [
+    "pitch shift",
+    "semitone",
+    "taasan ang boses",
+    "babaan ang boses",
+    "transpose"
+   ]
+  },
+  "fx_repair": {
+   "en": "b2d092f7055bcc9d",
+   "value": "Kumpunihin"
+  },
+  "fx_repair_about": {
+   "en": "41729ab36e313315",
+   "value": "Pinupunan ang maikling depekto gamit ang tunog bago at pagkatapos nito"
+  },
+  "fx_repair_keywords": {
+   "en": "f07c18a5c30370cc",
+   "value": [
+    "glitch",
+    "dropout",
+    "puwang sa audio",
+    "interpolation"
+   ]
+  },
+  "fx_repeat": {
+   "en": "da8cb6d87f3d83f1",
+   "value": "Ulitin"
+  },
+  "fx_repeat_about": {
+   "en": "989bdbbb7f952182",
+   "value": "Paulit-ulit na pina-play ang napiling bahagi nang ilang beses"
+  },
+  "fx_repeat_keywords": {
+   "en": "d956061b55e7cedc",
+   "value": [
+    "ulitin ang parte",
+    "doblehin ang audio",
+    "repeat",
+    "loop"
+   ]
+  },
+  "fx_reverb": {
+   "en": "16c6a9d2f7b0a444",
+   "value": "Reverb"
+  },
+  "fx_reverb_about": {
+   "en": "db9d27ea2c837d7c",
+   "value": "Parang nasa silid o bulwagan ang tunog"
+  },
+  "fx_reverb_keywords": {
+   "en": "9d9692328a27f3dd",
+   "value": [
+    "tunog ng kuwarto",
+    "ambience",
+    "reverb",
+    "Freeverb",
+    "hall"
+   ]
+  },
+  "fx_reverse": {
+   "en": "6acca1dd2338c730",
+   "value": "I-play nang pabaligtad"
+  },
+  "fx_reverse_about": {
+   "en": "2d60ff4697e8b91d",
+   "value": "Pina-play mula dulo hanggang simula"
+  },
+  "fx_reverse_keywords": {
+   "en": "8fd6f3c5bd46c409",
+   "value": [
+    "pabaligtad na playback",
+    "baligtarin ang audio",
+    "reverse"
+   ]
+  },
+  "fx_ring_mod": {
+   "en": "7372813d09b4bbed",
+   "value": "Ring modulator"
+  },
+  "fx_ring_mod_about": {
+   "en": "80344780fcb61f6d",
+   "value": "Mga tonong parang metal, robot o kampana"
+  },
+  "fx_ring_mod_keywords": {
+   "en": "14d37e5138e35e60",
+   "value": [
+    "ring mod",
+    "tunog metal",
+    "tunog robot",
+    "tunog kampana"
+   ]
+  },
+  "fx_robot": {
+   "en": "fbb26e469ed0c787",
+   "value": "Boses ng robot"
+  },
+  "fx_robot_about": {
+   "en": "025926d065c55d01",
+   "value": "Ginagawang boses ng robot o bulong ang pagsasalita (vocoder)"
+  },
+  "fx_robot_keywords": {
+   "en": "84e8d8fd2f2ea570",
+   "value": [
+    "robot voice",
+    "vocoder",
+    "bulong",
+    "voice changer"
+   ]
+  },
+  "fx_sample_rate": {
+   "en": "89207b47e50a7535",
+   "value": "Baguhin ang sample rate"
+  },
+  "fx_sample_rate_about": {
+   "en": "ad230c2010b766a4",
+   "value": "Lumilipat sa ibang sample rate nang hindi nagbabago ang tunog"
+  },
+  "fx_sample_rate_keywords": {
+   "en": "68dcfe54130d3e00",
+   "value": [
+    "resampling",
+    "44.1 kHz",
+    "48 kHz",
+    "sampling rate"
+   ]
+  },
+  "fx_silence": {
+   "en": "7f35f4119918d6bf",
+   "value": "Katahimikan"
+  },
+  "fx_silence_about": {
+   "en": "ee8bd0e929e3b7ca",
+   "value": "Isang bahaging walang tunog"
+  },
+  "fx_silence_keywords": {
+   "en": "f7bcd926d2746dd8",
+   "value": [
+    "walang tunog",
+    "puwang",
+    "singit na katahimikan",
+    "silence"
+   ]
+  },
+  "fx_speed": {
+   "en": "3b006be0b1f0493f",
+   "value": "Bilis"
+  },
+  "fx_speed_about": {
+   "en": "fa680cf96a7121a1",
+   "value": "Mas mabilis at mas mataas ang pitch, o mas mabagal at mas mababa, gaya ng plaka"
+  },
+  "fx_speed_keywords": {
+   "en": "dbe1cdbe71add68b",
+   "value": [
+    "pabilisin",
+    "bagalan",
+    "varispeed",
+    "playback rate",
+    "plaka"
+   ]
+  },
+  "fx_studio_fade": {
+   "en": "0978834b85d21871",
+   "value": "Studio fade out"
+  },
+  "fx_studio_fade_about": {
+   "en": "e2bc43b818ae52c0",
+   "value": "Musikal na fade out: unang humihina ang matataas na frequency, gaya ng bandang patapos nang tumugtog"
+  },
+  "fx_studio_fade_keywords": {
+   "en": "57b788a91ec7a54a",
+   "value": [
+    "dulo ng kanta",
+    "fade out ng kanta",
+    "studio fade",
+    "outro"
+   ]
+  },
+  "fx_subtract": {
+   "en": "f56255db88eab3b8",
+   "value": "Ibawas ang isang channel"
+  },
+  "fx_subtract_about": {
+   "en": "78259dc896d01321",
+   "value": "Ibinabawas ang isang channel sa kabila para kanselahin ang ingay na nasagap ng pangalawang mikropono lang"
+  },
+  "fx_subtract_keywords": {
+   "en": "71db27edb8cdd9c0",
+   "value": [
+    "channel difference",
+    "reference mic",
+    "noise cancelling",
+    "subtract",
+    "phase cancellation"
+   ]
+  },
+  "fx_tempo": {
+   "en": "3c5e9572363560b7",
+   "value": "Tempo"
+  },
+  "fx_tempo_about": {
+   "en": "bf7e78f6fdc15fb6",
+   "value": "Pinabibilis o pinababagal nang hindi nagbabago ang pitch"
+  },
+  "fx_tempo_keywords": {
+   "en": "05e2ff70bf743f0b",
+   "value": [
+    "palit tempo",
+    "bagalan",
+    "pabilisin",
+    "time stretch",
+    "same pitch"
+   ]
+  },
+  "fx_to_mono": {
+   "en": "bf07cf2c8fdcd6fa",
+   "value": "I-convert sa mono"
+  },
+  "fx_to_mono_about": {
+   "en": "91039c66252476a4",
+   "value": "Pinagsasama ang mga channel sa iisang channel"
+  },
+  "fx_to_mono_keywords": {
+   "en": "3f515e8350a4e739",
+   "value": [
+    "gawing mono",
+    "isang channel",
+    "downmix",
+    "pagsamahin ang channel"
+   ]
+  },
+  "fx_to_stereo": {
+   "en": "22b8dadce1b64a18",
+   "value": "I-convert sa stereo"
+  },
+  "fx_to_stereo_about": {
+   "en": "df6e5e62c726e06f",
+   "value": "Parehong tunog sa kaliwa at kanan"
+  },
+  "fx_to_stereo_keywords": {
+   "en": "7799a8718bfe42a5",
+   "value": [
+    "gawing stereo",
+    "dalawang channel",
+    "dual mono",
+    "kopya ng channel"
+   ]
+  },
+  "fx_tone": {
+   "en": "984ede66dea3cc8e",
+   "value": "Tone"
+  },
+  "fx_tone_about": {
+   "en": "5246fefafbab1568",
+   "value": "Tuloy-tuloy na nota: sine, square, sawtooth o triangle"
+  },
+  "fx_tone_keywords": {
+   "en": "f108785a56c00cba",
+   "value": [
+    "test tone",
+    "oscillator",
+    "bip",
+    "tone generator",
+    "sine wave"
+   ]
+  },
+  "fx_tremolo": {
+   "en": "8cb03f7a2788e5a2",
+   "value": "Tremolo"
+  },
+  "fx_tremolo_about": {
+   "en": "b0122ae349131f80",
+   "value": "Pumipintig ang lakas ng tunog, salit-salit na lumalakas at humihina"
+  },
+  "fx_tremolo_keywords": {
+   "en": "69a0c1f6e701c32f",
+   "value": [
+    "tremolo",
+    "pintig ng volume",
+    "amplitude modulation"
+   ]
+  },
+  "fx_truncate_silence": {
+   "en": "323a922793fd164f",
+   "value": "Paikliin ang mga paghinto"
+  },
+  "fx_truncate_silence_about": {
+   "en": "7bee05d956aa9617",
+   "value": "Pinaiikli ang mahahabang bahaging walang tunog"
+  },
+  "fx_truncate_silence_keywords": {
+   "en": "1b4b95f21e8bb019",
+   "value": [
+    "paikliin ang katahimikan",
+    "alis dead air",
+    "mahabang pagitan",
+    "trim silence"
+   ]
+  },
+  "fx_vibrato": {
+   "en": "98ea310c27724a5e",
+   "value": "Vibrato"
+  },
+  "fx_vibrato_about": {
+   "en": "8e4ff9e617905e63",
+   "value": "Pinaiindayog ang pitch"
+  },
+  "fx_vibrato_keywords": {
+   "en": "92edd377345aad0a",
+   "value": [
+    "vibrato",
+    "alog ng pitch",
+    "pitch modulation",
+    "panginginig ng nota"
+   ]
+  },
+  "fx_wah": {
+   "en": "76e746f4753da0a0",
+   "value": "Wah-wah"
+  },
+  "fx_wah_about": {
+   "en": "4449cc91b4f51330",
+   "value": "Filter na parang nagsasalita habang nag-iiba ang frequency"
+  },
+  "fx_wah_keywords": {
+   "en": "ab0654a7b33a4fbc",
+   "value": [
+    "wah",
+    "pedal ng gitara",
+    "auto wah",
+    "talking filter"
+   ]
+  },
+  "go_to_start": {
+   "en": "3f4052b8a620eec2",
+   "value": "Pumunta sa simula"
+  },
+  "h_insert": {
+   "en": "db7cdc7573e1b6b9",
+   "value": "Magsingit ng file"
+  },
+  "h_new": {
+   "en": "e9f7cceb39860c56",
+   "value": "Bago"
+  },
+  "h_open": {
+   "en": "3e52f04f92e08070",
+   "value": "Buksan"
+  },
+  "h_recovered": {
+   "en": "97b5ada78afacad6",
+   "value": "Rekording (nabawi)"
+  },
+  "h_silence": {
+   "en": "7f35f4119918d6bf",
+   "value": "Katahimikan"
+  },
+  "history": {
+   "en": "4a420f71fffa9e49",
+   "value": "Kasaysayan"
+  },
+  "info_dc": {
+   "en": "bfba91a8804f3a14",
+   "value": "Offset na %1$.0f dB"
+  },
+  "info_estimated_noise": {
+   "en": "5ea7f246c746654e",
+   "value": "Tinantiya ang ingay mula sa pinakatahimik na bahagi. Para mas tumugma, pumili ng bahaging ingay lang at kunin ang profile nito."
+  },
+  "info_learn_noise": {
+   "en": "7cc1a9e4fc901bab",
+   "value": "Pumili ng bahaging ingay lang at kunin ang profile nito. Pagkatapos, piliin ang lilinisin."
+  },
+  "info_learned_noise": {
+   "en": "1297f8e6b1bb4901",
+   "value": "Nakuha ang profile mula sa %1$.1f s na ingay"
+  },
+  "info_lufs": {
+   "en": "d98de0ff1fe6753b",
+   "value": "Kasalukuyang %1$.1f LUFS"
+  },
+  "info_needs_stereo": {
+   "en": "d2b9484d2c3fa96b",
+   "value": "Kailangan ng stereo na audio: walang maaalis sa mono."
+  },
+  "info_no_dc": {
+   "en": "8dfbdc9bda2d527d",
+   "value": "Walang offset na aalisin"
+  },
+  "info_no_pauses": {
+   "en": "7b542f4a3daadb8c",
+   "value": "Walang ganoon kahabang paghinto"
+  },
+  "info_no_speech": {
+   "en": "e49d273b9426e6f8",
+   "value": "Walang nakitang pagsasalita"
+  },
+  "info_pauses": {
+   "en": "8ae932919f114053",
+   "value": "Nakita ang %1$d paghinto. Iikli nang %2$.1f s."
+  },
+  "info_repair": {
+   "en": "a701716fe9e43887",
+   "value": "Pinunan mula sa mga tunog bago at pagkatapos nito"
+  },
+  "info_repair_too_long": {
+   "en": "ed2f61de421b5568",
+   "value": "Pumili ng maikling depekto, wala pang sangkapat ng isang segundo."
+  },
+  "info_silent": {
+   "en": "a6c3d4370403150a",
+   "value": "Walang tunog na masusukat"
+  },
+  "info_speech": {
+   "en": "c2b3d10635efa537",
+   "value": "May pagsasalita sa %1$.0f%%"
+  },
+  "info_subtract_match": {
+   "en": "4860e77d14fbcbe7",
+   "value": "Pinakatugma: %1$.0f%%, offset na %2$.2f ms, kinakansela ang %3$.1f dB"
+  },
+  "input_builtin": {
+   "en": "f278a4ae9d2589a5",
+   "value": "Mikropono ng telepono"
+  },
+  "input_headset": {
+   "en": "5f72da64f060b3a5",
+   "value": "Mikropono ng headset"
+  },
+  "input_usb": {
+   "en": "ce7a0e7e5ac719ee",
+   "value": "USB: %1$s"
+  },
+  "insert_file": {
+   "en": "765b04550c97bdb2",
+   "value": "Magsingit ng file…"
+  },
+  "insert_silence": {
+   "en": "8d3268d0d1c41ded",
+   "value": "Magsingit ng katahimikan"
+  },
+  "insert_silence_menu": {
+   "en": "0f6c1ec3e8b7883b",
+   "value": "Magsingit ng katahimikan…"
+  },
+  "kbps": {
+   "en": "2f2b90b6b2f76255",
+   "value": "%1$d kbps"
+  },
+  "keep_screen_on": {
+   "en": "3bbc6a9cf04c274f",
+   "value": "Panatilihing bukas ang screen"
+  },
+  "khz": {
+   "en": "527946b1aa0dcb68",
+   "value": "%1$s kHz"
+  },
+  "learn_from_selection": {
+   "en": "6299b16117a469f7",
+   "value": "Kunin ang profile ng ingay sa napiling bahagi"
+  },
+  "length": {
+   "en": "643687bc3adaac76",
+   "value": "Haba"
+  },
+  "loop": {
+   "en": "06064e8c514b058c",
+   "value": "I-loop"
+  },
+  "measuring": {
+   "en": "894bf8cc1f8a881b",
+   "value": "Sinusukat…"
+  },
+  "menu_analyse": {
+   "en": "b4a983b3c69cbcf8",
+   "value": "Suriin…"
+  },
+  "menu_export": {
+   "en": "e26befc88c232a9a",
+   "value": "I-export…"
+  },
+  "menu_history": {
+   "en": "5b34129805d9dd6d",
+   "value": "Kasaysayan…"
+  },
+  "menu_new": {
+   "en": "e9f7cceb39860c56",
+   "value": "Bago"
+  },
+  "menu_open": {
+   "en": "d464dd012d44dafc",
+   "value": "Buksan…"
+  },
+  "menu_settings": {
+   "en": "83909f82446ee9c3",
+   "value": "Mga setting"
+  },
+  "mic_camcorder": {
+   "en": "584754868fb6f7db",
+   "value": "Pang-video"
+  },
+  "mic_camcorder_about": {
+   "en": "3526519aba926618",
+   "value": "Nakatimpla para sa mikroponong nakaharap sa direksiyon ng camera."
+  },
+  "mic_standard": {
+   "en": "d998c212030bc7c2",
+   "value": "Standard"
+  },
+  "mic_standard_about": {
+   "en": "840028a91434a26b",
+   "value": "Karaniwang timpla ng telepono sa pagrekord."
+  },
+  "mic_unprocessed": {
+   "en": "3fb29ee322c15c66",
+   "value": "Walang pagproseso"
+  },
+  "mic_unprocessed_about": {
+   "en": "2951f30651b5d6f1",
+   "value": "Hindi pinrosesong tunog mula sa mikropono. Pinakamainam sa musika."
+  },
+  "mic_voice": {
+   "en": "75d5a120334e208c",
+   "value": "Boses"
+  },
+  "mic_voice_about": {
+   "en": "46ac59a2cd32e6b2",
+   "value": "Nakatimpla para sa pagsasalita."
+  },
+  "mono": {
+   "en": "a7014c705fdd2baf",
+   "value": "mono"
+  },
+  "more": {
+   "en": "01c2cb66faeb38d5",
+   "value": "Higit pa"
+  },
+  "ms_value": {
+   "en": "a2f230a93b6015b7",
+   "value": "%1$d ms"
+  },
+  "n_channels": {
+   "en": "a6e7f2b458f9cbaa",
+   "value": {
+    "one": "%1$d channel",
+    "other": "%1$d channel"
+   }
+  },
+  "no_effects_found": {
+   "en": "f1871d1dfe884ec6",
+   "value": "Walang tumugmang effect."
+  },
+  "no_settings_found": {
+   "en": "a5f2eda2927e188f",
+   "value": "Walang tumugmang setting."
+  },
+  "note_converted": {
+   "en": "7c0c72004cdf475b",
+   "value": "Na-convert sa %1$s"
+  },
+  "note_copied": {
+   "en": "07e04484867c17d3",
+   "value": "Nakopya na"
+  },
+  "note_learned": {
+   "en": "c3e17c387cf6fdea",
+   "value": "Nakuha na ang profile"
+  },
+  "note_recovered": {
+   "en": "3f00a5cc50ecfdee",
+   "value": "Nabawi ang hindi natapos na rekording"
+  },
+  "note_saved": {
+   "en": "1c4fc8c5ffba2b0b",
+   "value": "Na-save ang %1$s"
+  },
+  "o_12": {
+   "en": "f9cacf3cb91a12e0",
+   "value": "12"
+  },
+  "o_4": {
+   "en": "2bf175f9655e7bb7",
+   "value": "4"
+  },
+  "o_6": {
+   "en": "92e9e7e5922d26e1",
+   "value": "6"
+  },
+  "o_8": {
+   "en": "ade1a1c2a61af0f2",
+   "value": "8"
+  },
+  "o_beep": {
+   "en": "b845f0274108a86c",
+   "value": "Bip"
+  },
+  "o_both": {
+   "en": "69578b7dd7723fa1",
+   "value": "Pareho"
+  },
+  "o_both_mixed": {
+   "en": "a491ca3e5a0d867e",
+   "value": "Pareho, pinaghalo"
+  },
+  "o_brown": {
+   "en": "df769e91953723fe",
+   "value": "Kayumanggi"
+  },
+  "o_buzz": {
+   "en": "145cc2d6447709c2",
+   "value": "Ugong"
+  },
+  "o_click": {
+   "en": "a18387bc0be54c32",
+   "value": "Klik"
+  },
+  "o_cut_out": {
+   "en": "5af05fb6661e4d6a",
+   "value": "Putulin at alisin"
+  },
+  "o_even_hertz": {
+   "en": "5b7a669a2fee0e30",
+   "value": "Pantay ang pagitan sa Hz"
+  },
+  "o_even_loudness": {
+   "en": "bf8a927d0e44fe35",
+   "value": "Pantay ang loudness"
+  },
+  "o_even_pitch": {
+   "en": "bfa4ed9f7a5f6d92",
+   "value": "Pantay ang pagitan sa pitch"
+  },
+  "o_fast_start": {
+   "en": "d273dff2f9ed5253",
+   "value": "Mabilis sa simula"
+  },
+  "o_fuzz": {
+   "en": "795db18c71f1e8c6",
+   "value": "Fuzz"
+  },
+  "o_hard_clip": {
+   "en": "d15b234b20c53fc4",
+   "value": "Hard clip"
+  },
+  "o_left_minus_right": {
+   "en": "9502ab62cc465336",
+   "value": "Kanan mula sa kaliwa"
+  },
+  "o_left_only": {
+   "en": "2bc90a5d5b97faa0",
+   "value": "Kaliwa lang"
+  },
+  "o_linear": {
+   "en": "d442a8d2da1d814b",
+   "value": "Linear"
+  },
+  "o_mix_in": {
+   "en": "4ac84fc2e7502d85",
+   "value": "Ihalo"
+  },
+  "o_not_speech": {
+   "en": "e1ce32a135039e6f",
+   "value": "Bahaging walang pagsasalita"
+  },
+  "o_overdrive": {
+   "en": "b593ed1491c58fbd",
+   "value": "Overdrive"
+  },
+  "o_pink": {
+   "en": "c22d32e96577651b",
+   "value": "Rosas"
+  },
+  "o_rate_16k": {
+   "en": "8c1f73942112be98",
+   "value": "16 kHz (pagsasalita)"
+  },
+  "o_rate_22k": {
+   "en": "999bfa3c30764a50",
+   "value": "22.05 kHz"
+  },
+  "o_rate_32k": {
+   "en": "bc1e869f60fa11e6",
+   "value": "32 kHz"
+  },
+  "o_rate_44k": {
+   "en": "bf7b658cf3f52cf6",
+   "value": "44.1 kHz (CD)"
+  },
+  "o_rate_48k": {
+   "en": "0921c485db72176b",
+   "value": "48 kHz (video)"
+  },
+  "o_rate_8k": {
+   "en": "60ec7af5fe37aa14",
+   "value": "8 kHz (linya ng telepono)"
+  },
+  "o_rate_96k": {
+   "en": "5c4f92ef875f99f5",
+   "value": "96 kHz"
+  },
+  "o_replace": {
+   "en": "b010c8a5dc2768ff",
+   "value": "Palitan"
+  },
+  "o_right_minus_left": {
+   "en": "ecf65f617478791a",
+   "value": "Kaliwa mula sa kanan"
+  },
+  "o_right_only": {
+   "en": "d86ce3cb05bc7a68",
+   "value": "Kanan lang"
+  },
+  "o_saw": {
+   "en": "543f4d4b40fc6d46",
+   "value": "Sawtooth"
+  },
+  "o_sine": {
+   "en": "2a2586beab08bd28",
+   "value": "Sine"
+  },
+  "o_slope_12": {
+   "en": "4adb6b26d5545bfa",
+   "value": "Banayad (12 dB/octave)"
+  },
+  "o_slope_24": {
+   "en": "71710a05a781be01",
+   "value": "Katamtaman (24 dB/octave)"
+  },
+  "o_slope_48": {
+   "en": "e1b180ca1f5e70a0",
+   "value": "Matarik (48 dB/octave)"
+  },
+  "o_slow_start": {
+   "en": "5670eaa7b1215872",
+   "value": "Mabagal sa simula"
+  },
+  "o_smooth": {
+   "en": "354c8bc5c8da5a6e",
+   "value": "Makinis"
+  },
+  "o_square": {
+   "en": "39287346366fc206",
+   "value": "Square"
+  },
+  "o_the_speech": {
+   "en": "a094bf75afccb678",
+   "value": "Ang pagsasalita"
+  },
+  "o_triangle": {
+   "en": "266246f09e1d9d73",
+   "value": "Triangle"
+  },
+  "o_tube": {
+   "en": "7869ecd126c017fd",
+   "value": "Tube"
+  },
+  "o_turn_down": {
+   "en": "6ce65f223e443265",
+   "value": "Hinaan"
+  },
+  "o_whisper": {
+   "en": "6d013c3daaa98bde",
+   "value": "Bulong"
+  },
+  "o_white": {
+   "en": "44866e4d8a839726",
+   "value": "Puti"
+  },
+  "o_wood": {
+   "en": "d47b561414043c5a",
+   "value": "Wood block"
+  },
+  "off": {
+   "en": "50accd740fa2e736",
+   "value": "Naka-off"
+  },
+  "ok": {
+   "en": "98c4922bb641c65c",
+   "value": "OK"
+  },
+  "p_accent": {
+   "en": "6741427f8cdadb9a",
+   "value": "Diinan ang unang beat"
+  },
+  "p_amount": {
+   "en": "0c734d6891788564",
+   "value": "Dami"
+  },
+  "p_attack": {
+   "en": "96540023dafdb96c",
+   "value": "Attack"
+  },
+  "p_balance": {
+   "en": "619ef58e1d896d5b",
+   "value": "Balanse (kaliwa hanggang kanan)"
+  },
+  "p_base_freq": {
+   "en": "ade683f4f821c7e7",
+   "value": "Pinakamababang frequency"
+  },
+  "p_bass": {
+   "en": "d35775cbe73a6a25",
+   "value": "Bass"
+  },
+  "p_beats_per_bar": {
+   "en": "d0700ab06c53ad95",
+   "value": "Mga beat bawat sukat"
+  },
+  "p_bits": {
+   "en": "b560dec775a82651",
+   "value": "Mga bit"
+  },
+  "p_bpm": {
+   "en": "8dc61aed6f9a5104",
+   "value": "Mga beat kada minuto"
+  },
+  "p_carrier": {
+   "en": "75d5a120334e208c",
+   "value": "Boses"
+  },
+  "p_ceiling": {
+   "en": "4275c05172abd7fb",
+   "value": "Ceiling"
+  },
+  "p_centre": {
+   "en": "b1e72573148f9b0e",
+   "value": "Gitna"
+  },
+  "p_channels_which": {
+   "en": "dd66de3ebcac10f1",
+   "value": "Mga channel"
+  },
+  "p_clip_threshold": {
+   "en": "c39c32cee628092e",
+   "value": "Mag-clip kapag lampas sa"
+  },
+  "p_colour": {
+   "en": "6171f3a02c02dd0b",
+   "value": "Kulay"
+  },
+  "p_cutoff": {
+   "en": "dc3b100b8cdb3a36",
+   "value": "Cutoff"
+  },
+  "p_damping": {
+   "en": "afc3e5d6a751f581",
+   "value": "Damping"
+  },
+  "p_delay": {
+   "en": "4a400818d5d271ad",
+   "value": "Delay"
+  },
+  "p_depth": {
+   "en": "99ac4d03c3061f3a",
+   "value": "Lalim"
+  },
+  "p_depth_ms": {
+   "en": "99ac4d03c3061f3a",
+   "value": "Lalim"
+  },
+  "p_depth_semitones": {
+   "en": "99ac4d03c3061f3a",
+   "value": "Lalim"
+  },
+  "p_digits": {
+   "en": "0e861fd3ad2071a4",
+   "value": "Mga digit"
+  },
+  "p_downsample": {
+   "en": "a89404c814211cf2",
+   "value": "Hatiin ang sample rate sa"
+  },
+  "p_drive": {
+   "en": "5d8a71f71bc680c9",
+   "value": "Drive"
+  },
+  "p_dry": {
+   "en": "f57ad74be6b510fb",
+   "value": "Antas ng orihinal"
+  },
+  "p_duration": {
+   "en": "643687bc3adaac76",
+   "value": "Haba"
+  },
+  "p_echo_level": {
+   "en": "a559ae6ed4ad0ca9",
+   "value": "Antas ng echo"
+  },
+  "p_end_freq": {
+   "en": "7f13a5171025012a",
+   "value": "Huling frequency"
+  },
+  "p_end_level": {
+   "en": "5c1fc39bd0a2ab53",
+   "value": "Huling antas"
+  },
+  "p_feedback": {
+   "en": "ce7780b9cd7ed16a",
+   "value": "Feedback"
+  },
+  "p_frequency": {
+   "en": "4f05115238cf73e9",
+   "value": "Frequency"
+  },
+  "p_gain": {
+   "en": "83889f2e8b7d42d7",
+   "value": "Gain"
+  },
+  "p_gap": {
+   "en": "df708ece3529bcba",
+   "value": "Pagitan"
+  },
+  "p_harmonics": {
+   "en": "aa6913813265c4c3",
+   "value": "Pati mga overtone nito"
+  },
+  "p_hold": {
+   "en": "ab0032a1fb28d37a",
+   "value": "Hold"
+  },
+  "p_how": {
+   "en": "3762523ec9a7e4f1",
+   "value": "Sa napiling bahagi"
+  },
+  "p_input_gain": {
+   "en": "99cbc34f2be441ff",
+   "value": "Input gain"
+  },
+  "p_knee": {
+   "en": "a0712c8461bb0758",
+   "value": "Knee"
+  },
+  "p_level": {
+   "en": "0608743fc1736d86",
+   "value": "Antas"
+  },
+  "p_limit_peaks": {
+   "en": "3a822bc096f427fa",
+   "value": "Panatilihin ang mga peak sa ibaba ng −1 dB"
+  },
+  "p_make_room": {
+   "en": "9be1d1f797e4abed",
+   "value": "Hinaan para magbigay-puwang"
+  },
+  "p_makeup": {
+   "en": "59acdb75b68b3cbb",
+   "value": "Make-up gain"
+  },
+  "p_match_automatically": {
+   "en": "f760cfe7bb29d727",
+   "value": "Awtomatikong itugma"
+  },
+  "p_max_width": {
+   "en": "fb1056e00a4be8ba",
+   "value": "Pinakamahabang klik"
+  },
+  "p_middle": {
+   "en": "23f876845c5fdc93",
+   "value": "Gitna"
+  },
+  "p_mix": {
+   "en": "8f9aac5d060d23c2",
+   "value": "Halo"
+  },
+  "p_narrowness": {
+   "en": "f9cbd7e42906b043",
+   "value": "Kitid"
+  },
+  "p_offset": {
+   "en": "0f0e13abf9b2bb67",
+   "value": "Offset"
+  },
+  "p_padding": {
+   "en": "7b55f4b79a8e5633",
+   "value": "Itirang palugit sa pagsasalita"
+  },
+  "p_pan": {
+   "en": "a541b5d06678a575",
+   "value": "Pan (kaliwa hanggang kanan)"
+  },
+  "p_pauses_longer": {
+   "en": "63db4335e1721dd7",
+   "value": "Mga paghintong mas mahaba sa"
+  },
+  "p_peak": {
+   "en": "2d3d576dede9bf2d",
+   "value": "Antas ng peak"
+  },
+  "p_rate": {
+   "en": "abd6544c587c1bc4",
+   "value": "Rate"
+  },
+  "p_ratio": {
+   "en": "a2564c658142815f",
+   "value": "Ratio"
+  },
+  "p_reduction": {
+   "en": "cde1c92a97a787bb",
+   "value": "Bawas"
+  },
+  "p_release": {
+   "en": "3c449ba17a333bf2",
+   "value": "Release"
+  },
+  "p_resonance": {
+   "en": "687f952941f5addb",
+   "value": "Resonance"
+  },
+  "p_ring_on": {
+   "en": "35a00084d89a042a",
+   "value": "Hayaang magpatuloy ang huling alingawngaw"
+  },
+  "p_robot_pitch": {
+   "en": "a9224dbb7ef9dc53",
+   "value": "Pitch ng robot"
+  },
+  "p_room_size": {
+   "en": "5e5dd59429e19a1a",
+   "value": "Laki ng silid"
+  },
+  "p_sample_rate": {
+   "en": "56d427a070ad46b2",
+   "value": "Sample rate"
+  },
+  "p_semitones": {
+   "en": "844f349cdae66781",
+   "value": "Mga semitone"
+  },
+  "p_sensitivity": {
+   "en": "37eaa09132c0b648",
+   "value": "Sensitivity"
+  },
+  "p_separate_channels": {
+   "en": "46b1b4b352573767",
+   "value": "Hiwalay bawat channel"
+  },
+  "p_shape": {
+   "en": "85ea1d3c8b749680",
+   "value": "Hugis"
+  },
+  "p_shorten_to": {
+   "en": "59f76ab05aaa7fe2",
+   "value": "Paikliin sa"
+  },
+  "p_shortest_gap": {
+   "en": "c1f0a811c6dcb571",
+   "value": "Pinakamaikling pagitan"
+  },
+  "p_sides": {
+   "en": "a3c72c286896ec04",
+   "value": "Side signal"
+  },
+  "p_slope": {
+   "en": "e6d82e606b8c9301",
+   "value": "Slope"
+  },
+  "p_smoothing": {
+   "en": "51dfcf0d4c8ad5e1",
+   "value": "Pagpapakinis"
+  },
+  "p_sound": {
+   "en": "4e1288ba9755d7cd",
+   "value": "Tunog"
+  },
+  "p_speech_act": {
+   "en": "807acbb7307555ca",
+   "value": "Gagawin"
+  },
+  "p_speech_which": {
+   "en": "b3214a20e45a7aed",
+   "value": "Ilalapat sa"
+  },
+  "p_speed": {
+   "en": "3b006be0b1f0493f",
+   "value": "Bilis"
+  },
+  "p_stages": {
+   "en": "12207bddf83de35c",
+   "value": "Mga stage"
+  },
+  "p_start_freq": {
+   "en": "60be2e4455f977e5",
+   "value": "Panimulang frequency"
+  },
+  "p_start_level": {
+   "en": "44cbc2024ff57547",
+   "value": "Panimulang antas"
+  },
+  "p_stretch": {
+   "en": "0a5f867d58502797",
+   "value": "Salik ng pag-unat"
+  },
+  "p_subtract_order": {
+   "en": "0ab775318887c560",
+   "value": "Ibawas"
+  },
+  "p_sweep": {
+   "en": "4e0f8b363503efff",
+   "value": "Sweep"
+  },
+  "p_take": {
+   "en": "380784056ec47a5e",
+   "value": "Kunin"
+  },
+  "p_target": {
+   "en": "4eabc67ba8776d2f",
+   "value": "Target"
+  },
+  "p_tempo": {
+   "en": "3c5e9572363560b7",
+   "value": "Tempo"
+  },
+  "p_threshold": {
+   "en": "f165d6c05be2b651",
+   "value": "Threshold"
+  },
+  "p_times": {
+   "en": "d60d1f8138a20711",
+   "value": "Bilang ng pag-play"
+  },
+  "p_tone": {
+   "en": "984ede66dea3cc8e",
+   "value": "Tone"
+  },
+  "p_tone_length": {
+   "en": "fbb3ebb7709357d6",
+   "value": "Haba ng tone"
+  },
+  "p_treble": {
+   "en": "2b2f4a596d092b58",
+   "value": "Treble"
+  },
+  "p_type": {
+   "en": "c44f7ab8bbd24858",
+   "value": "Uri"
+  },
+  "p_waveform": {
+   "en": "2ff5d5014cea45bc",
+   "value": "Waveform"
+  },
+  "p_wet": {
+   "en": "91a108c2d9f728cc",
+   "value": "Antas ng reverb"
+  },
+  "p_width": {
+   "en": "3a0ccd6c46877a87",
+   "value": "Lapad"
+  },
+  "p_width_octaves": {
+   "en": "63c1c4388c86b783",
+   "value": "Lapad (mga octave)"
+  },
+  "p_window": {
+   "en": "aa3c35ed33e181e5",
+   "value": "Window"
+  },
+  "paste": {
+   "en": "9f61e78a8d007103",
+   "value": "I-paste"
+  },
+  "paste_over": {
+   "en": "4642ced8eeeafc6e",
+   "value": "I-paste bilang kapalit ng napiling bahagi"
+  },
+  "pause": {
+   "en": "1550d72740e66f77",
+   "value": "I-pause"
+  },
+  "play": {
+   "en": "c7b10382e01914ad",
+   "value": "I-play"
+  },
+  "pr_ambient": {
+   "en": "0ed8ca0fd65435ea",
+   "value": "Ambient"
+  },
+  "pr_bell": {
+   "en": "87cc64dbf5fb4ebd",
+   "value": "Kampana"
+  },
+  "pr_brighter": {
+   "en": "d566c5cd04eabfa2",
+   "value": "Mas maliwanag"
+  },
+  "pr_broadcast": {
+   "en": "08ca1fe568a242e8",
+   "value": "Broadcast, EBU R128 (−23 LUFS)"
+  },
+  "pr_canyon": {
+   "en": "87ade08d112e565b",
+   "value": "Canyon"
+  },
+  "pr_cathedral": {
+   "en": "7c13329022d5626c",
+   "value": "Katedral"
+  },
+  "pr_chipmunk": {
+   "en": "4e316028adf8f747",
+   "value": "Chipmunk"
+  },
+  "pr_crunch": {
+   "en": "033148b07c3ab1fc",
+   "value": "Crunch"
+  },
+  "pr_dalek": {
+   "en": "c2f224c517c19caf",
+   "value": "Dalek"
+  },
+  "pr_deeper": {
+   "en": "d30c2947942ed44f",
+   "value": "Mas mababang boses"
+  },
+  "pr_double_speed": {
+   "en": "818478840402e739",
+   "value": "Dobleng bilis"
+  },
+  "pr_duck": {
+   "en": "40e813a5e141b785",
+   "value": "Hinaan ang background kapag may boses"
+  },
+  "pr_duck_background": {
+   "en": "1f22c01f900d81b1",
+   "value": "Hinaan sa pagitan ng salita"
+  },
+  "pr_eight_bit": {
+   "en": "0f1fc8b3301d4dc7",
+   "value": "8-bit na laro"
+  },
+  "pr_faster_speech": {
+   "en": "71634593949bbe8f",
+   "value": "Mas mabilis na pagsasalita"
+  },
+  "pr_fuzz_box": {
+   "en": "4bda84df660f5ddc",
+   "value": "Fuzz box"
+  },
+  "pr_gentle": {
+   "en": "4bcd78036f113e8e",
+   "value": "Banayad"
+  },
+  "pr_half_speed": {
+   "en": "ce0b05ae5404f5cf",
+   "value": "Kalahating bilis"
+  },
+  "pr_hall": {
+   "en": "a990937d4574c28a",
+   "value": "Bulwagan"
+  },
+  "pr_heavy": {
+   "en": "fdebfac05413abcf",
+   "value": "Mabigat"
+  },
+  "pr_helicopter": {
+   "en": "f345e9bd7721b67d",
+   "value": "Helikopter"
+  },
+  "pr_hiss": {
+   "en": "745113a8a2003df1",
+   "value": "Bawasan ang hiss"
+  },
+  "pr_hum_50": {
+   "en": "2e8a5df8850c9b0b",
+   "value": "Ugong ng kuryente (50 Hz)"
+  },
+  "pr_hum_60": {
+   "en": "bfaf81649188976a",
+   "value": "Ugong ng kuryente (60 Hz)"
+  },
+  "pr_jet": {
+   "en": "ccf34faf84595a11",
+   "value": "Jet"
+  },
+  "pr_louder": {
+   "en": "f673b45c3e88c30d",
+   "value": "Mas malakas"
+  },
+  "pr_loudness": {
+   "en": "9599dd0ae311defb",
+   "value": "Loudness curve"
+  },
+  "pr_lush": {
+   "en": "d8b804cadef17458",
+   "value": "Makapal"
+  },
+  "pr_megaphone": {
+   "en": "31606c7fd3a4a709",
+   "value": "Megaphone"
+  },
+  "pr_more_bass": {
+   "en": "48afdc1bae1b1cea",
+   "value": "Mas maraming bass"
+  },
+  "pr_mouth_clicks": {
+   "en": "f37ca0919a799c67",
+   "value": "Klik ng bibig"
+  },
+  "pr_muffled": {
+   "en": "c2b751b9bfe41a0f",
+   "value": "Kulob"
+  },
+  "pr_narrower": {
+   "en": "60982781d56f9978",
+   "value": "Mas makitid"
+  },
+  "pr_octave_down": {
+   "en": "13ff94f0330dc467",
+   "value": "Ibaba ng isang octave"
+  },
+  "pr_octave_up": {
+   "en": "a0c571b76148caa7",
+   "value": "Itaas ng isang octave"
+  },
+  "pr_podcast": {
+   "en": "e40b504dbbda1a65",
+   "value": "Podcast (−16 LUFS)"
+  },
+  "pr_radio": {
+   "en": "f927fcc47232ce25",
+   "value": "Lumang radyo"
+  },
+  "pr_remove_centre": {
+   "en": "d827f6dcc5f2c10d",
+   "value": "Alisin ang gitna"
+  },
+  "pr_remove_sides": {
+   "en": "905057a8d44bfda1",
+   "value": "Alisin ang side signal (mono)"
+  },
+  "pr_remove_talking": {
+   "en": "8304472aad376f9e",
+   "value": "Alisin ang pagsasalita"
+  },
+  "pr_robot_high": {
+   "en": "33449464f8994a33",
+   "value": "Maliit na robot"
+  },
+  "pr_robot_low": {
+   "en": "a2f5d868a8efcc70",
+   "value": "Malaking robot"
+  },
+  "pr_rumble": {
+   "en": "4f8fd35539bd39f7",
+   "value": "Alisin ang dagundong"
+  },
+  "pr_slapback": {
+   "en": "66107937887ac38c",
+   "value": "Slapback"
+  },
+  "pr_slower_speech": {
+   "en": "6059c27975c6e661",
+   "value": "Mas mabagal na pagsasalita"
+  },
+  "pr_small_room": {
+   "en": "803decdfa55a0a4c",
+   "value": "Maliit na silid"
+  },
+  "pr_streaming": {
+   "en": "527bef1c895b0f00",
+   "value": "Music streaming (−14 LUFS)"
+  },
+  "pr_strong": {
+   "en": "f82927a01d4c5e45",
+   "value": "Malakas"
+  },
+  "pr_subtle": {
+   "en": "284ddd673188daf0",
+   "value": "Bahagya"
+  },
+  "pr_sweep_test": {
+   "en": "180a6c9445fec950",
+   "value": "Sweep sa buong range"
+  },
+  "pr_telephone": {
+   "en": "04ea324552de981b",
+   "value": "Telepono"
+  },
+  "pr_test_tone": {
+   "en": "24e6ff4a794e1f21",
+   "value": "Test tone (1 kHz)"
+  },
+  "pr_tighten_talk": {
+   "en": "3e0b41f7354c25bf",
+   "value": "Paikliin ang pagitan ng salita"
+  },
+  "pr_unduck": {
+   "en": "8e0df03545b8a3b1",
+   "value": "Ibalik ang lakas"
+  },
+  "pr_vinyl": {
+   "en": "4c15c69620db6cb3",
+   "value": "Vinyl"
+  },
+  "pr_voice": {
+   "en": "75d5a120334e208c",
+   "value": "Boses"
+  },
+  "pr_voice_clarity": {
+   "en": "e58a95cdd99466c6",
+   "value": "Linaw ng boses"
+  },
+  "pr_voice_clean": {
+   "en": "ce9359cfec7d063b",
+   "value": "Linisin ang boses"
+  },
+  "pr_warmer": {
+   "en": "42280d529306ddb1",
+   "value": "Mas mainit"
+  },
+  "pr_whisper": {
+   "en": "6d013c3daaa98bde",
+   "value": "Bulong"
+  },
+  "pr_wider": {
+   "en": "37fb593a5c0977e1",
+   "value": "Mas malapad"
+  },
+  "preset_default": {
+   "en": "4ca0e0e73229540c",
+   "value": "Default"
+  },
+  "presets": {
+   "en": "c87892627e37b582",
+   "value": "Mga preset"
+  },
+  "preview": {
+   "en": "20226b68d5467072",
+   "value": "Pakinggan muna"
+  },
+  "recent": {
+   "en": "40dffab858cb0dde",
+   "value": "Huling ginamit"
+  },
+  "record": {
+   "en": "0ec585eb691c9a5b",
+   "value": "Mag-record"
+  },
+  "record_over": {
+   "en": "346dbbc163b6cd6f",
+   "value": "Palitan ng rekording ang napiling bahagi"
+  },
+  "recording": {
+   "en": "b35872b56f1995a5",
+   "value": "Nagre-record"
+  },
+  "recording_paused": {
+   "en": "dcde8e1661d98586",
+   "value": "Naka-pause ang pagrekord"
+  },
+  "redo": {
+   "en": "edbb8c17ae5dc86b",
+   "value": "Ulitin ang binawi"
+  },
+  "resume": {
+   "en": "77f38f38bc77e26f",
+   "value": "Ituloy"
+  },
+  "s_auto_gain": {
+   "en": "b15f559f5b46d714",
+   "value": "Awtomatikong gain"
+  },
+  "s_auto_gain_about": {
+   "en": "2cf0412b76bb8998",
+   "value": "Pinaglalapit ang malakas at mahinang tunog. Pabago-bago ang lakas kapag musika ang nire-record."
+  },
+  "s_auto_gain_keywords": {
+   "en": "67b1add98aa84972",
+   "value": [
+    "agc",
+    "awtomatikong volume",
+    "pantay na lakas",
+    "auto gain"
+   ]
+  },
+  "s_channels": {
+   "en": "dd66de3ebcac10f1",
+   "value": "Mga channel"
+  },
+  "s_channels_about": {
+   "en": "a8eae46654f988c6",
+   "value": "Mono o stereo."
+  },
+  "s_channels_keywords": {
+   "en": "e567c9faebe93eb1",
+   "value": [
+    "isang channel",
+    "dalawang channel",
+    "mono",
+    "stereo",
+    "kaliwa kanan"
+   ]
+  },
+  "s_crossfade": {
+   "en": "a89097061fd9ae79",
+   "value": "Crossfade sa mga edit"
+  },
+  "s_crossfade_about": {
+   "en": "02e6d46c7283be7f",
+   "value": "Pinaghahalo ang tunog sa dugtungan ng dalawang bahagi pagkatapos maggupit, mag-paste o magbura para walang klik."
+  },
+  "s_crossfade_keywords": {
+   "en": "b8d7e25250a03b98",
+   "value": [
+    "crossfade",
+    "klik sa dugtungan",
+    "smooth splice",
+    "palambutin ang dugtong",
+    "zero crossing"
+   ]
+  },
+  "s_editing": {
+   "en": "9bacee5dbd658209",
+   "value": "Pag-edit"
+  },
+  "s_hang_time": {
+   "en": "09720f3d73107ca0",
+   "value": "Magpa-pause pagkalipas ng"
+  },
+  "s_hang_time_about": {
+   "en": "f296e21c213fa94a",
+   "value": "Tagal ng katahimikan bago ito muling maghintay."
+  },
+  "s_input": {
+   "en": "16f5bcbec8284809",
+   "value": "Input"
+  },
+  "s_input_about": {
+   "en": "f977aaf5cc004498",
+   "value": "Mikroponong gagamitin sa pagrekord."
+  },
+  "s_input_keywords": {
+   "en": "e04a25187926abc0",
+   "value": [
+    "mikropono",
+    "mic input",
+    "headset mic",
+    "external mic",
+    "usb",
+    "audio interface"
+   ]
+  },
+  "s_keep_screen_on": {
+   "en": "3bbc6a9cf04c274f",
+   "value": "Panatilihing bukas ang screen"
+  },
+  "s_keep_screen_on_about": {
+   "en": "25247cf55058a084",
+   "value": "Habang nagre-record. Tuloy ang pagrekord kahit patay ang screen."
+  },
+  "s_keep_screen_on_keywords": {
+   "en": "710b87131dd8fa35",
+   "value": [
+    "screen timeout",
+    "display",
+    "wag patayin ang screen",
+    "screen lock"
+   ]
+  },
+  "s_mic_mode": {
+   "en": "fc949827207adcc9",
+   "value": "Mode ng mikropono"
+  },
+  "s_mic_mode_about": {
+   "en": "54f0166feec1a078",
+   "value": "Kung paano inaayos ng telepono ang signal ng mikropono bago mag-record."
+  },
+  "s_mic_mode_keywords": {
+   "en": "e2763be8aaca2bd7",
+   "value": [
+    "raw audio",
+    "boses",
+    "pang-video",
+    "musika",
+    "mic processing"
+   ]
+  },
+  "s_new_recordings": {
+   "en": "45e6dea5f672dc10",
+   "value": "Mga bagong rekording"
+  },
+  "s_new_recordings_about": {
+   "en": "bbb0465b076b09b7",
+   "value": "Para sa pagrekord sa blangkong dokumento. Kapag nag-record sa kasalukuyang audio, susundin ang format nito."
+  },
+  "s_noise_suppression": {
+   "en": "d8ce80d839a5af73",
+   "value": "Noise suppression"
+  },
+  "s_noise_suppression_about": {
+   "en": "7366669e0a913a38",
+   "value": "Gumagamit ang telepono ng sarili nitong pambawas ng ingay habang nagre-record."
+  },
+  "s_noise_suppression_keywords": {
+   "en": "6ce945e596ba5e74",
+   "value": [
+    "bawas ingay",
+    "background noise",
+    "hiss",
+    "denoise",
+    "ingay sa paligid"
+   ]
+  },
+  "s_recording": {
+   "en": "b35872b56f1995a5",
+   "value": "Pagrekord"
+  },
+  "s_sample_rate": {
+   "en": "56d427a070ad46b2",
+   "value": "Sample rate"
+  },
+  "s_sample_rate_about": {
+   "en": "ff987a5d086894ed",
+   "value": "Dalas ng pagsukat sa tunog. Ang 48 kHz ay bagay sa halos lahat."
+  },
+  "s_sample_rate_keywords": {
+   "en": "7d69ff3fa89dac64",
+   "value": [
+    "dalas ng sampling",
+    "44.1",
+    "44100",
+    "48000",
+    "sampling rate"
+   ]
+  },
+  "s_sound_activated": {
+   "en": "c670d9ffc850df0c",
+   "value": "Pagrekord na na-trigger ng tunog"
+  },
+  "s_sound_activated_about": {
+   "en": "cb36b232ef05e69c",
+   "value": "Nagre-record lang kapag may tunog at naka-pause habang tahimik. Kasama ang saglit bago magsimula ang bawat tunog."
+  },
+  "s_sound_activated_keywords": {
+   "en": "5012c8688f55e279",
+   "value": [
+    "sound trigger",
+    "voice activated",
+    "vox",
+    "auto record",
+    "pause sa katahimikan"
+   ]
+  },
+  "s_storage": {
+   "en": "d1596647cd84ade3",
+   "value": "Imbakan"
+  },
+  "s_storage_about": {
+   "en": "3980d8e4c0ad8c0e",
+   "value": "Kung paano iniimbak ang mga rekording."
+  },
+  "s_storage_keywords": {
+   "en": "49eef5872232d802",
+   "value": [
+    "bit depth",
+    "laki ng file",
+    "kalidad ng audio",
+    "16 bit",
+    "32-bit float",
+    "storage"
+   ]
+  },
+  "s_trigger_level": {
+   "en": "2e99c7ba19c6744e",
+   "value": "Magsisimula sa"
+  },
+  "s_trigger_level_about": {
+   "en": "6dc5708229c08c70",
+   "value": "Antas ng tunog na magsisimula ng pagrekord. Puting guhit ito sa meter."
+  },
+  "same_as_file": {
+   "en": "c4bef99371863cb4",
+   "value": "Gaya ng kasalukuyan (%1$s)"
+  },
+  "save": {
+   "en": "c1db83d165ed908a",
+   "value": "I-save"
+  },
+  "search_effects": {
+   "en": "66275049f228fb94",
+   "value": "Maghanap ng effect"
+  },
+  "search_settings": {
+   "en": "1ed7c56c02650ee7",
+   "value": "Maghanap sa mga setting"
+  },
+  "seconds_value": {
+   "en": "3fd14fcaacbc9973",
+   "value": "%1$.1f s"
+  },
+  "select_all": {
+   "en": "e909b897a838f9c0",
+   "value": "Piliin lahat"
+  },
+  "selection_end": {
+   "en": "3051d5ae2b4f6654",
+   "value": "Dulo ng napiling bahagi"
+  },
+  "selection_length": {
+   "en": "eec5a5f6814f6c12",
+   "value": "Haba ng napiling bahagi"
+  },
+  "selection_start": {
+   "en": "e8aa1cb14e3150bc",
+   "value": "Simula ng napiling bahagi"
+  },
+  "share": {
+   "en": "331e1584943b09b9",
+   "value": "Ibahagi"
+  },
+  "share_target": {
+   "en": "2e46582557d2e157",
+   "value": "I-edit sa Resample"
+  },
+  "show_spectrogram": {
+   "en": "60b1bee8d8edfc08",
+   "value": "Ipakita ang spectrogram"
+  },
+  "show_waveform": {
+   "en": "2bccc61a834151d3",
+   "value": "Ipakita ang waveform"
+  },
+  "sound_activated": {
+   "en": "8202ba1c352ae871",
+   "value": "Na-trigger ng tunog"
+  },
+  "spectrum_bars": {
+   "en": "9be4b68bff8c5238",
+   "value": "Mga bar na ⅓ octave"
+  },
+  "spectrum_line": {
+   "en": "5fa1ba25fa03d6af",
+   "value": "Spectrum"
+  },
+  "star": {
+   "en": "88e833096e1e7bab",
+   "value": "Idagdag sa mga paborito"
+  },
+  "start": {
+   "en": "0a26a1e61c825660",
+   "value": "Simula"
+  },
+  "stat_clipped": {
+   "en": "6ecc9799baac07f2",
+   "value": "Mga sample na na-clip"
+  },
+  "stat_dc": {
+   "en": "15180c9dad9e6036",
+   "value": "DC offset"
+  },
+  "stat_loudness": {
+   "en": "797d48433099a877",
+   "value": "Loudness"
+  },
+  "stat_peak": {
+   "en": "450d6e41a21c9943",
+   "value": "Peak"
+  },
+  "stat_rms": {
+   "en": "b4ea47ead94c2f9e",
+   "value": "Average (RMS)"
+  },
+  "stereo": {
+   "en": "996b1c233c4b077b",
+   "value": "stereo"
+  },
+  "stop": {
+   "en": "4a784e3e95a08715",
+   "value": "Ihinto"
+  },
+  "stop_recording": {
+   "en": "7b21d5ed3498ebfe",
+   "value": "Ihinto ang pagrekord"
+  },
+  "target_cursor": {
+   "en": "dff2f8dcf6204cc4",
+   "value": "Sa cursor"
+  },
+  "target_format": {
+   "en": "81a6b1c9f8fab08f",
+   "value": "Buong file, kasalukuyang %1$s"
+  },
+  "target_mix_selection": {
+   "en": "2fb9107d7eca313f",
+   "value": "Inihalo sa napiling bahagi"
+  },
+  "target_replace_selection": {
+   "en": "c9c3a1b3fd9da8ad",
+   "value": "Kapalit ng napiling bahagi"
+  },
+  "target_selection": {
+   "en": "67b5b9e17fa16ff7",
+   "value": "Napiling bahagi (%1$.1f s)"
+  },
+  "target_whole": {
+   "en": "77e2fd7fd5fd9d3d",
+   "value": "Buong file"
+  },
+  "time_hint": {
+   "en": "711b70e89e64956b",
+   "value": "Hal. 1:02.5, o bilang ng segundo"
+  },
+  "time_left_hours": {
+   "en": "28447ceede311301",
+   "value": "%1$d oras at %2$d min pa"
+  },
+  "time_left_minutes": {
+   "en": "0e4c54c336c4e21a",
+   "value": "%1$d min pa"
+  },
+  "trim": {
+   "en": "297f4e727fa686ae",
+   "value": "Panatilihin lang ang napiling bahagi"
+  },
+  "undo": {
+   "en": "675036bd3758c1f7",
+   "value": "Bawiin"
+  },
+  "unstar": {
+   "en": "b67901e8746b2363",
+   "value": "Alisin sa mga paborito"
+  },
+  "untitled": {
+   "en": "6547a4c0c368042a",
+   "value": "Walang pamagat"
+  },
+  "use_automatic": {
+   "en": "228d0a33b683da03",
+   "value": "Gumamit na lang ng tantiya"
+  },
+  "view": {
+   "en": "a5a22c78e84a093d",
+   "value": "Tingnan"
+  },
+  "waiting_for_sound": {
+   "en": "ffacd413477170a3",
+   "value": "Naghihintay ng tunog"
+  },
+  "zoom_fit": {
+   "en": "c5d56d9a11d70789",
+   "value": "I-zoom sa buong rekording"
+  },
+  "zoom_selection": {
+   "en": "8b1a17dd8e31bd9b",
+   "value": "I-zoom sa napiling bahagi"
+  }
+ }
+}
