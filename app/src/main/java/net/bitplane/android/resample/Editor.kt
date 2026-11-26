@@ -7,8 +7,10 @@ import android.media.AudioManager
 import android.net.Uri
 import android.os.storage.StorageManager
 import android.util.Log
+import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -17,17 +19,34 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import net.bitplane.android.resample.audio.Document
+import net.bitplane.android.resample.audio.Encoding
 import net.bitplane.android.resample.audio.History
 import net.bitplane.android.resample.audio.PendingRecording
 import net.bitplane.android.resample.audio.Piece
+import net.bitplane.android.resample.audio.Samples
 import net.bitplane.android.resample.audio.Selection
 import net.bitplane.android.resample.audio.Session
 import net.bitplane.android.resample.audio.Source
 import net.bitplane.android.resample.audio.State
 import net.bitplane.android.resample.audio.Store
+import net.bitplane.android.resample.fx.Effect
+import net.bitplane.android.resample.fx.Empty
+import net.bitplane.android.resample.fx.Kind
+import net.bitplane.android.resample.fx.Preset
+import net.bitplane.android.resample.fx.RandomAccess
+import net.bitplane.android.resample.fx.Range
+import net.bitplane.android.resample.fx.Resampled
+import net.bitplane.android.resample.fx.Silence
+import net.bitplane.android.resample.fx.Switch
+import net.bitplane.android.resample.fx.TailMix
+import net.bitplane.android.resample.fx.ToMono
+import net.bitplane.android.resample.fx.ToStereo
+import net.bitplane.android.resample.fx.Values
 import net.bitplane.android.resample.io.Importer
 import net.bitplane.android.resample.io.RecordConfig
 import net.bitplane.android.resample.io.Recorder
@@ -36,11 +55,30 @@ import net.bitplane.android.resample.ui.Viewport
 import java.io.File
 import java.util.concurrent.CancellationException
 import java.util.concurrent.Executors
+import kotlin.math.ceil
+import kotlin.math.floor
+
+/** History labels: stored as these keys, shown in the user's language. */
+object Labels {
+    const val NEW = "new"
+    const val OPEN = "open"
+    const val CUT = "cut"
+    const val DELETE = "delete"
+    const val PASTE = "paste"
+    const val TRIM = "trim"
+    const val SILENCE = "silence"
+    const val RECORD = "record"
+    const val RECOVERED = Session.RECOVERED
+    const val EFFECT = "fx:"
+}
+
+/** The effect panel's output for the waveform: min and max per pixel column, per channel. */
+class Ghost(val viewport: Viewport, val firstColumn: Int, val columns: Array<FloatArray>)
 
 /**
  * The editor's state: the undo history (whose current step is the document), the view, the
- * selection, playback and recording. Lives as long as the process, so leaving the screen keeps it,
- * and saves itself as it changes, so the process dying doesn't lose it.
+ * selection, playback, recording and effects. Lives as long as the process, so leaving the screen
+ * keeps it, and saves itself as it changes, so the process dying doesn't lose it.
  */
 class Editor(
     private val context: Context,
@@ -55,12 +93,14 @@ class Editor(
     private val player = Player()
     private val audio = context.getSystemService(AudioManager::class.java)
 
+    private fun text(@StringRes id: Int, vararg args: Any) = context.getString(id, *args)
+
     var history by mutableStateOf(blank())
         private set
 
     /** The document as shown: the current step, or while recording, that with the take so far. */
     val document: Document get() = live?.document ?: history.current.document
-    val title get() = history.current.name ?: "Untitled"
+    val title: String get() = history.current.name ?: text(R.string.untitled)
 
     var clipboard by mutableStateOf<Document?>(null)
         private set
@@ -74,7 +114,7 @@ class Editor(
     var ready by mutableStateOf(false)
         private set
 
-    /** The frame being heard, while playing. Updated every screen frame by the UI. */
+    /** The frame being heard, while playing or previewing. Updated every screen frame by the UI. */
     var playhead by mutableLongStateOf(-1L)
         private set
     var playing by mutableStateOf(false)
@@ -88,14 +128,14 @@ class Editor(
             if (v && !playing && !recording) AudioService.clear(context)
         }
 
-    /** 0 to 1 while a file is being opened, else null. */
-    var importing by mutableStateOf<Float?>(null)
+    /** 0 to 1 while a file is being opened or an effect applied, else null. */
+    var busy by mutableStateOf<Float?>(null)
         private set
     var error by mutableStateOf<String?>(null)
     /** A short note to show and let go, like "Copied". */
     var note by mutableStateOf<String?>(null)
 
-    private var importJob: Job? = null
+    private var job: Job? = null
 
     init {
         scope.launch {
@@ -104,7 +144,7 @@ class Editor(
                 history = session.history
                 clipboard = session.clipboard
                 restore(history.current)
-                if (session.history.current.label == "Recording (recovered)") note = "Recovered the recording that was under way"
+                if (session.history.current.label == Labels.RECOVERED) note = text(R.string.note_recovered)
             }
             ready = true
             save()
@@ -113,7 +153,7 @@ class Editor(
 
     private fun blank(): History {
         val (rate, channels) = settings.newFormat()
-        return History.start(State("New", Document.empty(rate, channels), null, 0, null))
+        return History.start(State(Labels.NEW, Document.empty(rate, channels), null, 0, null))
     }
 
     // Editing
@@ -134,15 +174,15 @@ class Editor(
         viewport = viewport.resized(viewport.width, state.document.frames)
     }
 
-    val canUndo get() = history.canUndo && !recording
-    val canRedo get() = history.canRedo && !recording
+    val canUndo get() = history.canUndo && !recording && busy == null
+    val canRedo get() = history.canRedo && !recording && busy == null
 
     fun undo() = jump(history.index - 1)
     fun redo() = jump(history.index + 1)
 
     /** Goes to step [index] of the history. */
     fun jump(index: Int) {
-        if (recording || index !in history.states.indices || index == history.index) return
+        if (recording || busy != null || index !in history.states.indices || index == history.index) return
         stop()
         history = history.amend(history.current.copy(cursor = cursor, selection = selection)).jump(index)
         restore(history.current)
@@ -152,92 +192,164 @@ class Editor(
     fun copy() {
         val sel = selection ?: return
         clipboard = document.crop(sel.start, sel.end)
-        note = "Copied"
+        note = text(R.string.note_copied)
         save()
     }
 
     fun cut() {
         val sel = selection ?: return
         clipboard = document.crop(sel.start, sel.end)
-        edit("Cut", document.delete(sel.start, sel.end), sel.start, null)
+        edit(Labels.CUT, document.delete(sel.start, sel.end), sel.start, null)
     }
 
     fun delete() {
         val sel = selection ?: return
-        edit("Delete", document.delete(sel.start, sel.end), sel.start, null)
+        edit(Labels.DELETE, document.delete(sel.start, sel.end), sel.start, null)
     }
 
-    /** Pastes over the selection, or at the cursor. Selects what was pasted, ready to hear. */
+    /**
+     * Pastes over the selection, or at the cursor, and selects what was pasted, ready to hear.
+     * What's copied from a file of another format is converted to this one first.
+     */
     fun paste() {
         val clip = clipboard ?: return
         val doc = document
         if (doc.frames == 0L) {
             // Nothing here yet: take the clipboard's format.
-            edit("Paste", Document(clip.sampleRate, clip.channels, clip.pieces), 0, Selection.between(0, clip.frames))
-            return
-        }
-        if (clip.sampleRate != doc.sampleRate || clip.channels != doc.channels) {
-            error = "What's copied is ${format(clip)} and this is ${format(doc)}. Converting between them comes with effects."
+            edit(Labels.PASTE, Document(clip.sampleRate, clip.channels, clip.pieces), 0, Selection.between(0, clip.frames))
             return
         }
         val a = selection?.start ?: cursor
         val b = selection?.end ?: cursor
-        edit("Paste", doc.replace(a, b, clip.pieces), a, Selection.between(a, a + clip.frames))
+        if (clip.sampleRate == doc.sampleRate && clip.channels == doc.channels) {
+            edit(Labels.PASTE, doc.replace(a, b, clip.pieces), a, Selection.between(a, a + clip.frames))
+            return
+        }
+        render(convert(clip, doc.sampleRate, doc.channels), doc.sampleRate) { source ->
+            note = text(R.string.note_converted, format(doc))
+            edit(Labels.PASTE, doc.replace(a, b, listOf(Piece(source, 0, source.frames))), a, Selection.between(a, a + source.frames))
+        }
+    }
+
+    /** [doc] as samples in another format. */
+    private fun convert(doc: Document, rate: Int, channels: Int): Samples {
+        var s: Samples = Range(doc, 0, doc.frames)
+        val none = Values(ToMono)
+        if (channels == 1 && doc.channels != 1) s = ToMono.output(s, doc.sampleRate, none, 0)
+        if (channels == 2 && doc.channels != 2) s = ToStereo.output(s, doc.sampleRate, none, 0)
+        if (rate != doc.sampleRate) s = Resampled(s, doc.sampleRate.toDouble() / rate)
+        return s
     }
 
     fun trim() {
         val sel = selection ?: return
-        edit("Trim", document.crop(sel.start, sel.end), 0, null)
+        edit(Labels.TRIM, document.crop(sel.start, sel.end), 0, null)
     }
 
     fun insertSilence(frames: Long) {
         if (frames <= 0) return
         val a = selection?.start ?: cursor
         val b = selection?.end ?: cursor
-        edit("Silence", document.replace(a, b, listOf(Piece.silence(frames))), a, Selection.between(a, a + frames))
+        edit(Labels.SILENCE, document.replace(a, b, listOf(Piece.silence(frames))), a, Selection.between(a, a + frames))
     }
 
     /** A fresh, blank document, as a step that can be undone. */
     fun newDocument() {
         if (recording) return
         val (rate, channels) = settings.newFormat()
-        edit("New", Document.empty(rate, channels), 0, null, name = null)
+        edit(Labels.NEW, Document.empty(rate, channels), 0, null, name = null)
     }
 
-    private fun format(d: Document) = "${d.sampleRate / 1000.0} kHz ${if (d.channels == 1) "mono" else if (d.channels == 2) "stereo" else "${d.channels} channels"}"
+    fun format(d: Document): String {
+        val ch = when (d.channels) {
+            1 -> text(R.string.mono)
+            2 -> text(R.string.stereo)
+            else -> context.resources.getQuantityString(R.plurals.n_channels, d.channels, d.channels)
+        }
+        return text(R.string.format_line, net.bitplane.android.resample.ui.kiloHertz(d.sampleRate), ch)
+    }
 
     // Opening
 
     fun open(uri: Uri) {
-        if (recording) return
-        importJob?.cancel()
+        if (recording || busy != null) return
         stop()
-        importing = 0f
         error = null
-        importJob = scope.launch {
-            val job = coroutineContext[Job]!!
+        busy = 0f
+        job = scope.launch {
+            val me = coroutineContext[Job]!!
             try {
-                var shown = 0f
-                val progress = { p: Float ->
-                    // Only post visible changes, not one per decoded buffer.
-                    if (p - shown >= 0.01f) {
-                        shown = p
-                        scope.launch { if (importJob === job) importing = p }
-                    }
-                }
                 val (source, title) = withContext(Dispatchers.IO) {
-                    importer.import(uri, progress, { !job.isActive }) to importer.name(uri)
+                    importer.import(uri, progress(me), { !me.isActive }) to importer.name(uri)
                 }
-                edit("Open", Document.of(source), 0, null, name = title)
+                edit(Labels.OPEN, Document.of(source), 0, null, name = title)
                 store.unpin(source.id)
                 zoomToFit()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Log.w(TAG, "Opening $uri", e)
-                error = "Couldn't open that: ${e.message ?: e.javaClass.simpleName}"
+                error = text(R.string.error_open, e.message ?: e.javaClass.simpleName)
             } finally {
-                if (importJob === job) importing = null
+                if (job === me) busy = null
+            }
+        }
+    }
+
+    /** Progress for [busy], posting only visible changes rather than one per buffer. */
+    private fun progress(me: Job): (Float) -> Unit {
+        var shown = 0f
+        return { p ->
+            if (p - shown >= 0.01f) {
+                shown = p
+                scope.launch { if (job === me) busy = p }
+            }
+        }
+    }
+
+    /** Stops whatever is opening or applying. */
+    fun cancel() {
+        job?.cancel()
+        job = null
+        busy = null
+    }
+
+    /**
+     * Writes [samples] to a new source in the background, with progress and cancel, then calls
+     * [done] with it on the main thread.
+     */
+    private fun render(samples: Samples, rate: Int, done: (Source) -> Unit) {
+        stop()
+        busy = 0f
+        job = scope.launch {
+            val me = coroutineContext[Job]!!
+            val progress = progress(me)
+            try {
+                val source = withContext(Dispatchers.Default) {
+                    store.writer(samples.channels, rate, Encoding.F32).use { w ->
+                        val chunk = 8192
+                        val buffer = FloatArray(chunk * samples.channels)
+                        var at = 0L
+                        while (at < samples.frames) {
+                            ensureActive()
+                            val n = minOf(samples.frames - at, chunk.toLong()).toInt()
+                            samples.read(at, n, buffer)
+                            w.write(buffer, n)
+                            at += n
+                            progress(at.toFloat() / samples.frames)
+                        }
+                        w.finish()
+                    }
+                }
+                done(source)
+                store.unpin(source.id)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Rendering", e)
+                error = e.message ?: e.javaClass.simpleName
+            } finally {
+                if (job === me) busy = null
             }
         }
     }
@@ -249,33 +361,43 @@ class Editor(
     fun togglePlay() = if (playing) stop() else play()
 
     fun play() {
-        if (recording || playing) return
+        if (recording || playing || busy != null) return
         val doc = document
         if (doc.frames == 0L) return
-        if (!requestFocus()) return
         val sel = selection
         var from = sel?.start ?: cursor
         val to = sel?.end ?: doc.frames
         if (from >= to) from = 0
+        start(doc, doc.sampleRate, from, to, if (looping) sel?.start ?: 0 else null, offset = 0)
+    }
+
+    /** Starts the player. The playhead shows frame [offset] plus the player's position. */
+    private fun start(samples: Samples, rate: Int, from: Long, to: Long, loopFrom: Long?, offset: Long) {
+        if (!requestFocus()) return
         playing = true
-        playhead = from
-        player.play(doc, doc.sampleRate, from, to, if (looping) sel?.start ?: 0 else null) {
+        playOffset = offset
+        playhead = offset + from
+        player.play(samples, rate, from, to, loopFrom) {
             scope.launch { if (playing && !player.isPlaying) stopped() }
         }
         updateService()
     }
 
-    /** Stops playing. Without a selection, the cursor stays where playback got to. */
+    private var playOffset = 0L
+
+    /** Stops playing or previewing. Without a selection, the cursor stays where playback got to. */
     fun stop() {
         if (!playing) return
         val at = player.position()
         player.stop()
-        if (selection == null && at >= 0) cursor = at
+        if (!previewing && selection == null && at >= 0) cursor = at
         stopped()
     }
 
     private fun stopped() {
         playing = false
+        previewing = false
+        previewSwitch = null
         playhead = -1
         focus?.let { audio.abandonAudioFocusRequest(it) }
         focus = null
@@ -296,6 +418,238 @@ class Editor(
         val granted = audio.requestAudioFocus(request) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
         if (granted) focus = request
         return granted
+    }
+
+    // Effects
+
+    var effectsOpen by mutableStateOf(false)
+        private set
+    /** The effect whose panel is open, or null for the browser. */
+    var effect by mutableStateOf<Effect?>(null)
+        private set
+    var values by mutableStateOf<Values?>(null)
+        private set
+    /** Bumped when values change, so the panel redraws. */
+    var valuesVersion by mutableIntStateOf(0)
+        private set
+    var previewing by mutableStateOf(false)
+        private set
+    /** A/B: hearing the original rather than the effect. */
+    var bypass by mutableStateOf(false)
+        private set
+    var ghost by mutableStateOf<Ghost?>(null)
+        private set
+    private var previewSwitch: Switch? = null
+    private var previewTail = 0L
+    private var ghostJob: Job? = null
+
+    fun openEffects() {
+        if (recording || busy != null) return
+        stop()
+        effectsOpen = true
+        effect = null
+    }
+
+    fun closeEffects() {
+        stop()
+        effectsOpen = false
+        effect = null
+        values = null
+        ghost = null
+    }
+
+    fun choose(e: Effect) {
+        stop()
+        effect = e
+        values = Values(e)
+        valuesVersion++
+        bypass = false
+        settings.used(e.id)
+        updateGhost()
+    }
+
+    /** Back from the panel to the browser. */
+    fun browse() {
+        stop()
+        effect = null
+        values = null
+        ghost = null
+    }
+
+    fun setValue(id: String, value: Double) {
+        val v = values ?: return
+        v[id] = value
+        changed()
+    }
+
+    fun applyPreset(p: Preset?) {
+        val v = values ?: return
+        if (p == null) v.reset() else v.apply(p)
+        changed()
+    }
+
+    private fun changed() {
+        valuesVersion++
+        val e = effect ?: return
+        val v = values ?: return
+        // Things that change the output's length need the preview started again.
+        if (previewing && (e.kind != Kind.Process || (e.hasTail && tailOf(e, v) != previewTail))) preview()
+        updateGhost()
+    }
+
+    private fun tailOf(e: Effect, v: Values) = if (e.hasTail && v.toggle("ring")) e.tail(v, document.sampleRate) else 0L
+
+    /** What the open effect works on: frames [a, b) of the document. */
+    private fun target(e: Effect): Pair<Long, Long> {
+        val doc = document
+        val sel = selection
+        return when (e.kind) {
+            Kind.Format -> 0L to doc.frames
+            Kind.Generate -> (sel?.start ?: cursor) to (sel?.end ?: cursor)
+            else -> if (sel != null) sel.start to sel.end else 0L to doc.frames
+        }
+    }
+
+    /** What the panel says it'll work on. */
+    fun targetDescription(): String {
+        val e = effect ?: return ""
+        val sel = selection
+        return when {
+            e.kind == Kind.Format -> text(R.string.target_format, format(document))
+            e.kind == Kind.Generate -> if (sel != null) text(R.string.target_replace_selection) else text(R.string.target_cursor)
+            sel != null -> text(R.string.target_selection, seconds(sel.frames))
+            else -> text(R.string.target_whole)
+        }
+    }
+
+    private class Built(val output: Samples, val rate: Int, val a: Long, val b: Long)
+
+    /** The open effect's output with its current [v]alues. */
+    private fun build(e: Effect, v: Values): Built {
+        val doc = document
+        val rate = doc.sampleRate
+        val (a, b) = target(e)
+        val out = when (e.kind) {
+            Kind.Process -> {
+                val tail = tailOf(e, v)
+                val wet = e.output(Range(doc, a, b), rate, v, tail)
+                if (tail > 0) TailMix(wet, doc, a, b - a) else wet
+            }
+            Kind.Resize -> e.output(Range(doc, a, b), rate, v, 0)
+            Kind.Generate -> e.output(Empty(doc.channels), rate, v, 0)
+            Kind.Format -> e.output(Range(doc, 0, doc.frames), rate, v, 0)
+        }
+        return Built(out, if (e.kind == Kind.Format) e.outRate(rate, v) else rate, a, b)
+    }
+
+    fun togglePreview() = if (previewing) stop() else preview()
+
+    /** Loops the effect's output, live: slider changes are heard on the next block. */
+    fun preview() {
+        val e = effect ?: return
+        val v = values ?: return
+        if (playing) {
+            player.stop()
+            playing = false
+        }
+        val built = build(e, v)
+        if (built.output.frames == 0L) return
+        val dry = Range(document, built.a, built.a + built.output.frames)
+        val switch = Switch(built.output, dry).also { it.useDry = bypass && e.kind != Kind.Format }
+        previewTail = tailOf(e, v)
+        start(switch, built.rate, 0, built.output.frames, 0, offset = built.a)
+        previewing = true
+        previewSwitch = switch
+    }
+
+    fun toggleBypass() {
+        bypass = !bypass
+        previewSwitch?.useDry = bypass
+    }
+
+    /** Applies the open effect, as a step in the history, and selects what it made. */
+    fun applyEffect() {
+        val e = effect ?: return
+        val v = values ?: return
+        stop()
+        val doc = document
+        val label = Labels.EFFECT + e.id
+        if (e === Silence) {
+            val (a, b) = target(e)
+            val frames = (v.number("duration") * doc.sampleRate).toLong()
+            edit(label, doc.replace(a, b, listOf(Piece.silence(frames))), a, Selection.between(a, a + frames))
+            return
+        }
+        // Freeze the values: the sliders can move while it renders.
+        val frozen = Values(e).also { f -> v.snapshot().forEach { (k, x) -> f[k] = x } }
+        val built = build(e, frozen)
+        render(built.output, built.rate) { source ->
+            val piece = listOf(Piece(source, 0, source.frames))
+            val a = built.a
+            val next = when (e.kind) {
+                Kind.Format -> Document.of(source)
+                Kind.Process -> doc.replace(a, minOf(a + source.frames, doc.frames), piece)
+                else -> doc.replace(a, built.b, piece)
+            }
+            val sel = if (e.kind == Kind.Format) null else Selection.between(a, a + source.frames)
+            edit(label, next, if (e.kind == Kind.Format) 0 else a, sel)
+            updateGhost()
+        }
+    }
+
+    /** Recomputes the ghost for the current view, shortly, if it's cheap enough. */
+    fun updateGhost() {
+        ghostJob?.cancel()
+        val e = effect
+        val v = values
+        if (e == null || v == null || e.kind == Kind.Format) {
+            ghost = null
+            return
+        }
+        val vp = viewport
+        if (vp.width <= 0) return
+        val built = build(e, v)
+        ghostJob = scope.launch {
+            delay(40)
+            ghost = withContext(Dispatchers.Default) { ghostOf(built, vp) }
+        }
+    }
+
+    private suspend fun ghostOf(built: Built, vp: Viewport): Ghost? = kotlinx.coroutines.coroutineScope {
+        val out = built.output
+        val a = built.a
+        val j0 = maxOf(0L, floor(vp.start).toLong() - a)
+        val j1 = minOf(out.frames, ceil(vp.end).toLong() - a)
+        if (j1 <= j0) return@coroutineScope null
+        // Output with state has to be run from its start.
+        val from = if (out is RandomAccess) j0 else 0L
+        if (j1 - from > GHOST_LIMIT) return@coroutineScope null
+        val ch = out.channels
+        val x0 = maxOf(0, floor(vp.xOf(a + j0)).toInt())
+        val x1 = minOf(vp.width, ceil(vp.xOf(a + j1)).toInt())
+        if (x1 <= x0) return@coroutineScope null
+        val cols = Array(ch) { FloatArray((x1 - x0) * 2) { i -> if (i % 2 == 0) Float.POSITIVE_INFINITY else Float.NEGATIVE_INFINITY } }
+        val chunk = 4096
+        val buf = FloatArray(chunk * ch)
+        var at = from
+        while (at < j1) {
+            ensureActive()
+            val n = minOf(j1 - at, chunk.toLong()).toInt()
+            out.read(at, n, buf)
+            for (f in 0 until n) {
+                val j = at + f
+                if (j < j0) continue
+                val x = vp.xOf(a + j).toInt() - x0
+                if (x < 0 || x >= x1 - x0) continue
+                for (c in 0 until ch) {
+                    val s = buf[f * ch + c]
+                    if (s < cols[c][2 * x]) cols[c][2 * x] = s
+                    if (s > cols[c][2 * x + 1]) cols[c][2 * x + 1] = s
+                }
+            }
+            at += n
+        }
+        Ghost(vp, x0, cols)
     }
 
     // Recording
@@ -341,7 +695,8 @@ class Editor(
      */
     @Suppress("MissingPermission")
     fun startRecording() {
-        if (recording || !ready) return
+        if (recording || !ready || busy != null) return
+        if (effectsOpen) closeEffects()
         stop()
         var base = document
         if (base.frames == 0L) {
@@ -353,10 +708,10 @@ class Editor(
         val writer = store.writer(base.channels, base.sampleRate, settings.encoding)
         val config = RecordConfig(settings.micMode.source, settings.inputDevice(), settings.noiseSuppression, settings.autoGain)
         val recorder = try {
-            Recorder.start(writer, config) { message -> scope.launch { recordingFailed(message) } }
+            Recorder.start(context, writer, config) { message -> scope.launch { recordingFailed(message) } }
         } catch (e: Exception) {
             writer.close()
-            error = "Couldn't start recording: ${e.message}"
+            error = text(R.string.error_record_start, e.message ?: "")
             return
         }
         history = history.amend(history.current.copy(cursor = cursor, selection = selection))
@@ -384,7 +739,7 @@ class Editor(
         clipped = false
     }
 
-    /** Stops recording and keeps the take as a step in the history. */
+    /** Stops recording and keeps the take as a step in the history, selected. */
     fun stopRecording() {
         val l = live ?: return
         l.recorder.stop()
@@ -395,10 +750,10 @@ class Editor(
         if (source.frames > 0) {
             val doc = l.base.replace(l.a, l.b, listOf(Piece(source, 0, source.frames)))
             // The take, selected: play hears it, and recording again re-takes it.
-            val takeSel = Selection(l.a, l.a + source.frames)
-            history = history.push(State("Record", doc, history.current.name, l.a, takeSel))
+            val take = Selection(l.a, l.a + source.frames)
+            history = history.push(State(Labels.RECORD, doc, history.current.name, l.a, take))
             restore(history.current)
-            viewport = if (doc.frames == source.frames) viewport.fit() else viewport.showing(takeSel.start, takeSel.end)
+            viewport = if (doc.frames == source.frames) viewport.fit() else viewport.showing(take.start, take.end)
             save()
             store.unpin(source.id)
         } else {
@@ -412,7 +767,7 @@ class Editor(
     private fun recordingFailed(message: String) {
         if (!recording) return
         stopRecording()
-        error = "Recording stopped: $message"
+        error = text(R.string.error_record_stopped, message)
     }
 
     /** Called every screen frame while playing or recording. */
@@ -420,8 +775,8 @@ class Editor(
         if (playing) {
             val at = player.position()
             if (at >= 0) {
-                playhead = at
-                viewport = viewport.following(at)
+                playhead = playOffset + at
+                if (!previewing) viewport = viewport.following(playhead)
             }
         }
         val l = live ?: return
@@ -431,8 +786,8 @@ class Editor(
         val head = l.a + take.frames
         cursor = head
         level = maxOf(l.recorder.takeLevel(), level * 0.9f)
-        checkSpace(l)
         clipped = l.recorder.clipped
+        checkSpace(l)
         viewport = recordingView(viewport, l.a, head)
     }
 
@@ -447,7 +802,7 @@ class Editor(
         fun start(p: Double) = maxOf(0.0, a - width * p * 0.1)
         while (head > start(per) + width * per * 0.9) per *= 2
         val s = start(per)
-        return Viewport(s, per, vp.width, total = maxOf(live?.document?.frames ?: 0L, kotlin.math.ceil(s + width * per).toLong()))
+        return Viewport(s, per, vp.width, total = maxOf(live?.document?.frames ?: 0L, ceil(s + width * per).toLong()))
     }
 
     /** The take so far, while recording: shown as a growing region. */
@@ -460,19 +815,25 @@ class Editor(
         if (recording) return
         cursor = frame.coerceIn(0, document.frames)
         selection = null
-        if (playing) {
+        if (playing && !previewing) {
             player.stop()
             playing = false
             play()
         }
+        selectionMoved()
     }
 
     /** Changes the selection. Playback of the old one stops. */
     fun select(sel: Selection?) {
         if (recording) return
-        if (sel != selection && playing && selection != null) stop()
+        if (sel != selection && playing && (selection != null || previewing)) stop()
         selection = sel
         sel?.let { cursor = it.start }
+        selectionMoved()
+    }
+
+    private fun selectionMoved() {
+        if (effect != null) updateGhost()
     }
 
     /** Selects the stretch of sound, or silence, around [frame]. */
@@ -518,9 +879,7 @@ class Editor(
         scope.launch(saver) {
             try {
                 session.save(sessionFile)
-                // A take that's started since stays: it's live, or in a later session.
-                val keep = session.sources + listOfNotNull(live?.source?.id)
-                store.keepOnly(keep)
+                store.keepOnly(session.sources)
             } catch (e: Exception) {
                 Log.w(TAG, "Saving the session", e)
             }
@@ -530,12 +889,14 @@ class Editor(
     private var serviceUp = false
 
     private fun updateService() {
-        val needed = playing || recording
+        val needed = (playing && !previewing) || recording
         if (needed || serviceUp) AudioService.update(context, needed)
         serviceUp = needed
     }
 
     private companion object {
         const val TAG = "Editor"
+        /** Frames the ghost will read: about 40 seconds at 48 kHz. */
+        const val GHOST_LIMIT = 2_000_000L
     }
 }

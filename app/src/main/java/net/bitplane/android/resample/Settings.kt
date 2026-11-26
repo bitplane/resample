@@ -6,6 +6,7 @@ import android.media.AudioManager
 import android.media.MediaRecorder
 import android.media.audiofx.AutomaticGainControl
 import android.media.audiofx.NoiseSuppressor
+import androidx.annotation.StringRes
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.content.edit
@@ -13,11 +14,11 @@ import net.bitplane.android.resample.audio.Encoding
 import kotlin.reflect.KProperty
 
 /** How the microphone's signal is processed before we get it. */
-enum class MicMode(val source: Int, val label: String, val about: String) {
-    Standard(MediaRecorder.AudioSource.MIC, "Standard", "The phone's usual tuning for recording."),
-    Unprocessed(MediaRecorder.AudioSource.UNPROCESSED, "Unprocessed", "Raw from the mic, if the phone offers it. Best for music."),
-    Camcorder(MediaRecorder.AudioSource.CAMCORDER, "Camcorder", "Tuned for the mic facing the same way as the camera."),
-    Voice(MediaRecorder.AudioSource.VOICE_RECOGNITION, "Voice", "Tuned for speech."),
+enum class MicMode(val source: Int, @StringRes val label: Int, @StringRes val about: Int) {
+    Standard(MediaRecorder.AudioSource.MIC, R.string.mic_standard, R.string.mic_standard_about),
+    Unprocessed(MediaRecorder.AudioSource.UNPROCESSED, R.string.mic_unprocessed, R.string.mic_unprocessed_about),
+    Camcorder(MediaRecorder.AudioSource.CAMCORDER, R.string.mic_camcorder, R.string.mic_camcorder_about),
+    Voice(MediaRecorder.AudioSource.VOICE_RECOGNITION, R.string.mic_voice, R.string.mic_voice_about),
 }
 
 /** A recording input: a device type, which survives unplugging and replugging, unlike device ids. */
@@ -61,6 +62,27 @@ class Settings(private val context: Context) {
     var autoGain by boolPref("autoGain", false)
     var keepScreenOn by boolPref("keepScreenOn", false)
 
+    private fun listPref(key: String) = Pref(
+        key, emptyList<String>(),
+        { k -> prefs.getString(k, "")!!.split(',').filter { it.isNotEmpty() } },
+        { k, v -> prefs.edit { putString(k, v.joinToString(",")) } },
+    )
+
+    /** Effect ids, most recently used first. */
+    var recentEffects by listPref("recentEffects")
+        private set
+    /** Effect ids the user has starred. */
+    var starredEffects by listPref("starredEffects")
+        private set
+
+    fun used(effect: String) {
+        recentEffects = (listOf(effect) + recentEffects.filter { it != effect }).take(6)
+    }
+
+    fun toggleStar(effect: String) {
+        starredEffects = if (effect in starredEffects) starredEffects - effect else starredEffects + effect
+    }
+
     /** Inputs we can record from. Bluetooth needs a call-style link set up, so isn't offered yet. */
     fun inputs(): List<Input> = audio.getDevices(AudioManager.GET_DEVICES_INPUTS)
         .filter { it.type in INPUT_TYPES }
@@ -68,9 +90,9 @@ class Settings(private val context: Context) {
         .map { Input(it.type, label(it), it) }
 
     private fun label(d: AudioDeviceInfo) = when (d.type) {
-        AudioDeviceInfo.TYPE_BUILTIN_MIC -> "Phone's microphone"
-        AudioDeviceInfo.TYPE_WIRED_HEADSET -> "Headset microphone"
-        else -> "USB: ${d.productName}"
+        AudioDeviceInfo.TYPE_BUILTIN_MIC -> context.getString(R.string.input_builtin)
+        AudioDeviceInfo.TYPE_WIRED_HEADSET -> context.getString(R.string.input_headset)
+        else -> context.getString(R.string.input_usb, d.productName)
     }
 
     /** The device to record from, or null to let the system choose. */

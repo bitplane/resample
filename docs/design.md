@@ -76,19 +76,44 @@ The browser is a sheet: a search box, then Recent and Favourites, then categorie
 | Repair | Noise reduction, Click removal, DC offset, De-hum, Clip repair |
 | Channels | To mono, Swap, Pan, Invert |
 | Generate | Silence, Tone, Noise |
+| *(first batch done)* | Amplify, Normalise, Fades, Reverse, Speed, Echo, Reverb, Mono, Stereo, Sample rate, Tone, Noise, Silence |
 | Smart | Later: small on-device models for splitting, voice cleaning and so on |
 
-Each effect is declared once: name, category, search keywords ("louder" finds Amplify, "chipmunk"
-finds Pitch shift), parameters with ranges and units, presets, and the processor. The browser,
-search and parameter panels are all generated from that. Adding an effect means writing its DSP
-and its declaration, never UI.
+Each effect is declared once: name, description, keywords, category, parameters with ranges and
+units, presets, and its output. The browser, search and panel are all made from that. Adding an
+effect means writing its DSP and its declaration, never UI.
 
-Choosing one opens a half-height panel with the waveform still visible above: a slider per
-parameter with a typeable value, a preset menu, **Preview** and **Apply**. Preview loops the
-selection through the effect live. So every effect must run in real time, including ones that look
-ahead (they report their latency and the preview compensates).
+An effect's output is a view of the selection, read on demand: gain and fades can be read from
+anywhere; echo, reverb and the like process from the start and keep state. Preview plays that view
+on a loop, reading the sliders' values as it goes, so changes are heard on the next block. A/B
+switches between it and the original without stopping. Apply reads the same view into a new
+source, so it matches what was previewed. The ghost waveform reads it for the part on screen (up to
+about 40 seconds' worth) and draws it faintly over the original.
 
-Apply is permanent; undo is the way back. Effects are not kept as editable layers.
+- No selection means the whole file, and the panel says so.
+- Tails (echo, reverb) ring on over what follows the selection unless switched off.
+- Speed and the like change the selection's length; what follows moves along.
+- Generators make audio at the cursor, or in place of the selection.
+- Channel and sample-rate changes apply to the whole file. Pasting between formats converts.
+- Apply is permanent; undo is the way back. Single effects; chains may come later as recipes.
+
+## Words and search
+
+Every string is a resource, translated per language. Effects and settings each carry a keyword list
+per language: the words people might type, written for that language rather than translated, as
+many as it needs. Lint's check that arrays match across languages is off for keyword lists.
+
+Search matches the user's language first and English behind it, as studio terms are often typed in
+English whatever the language. Case and accents are ignored, hiragana matches katakana, partial
+words match from the start, one slip is forgiven in words of four letters or more, and scripts
+written without spaces match anywhere in a name or keyword. Names rank above keywords, keywords
+above descriptions; recent and starred things get a nudge. The same engine searches settings.
+
+History steps are stored as keys and shown in the current language. Numbers use the local decimal
+point. Android 13+ can set the app's language separately; language splits are off in the bundle so
+every install has every language.
+
+Languages: British English, and a Japanese first draft that needs checking by a fluent speaker.
 
 ## Recording
 
@@ -149,10 +174,12 @@ noise suppression and automatic gain on/off, default export format, theme.
 1. ~~Open a file, peaks, the waveform view with every gesture, playback.~~
 2. ~~Edit operations, undo history, autosave, blank start.~~
 3. ~~Recording service, settings, background playback.~~
-4. Export formats.
-5. Effects framework, browser and live preview, then effects in batches by category.
-6. Share target.
-7. Later: spectrogram, MP3 and Vorbis export, the Smart category.
+4. ~~Effects framework, browser, live preview, ghost waveform; first batch of effects; search;
+   translations.~~
+5. Export formats.
+6. More effects, in batches by category.
+7. Share target.
+8. Later: spectrogram, MP3 and Vorbis export, the Smart category, user presets, effect chains.
 
 ## Large files
 

@@ -114,7 +114,7 @@ class HistoryTest {
         Session(History.start(State("Open", base, null, 0, null)), null, PendingRecording(take.source.id, 10, 20)).save(file)
 
         val back = Session.load(file, Store(tmp.root))!!
-        assertEquals("Recording (recovered)", back.history.current.label)
+        assertEquals(Session.RECOVERED, back.history.current.label)
         assertEquals(130L, back.history.current.document.frames)
     }
 }

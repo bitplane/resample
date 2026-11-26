@@ -1,0 +1,128 @@
+package net.bitplane.android.resample.fx
+
+import androidx.annotation.ArrayRes
+import androidx.annotation.StringRes
+import net.bitplane.android.resample.R
+import net.bitplane.android.resample.audio.Samples
+import java.util.concurrent.ConcurrentHashMap
+
+/** The effects browser's top level. */
+enum class Category(@StringRes val label: Int) {
+    Volume(R.string.cat_volume),
+    TimePitch(R.string.cat_time_pitch),
+    Filter(R.string.cat_filter),
+    Space(R.string.cat_space),
+    Modulation(R.string.cat_modulation),
+    Distortion(R.string.cat_distortion),
+    Repair(R.string.cat_repair),
+    Channels(R.string.cat_channels),
+    Generate(R.string.cat_generate),
+}
+
+/** What an effect does to the document. */
+enum class Kind {
+    /** Changes the selection in place. May ring on past its end (a tail). */
+    Process,
+    /** Changes the selection's length, like speed. */
+    Resize,
+    /** Makes new audio, at the cursor or over the selection. */
+    Generate,
+    /** Changes the whole document's format: channels or sample rate. */
+    Format,
+}
+
+/** Units for number parameters. Symbols that read the same in every language. */
+enum class Units(val symbol: String) {
+    None(""), Percent("%"), Decibels("dB"), Seconds("s"), Milliseconds("ms"), Hertz("Hz"), Semitones("st"),
+}
+
+sealed class Param(val id: String, @StringRes val label: Int)
+
+/** A number, slid between [min] and [max]; on a log scale if [log] (frequencies, times). */
+class NumberParam(
+    id: String, label: Int,
+    val min: Double, val max: Double, val default: Double,
+    val unit: Units = Units.None, val log: Boolean = false, val decimals: Int = 1,
+) : Param(id, label)
+
+/** One of [options], each a string resource. */
+class ChoiceParam(id: String, label: Int, val options: List<Int>, val default: Int = 0) : Param(id, label)
+
+class ToggleParam(id: String, label: Int, val default: Boolean) : Param(id, label)
+
+/** A named set of values. */
+class Preset(@StringRes val name: Int, val values: Map<String, Double>)
+
+/**
+ * An effect's current settings. Read by the audio as it plays, so a slider moved during preview
+ * is heard on the next block.
+ */
+class Values(val effect: Effect) {
+    private val map = ConcurrentHashMap<String, Double>()
+
+    /** Bumped on every change, for things that redraw when values change. */
+    @Volatile var version = 0
+        private set
+
+    init {
+        reset()
+    }
+
+    fun reset() {
+        for (p in effect.params) map[p.id] = when (p) {
+            is NumberParam -> p.default
+            is ChoiceParam -> p.default.toDouble()
+            is ToggleParam -> if (p.default) 1.0 else 0.0
+        }
+        version++
+    }
+
+    fun number(id: String) = map[id] ?: error("No $id in ${effect.id}")
+    fun choice(id: String) = number(id).toInt()
+    fun toggle(id: String) = number(id) != 0.0
+
+    operator fun set(id: String, value: Double) {
+        map[id] = value
+        version++
+    }
+
+    fun apply(preset: Preset) {
+        map.putAll(preset.values)
+        version++
+    }
+
+    fun snapshot(): Map<String, Double> = HashMap(map)
+}
+
+/**
+ * An effect: how it's presented ([name], [about], [keywords], [category], [params], [presets])
+ * and what it does ([output]). Adding one means writing its DSP and this declaration; the
+ * browser, search and panel are made from it.
+ */
+abstract class Effect(
+    val id: String,
+    @StringRes val name: Int,
+    @StringRes val about: Int,
+    @ArrayRes val keywords: Int,
+    val category: Category,
+    val params: List<Param> = emptyList(),
+    val presets: List<Preset> = emptyList(),
+) {
+    open val kind = Kind.Process
+
+    /** Whether it rings on past the selection, so offers "let the tail ring on". */
+    open val hasTail = false
+
+    /** Frames of tail it makes with [values] at [rate]. */
+    open fun tail(values: Values, rate: Int): Long = 0
+
+    /** The document's sample rate after a [Kind.Format] effect. */
+    open fun outRate(inRate: Int, values: Values) = inRate
+
+    /**
+     * The processed audio: [input] (the selection) changed, plus [tail] frames of ring-on, read
+     * mostly from start to end. Generators get empty input of the document's format.
+     * Each call makes an independent output, so preview and rendering don't share state.
+     */
+    abstract fun output(input: Samples, rate: Int, values: Values, tail: Long): Samples
+}

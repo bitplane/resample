@@ -32,7 +32,7 @@ class ResampleActivity : ComponentActivity() {
             }
             val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
                 if (granted[Manifest.permission.RECORD_AUDIO] == true) editor.startRecording()
-                else editor.error = "Recording needs permission to use the microphone."
+                else editor.error = getString(R.string.error_mic_permission)
             }
             ResampleTheme {
                 if (settings) {

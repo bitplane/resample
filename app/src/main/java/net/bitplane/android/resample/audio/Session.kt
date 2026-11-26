@@ -54,6 +54,9 @@ class Session(
     }
 
     companion object {
+        /** The history label of a recording recovered after a crash. */
+        const val RECOVERED = "recovered"
+
         private fun enc(s: String) = URLEncoder.encode(s, "UTF-8").ifEmpty { "-" }
         private fun dec(s: String) = if (s == "-") "" else URLDecoder.decode(s, "UTF-8")
 
@@ -124,7 +127,7 @@ class Session(
                     source.sampleRate == cur.document.sampleRate
                 ) {
                     val doc = cur.document.replace(r.a, r.b, listOf(Piece(source, 0, source.frames)))
-                    history = history.push(State("Recording (recovered)", doc, cur.name, r.a + source.frames, null))
+                    history = history.push(State(RECOVERED, doc, cur.name, r.a, Selection.between(r.a, r.a + source.frames)))
                 }
             }
             return Session(history, clipboard)

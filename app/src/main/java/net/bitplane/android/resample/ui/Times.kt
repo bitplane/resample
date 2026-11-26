@@ -65,3 +65,7 @@ object Times {
         return v
     }
 }
+
+/** A sample rate in kHz the way people write it: "48", "44.1" (or "44,1"). */
+fun kiloHertz(rate: Int): String =
+    if (rate % 1000 == 0) (rate / 1000).toString() else String.format(Locale.getDefault(), "%.1f", rate / 1000.0)

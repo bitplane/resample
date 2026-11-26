@@ -13,6 +13,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.rememberScrollableState
 import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.withClip
 import net.bitplane.android.resample.Editor
+import net.bitplane.android.resample.Ghost
 import net.bitplane.android.resample.audio.Selection
 import net.bitplane.android.resample.audio.Document
 import net.bitplane.android.resample.audio.MinMax
@@ -74,6 +76,32 @@ private class WaveRenderer {
         if (a >= b) return
         canvas.withClip(a, top, b, top + height) {
             draw(canvas, doc, vp, left, top, height, selColor.toArgb(), density)
+        }
+    }
+
+    private val ghostPaint = Paint().apply {
+        strokeWidth = 1f
+        color = Studio.playhead.copy(alpha = 0.55f).toArgb()
+    }
+
+    /** The open effect's output, drawn faintly over the waveform. */
+    fun ghost(canvas: android.graphics.Canvas, g: Ghost, height: Float) {
+        val lane = height / g.columns.size
+        for ((c, cols) in g.columns.withIndex()) {
+            val n = cols.size / 2
+            if (lines.size < n * 4) lines = FloatArray(n * 4)
+            val mid = lane * (c + 0.5f)
+            val amp = lane * 0.46f
+            var k = 0
+            for (i in 0 until n) {
+                val lo = cols[2 * i]
+                val hi = cols[2 * i + 1]
+                if (lo > hi) continue
+                val px = g.firstColumn + i + 0.5f
+                val y1 = mid - hi.coerceIn(-1f, 1f) * amp
+                lines[k++] = px; lines[k++] = y1; lines[k++] = px; lines[k++] = max(mid - lo.coerceIn(-1f, 1f) * amp, y1 + 1)
+            }
+            canvas.drawLines(lines, 0, k, ghostPaint)
         }
     }
 
@@ -149,6 +177,9 @@ fun Waveform(editor: Editor, doc: Document, modifier: Modifier = Modifier) {
     val taps = remember { Taps() }
     var loupe by remember { mutableStateOf<Loupe?>(null) }
 
+    LaunchedEffect(editor.viewport, editor.effect) {
+        if (editor.effect != null) editor.updateGhost()
+    }
     Canvas(
         modifier
             .onSizeChanged { editor.viewport = editor.viewport.resized(it.width, doc.frames) }
@@ -180,6 +211,10 @@ fun Waveform(editor: Editor, doc: Document, modifier: Modifier = Modifier) {
         }
         drawIntoCanvas {
             renderer.draw(it.nativeCanvas, doc, vp, 0f, 0f, waveHeight, Studio.wave, Studio.waveSelected, sel, d)
+        }
+        // What the open effect will do, over the top, when it's been worked out for this view.
+        editor.ghost?.takeIf { it.viewport == vp && it.columns.size == doc.channels }?.let { g ->
+            drawIntoCanvas { renderer.ghost(it.nativeCanvas, g, waveHeight) }
         }
         if (sel == null) {
             val x = vp.xOf(editor.cursor)

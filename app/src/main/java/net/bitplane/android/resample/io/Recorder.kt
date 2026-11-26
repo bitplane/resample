@@ -1,6 +1,7 @@
 package net.bitplane.android.resample.io
 
 import android.Manifest
+import android.content.Context
 import android.media.AudioDeviceInfo
 import android.media.AudioFormat
 import android.media.AudioRecord
@@ -9,6 +10,7 @@ import android.media.audiofx.NoiseSuppressor
 import android.os.Process
 import android.util.Log
 import androidx.annotation.RequiresPermission
+import net.bitplane.android.resample.R
 import net.bitplane.android.resample.audio.Source
 import java.io.IOException
 import kotlin.math.abs
@@ -25,7 +27,7 @@ data class RecordConfig(
  * Records from the microphone into a [Source.Writer] on a thread of its own, so nothing the UI
  * does can make it drop audio. Writes go to the file as they arrive, synced every few seconds.
  */
-class Recorder(private val writer: Source.Writer, config: RecordConfig, private val onError: (String) -> Unit) {
+class Recorder(context: Context, private val writer: Source.Writer, config: RecordConfig, private val onError: (String) -> Unit) {
     private val channels = writer.source.channels
     private val record: AudioRecord
     private val effects = ArrayList<android.media.audiofx.AudioEffect>()
@@ -42,16 +44,17 @@ class Recorder(private val writer: Source.Writer, config: RecordConfig, private 
         private set
 
     private val thread: Thread
+    private val failed = context.getString(R.string.error_mic_failed)
 
     init {
         val rate = writer.source.sampleRate
         val mask = if (channels == 1) AudioFormat.CHANNEL_IN_MONO else AudioFormat.CHANNEL_IN_STEREO
         val min = AudioRecord.getMinBufferSize(rate, mask, AudioFormat.ENCODING_PCM_FLOAT)
-        if (min <= 0) throw IOException("This phone can't record $channels channels at $rate Hz")
+        if (min <= 0) throw IOException(context.getString(R.string.error_record_format))
         record = build(config, rate, mask, maxOf(min * 4, rate * channels * 4 / 2))
         if (record.state != AudioRecord.STATE_INITIALIZED) {
             record.release()
-            throw IOException("The microphone is busy or unavailable")
+            throw IOException(context.getString(R.string.error_mic_busy))
         }
         config.device?.let { record.preferredDevice = it }
         // Effects are on or off as asked, whatever the source's own default.
@@ -82,7 +85,7 @@ class Recorder(private val writer: Source.Writer, config: RecordConfig, private 
         try {
             while (running) {
                 val n = record.read(buffer, 0, buffer.size, AudioRecord.READ_BLOCKING)
-                if (n < 0) throw IOException("The microphone stopped working (error $n)")
+                if (n < 0) throw IOException(failed.format(n))
                 if (n == 0) continue
                 var peak = 0f
                 for (i in 0 until n) peak = maxOf(peak, abs(buffer[i]))
@@ -123,6 +126,7 @@ class Recorder(private val writer: Source.Writer, config: RecordConfig, private 
         const val CLIP = 0.999f
 
         @RequiresPermission(Manifest.permission.RECORD_AUDIO)
-        fun start(writer: Source.Writer, config: RecordConfig, onError: (String) -> Unit) = Recorder(writer, config, onError)
+        fun start(context: Context, writer: Source.Writer, config: RecordConfig, onError: (String) -> Unit) =
+            Recorder(context, writer, config, onError)
     }
 }

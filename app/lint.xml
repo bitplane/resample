@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Keyword lists are written per language, as long as each needs: they're meant to differ. -->
+    <issue id="InconsistentArrays">
+        <ignore regexp="_keywords" />
+    </issue>
+</lint>

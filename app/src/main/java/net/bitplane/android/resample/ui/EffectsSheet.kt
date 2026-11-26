@@ -1,0 +1,348 @@
+package net.bitplane.android.resample.ui
+
+import android.content.Context
+import android.content.res.Configuration
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import net.bitplane.android.resample.Editor
+import net.bitplane.android.resample.R
+import net.bitplane.android.resample.Settings
+import net.bitplane.android.resample.fx.Category
+import net.bitplane.android.resample.fx.ChoiceParam
+import net.bitplane.android.resample.fx.Effect
+import net.bitplane.android.resample.fx.Effects
+import net.bitplane.android.resample.fx.Kind
+import net.bitplane.android.resample.fx.NumberParam
+import net.bitplane.android.resample.fx.Param
+import net.bitplane.android.resample.fx.ToggleParam
+import net.bitplane.android.resample.fx.Values
+import net.bitplane.android.resample.search.Search
+import net.bitplane.android.resample.search.Searchable
+import net.bitplane.android.resample.search.Terms
+import java.util.Locale
+import kotlin.math.exp
+import kotlin.math.ln
+
+/** The effects sheet: the browser, or an effect's panel. */
+@Composable
+fun EffectsSheet(editor: Editor, settings: Settings, modifier: Modifier) {
+    Column(modifier.background(Studio.surface)) {
+        val e = editor.effect
+        if (e == null) Browser(editor, settings) else Panel(editor, settings, e)
+    }
+}
+
+/** Effects as search sees them: in the user's language, and in English behind that. */
+private fun searchables(context: Context): List<Searchable<Effect>> {
+    val local = context.resources
+    val english = if (local.configuration.locales[0].language == "en") null else {
+        context.createConfigurationContext(Configuration(local.configuration).apply { setLocale(Locale.ENGLISH) }).resources
+    }
+    fun terms(r: android.content.res.Resources, e: Effect) =
+        Terms(r.getString(e.name), r.getStringArray(e.keywords).toList(), r.getString(e.about))
+    return Effects.all.map { Searchable(it, terms(local, it), english?.let { r -> terms(r, it) }) }
+}
+
+@Composable
+private fun Browser(editor: Editor, settings: Settings) {
+    val context = LocalContext.current
+    val resources = LocalResources.current
+    val locale = LocalConfiguration.current.locales[0]
+    val index = remember(locale) { searchables(context) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var category by rememberSaveable { mutableStateOf<Category?>(null) }
+    BackHandler {
+        when {
+            query.isNotEmpty() -> query = ""
+            category != null -> category = null
+            else -> editor.closeEffects()
+        }
+    }
+
+    Row(Modifier.fillMaxWidth().padding(start = 8.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (category != null && query.isEmpty()) Tool(R.drawable.ic_back, stringResource(R.string.back)) { category = null }
+        TextField(
+            query, { query = it }, Modifier.weight(1f),
+            placeholder = { Text(stringResource(R.string.search_effects)) },
+            leadingIcon = { Icon(painterResource(R.drawable.ic_search), null) },
+            singleLine = true,
+            colors = TextFieldDefaults.colors(
+                focusedContainerColor = Studio.lane, unfocusedContainerColor = Studio.lane,
+                focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
+            ),
+            shape = RoundedCornerShape(24.dp),
+        )
+        Tool(R.drawable.ic_close, stringResource(R.string.close)) { editor.closeEffects() }
+    }
+
+    val starred = settings.starredEffects.toSet()
+    val recent = settings.recentEffects
+    when {
+        query.isNotBlank() -> {
+            val found = Search.find(index, query) { e ->
+                (if (e.id in starred) 15 else 0) + (if (e.id in recent) 10 else 0)
+            }
+            if (found.isEmpty()) {
+                Text(stringResource(R.string.no_effects_found), Modifier.padding(24.dp), color = Studio.dim)
+            } else {
+                EffectList(found) { editor.choose(it) }
+            }
+        }
+        category != null -> EffectList(Effects.all.filter { it.category == category }) { editor.choose(it) }
+        else -> Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = 8.dp)) {
+            Chips(stringResource(R.string.recent), recent.mapNotNull(Effects::byId)) { editor.choose(it) }
+            Chips("★", starred.mapNotNull(Effects::byId)) { editor.choose(it) }
+            val used = Effects.all.map { it.category }.toSet()
+            for (row in Category.entries.filter { it in used }.chunked(2)) {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
+                    for (c in row) {
+                        Box(
+                            Modifier.weight(1f).padding(4.dp).clip(RoundedCornerShape(10.dp)).background(Studio.lane)
+                                .clickable { category = c }.padding(horizontal = 14.dp, vertical = 16.dp),
+                        ) {
+                            Column {
+                                Text(stringResource(c.label), color = Studio.text, fontSize = 16.sp)
+                                Text(
+                                    Effects.all.filter { it.category == c }.take(3).joinToString(" · ") { resources.getString(it.name) },
+                                    color = Studio.dim, fontSize = 12.sp, maxLines = 1,
+                                )
+                            }
+                        }
+                    }
+                    if (row.size == 1) Spacer(Modifier.weight(1f))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Chips(label: String, effects: List<Effect>, onPick: (Effect) -> Unit) {
+    if (effects.isEmpty()) return
+    Row(
+        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(label, color = Studio.dim, fontSize = 13.sp, modifier = Modifier.width(64.dp))
+        for (e in effects) {
+            Text(
+                stringResource(e.name),
+                Modifier.padding(end = 8.dp).clip(RoundedCornerShape(16.dp)).background(Studio.lane)
+                    .clickable { onPick(e) }.padding(horizontal = 12.dp, vertical = 6.dp),
+                color = Studio.text, fontSize = 14.sp,
+            )
+        }
+    }
+}
+
+@Composable
+private fun EffectList(effects: List<Effect>, onPick: (Effect) -> Unit) {
+    LazyColumn(Modifier.fillMaxWidth()) {
+        items(effects, key = { it.id }) { e ->
+            Column(Modifier.fillMaxWidth().clickable { onPick(e) }.padding(horizontal = 20.dp, vertical = 10.dp)) {
+                Text(stringResource(e.name), color = Studio.text, fontSize = 16.sp)
+                Text(stringResource(e.about), color = Studio.dim, fontSize = 13.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ColumnScope.Panel(editor: Editor, settings: Settings, e: Effect) {
+    val values = editor.values ?: return
+    @Suppress("UNUSED_VARIABLE") val version = editor.valuesVersion // Redraw when values change.
+    BackHandler { editor.browse() }
+    var presets by remember { mutableStateOf(false) }
+
+    Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Tool(R.drawable.ic_back, stringResource(R.string.back)) { editor.browse() }
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(e.name), color = Studio.text, fontSize = 18.sp, fontWeight = FontWeight.Medium)
+            Text(editor.targetDescription(), color = Studio.dim, fontSize = 12.sp)
+        }
+        val starred = e.id in settings.starredEffects
+        Tool(
+            if (starred) R.drawable.ic_star else R.drawable.ic_star_border,
+            stringResource(if (starred) R.string.unstar else R.string.star),
+            tint = if (starred) Studio.playhead else Studio.dim,
+        ) { settings.toggleStar(e.id) }
+        Box {
+            TextButton({ presets = true }) { Text(stringResource(R.string.presets)) }
+            DropdownMenu(presets, { presets = false }) {
+                DropdownMenuItem({ Text(stringResource(R.string.preset_default)) }, { presets = false; editor.applyPreset(null) })
+                for (p in e.presets) DropdownMenuItem({ Text(stringResource(p.name)) }, { presets = false; editor.applyPreset(p) })
+            }
+        }
+    }
+
+    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
+        if (e.params.isEmpty()) {
+            Text(stringResource(e.about), color = Studio.dim, modifier = Modifier.padding(vertical = 12.dp))
+        }
+        for (p in e.params) ParamRow(p, values) { editor.setValue(p.id, it) }
+    }
+
+    val busy = editor.busy
+    if (busy != null) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            LinearProgressIndicator(progress = { busy }, Modifier.weight(1f))
+            TextButton(editor::cancel) { Text(stringResource(R.string.cancel)) }
+        }
+    } else {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
+        ) {
+            OutlinedButton(editor::togglePreview) {
+                Icon(painterResource(if (editor.previewing) R.drawable.ic_stop else R.drawable.ic_play), null, Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.preview))
+            }
+            if (e.kind != Kind.Format && e.kind != Kind.Generate) {
+                OutlinedButton(editor::toggleBypass, enabled = editor.previewing) {
+                    Text(stringResource(if (editor.bypass) R.string.ab_original else R.string.ab_effect))
+                }
+            }
+            Spacer(Modifier.weight(1f))
+            Button(editor::applyEffect) { Text(stringResource(R.string.apply)) }
+        }
+    }
+}
+
+@Composable
+private fun ParamRow(p: Param, values: Values, onChange: (Double) -> Unit) {
+    when (p) {
+        is NumberParam -> NumberRow(p, values.number(p.id), onChange)
+        is ChoiceParam -> {
+            var open by remember { mutableStateOf(false) }
+            Box {
+                Row(Modifier.fillMaxWidth().clickable { open = true }.padding(vertical = 12.dp)) {
+                    Text(stringResource(p.label), Modifier.weight(1f), color = Studio.text)
+                    Text(stringResource(p.options[values.choice(p.id)]), color = Studio.accent)
+                }
+                DropdownMenu(open, { open = false }) {
+                    p.options.forEachIndexed { i, o ->
+                        DropdownMenuItem({ Text(stringResource(o)) }, { open = false; onChange(i.toDouble()) })
+                    }
+                }
+            }
+        }
+        is ToggleParam -> Row(
+            Modifier.fillMaxWidth().clickable { onChange(if (values.toggle(p.id)) 0.0 else 1.0) }.padding(vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(stringResource(p.label), Modifier.weight(1f), color = Studio.text)
+            Switch(values.toggle(p.id), { onChange(if (it) 1.0 else 0.0) })
+        }
+    }
+}
+
+/** A slider, with the value beside it to tap and type. Log-scaled where the parameter says. */
+@Composable
+private fun NumberRow(p: NumberParam, value: Double, onChange: (Double) -> Unit) {
+    var typing by remember { mutableStateOf(false) }
+    fun toSlider(v: Double) = if (p.log) ((ln(v) - ln(p.min)) / (ln(p.max) - ln(p.min))).toFloat()
+    else ((v - p.min) / (p.max - p.min)).toFloat()
+    fun fromSlider(x: Float) = if (p.log) exp(ln(p.min) + x * (ln(p.max) - ln(p.min))) else p.min + x * (p.max - p.min)
+
+    Column(Modifier.fillMaxWidth().padding(top = 6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(p.label), Modifier.weight(1f), color = Studio.text)
+            Text(
+                formatValue(p, value),
+                Modifier.clip(RoundedCornerShape(6.dp)).clickable { typing = true }.padding(horizontal = 6.dp, vertical = 2.dp),
+                color = Studio.accent, fontFamily = FontFamily.Monospace,
+            )
+        }
+        Slider(toSlider(value), { onChange(round(p, fromSlider(it))) }, Modifier.height(32.dp))
+    }
+    if (typing) NumberDialog(p, value, { typing = false }) {
+        onChange(it.coerceIn(p.min, p.max))
+        typing = false
+    }
+}
+
+private fun round(p: NumberParam, v: Double): Double {
+    var scale = 1.0
+    repeat(p.decimals) { scale *= 10 }
+    return Math.round(v * scale) / scale
+}
+
+/** A value with its unit, in the user's number format: "−12.0 dB", "1,5 s". */
+fun formatValue(p: NumberParam, v: Double): String {
+    val number = String.format(Locale.getDefault(), "%.${p.decimals}f", v).replace('-', '−')
+    return if (p.unit.symbol.isEmpty()) number else "$number ${p.unit.symbol}"
+}
+
+@Composable
+private fun NumberDialog(p: NumberParam, value: Double, onDismiss: () -> Unit, onValue: (Double) -> Unit) {
+    var text by remember { mutableStateOf(String.format(Locale.getDefault(), "%.${p.decimals}f", value)) }
+    val parsed = text.trim().replace(',', '.').replace('−', '-').toDoubleOrNull()
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(p.label)) },
+        text = {
+            OutlinedTextField(
+                text, { text = it }, singleLine = true, isError = parsed == null,
+                suffix = { Text(p.unit.symbol) },
+                supportingText = { Text(formatValue(p, p.min) + " – " + formatValue(p, p.max)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            )
+        },
+        confirmButton = { TextButton({ parsed?.let(onValue) }, enabled = parsed != null) { Text(stringResource(R.string.ok)) } },
+        dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
+}

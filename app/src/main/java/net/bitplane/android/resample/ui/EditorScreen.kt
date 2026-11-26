@@ -1,6 +1,7 @@
 package net.bitplane.android.resample.ui
 
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -50,7 +51,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -61,6 +65,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import net.bitplane.android.resample.Editor
+import net.bitplane.android.resample.Labels
+import net.bitplane.android.resample.fx.Effects
 import net.bitplane.android.resample.R
 import net.bitplane.android.resample.Settings
 import net.bitplane.android.resample.audio.Document
@@ -79,17 +85,26 @@ fun EditorScreen(editor: Editor, settings: Settings, onOpen: () -> Unit, onRecor
     Box(Modifier.fillMaxSize().background(Studio.background)) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
             TopBar(editor, onOpen, onSettings) { dialog = it }
-            val importing = editor.importing
-            if (importing != null) LinearProgressIndicator(progress = { importing }, Modifier.fillMaxWidth())
+            val busy = editor.busy
+            if (busy != null && !editor.effectsOpen) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    LinearProgressIndicator(progress = { busy }, Modifier.weight(1f).padding(start = 16.dp))
+                    TextButton(editor::cancel) { Text(stringResource(R.string.cancel)) }
+                }
+            }
             val doc = editor.document
             Overview(editor, doc, Modifier.fillMaxWidth().height(44.dp).padding(horizontal = 8.dp, vertical = 4.dp))
             Ruler(editor, doc, Modifier.fillMaxWidth().height(26.dp))
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 Waveform(editor, doc, Modifier.fillMaxSize())
-                if (doc.frames == 0L && !editor.recording && editor.importing == null) Blank(Modifier.align(Alignment.Center))
+                if (doc.frames == 0L && !editor.recording && editor.busy == null) Blank(Modifier.align(Alignment.Center))
             }
             if (editor.recording) {
                 RecordingBar(editor, settings)
+            } else if (editor.effectsOpen) {
+                Readout(editor, doc)
+                val height = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
+                EffectsSheet(editor, settings, Modifier.fillMaxWidth().height(height * 0.46f))
             } else {
                 Readout(editor, doc)
                 Transport(editor, onRecord)
@@ -101,7 +116,7 @@ fun EditorScreen(editor: Editor, settings: Settings, onOpen: () -> Unit, onRecor
 
     when (dialog) {
         Dialog.History -> HistoryDialog(editor) { dialog = null }
-        Dialog.Silence -> TimeDialog("Insert silence", "0:01.000", { dialog = null }) { seconds ->
+        Dialog.Silence -> TimeDialog(stringResource(R.string.insert_silence), "0:01.000", { dialog = null }) { seconds ->
             editor.insertSilence(editor.frames(seconds))
             dialog = null
         }
@@ -110,7 +125,7 @@ fun EditorScreen(editor: Editor, settings: Settings, onOpen: () -> Unit, onRecor
     editor.error?.let { message ->
         AlertDialog(
             onDismissRequest = { editor.error = null },
-            confirmButton = { TextButton({ editor.error = null }) { Text("OK") } },
+            confirmButton = { TextButton({ editor.error = null }) { Text(stringResource(R.string.ok)) } },
             text = { Text(message) },
         )
     }
@@ -121,7 +136,7 @@ private enum class Dialog { History, Silence }
 @Composable
 private fun Blank(modifier: Modifier) {
     Text(
-        "Press ● to record,\nor open a file from the ⋮ menu.",
+        stringResource(R.string.blank_hint),
         modifier.padding(32.dp), color = Studio.dim, textAlign = TextAlign.Center, fontSize = 15.sp,
     )
 }
@@ -147,18 +162,19 @@ private fun TopBar(editor: Editor, onOpen: () -> Unit, onSettings: () -> Unit, s
             editor.title, Modifier.weight(1f),
             style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
-        Tool(R.drawable.ic_undo, "Undo", enabled = editor.canUndo) { editor.undo() }
-        Tool(R.drawable.ic_redo, "Redo", enabled = editor.canRedo) { editor.redo() }
+        Tool(R.drawable.ic_undo, stringResource(R.string.undo), enabled = editor.canUndo) { editor.undo() }
+        Tool(R.drawable.ic_redo, stringResource(R.string.redo), enabled = editor.canRedo) { editor.redo() }
         var menu by remember { mutableStateOf(false) }
         Box {
-            Tool(R.drawable.ic_more, "More") { menu = true }
+            Tool(R.drawable.ic_more, stringResource(R.string.more)) { menu = true }
             DropdownMenu(menu, { menu = false }) {
-                val idle = !editor.recording
-                DropdownMenuItem({ Text("New") }, { menu = false; editor.newDocument() }, enabled = idle)
-                DropdownMenuItem({ Text("Open…") }, { menu = false; onOpen() }, enabled = idle)
-                DropdownMenuItem({ Text("Export…") }, {}, enabled = false)
-                DropdownMenuItem({ Text("History…") }, { menu = false; show(Dialog.History) }, enabled = idle)
-                DropdownMenuItem({ Text("Settings") }, { menu = false; onSettings() })
+                val idle = !editor.recording && editor.busy == null
+                val close = { menu = false }
+                MenuItem(stringResource(R.string.menu_new), idle, close, editor::newDocument)
+                MenuItem(stringResource(R.string.menu_open), idle, close, onOpen)
+                MenuItem(stringResource(R.string.menu_export), false, close) {}
+                MenuItem(stringResource(R.string.menu_history), idle, close) { show(Dialog.History) }
+                MenuItem(stringResource(R.string.menu_settings), true, close, onSettings)
             }
         }
     }
@@ -175,27 +191,27 @@ private fun Readout(editor: Editor, doc: Document) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (sel == null) {
-            Value("Cursor", time(editor.cursor)) { typing = Field.Cursor }
+            Value(stringResource(R.string.cursor), time(editor.cursor)) { typing = Field.Cursor }
             Spacer(Modifier.weight(1f))
-            Value("Length", time(doc.frames)) {}
+            Value(stringResource(R.string.length), time(doc.frames)) {}
         } else {
-            Value("Start", time(sel.start)) { typing = Field.Start }
+            Value(stringResource(R.string.start), time(sel.start)) { typing = Field.Start }
             Spacer(Modifier.weight(1f))
-            Value("End", time(sel.end)) { typing = Field.End }
+            Value(stringResource(R.string.end), time(sel.end)) { typing = Field.End }
             Spacer(Modifier.weight(1f))
-            Value("Length", time(sel.frames)) { typing = Field.Length }
+            Value(stringResource(R.string.length), time(sel.frames)) { typing = Field.Length }
         }
     }
     typing?.let { field ->
-        TimeDialog(field.label, time(field.get(editor, doc)), { typing = null }) { seconds ->
+        TimeDialog(stringResource(field.label), time(field.get(editor, doc)), { typing = null }) { seconds ->
             field.set(editor, doc, editor.frames(seconds).coerceIn(0, doc.frames))
             typing = null
         }
     }
 }
 
-private enum class Field(val label: String) {
-    Cursor("Cursor"), Start("Selection start"), End("Selection end"), Length("Selection length");
+private enum class Field(@StringRes val label: Int) {
+    Cursor(R.string.cursor), Start(R.string.selection_start), End(R.string.selection_end), Length(R.string.selection_length);
 
     fun get(e: Editor, doc: Document): Long = when (this) {
         Cursor -> e.cursor
@@ -234,12 +250,12 @@ private fun TimeDialog(label: String, initial: String, onDismiss: () -> Unit, on
         text = {
             OutlinedTextField(
                 text, { text = it }, singleLine = true, isError = seconds == null,
-                supportingText = { Text("Like 1:02.5, or seconds") },
+                supportingText = { Text(stringResource(R.string.time_hint)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             )
         },
-        confirmButton = { TextButton({ seconds?.let(onTime) }, enabled = seconds != null) { Text("OK") } },
-        dismissButton = { TextButton(onDismiss) { Text("Cancel") } },
+        confirmButton = { TextButton({ seconds?.let(onTime) }, enabled = seconds != null) { Text(stringResource(R.string.ok)) } },
+        dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
@@ -249,7 +265,7 @@ private fun HistoryDialog(editor: Editor, onDismiss: () -> Unit) {
     val list = rememberLazyListState(history.index)
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("History") },
+        title = { Text(stringResource(R.string.history)) },
         text = {
             LazyColumn(state = list, modifier = Modifier.heightIn(max = 420.dp)) {
                 itemsIndexed(history.states) { i, state ->
@@ -262,7 +278,7 @@ private fun HistoryDialog(editor: Editor, onDismiss: () -> Unit) {
                             .padding(horizontal = 12.dp, vertical = 10.dp),
                     ) {
                         Text(
-                            state.label, Modifier.weight(1f),
+                            historyLabel(state.label), Modifier.weight(1f),
                             color = if (undone) Studio.dim else Studio.text,
                             fontWeight = if (current) FontWeight.Bold else FontWeight.Normal,
                         )
@@ -274,7 +290,7 @@ private fun HistoryDialog(editor: Editor, onDismiss: () -> Unit) {
                 }
             }
         },
-        confirmButton = { TextButton(onDismiss) { Text("Done") } },
+        confirmButton = { TextButton(onDismiss) { Text(stringResource(R.string.done)) } },
     )
 }
 
@@ -286,15 +302,18 @@ private fun Transport(editor: Editor, onRecord: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val empty = editor.document.frames == 0L
-        Tool(R.drawable.ic_skip_start, "Go to start", enabled = !empty) { editor.toStart() }
+        Tool(R.drawable.ic_skip_start, stringResource(R.string.go_to_start), enabled = !empty) { editor.toStart() }
         Tool(
             if (editor.playing) R.drawable.ic_pause else R.drawable.ic_play,
-            if (editor.playing) "Pause" else "Play", size = 40, enabled = !empty,
+            stringResource(if (editor.playing) R.string.pause else R.string.play), size = 40, enabled = !empty,
         ) { editor.togglePlay() }
-        Tool(R.drawable.ic_loop, "Loop", tint = if (editor.looping) Studio.accent else Studio.dim, enabled = !empty) {
+        Tool(R.drawable.ic_loop, stringResource(R.string.loop), tint = if (editor.looping) Studio.accent else Studio.dim, enabled = !empty) {
             editor.looping = !editor.looping
         }
-        Tool(R.drawable.ic_record, if (editor.selection != null) "Record over selection" else "Record", tint = Studio.record, enabled = editor.ready) {
+        Tool(
+            R.drawable.ic_record, stringResource(if (editor.selection != null) R.string.record_over else R.string.record),
+            tint = Studio.record, enabled = editor.ready && editor.busy == null,
+        ) {
             onRecord()
         }
     }
@@ -318,23 +337,24 @@ private fun RecordingBar(editor: Editor, settings: Settings) {
         }
         Row(Modifier.fillMaxWidth().clickable { settings.keepScreenOn = !settings.keepScreenOn }, verticalAlignment = Alignment.CenterVertically) {
             Checkbox(settings.keepScreenOn, { settings.keepScreenOn = it })
-            Text("Keep the screen on", color = Studio.text)
+            Text(stringResource(R.string.keep_screen_on), color = Studio.text)
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
             Tool(
                 if (editor.recordingPaused) R.drawable.ic_record else R.drawable.ic_pause,
-                if (editor.recordingPaused) "Resume" else "Pause", size = 36,
+                stringResource(if (editor.recordingPaused) R.string.resume else R.string.pause), size = 36,
                 tint = if (editor.recordingPaused) Studio.record else Studio.text,
             ) { editor.toggleRecordingPause() }
-            Tool(R.drawable.ic_stop, "Stop recording", size = 44) { editor.stopRecording() }
+            Tool(R.drawable.ic_stop, stringResource(R.string.stop_recording), size = 44) { editor.stopRecording() }
         }
     }
 }
 
+@Composable
 private fun left(seconds: Long): String {
-    val h = seconds / 3600
-    val m = seconds / 60 % 60
-    return if (h > 0) "${h}h ${m}m left" else "${m}m left"
+    val h = (seconds / 3600).toInt()
+    val m = (seconds / 60 % 60).toInt()
+    return if (h > 0) stringResource(R.string.time_left_hours, h, m) else stringResource(R.string.time_left_minutes, m)
 }
 
 /** A level meter from -60 to 0 dBFS, with a clip light that stays on until tapped. */
@@ -357,7 +377,7 @@ private fun Meter(level: Float, clipped: Boolean, onClear: () -> Unit) {
         }
         Spacer(Modifier.width(8.dp))
         Text(
-            "CLIP",
+            stringResource(R.string.clip),
             Modifier.clip(RoundedCornerShape(3.dp))
                 .background(if (clipped) Studio.record else Studio.lane)
                 .clickable(onClick = onClear)
@@ -375,25 +395,26 @@ private fun BottomBar(editor: Editor, show: (Dialog) -> Unit) {
         val sel = editor.selection != null
         val any = editor.document.frames > 0
         Box(Modifier.weight(1f)) {
-            Tab(R.drawable.ic_cut, "Edit") { edit = true }
+            Tab(R.drawable.ic_cut, stringResource(R.string.edit)) { edit = true }
             DropdownMenu(edit, { edit = false }) {
                 val close = { edit = false }
-                MenuItem("Cut", sel, close, editor::cut)
-                MenuItem("Copy", sel, close, editor::copy)
-                MenuItem(if (sel) "Paste over selection" else "Paste", editor.clipboard != null, close, editor::paste)
-                MenuItem("Delete", sel, close, editor::delete)
-                MenuItem("Trim to selection", sel, close, editor::trim)
-                MenuItem("Insert silence…", true, close) { show(Dialog.Silence) }
-                MenuItem("Select all", any, close, editor::selectAll)
+                MenuItem(stringResource(R.string.cut), sel, close, editor::cut)
+                MenuItem(stringResource(R.string.copy), sel, close, editor::copy)
+                MenuItem(stringResource(if (sel) R.string.paste_over else R.string.paste), editor.clipboard != null, close, editor::paste)
+                MenuItem(stringResource(R.string.delete), sel, close, editor::delete)
+                MenuItem(stringResource(R.string.trim), sel, close, editor::trim)
+                MenuItem(stringResource(R.string.insert_silence_menu), true, close) { show(Dialog.Silence) }
+                MenuItem(stringResource(R.string.select_all), any, close, editor::selectAll)
             }
         }
-        Box(Modifier.weight(1f)) { Tab(R.drawable.ic_effects, "Effects", enabled = false) {} }
+        Box(Modifier.weight(1f)) { Tab(R.drawable.ic_effects, stringResource(R.string.effects), enabled = editor.ready) { editor.openEffects() } }
         Box(Modifier.weight(1f)) {
-            Tab(R.drawable.ic_view, "View") { view = true }
+            Tab(R.drawable.ic_view, stringResource(R.string.view)) { view = true }
             DropdownMenu(view, { view = false }) {
-                DropdownMenuItem({ Text("Zoom to selection") }, { view = false; editor.zoomToSelection() }, enabled = sel)
-                DropdownMenuItem({ Text("Zoom to fit") }, { view = false; editor.zoomToFit() }, enabled = any)
-                DropdownMenuItem({ Text("History…") }, { view = false; show(Dialog.History) })
+                val close = { view = false }
+                MenuItem(stringResource(R.string.zoom_selection), sel, close, editor::zoomToSelection)
+                MenuItem(stringResource(R.string.zoom_fit), any, close, editor::zoomToFit)
+                MenuItem(stringResource(R.string.menu_history), true, close) { show(Dialog.History) }
             }
         }
     }
@@ -427,4 +448,25 @@ fun Tool(
             tint = if (enabled) tint else tint.copy(alpha = 0.3f),
         )
     }
+}
+
+/** A history step's label, stored as a key, in the user's language. */
+@Composable
+private fun historyLabel(key: String): String {
+    val effect = if (key.startsWith(Labels.EFFECT)) Effects.byId(key.removePrefix(Labels.EFFECT)) else null
+    if (effect != null) return stringResource(effect.name)
+    return stringResource(
+        when (key) {
+            Labels.NEW -> R.string.h_new
+            Labels.OPEN -> R.string.h_open
+            Labels.CUT -> R.string.cut
+            Labels.DELETE -> R.string.delete
+            Labels.PASTE -> R.string.paste
+            Labels.TRIM -> R.string.trim
+            Labels.SILENCE -> R.string.h_silence
+            Labels.RECORD -> R.string.record
+            Labels.RECOVERED -> R.string.h_recovered
+            else -> return key
+        },
+    )
 }

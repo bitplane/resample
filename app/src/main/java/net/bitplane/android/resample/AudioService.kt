@@ -32,7 +32,7 @@ class AudioService : Service() {
         super.onCreate()
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL, "Recording and playback", NotificationManager.IMPORTANCE_LOW),
+            NotificationChannel(CHANNEL, getString(R.string.channel_audio), NotificationManager.IMPORTANCE_LOW),
         )
         session = MediaSession(this, "Resample").apply {
             setCallback(object : MediaSession.Callback() {
@@ -121,17 +121,17 @@ class AudioService : Service() {
 
     private fun recordingNotification(e: Editor) = base()
         .setSmallIcon(R.drawable.ic_record)
-        .setContentTitle(if (e.recordingPaused) "Recording paused" else "Recording")
+        .setContentTitle(getString(if (e.recordingPaused) R.string.recording_paused else R.string.recording))
         .setContentText(e.title)
         .setUsesChronometer(!e.recordingPaused)
         .setWhen(System.currentTimeMillis() - e.recordedMillis())
         .setShowWhen(true)
         .setOngoing(true)
         .addAction(
-            if (e.recordingPaused) action(R.drawable.ic_record, "Resume", ACTION_PAUSE_RECORDING)
-            else action(R.drawable.ic_pause, "Pause", ACTION_PAUSE_RECORDING),
+            if (e.recordingPaused) action(R.drawable.ic_record, getString(R.string.resume), ACTION_PAUSE_RECORDING)
+            else action(R.drawable.ic_pause, getString(R.string.pause), ACTION_PAUSE_RECORDING),
         )
-        .addAction(action(R.drawable.ic_stop, "Stop", ACTION_STOP_RECORDING))
+        .addAction(action(R.drawable.ic_stop, getString(R.string.stop), ACTION_STOP_RECORDING))
         .setStyle(Notification.MediaStyle().setShowActionsInCompactView(0, 1))
         .build()
 
@@ -140,8 +140,8 @@ class AudioService : Service() {
         .setContentTitle(e.title)
         .setOngoing(playing)
         .addAction(
-            if (playing) action(R.drawable.ic_pause, "Pause", ACTION_PAUSE)
-            else action(R.drawable.ic_play, "Play", ACTION_PLAY),
+            if (playing) action(R.drawable.ic_pause, getString(R.string.pause), ACTION_PAUSE)
+            else action(R.drawable.ic_play, getString(R.string.play), ACTION_PLAY),
         )
         .setStyle(Notification.MediaStyle().setMediaSession(session.sessionToken).setShowActionsInCompactView(0))
         .build()

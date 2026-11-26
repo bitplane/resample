@@ -1,4 +1,324 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    British English. For translators: keyword lists (string-array *_keywords) are the words people
+    might type looking for something. Don't translate the English list; write your language's own,
+    as many or as few as it needs, including common English studio terms if people use them.
+-->
 <resources>
     <string name="app_name">Resample</string>
+    <string name="untitled">Untitled</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="done">Done</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="more">More</string>
+    <string name="automatic">Automatic</string>
+    <string name="automatic_value">Automatic (%1$s)</string>
+    <string name="mono">mono</string>
+    <string name="stereo">stereo</string>
+    <plurals name="n_channels">
+        <item quantity="one">%1$d channel</item>
+        <item quantity="other">%1$d channels</item>
+    </plurals>
+    <string name="khz">%1$s kHz</string>
+    <string name="format_line">%1$s kHz %2$s</string>
+
+    <!-- Editor -->
+    <string name="blank_hint">Press ● to record,\nor open a file from the ⋮ menu.</string>
+    <string name="undo">Undo</string>
+    <string name="redo">Redo</string>
+    <string name="menu_new">New</string>
+    <string name="menu_open">Open…</string>
+    <string name="menu_export">Export…</string>
+    <string name="menu_history">History…</string>
+    <string name="menu_settings">Settings</string>
+    <string name="cursor">Cursor</string>
+    <string name="length">Length</string>
+    <string name="start">Start</string>
+    <string name="end">End</string>
+    <string name="selection_start">Selection start</string>
+    <string name="selection_end">Selection end</string>
+    <string name="selection_length">Selection length</string>
+    <string name="time_hint">Like 1:02.5, or seconds</string>
+    <string name="history">History</string>
+    <string name="go_to_start">Go to start</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="stop">Stop</string>
+    <string name="resume">Resume</string>
+    <string name="loop">Loop</string>
+    <string name="record">Record</string>
+    <string name="record_over">Record over selection</string>
+    <string name="stop_recording">Stop recording</string>
+    <string name="keep_screen_on">Keep the screen on</string>
+    <string name="time_left_hours">%1$dh %2$dm left</string>
+    <string name="time_left_minutes">%1$dm left</string>
+    <string name="clip">CLIP</string>
+    <string name="edit">Edit</string>
+    <string name="effects">Effects</string>
+    <string name="view">View</string>
+    <string name="cut">Cut</string>
+    <string name="copy">Copy</string>
+    <string name="paste">Paste</string>
+    <string name="paste_over">Paste over selection</string>
+    <string name="delete">Delete</string>
+    <string name="trim">Trim to selection</string>
+    <string name="insert_silence">Insert silence</string>
+    <string name="insert_silence_menu">Insert silence…</string>
+    <string name="select_all">Select all</string>
+    <string name="zoom_selection">Zoom to selection</string>
+    <string name="zoom_fit">Zoom to fit</string>
+
+    <!-- History steps -->
+    <string name="h_new">New</string>
+    <string name="h_open">Open</string>
+    <string name="h_silence">Silence</string>
+    <string name="h_recovered">Recording (recovered)</string>
+
+    <!-- Notes and errors -->
+    <string name="note_copied">Copied</string>
+    <string name="note_converted">Converted to %1$s</string>
+    <string name="note_recovered">Recovered the recording that was under way</string>
+    <string name="error_open">Couldn’t open that: %1$s</string>
+    <string name="error_no_audio">There’s no audio in this file.</string>
+    <string name="error_cant_decode">This phone can’t decode %1$s.</string>
+    <string name="error_record_start">Couldn’t start recording: %1$s</string>
+    <string name="error_record_stopped">Recording stopped: %1$s</string>
+    <string name="error_record_format">This phone can’t record in that format.</string>
+    <string name="error_mic_busy">The microphone is busy or unavailable.</string>
+    <string name="error_mic_failed">The microphone stopped working (error %1$d).</string>
+    <string name="error_mic_permission">Recording needs permission to use the microphone.</string>
+
+    <!-- Recording service -->
+    <string name="channel_audio">Recording and playback</string>
+    <string name="recording">Recording</string>
+    <string name="recording_paused">Recording paused</string>
+
+    <!-- Settings -->
+    <string name="search_settings">Search settings</string>
+    <string name="no_settings_found">No settings match that.</string>
+    <string name="s_recording">Recording</string>
+    <string name="s_new_recordings">New recordings</string>
+    <string name="s_new_recordings_about">For recording into a blank document. Recording into existing audio matches it.</string>
+    <string name="s_input">Input</string>
+    <string name="s_input_about">Which microphone to record from.</string>
+    <string-array name="s_input_keywords">
+        <item>microphone</item><item>mic</item><item>source</item><item>device</item><item>usb</item>
+        <item>headset</item><item>external</item><item>interface</item>
+    </string-array>
+    <string name="input_builtin">Phone’s microphone</string>
+    <string name="input_headset">Headset microphone</string>
+    <string name="input_usb">USB: %1$s</string>
+    <string name="s_mic_mode">Microphone mode</string>
+    <string name="s_mic_mode_about">How the phone tunes the microphone before recording.</string>
+    <string-array name="s_mic_mode_keywords">
+        <item>unprocessed</item><item>raw</item><item>voice</item><item>speech</item><item>camcorder</item>
+        <item>music</item><item>processing</item><item>tuning</item>
+    </string-array>
+    <string name="mic_standard">Standard</string>
+    <string name="mic_standard_about">The phone’s usual tuning for recording.</string>
+    <string name="mic_unprocessed">Unprocessed</string>
+    <string name="mic_unprocessed_about">Raw from the microphone. Best for music.</string>
+    <string name="mic_camcorder">Camcorder</string>
+    <string name="mic_camcorder_about">Tuned for the microphone facing the same way as the camera.</string>
+    <string name="mic_voice">Voice</string>
+    <string name="mic_voice_about">Tuned for speech.</string>
+    <string name="s_storage">Storage</string>
+    <string name="s_storage_about">How recordings are kept.</string>
+    <string-array name="s_storage_keywords">
+        <item>bit depth</item><item>bits</item><item>16</item><item>32</item><item>float</item>
+        <item>quality</item><item>format</item><item>space</item><item>size</item>
+    </string-array>
+    <string name="bits_16">16-bit</string>
+    <string name="bits_16_about">Half the space. Plenty for a phone’s microphone.</string>
+    <string name="bits_32f">32-bit float</string>
+    <string name="bits_32f_about">Room above full scale, and for very quiet sources. Twice the space.</string>
+    <string name="s_noise_suppression">Noise suppression</string>
+    <string name="s_noise_suppression_about">The phone’s own, applied as it records.</string>
+    <string-array name="s_noise_suppression_keywords">
+        <item>noise</item><item>hiss</item><item>background</item><item>denoise</item><item>cleanup</item>
+    </string-array>
+    <string name="s_auto_gain">Automatic gain</string>
+    <string name="s_auto_gain_about">Evens out loud and quiet. Pumps on music.</string>
+    <string-array name="s_auto_gain_keywords">
+        <item>agc</item><item>volume</item><item>level</item><item>loudness</item><item>compressor</item>
+    </string-array>
+    <string name="s_keep_screen_on">Keep the screen on</string>
+    <string name="s_keep_screen_on_about">While recording. Recording carries on with it off either way.</string>
+    <string-array name="s_keep_screen_on_keywords">
+        <item>display</item><item>sleep</item><item>awake</item><item>lock</item><item>wake</item>
+    </string-array>
+    <string name="s_sample_rate">Sample rate</string>
+    <string name="s_sample_rate_about">How finely the sound is measured: 48 kHz suits almost everything.</string>
+    <string-array name="s_sample_rate_keywords">
+        <item>khz</item><item>hz</item><item>44100</item><item>48000</item><item>quality</item><item>frequency</item>
+    </string-array>
+    <string name="s_channels">Channels</string>
+    <string name="s_channels_about">Mono or stereo.</string>
+    <string-array name="s_channels_keywords">
+        <item>mono</item><item>stereo</item><item>left</item><item>right</item>
+    </string-array>
+
+    <!-- Effects browser and panel -->
+    <string name="search_effects">Search effects</string>
+    <string name="no_effects_found">No effects match that.</string>
+    <string name="recent">Recent</string>
+    <string name="star">Star</string>
+    <string name="unstar">Unstar</string>
+    <string name="presets">Presets</string>
+    <string name="preset_default">Default</string>
+    <string name="preview">Preview</string>
+    <string name="ab_effect">Hearing: effect</string>
+    <string name="ab_original">Hearing: original</string>
+    <string name="apply">Apply</string>
+    <string name="target_selection">The selection (%1$.1f s)</string>
+    <string name="target_whole">The whole file</string>
+    <string name="target_cursor">At the cursor</string>
+    <string name="target_replace_selection">In place of the selection</string>
+    <string name="target_format">The whole file, now %1$s</string>
+
+    <string name="cat_volume">Volume</string>
+    <string name="cat_time_pitch">Time and pitch</string>
+    <string name="cat_filter">EQ and filters</string>
+    <string name="cat_space">Space</string>
+    <string name="cat_modulation">Modulation</string>
+    <string name="cat_distortion">Distortion</string>
+    <string name="cat_repair">Repair</string>
+    <string name="cat_channels">Channels and format</string>
+    <string name="cat_generate">Generate</string>
+
+    <!-- Parameters -->
+    <string name="p_gain">Gain</string>
+    <string name="p_peak">Peak level</string>
+    <string name="p_separate_channels">Each channel separately</string>
+    <string name="p_shape">Shape</string>
+    <string name="p_speed">Speed</string>
+    <string name="p_delay">Delay</string>
+    <string name="p_feedback">Feedback</string>
+    <string name="p_echo_level">Echo level</string>
+    <string name="p_ring_on">Let the tail ring on</string>
+    <string name="p_room_size">Room size</string>
+    <string name="p_damping">Damping</string>
+    <string name="p_wet">Reverb level</string>
+    <string name="p_dry">Original level</string>
+    <string name="p_width">Width</string>
+    <string name="p_sample_rate">Sample rate</string>
+    <string name="p_waveform">Waveform</string>
+    <string name="p_frequency">Frequency</string>
+    <string name="p_level">Level</string>
+    <string name="p_duration">Length</string>
+    <string name="p_colour">Colour</string>
+
+    <!-- Options -->
+    <string name="o_linear">Linear</string>
+    <string name="o_smooth">Smooth</string>
+    <string name="o_slow_start">Slow start</string>
+    <string name="o_fast_start">Fast start</string>
+    <string name="o_sine">Sine</string>
+    <string name="o_square">Square</string>
+    <string name="o_saw">Sawtooth</string>
+    <string name="o_triangle">Triangle</string>
+    <string name="o_white">White</string>
+    <string name="o_pink">Pink</string>
+    <string name="o_brown">Brown</string>
+    <string name="o_rate_8k">8 kHz (phone line)</string>
+    <string name="o_rate_16k">16 kHz (speech)</string>
+    <string name="o_rate_22k">22.05 kHz</string>
+    <string name="o_rate_32k">32 kHz</string>
+    <string name="o_rate_44k">44.1 kHz (CD)</string>
+    <string name="o_rate_48k">48 kHz (video)</string>
+    <string name="o_rate_96k">96 kHz</string>
+
+    <!-- Presets -->
+    <string name="pr_half_speed">Half speed</string>
+    <string name="pr_double_speed">Double speed</string>
+    <string name="pr_chipmunk">Chipmunk</string>
+    <string name="pr_slapback">Slapback</string>
+    <string name="pr_canyon">Canyon</string>
+    <string name="pr_small_room">Small room</string>
+    <string name="pr_hall">Hall</string>
+    <string name="pr_cathedral">Cathedral</string>
+    <string name="pr_test_tone">Test tone (1 kHz)</string>
+
+    <!-- Effects -->
+    <string name="fx_amplify">Amplify</string>
+    <string name="fx_amplify_about">Makes it louder or quieter</string>
+    <string-array name="fx_amplify_keywords">
+        <item>louder</item><item>quieter</item><item>volume</item><item>gain</item><item>boost</item>
+        <item>level</item><item>loud</item><item>quiet</item><item>attenuate</item>
+    </string-array>
+    <string name="fx_normalize">Normalise</string>
+    <string name="fx_normalize_about">Brings the loudest peak to a set level</string>
+    <string-array name="fx_normalize_keywords">
+        <item>normalize</item><item>louder</item><item>volume</item><item>maximise</item><item>maximize</item>
+        <item>peak</item><item>level</item><item>loudest</item>
+    </string-array>
+    <string name="fx_fade_in">Fade in</string>
+    <string name="fx_fade_in_about">Rises from silence</string>
+    <string-array name="fx_fade_in_keywords">
+        <item>fade</item><item>ramp</item><item>intro</item><item>start</item><item>swell</item>
+    </string-array>
+    <string name="fx_fade_out">Fade out</string>
+    <string name="fx_fade_out_about">Falls away to silence</string>
+    <string-array name="fx_fade_out_keywords">
+        <item>fade</item><item>ramp</item><item>outro</item><item>ending</item><item>end</item>
+    </string-array>
+    <string name="fx_reverse">Reverse</string>
+    <string name="fx_reverse_about">Plays it backwards</string>
+    <string-array name="fx_reverse_keywords">
+        <item>backwards</item><item>backward</item><item>flip</item><item>mirror</item><item>rewind</item>
+    </string-array>
+    <string name="fx_speed">Speed</string>
+    <string name="fx_speed_about">Faster and higher, or slower and lower, like a record</string>
+    <string-array name="fx_speed_keywords">
+        <item>faster</item><item>slower</item><item>pitch</item><item>chipmunk</item><item>tape</item>
+        <item>vinyl</item><item>rpm</item><item>playback rate</item><item>slow motion</item>
+    </string-array>
+    <string name="fx_echo">Echo</string>
+    <string name="fx_echo_about">Repeats that fade away</string>
+    <string-array name="fx_echo_keywords">
+        <item>delay</item><item>repeat</item><item>slapback</item><item>canyon</item><item>feedback</item>
+    </string-array>
+    <string name="fx_reverb">Reverb</string>
+    <string name="fx_reverb_about">Puts the sound in a room or a hall</string>
+    <string-array name="fx_reverb_keywords">
+        <item>echo</item><item>room</item><item>hall</item><item>church</item><item>cathedral</item>
+        <item>space</item><item>ambience</item><item>wet</item><item>reverberation</item>
+    </string-array>
+    <string name="fx_to_mono">Convert to mono</string>
+    <string name="fx_to_mono_about">Mixes the channels into one</string>
+    <string-array name="fx_to_mono_keywords">
+        <item>mono</item><item>mixdown</item><item>downmix</item><item>combine</item><item>one channel</item>
+    </string-array>
+    <string name="fx_to_stereo">Convert to stereo</string>
+    <string name="fx_to_stereo_about">The same sound in both left and right</string>
+    <string-array name="fx_to_stereo_keywords">
+        <item>stereo</item><item>two channels</item><item>duplicate</item><item>left</item><item>right</item>
+    </string-array>
+    <string name="fx_sample_rate">Change sample rate</string>
+    <string name="fx_sample_rate_about">Converts to another rate without changing the sound</string>
+    <string-array name="fx_sample_rate_keywords">
+        <item>resample</item><item>khz</item><item>hz</item><item>44100</item><item>48000</item><item>convert</item>
+        <item>sample rate</item>
+    </string-array>
+    <string name="fx_tone">Tone</string>
+    <string name="fx_tone_about">A steady note: sine, square, sawtooth or triangle</string>
+    <string-array name="fx_tone_keywords">
+        <item>beep</item><item>sine</item><item>oscillator</item><item>test tone</item><item>frequency</item>
+        <item>hz</item><item>note</item><item>synth</item><item>bleep</item>
+    </string-array>
+    <string name="fx_noise">Noise</string>
+    <string name="fx_noise_about">White, pink or brown noise</string>
+    <string-array name="fx_noise_keywords">
+        <item>hiss</item><item>static</item><item>white noise</item><item>pink noise</item><item>brown noise</item>
+        <item>rain</item>
+    </string-array>
+    <string name="fx_silence">Silence</string>
+    <string name="fx_silence_about">A gap of nothing</string>
+    <string-array name="fx_silence_keywords">
+        <item>gap</item><item>pause</item><item>quiet</item><item>blank</item><item>space</item><item>mute</item>
+    </string-array>
 </resources>

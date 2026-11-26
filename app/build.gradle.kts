@@ -50,6 +50,13 @@ android {
         }
     }
 
+    // Lists the app's languages for Android 13+'s per-app language setting.
+    androidResources { generateLocaleConfig = true }
+
+    // Every language in every install: search falls back to English, and the per-app language
+    // setting can switch without a download. The strings are a few kilobytes.
+    bundle { language { enableSplit = false } }
+
     buildFeatures {
         compose = true
         buildConfig = true

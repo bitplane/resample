@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Japanese. A first draft, not yet checked by a fluent speaker. -->
+<resources>
+    <string name="app_name">Resample</string>
+    <string name="untitled">無題</string>
+
+    <string name="ok">OK</string>
+    <string name="cancel">キャンセル</string>
+    <string name="done">完了</string>
+    <string name="back">戻る</string>
+    <string name="close">閉じる</string>
+    <string name="more">その他</string>
+    <string name="automatic">自動</string>
+    <string name="automatic_value">自動（%1$s）</string>
+    <string name="mono">モノラル</string>
+    <string name="stereo">ステレオ</string>
+    <plurals name="n_channels">
+        <item quantity="other">%1$dチャンネル</item>
+    </plurals>
+    <string name="khz">%1$s kHz</string>
+    <string name="format_line">%1$s kHz・%2$s</string>
+
+    <string name="blank_hint">●で録音、\nまたは ⋮ メニューからファイルを開きます。</string>
+    <string name="undo">元に戻す</string>
+    <string name="redo">やり直す</string>
+    <string name="menu_new">新規</string>
+    <string name="menu_open">開く…</string>
+    <string name="menu_export">書き出し…</string>
+    <string name="menu_history">履歴…</string>
+    <string name="menu_settings">設定</string>
+    <string name="cursor">カーソル</string>
+    <string name="length">長さ</string>
+    <string name="start">開始</string>
+    <string name="end">終了</string>
+    <string name="selection_start">選択範囲の開始</string>
+    <string name="selection_end">選択範囲の終了</string>
+    <string name="selection_length">選択範囲の長さ</string>
+    <string name="time_hint">例：1:02.5、または秒数</string>
+    <string name="history">履歴</string>
+    <string name="go_to_start">先頭へ</string>
+    <string name="play">再生</string>
+    <string name="pause">一時停止</string>
+    <string name="stop">停止</string>
+    <string name="resume">再開</string>
+    <string name="loop">ループ</string>
+    <string name="record">録音</string>
+    <string name="record_over">選択範囲に上書き録音</string>
+    <string name="stop_recording">録音を停止</string>
+    <string name="keep_screen_on">画面をオンのままにする</string>
+    <string name="time_left_hours">残り%1$d時間%2$d分</string>
+    <string name="time_left_minutes">残り%1$d分</string>
+    <string name="clip">CLIP</string>
+    <string name="edit">編集</string>
+    <string name="effects">エフェクト</string>
+    <string name="view">表示</string>
+    <string name="cut">切り取り</string>
+    <string name="copy">コピー</string>
+    <string name="paste">貼り付け</string>
+    <string name="paste_over">選択範囲に貼り付け</string>
+    <string name="delete">削除</string>
+    <string name="trim">選択範囲以外を削除</string>
+    <string name="insert_silence">無音を挿入</string>
+    <string name="insert_silence_menu">無音を挿入…</string>
+    <string name="select_all">すべて選択</string>
+    <string name="zoom_selection">選択範囲にズーム</string>
+    <string name="zoom_fit">全体を表示</string>
+
+    <string name="h_new">新規</string>
+    <string name="h_open">開く</string>
+    <string name="h_silence">無音</string>
+    <string name="h_recovered">録音（復元）</string>
+
+    <string name="note_copied">コピーしました</string>
+    <string name="note_converted">%1$sに変換しました</string>
+    <string name="note_recovered">中断された録音を復元しました</string>
+    <string name="error_open">開けませんでした：%1$s</string>
+    <string name="error_no_audio">このファイルには音声がありません。</string>
+    <string name="error_cant_decode">この端末では%1$sをデコードできません。</string>
+    <string name="error_record_start">録音を開始できませんでした：%1$s</string>
+    <string name="error_record_stopped">録音が停止しました：%1$s</string>
+    <string name="error_record_format">この端末ではその形式で録音できません。</string>
+    <string name="error_mic_busy">マイクが使用中か、利用できません。</string>
+    <string name="error_mic_failed">マイクが動作を停止しました（エラー %1$d）。</string>
+    <string name="error_mic_permission">録音するにはマイクの使用を許可してください。</string>
+
+    <string name="channel_audio">録音と再生</string>
+    <string name="recording">録音中</string>
+    <string name="recording_paused">録音一時停止中</string>
+
+    <string name="search_settings">設定を検索</string>
+    <string name="no_settings_found">一致する設定がありません。</string>
+    <string name="s_recording">録音</string>
+    <string name="s_new_recordings">新規録音</string>
+    <string name="s_new_recordings_about">空のドキュメントに録音するときに使います。既存の音声への録音はその形式に合わせます。</string>
+    <string name="s_input">入力</string>
+    <string name="s_input_about">録音に使うマイク。</string>
+    <string-array name="s_input_keywords">
+        <item>マイク</item><item>マイクロフォン</item><item>入力</item><item>デバイス</item><item>USB</item>
+        <item>ヘッドセット</item><item>外部</item><item>オーディオインターフェース</item>
+    </string-array>
+    <string name="input_builtin">端末のマイク</string>
+    <string name="input_headset">ヘッドセットのマイク</string>
+    <string name="input_usb">USB：%1$s</string>
+    <string name="s_mic_mode">マイクモード</string>
+    <string name="s_mic_mode_about">録音前に端末がマイクの音をどう調整するか。</string>
+    <string-array name="s_mic_mode_keywords">
+        <item>未処理</item><item>生音</item><item>音声</item><item>声</item><item>カムコーダー</item>
+        <item>音楽</item><item>処理</item>
+    </string-array>
+    <string name="mic_standard">標準</string>
+    <string name="mic_standard_about">端末の通常の録音用調整。</string>
+    <string name="mic_unprocessed">未処理</string>
+    <string name="mic_unprocessed_about">マイクの音をそのまま。音楽に最適。</string>
+    <string name="mic_camcorder">カムコーダー</string>
+    <string name="mic_camcorder_about">カメラと同じ向きのマイク用に調整。</string>
+    <string name="mic_voice">音声</string>
+    <string name="mic_voice_about">話し声向けに調整。</string>
+    <string name="s_storage">保存形式</string>
+    <string name="s_storage_about">録音の保存方法。</string>
+    <string-array name="s_storage_keywords">
+        <item>ビット深度</item><item>ビット</item><item>16</item><item>32</item><item>浮動小数点</item>
+        <item>音質</item><item>形式</item><item>容量</item><item>サイズ</item>
+    </string-array>
+    <string name="bits_16">16ビット</string>
+    <string name="bits_16_about">容量は半分。スマホのマイクには十分です。</string>
+    <string name="bits_32f">32ビット浮動小数点</string>
+    <string name="bits_32f_about">フルスケールを超える余裕があり、とても小さな音にも向きます。容量は2倍。</string>
+    <string name="s_noise_suppression">ノイズ抑制</string>
+    <string name="s_noise_suppression_about">端末の機能で、録音しながら適用します。</string>
+    <string-array name="s_noise_suppression_keywords">
+        <item>ノイズ</item><item>雑音</item><item>ヒスノイズ</item><item>背景音</item><item>ノイズ除去</item>
+    </string-array>
+    <string name="s_auto_gain">自動ゲイン</string>
+    <string name="s_auto_gain_about">大きい音と小さい音をならします。音楽ではうねりが出ます。</string>
+    <string-array name="s_auto_gain_keywords">
+        <item>AGC</item><item>音量</item><item>レベル</item><item>ラウドネス</item><item>コンプレッサー</item>
+    </string-array>
+    <string name="s_keep_screen_on">画面をオンのままにする</string>
+    <string name="s_keep_screen_on_about">録音中のみ。画面が消えても録音は続きます。</string>
+    <string-array name="s_keep_screen_on_keywords">
+        <item>画面</item><item>ディスプレイ</item><item>スリープ</item><item>ロック</item><item>消灯</item>
+    </string-array>
+    <string name="s_sample_rate">サンプリングレート</string>
+    <string name="s_sample_rate_about">音をどれだけ細かく記録するか。ほとんどの用途は48 kHzで十分です。</string>
+    <string-array name="s_sample_rate_keywords">
+        <item>サンプルレート</item><item>サンプリング周波数</item><item>kHz</item><item>44100</item><item>48000</item><item>音質</item>
+    </string-array>
+    <string name="s_channels">チャンネル</string>
+    <string name="s_channels_about">モノラルまたはステレオ。</string>
+    <string-array name="s_channels_keywords">
+        <item>モノラル</item><item>ステレオ</item><item>左</item><item>右</item>
+    </string-array>
+
+    <string name="search_effects">エフェクトを検索</string>
+    <string name="no_effects_found">一致するエフェクトがありません。</string>
+    <string name="recent">最近</string>
+    <string name="star">お気に入りに追加</string>
+    <string name="unstar">お気に入りから削除</string>
+    <string name="presets">プリセット</string>
+    <string name="preset_default">標準</string>
+    <string name="preview">試聴</string>
+    <string name="ab_effect">試聴中：エフェクト</string>
+    <string name="ab_original">試聴中：元の音</string>
+    <string name="apply">適用</string>
+    <string name="target_selection">選択範囲（%1$.1f秒）</string>
+    <string name="target_whole">ファイル全体</string>
+    <string name="target_cursor">カーソル位置</string>
+    <string name="target_replace_selection">選択範囲と置き換え</string>
+    <string name="target_format">ファイル全体（現在 %1$s）</string>
+
+    <string name="cat_volume">音量</string>
+    <string name="cat_time_pitch">時間とピッチ</string>
+    <string name="cat_filter">EQとフィルター</string>
+    <string name="cat_space">空間</string>
+    <string name="cat_modulation">モジュレーション</string>
+    <string name="cat_distortion">歪み</string>
+    <string name="cat_repair">修復</string>
+    <string name="cat_channels">チャンネルと形式</string>
+    <string name="cat_generate">生成</string>
+
+    <string name="p_gain">ゲイン</string>
+    <string name="p_peak">ピークレベル</string>
+    <string name="p_separate_channels">チャンネルごとに調整</string>
+    <string name="p_shape">カーブ</string>
+    <string name="p_speed">速度</string>
+    <string name="p_delay">ディレイ</string>
+    <string name="p_feedback">フィードバック</string>
+    <string name="p_echo_level">エコーの音量</string>
+    <string name="p_ring_on">残響を後ろまで残す</string>
+    <string name="p_room_size">部屋の大きさ</string>
+    <string name="p_damping">減衰</string>
+    <string name="p_wet">リバーブの音量</string>
+    <string name="p_dry">元の音の音量</string>
+    <string name="p_width">広がり</string>
+    <string name="p_sample_rate">サンプリングレート</string>
+    <string name="p_waveform">波形</string>
+    <string name="p_frequency">周波数</string>
+    <string name="p_level">レベル</string>
+    <string name="p_duration">長さ</string>
+    <string name="p_colour">種類</string>
+
+    <string name="o_linear">直線</string>
+    <string name="o_smooth">なめらか</string>
+    <string name="o_slow_start">ゆっくり始まる</string>
+    <string name="o_fast_start">すばやく始まる</string>
+    <string name="o_sine">サイン波</string>
+    <string name="o_square">矩形波</string>
+    <string name="o_saw">のこぎり波</string>
+    <string name="o_triangle">三角波</string>
+    <string name="o_white">ホワイト</string>
+    <string name="o_pink">ピンク</string>
+    <string name="o_brown">ブラウン</string>
+    <string name="o_rate_8k">8 kHz（電話）</string>
+    <string name="o_rate_16k">16 kHz（音声）</string>
+    <string name="o_rate_22k">22.05 kHz</string>
+    <string name="o_rate_32k">32 kHz</string>
+    <string name="o_rate_44k">44.1 kHz（CD）</string>
+    <string name="o_rate_48k">48 kHz（動画）</string>
+    <string name="o_rate_96k">96 kHz</string>
+
+    <string name="pr_half_speed">半分の速さ</string>
+    <string name="pr_double_speed">2倍速</string>
+    <string name="pr_chipmunk">チップマンク</string>
+    <string name="pr_slapback">スラップバック</string>
+    <string name="pr_canyon">峡谷</string>
+    <string name="pr_small_room">小さな部屋</string>
+    <string name="pr_hall">ホール</string>
+    <string name="pr_cathedral">大聖堂</string>
+    <string name="pr_test_tone">テストトーン（1 kHz）</string>
+
+    <string name="fx_amplify">増幅</string>
+    <string name="fx_amplify_about">音を大きく、または小さくします</string>
+    <string-array name="fx_amplify_keywords">
+        <item>音量</item><item>ボリューム</item><item>大きく</item><item>小さく</item><item>ゲイン</item>
+        <item>ブースト</item><item>アンプ</item><item>音を上げる</item>
+    </string-array>
+    <string name="fx_normalize">ノーマライズ</string>
+    <string name="fx_normalize_about">いちばん大きなピークを指定のレベルにそろえます</string>
+    <string-array name="fx_normalize_keywords">
+        <item>正規化</item><item>音量</item><item>音量を揃える</item><item>ピーク</item><item>最大化</item>
+        <item>のーまらいず</item>
+    </string-array>
+    <string name="fx_fade_in">フェードイン</string>
+    <string name="fx_fade_in_about">無音から徐々に大きくなります</string>
+    <string-array name="fx_fade_in_keywords">
+        <item>フェード</item><item>徐々に</item><item>始まり</item><item>イントロ</item>
+    </string-array>
+    <string name="fx_fade_out">フェードアウト</string>
+    <string name="fx_fade_out_about">徐々に消えていきます</string>
+    <string-array name="fx_fade_out_keywords">
+        <item>フェード</item><item>徐々に</item><item>終わり</item><item>エンディング</item><item>消える</item>
+    </string-array>
+    <string name="fx_reverse">逆再生</string>
+    <string name="fx_reverse_about">後ろから再生します</string>
+    <string-array name="fx_reverse_keywords">
+        <item>リバース</item><item>反転</item><item>逆</item><item>逆回転</item>
+    </string-array>
+    <string name="fx_speed">速度</string>
+    <string name="fx_speed_about">レコードのように、速く高く、または遅く低くします</string>
+    <string-array name="fx_speed_keywords">
+        <item>スピード</item><item>速く</item><item>遅く</item><item>早回し</item><item>倍速</item><item>スロー</item>
+        <item>ピッチ</item><item>テープ</item><item>レコード</item>
+    </string-array>
+    <string name="fx_echo">エコー</string>
+    <string name="fx_echo_about">だんだん小さくなる繰り返し</string>
+    <string-array name="fx_echo_keywords">
+        <item>ディレイ</item><item>やまびこ</item><item>こだま</item><item>反響</item><item>繰り返し</item>
+    </string-array>
+    <string name="fx_reverb">リバーブ</string>
+    <string name="fx_reverb_about">部屋やホールで鳴っているような響きを加えます</string>
+    <string-array name="fx_reverb_keywords">
+        <item>残響</item><item>エコー</item><item>響き</item><item>ホール</item><item>部屋</item>
+        <item>教会</item><item>空間</item><item>風呂</item>
+    </string-array>
+    <string name="fx_to_mono">モノラルに変換</string>
+    <string name="fx_to_mono_about">チャンネルを1つにまとめます</string>
+    <string-array name="fx_to_mono_keywords">
+        <item>モノラル</item><item>モノ</item><item>ミックスダウン</item><item>1チャンネル</item>
+    </string-array>
+    <string name="fx_to_stereo">ステレオに変換</string>
+    <string name="fx_to_stereo_about">同じ音を左右両方に</string>
+    <string-array name="fx_to_stereo_keywords">
+        <item>ステレオ</item><item>2チャンネル</item><item>左右</item>
+    </string-array>
+    <string name="fx_sample_rate">サンプリングレートを変更</string>
+    <string name="fx_sample_rate_about">音を変えずに別のレートに変換します</string>
+    <string-array name="fx_sample_rate_keywords">
+        <item>リサンプル</item><item>サンプルレート</item><item>サンプリング周波数</item><item>kHz</item><item>変換</item>
+    </string-array>
+    <string name="fx_tone">トーン</string>
+    <string name="fx_tone_about">一定の音：サイン波、矩形波、のこぎり波、三角波</string>
+    <string-array name="fx_tone_keywords">
+        <item>ビープ</item><item>発信音</item><item>テストトーン</item><item>正弦波</item><item>周波数</item>
+        <item>オシレーター</item><item>音程</item>
+    </string-array>
+    <string name="fx_noise">ノイズ</string>
+    <string name="fx_noise_about">ホワイト、ピンク、ブラウンノイズ</string>
+    <string-array name="fx_noise_keywords">
+        <item>雑音</item><item>ホワイトノイズ</item><item>ピンクノイズ</item><item>砂嵐</item><item>ザー</item>
+    </string-array>
+    <string name="fx_silence">無音</string>
+    <string name="fx_silence_about">何もない間</string>
+    <string-array name="fx_silence_keywords">
+        <item>サイレンス</item><item>間</item><item>空白</item><item>ミュート</item><item>静か</item>
+    </string-array>
+</resources>

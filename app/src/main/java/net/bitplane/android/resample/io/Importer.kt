@@ -7,6 +7,7 @@ import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.net.Uri
 import android.provider.OpenableColumns
+import net.bitplane.android.resample.R
 import net.bitplane.android.resample.audio.Encoding
 import net.bitplane.android.resample.audio.Source
 import net.bitplane.android.resample.audio.Store
@@ -76,7 +77,7 @@ class Importer(private val context: Context, private val store: Store) {
             extractor.setDataSource(context, uri, null)
             val track = (0 until extractor.trackCount).firstOrNull {
                 extractor.getTrackFormat(it).getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true
-            } ?: throw IOException("There's no audio in this file")
+            } ?: throw IOException(context.getString(R.string.error_no_audio))
             extractor.selectTrack(track)
             val format = extractor.getTrackFormat(track)
             val mime = format.getString(MediaFormat.KEY_MIME)!!
@@ -86,7 +87,7 @@ class Importer(private val context: Context, private val store: Store) {
             val codec = try {
                 MediaCodec.createDecoderByType(mime)
             } catch (e: Exception) {
-                throw IOException("This phone can't decode $mime", e)
+                throw IOException(context.getString(R.string.error_cant_decode, mime), e)
             }
             try {
                 codec.configure(format, null, null, 0)
@@ -160,7 +161,7 @@ class Importer(private val context: Context, private val store: Store) {
                 codec.releaseOutputBuffer(o, false)
                 if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) break
             }
-            val w = writer ?: throw IOException("The decoder gave no audio")
+            val w = writer ?: throw IOException(context.getString(R.string.error_no_audio))
             return w.finish()
         } finally {
             writer?.close()
