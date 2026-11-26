@@ -4,29 +4,58 @@ import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.max
 
-/** [frames] frames of [source], starting at [start]. */
-data class Piece(val source: Source, val start: Long, val frames: Long) {
+/** [frames] frames of [source] from [start], or of silence if [source] is null. */
+data class Piece(val source: Source?, val start: Long, val frames: Long) {
     init {
-        require(start >= 0 && frames >= 0 && start + frames <= source.frames) { "$this" }
+        require(start >= 0 && frames >= 0 && (source == null || start + frames <= source.frames)) { "$this" }
+    }
+
+    /** Frames [from, to) of this piece, counted from its start. */
+    fun part(from: Long, to: Long) = Piece(source, if (source == null) 0 else start + from, to - from)
+
+    /** This and [next] as one piece, if they're contiguous parts of the same thing. */
+    fun join(next: Piece): Piece? = when {
+        source == null && next.source == null -> Piece(null, 0, frames + next.frames)
+        source != null && source === next.source && start + frames == next.start -> Piece(source, start, frames + next.frames)
+        else -> null
+    }
+
+    companion object {
+        fun silence(frames: Long) = Piece(null, 0, frames)
     }
 }
 
 /**
- * What's being edited: a list of pieces of sources, played one after another. Edits make a new
- * document rather than change this one, so the undo history is just a list of documents, and
- * cutting or pasting only rearranges pieces however long the audio is.
+ * What's being edited: pieces of sources, played one after another. Edits make a new document
+ * rather than change this one, so the undo history is just a list of documents, and cutting or
+ * pasting only rearranges pieces however long the audio is.
  */
-class Document(val sampleRate: Int, override val channels: Int, val pieces: List<Piece>) : Samples {
-    /** Where each piece starts in the document. */
-    private val starts = LongArray(pieces.size + 1).also {
-        for (i in pieces.indices) it[i + 1] = it[i] + pieces[i].frames
+class Document(val sampleRate: Int, override val channels: Int, pieces: List<Piece>) : Samples {
+    /** The pieces, with empty ones dropped and neighbours that join up joined. */
+    val pieces: List<Piece> = buildList {
+        for (p in pieces) {
+            if (p.frames == 0L) continue
+            val joined = lastOrNull()?.join(p)
+            if (joined != null) set(size - 1, joined) else add(p)
+        }
     }
 
-    override val frames = starts[pieces.size]
+    /** Where each piece starts in the document. */
+    private val starts = LongArray(this.pieces.size + 1).also {
+        for (i in this.pieces.indices) it[i + 1] = it[i] + this.pieces[i].frames
+    }
+
+    override val frames = starts[this.pieces.size]
 
     init {
-        for (p in pieces) require(p.source.channels == channels && p.source.sampleRate == sampleRate) { "$p" }
+        for (p in this.pieces) {
+            val s = p.source ?: continue
+            require(s.channels == channels && s.sampleRate == sampleRate) { "$p in a $channels ch $sampleRate Hz document" }
+        }
     }
+
+    /** The sources this document uses. */
+    val sources get() = pieces.mapNotNull { it.source }.toSet()
 
     /** The index of the piece holding [frame], which must be in range. */
     private fun pieceAt(frame: Long): Int {
@@ -48,7 +77,9 @@ class Document(val sampleRate: Int, override val channels: Int, val pieces: List
                 val p = pieces[i]
                 val within = f - starts[i]
                 val m = minOf((n - done).toLong(), p.frames - within).toInt()
-                p.source.read(p.start + within, m, out, at + done * channels)
+                val o = at + done * channels
+                if (p.source == null) out.fill(0f, o, o + m * channels)
+                else p.source.read(p.start + within, m, out, o)
                 done += m
                 f += m
                 i++
@@ -65,7 +96,8 @@ class Document(val sampleRate: Int, override val channels: Int, val pieces: List
             val p = pieces[i]
             val from = max(a, starts[i]) - starts[i]
             val to = minOf(b, starts[i + 1]) - starts[i]
-            p.source.peaks.minMax(channel, p.start + from, p.start + to, out)
+            if (p.source == null) out.add(0f)
+            else p.source.peaks.minMax(channel, p.start + from, p.start + to, out)
             i++
         }
     }
@@ -85,6 +117,28 @@ class Document(val sampleRate: Int, override val channels: Int, val pieces: List
             a = b
         }
     }
+
+    /** The pieces making up frames [a, b). */
+    fun slice(a: Long, b: Long): List<Piece> {
+        val from = a.coerceIn(0, frames)
+        val to = b.coerceIn(from, frames)
+        if (from == to) return emptyList()
+        val out = ArrayList<Piece>()
+        var i = pieceAt(from)
+        while (i < pieces.size && starts[i] < to) {
+            out += pieces[i].part(max(from, starts[i]) - starts[i], minOf(to, starts[i + 1]) - starts[i])
+            i++
+        }
+        return out
+    }
+
+    /** This document with frames [a, b) replaced by [with]. */
+    fun replace(a: Long, b: Long, with: List<Piece>) =
+        Document(sampleRate, channels, slice(0, a) + with + slice(b, frames))
+
+    fun delete(a: Long, b: Long) = replace(a, b, emptyList())
+    fun insert(at: Long, with: List<Piece>) = replace(at, at, with)
+    fun crop(a: Long, b: Long) = Document(sampleRate, channels, slice(a, b))
 
     /** The largest magnitude anywhere in the document. */
     val peak: Float by lazy {
@@ -142,5 +196,6 @@ class Document(val sampleRate: Int, override val channels: Int, val pieces: List
         private const val WINDOW = Peaks.BASE * Peaks.FANOUT.toLong()
 
         fun of(source: Source) = Document(source.sampleRate, source.channels, listOf(Piece(source, 0, source.frames)))
+        fun empty(sampleRate: Int, channels: Int) = Document(sampleRate, channels, emptyList())
     }
 }

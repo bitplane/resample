@@ -7,10 +7,11 @@ import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.net.Uri
 import android.provider.OpenableColumns
+import net.bitplane.android.resample.audio.Encoding
 import net.bitplane.android.resample.audio.Source
+import net.bitplane.android.resample.audio.Store
 import net.bitplane.android.resample.audio.WavReader
 import java.io.BufferedInputStream
-import java.io.File
 import java.io.IOException
 import java.nio.ByteOrder
 import java.util.concurrent.CancellationException
@@ -19,7 +20,7 @@ import java.util.concurrent.CancellationException
  * Turns a file into a [Source]: WAV by [WavReader], anything else (MP3, AAC, FLAC, Opus, Vorbis,
  * and the audio track of a video) by the platform's decoders.
  */
-class Importer(private val context: Context, private val dir: File) {
+class Importer(private val context: Context, private val store: Store) {
 
     /** The file's name as the user knows it, or null. */
     fun name(uri: Uri): String? = runCatching {
@@ -54,7 +55,8 @@ class Importer(private val context: Context, private val dir: File) {
     private fun readWav(uri: Uri, progress: (Float) -> Unit, cancelled: () -> Boolean): Source =
         BufferedInputStream(open(uri), 1 shl 16).use { input ->
             val reader = WavReader(input)
-            Source.Writer(dir, reader.channels, reader.sampleRate).use { writer ->
+            val encoding = if (reader.fits16) Encoding.S16 else Encoding.F32
+            store.writer(reader.channels, reader.sampleRate, encoding).use { writer ->
                 val chunk = 16384
                 val buffer = FloatArray(chunk * reader.channels)
                 while (true) {
@@ -62,7 +64,7 @@ class Importer(private val context: Context, private val dir: File) {
                     val n = reader.read(buffer, chunk)
                     if (n == 0) break
                     writer.write(buffer, n)
-                    reader.frames?.let { if (it > 0) progress(writer.frames.toFloat() / it) }
+                    reader.frames?.let { if (it > 0) progress(writer.source.frames.toFloat() / it) }
                 }
                 writer.finish()
             }
@@ -89,7 +91,9 @@ class Importer(private val context: Context, private val dir: File) {
             try {
                 codec.configure(format, null, null, 0)
                 codec.start()
-                return pump(extractor, codec, duration, progress, cancelled)
+                // Lossy formats carry no more than 16 bits' worth; keep the space.
+                val encoding = if (mime in LOSSY) Encoding.S16 else Encoding.F32
+                return pump(extractor, codec, duration, encoding, progress, cancelled)
             } finally {
                 runCatching { codec.stop() }
                 codec.release()
@@ -100,13 +104,13 @@ class Importer(private val context: Context, private val dir: File) {
     }
 
     private fun pump(
-        extractor: MediaExtractor, codec: MediaCodec, duration: Long,
+        extractor: MediaExtractor, codec: MediaCodec, duration: Long, encoding: Encoding,
         progress: (Float) -> Unit, cancelled: () -> Boolean,
     ): Source {
         val info = MediaCodec.BufferInfo()
         var inputDone = false
         var writer: Source.Writer? = null
-        var encoding = AudioFormat.ENCODING_PCM_16BIT
+        var pcm = AudioFormat.ENCODING_PCM_16BIT
         var floats = FloatArray(0)
         try {
             while (true) {
@@ -129,15 +133,15 @@ class Importer(private val context: Context, private val dir: File) {
                 if (o < 0) continue
                 if (writer == null) {
                     val out = codec.outputFormat
-                    encoding = if (out.containsKey(MediaFormat.KEY_PCM_ENCODING)) out.getInteger(MediaFormat.KEY_PCM_ENCODING)
+                    pcm = if (out.containsKey(MediaFormat.KEY_PCM_ENCODING)) out.getInteger(MediaFormat.KEY_PCM_ENCODING)
                     else AudioFormat.ENCODING_PCM_16BIT
-                    writer = Source.Writer(
-                        dir, out.getInteger(MediaFormat.KEY_CHANNEL_COUNT), out.getInteger(MediaFormat.KEY_SAMPLE_RATE),
+                    writer = store.writer(
+                        out.getInteger(MediaFormat.KEY_CHANNEL_COUNT), out.getInteger(MediaFormat.KEY_SAMPLE_RATE), encoding,
                     )
                 }
                 val buffer = codec.getOutputBuffer(o)!!.order(ByteOrder.nativeOrder())
                 buffer.position(info.offset).limit(info.offset + info.size)
-                val samples = when (encoding) {
+                val samples = when (pcm) {
                     AudioFormat.ENCODING_PCM_FLOAT -> buffer.asFloatBuffer().let { fb ->
                         if (floats.size < fb.remaining()) floats = FloatArray(fb.remaining())
                         val n = fb.remaining()
@@ -150,9 +154,9 @@ class Importer(private val context: Context, private val dir: File) {
                         for (k in 0 until n) floats[k] = sb.get(k) / 32768f
                         n
                     }
-                    else -> throw IOException("Decoder gave PCM encoding $encoding")
+                    else -> throw IOException("Decoder gave PCM encoding $pcm")
                 }
-                writer.write(floats, samples / writer.channels)
+                writer.write(floats, samples / writer.source.channels)
                 codec.releaseOutputBuffer(o, false)
                 if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) break
             }
@@ -165,6 +169,11 @@ class Importer(private val context: Context, private val dir: File) {
 
     private companion object {
         const val TIMEOUT_US = 10_000L
+        val LOSSY = setOf(
+            MediaFormat.MIMETYPE_AUDIO_MPEG, MediaFormat.MIMETYPE_AUDIO_AAC, MediaFormat.MIMETYPE_AUDIO_OPUS,
+            MediaFormat.MIMETYPE_AUDIO_VORBIS, MediaFormat.MIMETYPE_AUDIO_AMR_NB, MediaFormat.MIMETYPE_AUDIO_AMR_WB,
+            MediaFormat.MIMETYPE_AUDIO_AC3, MediaFormat.MIMETYPE_AUDIO_EAC3, "audio/x-ms-wma",
+        )
 
         fun java.io.InputStream.readNBytesCompat(into: ByteArray): Int {
             var got = 0

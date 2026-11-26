@@ -5,109 +5,254 @@ import java.io.File
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-import java.nio.FloatBuffer
 import java.nio.channels.FileChannel
+import java.util.Properties
 import java.util.UUID
+import kotlin.math.roundToInt
+
+/** How a source's samples are stored. */
+enum class Encoding(val bytes: Int) {
+    /** 16-bit integer: imports from 16-bit and lossy files, and most recordings. Half the space. */
+    S16(2),
+
+    /** 32-bit float: anything with more precision, and everything effects make. */
+    F32(4),
+}
 
 /**
- * Audio decoded to 32-bit float and written to a file, interleaved, in native byte order. Imported,
- * recorded and effect-rendered audio all become sources. A source never changes once written, so
- * documents can share it and undo never has to copy audio.
+ * Audio stored in files that never change once written: `ID.pcm` (interleaved, little-endian),
+ * `ID.info` (format) and `ID.peaks` (see [Peaks]). Imported, recorded and effect-rendered audio
+ * all become sources, so documents can share them and undo never copies audio.
+ *
+ * A source being written (by a [Writer]) can be read while it grows, which is how a recording
+ * shows as it happens. Once finished, it's memory-mapped.
  */
 class Source private constructor(
-    val file: File,
+    val dir: File,
+    val id: String,
     override val channels: Int,
     val sampleRate: Int,
-    override val frames: Long,
-    builder: Peaks.Builder,
+    val encoding: Encoding,
 ) : Samples {
-    private val chunkFrames = CHUNK_FLOATS / channels
-    private val chunks: List<FloatBuffer> = RandomAccessFile(file, "r").use { raf ->
-        val ch = raf.channel
-        (0 until frames step chunkFrames.toLong()).map { first ->
-            val n = minOf(frames - first, chunkFrames.toLong())
-            ch.map(FileChannel.MapMode.READ_ONLY, first * channels * 4, n * channels * 4)
-                .order(ByteOrder.nativeOrder()).asFloatBuffer()
-        }
-    }
+    private val frameBytes = channels * encoding.bytes
+    private val chunkFrames = CHUNK_BYTES / frameBytes
 
-    val peaks = builder.build(this)
+    @Volatile override var frames = 0L
+        private set
+
+    /** Mapped samples once finished; null while being written. */
+    @Volatile private var chunks: List<ByteBuffer>? = null
+    @Volatile private var finishedPeaks: Peaks? = null
+    private var builder: Peaks.Builder? = null
+    private var growing: FileChannel? = null
+
+    val peaks: Peaks get() = finishedPeaks ?: builder!!.current
+    val isFinished get() = chunks != null
 
     override fun read(start: Long, count: Int, out: FloatArray, offset: Int) =
         readClipped(start, count, out, offset) { from, n, at ->
-            var f = from
-            var done = 0
-            while (done < n) {
-                val within = (f % chunkFrames).toInt()
-                val m = minOf(n - done, chunkFrames - within)
-                // A duplicate per read, so the player and the UI can read at once.
-                val buffer = chunks[(f / chunkFrames).toInt()].duplicate()
-                buffer.position(within * channels)
-                buffer.get(out, at + done * channels, m * channels)
-                done += m
-                f += m
+            val mapped = chunks
+            if (mapped != null) {
+                var f = from
+                var done = 0
+                while (done < n) {
+                    val within = (f % chunkFrames).toInt()
+                    val m = minOf(n - done, chunkFrames - within)
+                    // A duplicate per read, so the player and the UI can read at once.
+                    val b = mapped[(f / chunkFrames).toInt()].duplicate().order(ByteOrder.LITTLE_ENDIAN)
+                    b.position(within * frameBytes)
+                    decode(b, out, at + done * channels, m * channels)
+                    done += m
+                    f += m
+                }
+            } else {
+                val b = ByteBuffer.allocate(n * frameBytes).order(ByteOrder.LITTLE_ENDIAN)
+                val ch = growing!!
+                var pos = from * frameBytes
+                while (b.hasRemaining()) {
+                    val r = ch.read(b, pos)
+                    if (r <= 0) break
+                    pos += r
+                }
+                b.flip()
+                decode(b, out, at, n * channels)
             }
         }
 
-    /** Deletes the file. Only once nothing can read the source any more. */
-    fun delete() = file.delete()
+    private fun decode(b: ByteBuffer, out: FloatArray, at: Int, samples: Int) {
+        when (encoding) {
+            Encoding.F32 -> b.asFloatBuffer().get(out, at, samples)
+            Encoding.S16 -> {
+                val s = b.asShortBuffer()
+                for (i in 0 until samples) out[at + i] = s.get(i) / 32768f
+            }
+        }
+    }
 
-    override fun toString() = "Source(${file.name}, $channels ch, $sampleRate Hz, $frames frames)"
+    private fun map() {
+        RandomAccessFile(pcm(dir, id), "r").use { raf ->
+            val ch = raf.channel
+            chunks = (0 until frames step chunkFrames.toLong()).map { first ->
+                val n = minOf(frames - first, chunkFrames.toLong())
+                ch.map(FileChannel.MapMode.READ_ONLY, first * frameBytes, n * frameBytes)
+            }
+        }
+    }
 
-    /** Writes a new source, and builds its peaks on the way. */
-    class Writer(dir: File, val channels: Int, val sampleRate: Int) : Closeable {
-        val file = File(dir, "${UUID.randomUUID()}.f32")
-        private val out = RandomAccessFile(file, "rw").channel.also { it.truncate(0) }
-        private val bytes = ByteBuffer.allocateDirect(BUFFER_FLOATS * 4).order(ByteOrder.nativeOrder())
-        private val floats = bytes.asFloatBuffer()
-        private val peaks = Peaks.Builder(channels)
-        var frames = 0L
-            private set
+    /** All the files this source uses. */
+    fun files() = listOf(pcm(dir, id), info(dir, id), peaksFile(dir, id))
+
+    override fun toString() = "Source($id, $channels ch, $sampleRate Hz, $encoding, $frames frames)"
+
+    /**
+     * Writes a new source. [source] can be read from the start, and grows with each [write]; peaks
+     * are built as it goes. Writes go straight to the file, so a crash loses little: [Store]
+     * recovers sources that were never finished.
+     */
+    class Writer internal constructor(dir: File, channels: Int, sampleRate: Int, encoding: Encoding) : Closeable {
+        val source = Source(dir, UUID.randomUUID().toString(), channels, sampleRate, encoding)
+        private val out: FileChannel
+        private var bytes = ByteBuffer.allocate(0)
+        private var stored = FloatArray(0)
+        private var finished = false
 
         init {
             require(channels > 0 && sampleRate > 0) { "$channels channels at $sampleRate Hz" }
+            writeInfo(dir, source)
+            out = RandomAccessFile(pcm(dir, source.id), "rw").channel.also { it.truncate(0) }
+            source.growing = RandomAccessFile(pcm(dir, source.id), "r").channel
+            source.builder = Peaks.Builder(source)
         }
 
         /** Appends [count] interleaved frames from [data]. */
         fun write(data: FloatArray, count: Int) {
-            peaks.add(data, count)
-            var i = 0
-            val total = count * channels
-            while (i < total) {
-                val n = minOf(total - i, floats.remaining())
-                floats.put(data, i, n)
-                i += n
-                if (!floats.hasRemaining()) flush()
+            val s = source
+            val n = count * s.channels
+            if (bytes.capacity() < n * s.encoding.bytes) {
+                bytes = ByteBuffer.allocate(n * s.encoding.bytes).order(ByteOrder.LITTLE_ENDIAN)
+                stored = FloatArray(n)
             }
-            frames += count
-        }
-
-        private fun flush() {
-            bytes.limit(floats.position() * 4).position(0)
-            while (bytes.hasRemaining()) out.write(bytes)
             bytes.clear()
-            floats.clear()
-        }
-
-        /** Finishes writing and opens the result. */
-        fun finish(): Source {
-            flush()
-            out.close()
-            return Source(file, channels, sampleRate, frames, peaks)
-        }
-
-        /** Gives up: closes and deletes the file. Safe to call after [finish]. */
-        override fun close() {
-            if (out.isOpen) {
-                out.close()
-                file.delete()
+            when (s.encoding) {
+                Encoding.F32 -> {
+                    bytes.asFloatBuffer().put(data, 0, n)
+                    data.copyInto(stored, 0, 0, n)
+                }
+                Encoding.S16 -> {
+                    val sb = bytes.asShortBuffer()
+                    for (i in 0 until n) {
+                        val q = (data[i] * 32768f).roundToInt().coerceIn(-32768, 32767)
+                        sb.put(q.toShort())
+                        // Peaks are of what's stored, not what was given.
+                        stored[i] = q / 32768f
+                    }
+                }
             }
+            bytes.limit(n * s.encoding.bytes)
+            while (bytes.hasRemaining()) out.write(bytes)
+            s.frames += count
+            s.builder!!.add(stored, count)
+        }
+
+        /** Pushes what's been written to storage, for recordings. */
+        fun sync() = out.force(false)
+
+        /** Finishes writing and maps the result. Returns the same [source]. */
+        fun finish(): Source {
+            val s = source
+            out.close()
+            s.finishedPeaks = s.builder!!.finish(peaksFile(s.dir, s.id))
+            s.map()
+            // The growing-file channel stays open: a reader may be part way through it.
+            finished = true
+            return s
+        }
+
+        /** Gives up: closes and deletes the files. Does nothing after [finish]. */
+        override fun close() {
+            if (finished) return
+            out.close()
+            source.growing?.close()
+            source.files().forEach { it.delete() }
+            finished = true
         }
     }
 
     companion object {
-        /** Floats per mapping: 1 GB, as a mapping can't pass 2 GB. */
-        private const val CHUNK_FLOATS = 1 shl 28
-        private const val BUFFER_FLOATS = 1 shl 16
+        /** Bytes per mapping: a mapping can't pass 2 GB. */
+        private const val CHUNK_BYTES = 1 shl 30
+
+        private fun pcm(dir: File, id: String) = File(dir, "$id.pcm")
+        private fun info(dir: File, id: String) = File(dir, "$id.info")
+        private fun peaksFile(dir: File, id: String) = File(dir, "$id.peaks")
+
+        private fun writeInfo(dir: File, s: Source) {
+            val p = Properties()
+            p["channels"] = s.channels.toString()
+            p["rate"] = s.sampleRate.toString()
+            p["encoding"] = s.encoding.name
+            info(dir, s.id).outputStream().use { p.store(it, null) }
+        }
+
+        /**
+         * Opens source [id] in [dir]. If it was never finished (a recording cut off by a crash),
+         * keeps every whole frame there is and builds its peaks.
+         */
+        internal fun open(dir: File, id: String): Source {
+            val p = Properties()
+            info(dir, id).inputStream().use { p.load(it) }
+            val s = Source(
+                dir, id, p.getProperty("channels").toInt(), p.getProperty("rate").toInt(),
+                Encoding.valueOf(p.getProperty("encoding")),
+            )
+            s.frames = pcm(dir, id).length() / s.frameBytes
+            s.map()
+            val peaks = peaksFile(dir, id)
+            s.finishedPeaks = runCatching { Peaks.read(peaks, s).takeIf { it.frames == s.frames } }.getOrNull()
+                ?: Peaks.write(s, peaks)
+            return s
+        }
+
+        internal fun isSource(file: File) = file.name.endsWith(".info")
+        internal fun idOf(file: File) = file.name.substringBeforeLast('.')
+    }
+}
+
+/**
+ * The sources in a directory. Opens each at most once, and deletes the ones nothing uses.
+ *
+ * New sources are pinned until [unpin]ned, so a save that started before a source was put in the
+ * history can't delete it.
+ */
+class Store(val dir: File) {
+    private val open = HashMap<String, Source>()
+    private val pinned = HashSet<String>()
+
+    init {
+        dir.mkdirs()
+    }
+
+    fun writer(channels: Int, sampleRate: Int, encoding: Encoding) = synchronized(open) {
+        Source.Writer(dir, channels, sampleRate, encoding).also {
+            open[it.source.id] = it.source
+            pinned += it.source.id
+        }
+    }
+
+    /** Lets [id] be deleted once nothing refers to it. */
+    fun unpin(id: String) = synchronized(open) { pinned -= id }
+
+    /** Source [id], or null if it's gone or broken. */
+    fun get(id: String): Source? = synchronized(open) {
+        open[id] ?: runCatching { Source.open(dir, id) }.getOrNull()?.also { open[id] = it }
+    }
+
+    /** Deletes every source not in [keep] or pinned, and stray files. Not the session. */
+    fun keepOnly(keep: Set<String>) = synchronized(open) {
+        val all = keep + pinned
+        open.keys.retainAll(all)
+        dir.listFiles()?.forEach { f ->
+            if (f.name.contains('.') && Source.idOf(f) !in all && !f.name.startsWith("session")) f.delete()
+        }
     }
 }

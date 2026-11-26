@@ -14,7 +14,9 @@ class DocumentTest {
     @get:Rule val tmp = TemporaryFolder()
 
     private fun source(data: FloatArray, channels: Int = 1, rate: Int = 48000): Source =
-        Source.Writer(tmp.root, channels, rate).apply { write(data, data.size / channels) }.finish()
+        Store(tmp.root).writer(channels, rate, Encoding.F32).apply { write(data, data.size / channels) }.finish()
+
+    private fun Document.all() = FloatArray((frames * channels).toInt()).also { read(0, frames.toInt(), it) }
 
     @Test fun readsAcrossPiecesAndPastTheEnds() {
         val a = source(FloatArray(100) { it.toFloat() })
@@ -42,7 +44,9 @@ class DocumentTest {
             m.reset()
             doc.minMax(0, a, b, m)
             val slice = flat.copyOfRange(a.toInt(), b.toInt())
-            assertEquals(slice.min() to slice.max(), m.min to m.max)
+            val step = 1 / 32767f + 1e-6f
+            assertTrue(m.min <= slice.min() && slice.min() - m.min <= step)
+            assertTrue(m.max >= slice.max() && m.max - slice.max() <= step)
         }
     }
 
@@ -77,5 +81,29 @@ class DocumentTest {
         assertTrue("$gap", near(gap.first, 1.0) && near(gap.last + 1, 1.5))
         val lead = doc.stretchAround(0)
         assertTrue("$lead", lead.first == 0L && near(lead.last + 1, 0.5))
+    }
+
+    @Test fun editsRearrangePieces() {
+        val s = source(FloatArray(10) { it.toFloat() })
+        val doc = Document.of(s)
+        assertArrayEquals(floatArrayOf(0f, 1f, 2f, 7f, 8f, 9f), doc.delete(3, 7).all(), 0f)
+        assertArrayEquals(floatArrayOf(3f, 4f), doc.crop(3, 5).all(), 0f)
+        val clip = doc.crop(8, 10).pieces
+        assertArrayEquals(floatArrayOf(0f, 8f, 9f, 1f), doc.crop(0, 2).insert(1, clip).all(), 0f)
+        assertArrayEquals(floatArrayOf(0f, 8f, 9f, 3f), doc.crop(0, 4).replace(1, 3, clip).all(), 0f)
+        // Silence is a piece with no source.
+        val quiet = doc.crop(0, 2).insert(1, listOf(Piece.silence(3)))
+        assertArrayEquals(floatArrayOf(0f, 0f, 0f, 0f, 1f), quiet.all(), 0f)
+        val m = MinMax().also { quiet.minMax(0, 1, 4, it) }
+        assertEquals(0f to 0f, m.min to m.max)
+    }
+
+    @Test fun piecesThatJoinUpAreJoined() {
+        val s = source(FloatArray(10))
+        val doc = Document.of(s)
+        val cutAndPutBack = doc.delete(3, 7).insert(3, doc.slice(3, 7))
+        assertEquals(1, cutAndPutBack.pieces.size)
+        assertEquals(1, Document(48000, 1, listOf(Piece.silence(2), Piece.silence(3))).pieces.size)
+        assertEquals(0, doc.delete(0, 10).pieces.size)
     }
 }

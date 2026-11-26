@@ -126,29 +126,42 @@ noise suppression and automatic gain on/off, default export format, theme.
 - **Kotlin throughout to start.** DSP is plain Kotlin on float arrays with no Android dependencies,
   so it's unit-tested on the JVM. Playback and recording use `AudioTrack` and `AudioRecord` in
   float, low-latency mode. Move a hot path to native code only when measured to need it.
-- **Sources.** Imported, recorded and effect-rendered audio is decoded once to 32-bit float, one
-  file per source in app storage, memory-mapped. Sources are never modified.
-- **Document.** A list of pieces, each a range of a source. Cut, paste and delete only rearrange
-  pieces, so they're instant. An effect renders the selection to a new source and swaps the pieces.
-  Each edit makes a new immutable piece list, and the undo history is just the list of those.
-- **Peaks.** Each source gets a min/max pyramid when it's made (every 256 samples, then each level
-  a quarter of the one below). The waveform draws from the level nearest the zoom, or from the
-  samples themselves when zoomed right in.
-- **Autosave.** The piece lists and sources are the session. Saved as edits happen, restored on
-  launch.
+- **Sources.** Imported, recorded and effect-rendered audio is written once to a file per source
+  and never changed: 16-bit where that loses nothing (16-bit and lossy imports, most recordings),
+  else 32-bit float. Memory-mapped once finished; readable while still being written, which is
+  how a recording shows as it happens.
+- **Document.** A list of pieces, each a range of a source or of silence. Cut, paste and delete
+  only rearrange pieces, so they're instant. An effect renders the selection to a new source and
+  swaps the pieces. Each edit makes a new immutable piece list, and the undo history is just the
+  list of those (200 steps for now).
+- **Peaks.** Each source gets a min/max pyramid as it's written (every 256 frames, then each level
+  a quarter of the one below), 16-bit and rounded outwards, in a file beside it. The waveform draws
+  from the level nearest the zoom, or from the samples themselves when zoomed right in. RAM use
+  doesn't grow with length.
+- **Autosave.** The history, clipboard and any recording under way are saved as text after every
+  change, and restored on launch. Audio nothing refers to is deleted. A recording cut off by a
+  crash keeps every frame that reached the file and comes back as a step.
 - **Sample rates.** A document has one rate. Pasting or mixing audio at another rate, and exporting
   at another rate, goes through a windowed-sinc resampler.
 
 ## Build order
 
-1. Open a file (WAV, then anything via MediaCodec), peaks, the waveform view with every gesture
-   above, playback. The thing to judge the feel by.
-2. Edit operations, undo history, autosave.
-3. Recording service, settings.
+1. ~~Open a file, peaks, the waveform view with every gesture, playback.~~
+2. ~~Edit operations, undo history, autosave, blank start.~~
+3. ~~Recording service, settings, background playback.~~
 4. Export formats.
 5. Effects framework, browser and live preview, then effects in batches by category.
 6. Share target.
 7. Later: spectrogram, MP3 and Vorbis export, the Smart category.
+
+## Large files
+
+What's done: 16-bit sources, peaks in files, recording straight to disk. Still to do:
+
+- Show a file as it decodes, waveform filling in, rather than a progress bar.
+- A disk budget for the undo history once effects can make large sources; show each step's cost.
+- Long effects, imports and exports in the foreground service, with progress and cancel.
+- RF64 when exporting WAV over 4 GB.
 
 ## Open questions
 

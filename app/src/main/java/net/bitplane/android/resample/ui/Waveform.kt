@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.withClip
 import net.bitplane.android.resample.Editor
-import net.bitplane.android.resample.Selection
+import net.bitplane.android.resample.audio.Selection
 import net.bitplane.android.resample.audio.Document
 import net.bitplane.android.resample.audio.MinMax
 import kotlin.math.abs

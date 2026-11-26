@@ -19,7 +19,10 @@ class WavReader(private val input: InputStream) {
     val frames: Long?
 
     private val bytesPerSample: Int
-    private val isFloat: Boolean
+    /** Whether the samples are floating point. */
+    val isFloat: Boolean
+    /** Whether the samples fit 16 bits without loss. */
+    val fits16 get() = !isFloat && bytesPerSample <= 2
     private val blockAlign: Int
     private var remaining = 0L
     private var buffer = ByteArray(0)

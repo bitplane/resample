@@ -1,0 +1,107 @@
+package net.bitplane.android.resample
+
+import android.content.Context
+import android.media.AudioDeviceInfo
+import android.media.AudioManager
+import android.media.MediaRecorder
+import android.media.audiofx.AutomaticGainControl
+import android.media.audiofx.NoiseSuppressor
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import androidx.core.content.edit
+import net.bitplane.android.resample.audio.Encoding
+import kotlin.reflect.KProperty
+
+/** How the microphone's signal is processed before we get it. */
+enum class MicMode(val source: Int, val label: String, val about: String) {
+    Standard(MediaRecorder.AudioSource.MIC, "Standard", "The phone's usual tuning for recording."),
+    Unprocessed(MediaRecorder.AudioSource.UNPROCESSED, "Unprocessed", "Raw from the mic, if the phone offers it. Best for music."),
+    Camcorder(MediaRecorder.AudioSource.CAMCORDER, "Camcorder", "Tuned for the mic facing the same way as the camera."),
+    Voice(MediaRecorder.AudioSource.VOICE_RECOGNITION, "Voice", "Tuned for speech."),
+}
+
+/** A recording input: a device type, which survives unplugging and replugging, unlike device ids. */
+data class Input(val type: Int, val label: String, val device: AudioDeviceInfo)
+
+/** The user's settings, saved as they change, and observable by Compose. */
+class Settings(private val context: Context) {
+    private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    private val audio = context.getSystemService(AudioManager::class.java)
+
+    private inner class Pref<T>(private val key: String, default: T, private val get: (String) -> T, private val put: (String, T) -> Unit) {
+        private val state: MutableState<T> = mutableStateOf(if (prefs.contains(key)) get(key) else default)
+        operator fun getValue(thisRef: Any?, property: KProperty<*>) = state.value
+        operator fun setValue(thisRef: Any?, property: KProperty<*>, value: T) {
+            state.value = value
+            put(key, value)
+        }
+    }
+
+    private fun intPref(key: String, default: Int) =
+        Pref(key, default, { prefs.getInt(it, default) }, { k, v -> prefs.edit { putInt(k, v) } })
+
+    private fun boolPref(key: String, default: Boolean) =
+        Pref(key, default, { prefs.getBoolean(it, default) }, { k, v -> prefs.edit { putBoolean(k, v) } })
+
+    private inline fun <reified E : Enum<E>> enumPref(key: String, default: E) = Pref(
+        key, default,
+        { k -> runCatching { enumValueOf<E>(prefs.getString(k, null)!!) }.getOrDefault(default) },
+        { k, v -> prefs.edit { putString(k, v.name) } },
+    )
+
+    /** The input's device type, or 0 for the phone's default. */
+    var input by intPref("input", 0)
+    var micMode by enumPref("micMode", MicMode.Standard)
+    /** 0 for whatever the input prefers. */
+    var sampleRate by intPref("sampleRate", 0)
+    /** 0 for whatever the input offers: stereo if it can. */
+    var channels by intPref("channels", 0)
+    var encoding by enumPref("encoding", Encoding.S16)
+    var noiseSuppression by boolPref("noiseSuppression", false)
+    var autoGain by boolPref("autoGain", false)
+    var keepScreenOn by boolPref("keepScreenOn", false)
+
+    /** Inputs we can record from. Bluetooth needs a call-style link set up, so isn't offered yet. */
+    fun inputs(): List<Input> = audio.getDevices(AudioManager.GET_DEVICES_INPUTS)
+        .filter { it.type in INPUT_TYPES }
+        .distinctBy { it.type }
+        .map { Input(it.type, label(it), it) }
+
+    private fun label(d: AudioDeviceInfo) = when (d.type) {
+        AudioDeviceInfo.TYPE_BUILTIN_MIC -> "Phone's microphone"
+        AudioDeviceInfo.TYPE_WIRED_HEADSET -> "Headset microphone"
+        else -> "USB: ${d.productName}"
+    }
+
+    /** The device to record from, or null to let the system choose. */
+    fun inputDevice(): AudioDeviceInfo? = inputs().firstOrNull { it.type == input }?.device
+
+    val unprocessedAvailable get() =
+        audio.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED)?.toBoolean() == true
+    val noiseSuppressionAvailable get() = NoiseSuppressor.isAvailable()
+    val autoGainAvailable get() = AutomaticGainControl.isAvailable()
+
+    /** Sample rate and channels for a new, blank document: what's set, or else [autoFormat]. */
+    fun newFormat(): Pair<Int, Int> {
+        val (rate, ch) = autoFormat()
+        return (if (sampleRate > 0) sampleRate else rate) to (if (channels > 0) channels else ch)
+    }
+
+    /** What the input offers: stereo if it can, 48 kHz if it can. */
+    fun autoFormat(): Pair<Int, Int> {
+        val device = inputDevice() ?: audio.getDevices(AudioManager.GET_DEVICES_INPUTS)
+            .firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_MIC }
+        val rates = device?.sampleRates ?: IntArray(0)
+        val rate = if (rates.isEmpty() || 48000 in rates) 48000 else rates.max()
+        val ch = if (device != null && 2 in device.channelCounts) 2 else 1
+        return rate to ch
+    }
+
+    companion object {
+        val INPUT_TYPES = setOf(
+            AudioDeviceInfo.TYPE_BUILTIN_MIC, AudioDeviceInfo.TYPE_WIRED_HEADSET,
+            AudioDeviceInfo.TYPE_USB_DEVICE, AudioDeviceInfo.TYPE_USB_HEADSET,
+        )
+        val RATES = listOf(16000, 22050, 32000, 44100, 48000, 96000)
+    }
+}
