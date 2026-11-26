@@ -1,0 +1,2781 @@
+{
+ "code": "fr-CA",
+ "strings": {
+  "ab_effect": {
+   "en": "8adc6d6b13bdcc68",
+   "value": "À l’écoute : effet"
+  },
+  "ab_original": {
+   "en": "def940054e920571",
+   "value": "À l’écoute : original"
+  },
+  "analyse_selection": {
+   "en": "c7c30798be4c08b5",
+   "value": "La sélection"
+  },
+  "analyse_whole": {
+   "en": "77e2fd7fd5fd9d3d",
+   "value": "Le fichier entier"
+  },
+  "apply": {
+   "en": "417cf9c08b0b8d6c",
+   "value": "Appliquer"
+  },
+  "automatic": {
+   "en": "d18036b75b2c3e4f",
+   "value": "Automatique"
+  },
+  "automatic_value": {
+   "en": "1bf7f27e9eb615e9",
+   "value": "Automatique (%1$s)"
+  },
+  "back": {
+   "en": "7ceade8f25b58fe9",
+   "value": "Retour"
+  },
+  "bits_16": {
+   "en": "0800e6e29cb624ab",
+   "value": "16 bits"
+  },
+  "bits_16_about": {
+   "en": "6b9d2b3f99d20e47",
+   "value": "Occupe moitié moins d’espace. Largement suffisant pour le microphone du téléphone."
+  },
+  "bits_32f": {
+   "en": "d5c6efaa67598757",
+   "value": "32 bits flottants"
+  },
+  "bits_32f_about": {
+   "en": "d645d1aa3c289550",
+   "value": "Convient aux niveaux au-delà de la pleine échelle et aux sources très faibles. Occupe deux fois plus d’espace."
+  },
+  "bits_n": {
+   "en": "bc0d93d6936a8885",
+   "value": "%1$d bits"
+  },
+  "blank_hint": {
+   "en": "3421df91b261b385",
+   "value": "Appuyez sur ● pour enregistrer,\nou ouvrez un fichier dans le menu ⋮."
+  },
+  "cancel": {
+   "en": "c0774c185060fc13",
+   "value": "Annuler"
+  },
+  "cat_channels": {
+   "en": "e02e0e33baa8bf30",
+   "value": "Canaux et format"
+  },
+  "cat_distortion": {
+   "en": "fb766753dec5d221",
+   "value": "Distorsion"
+  },
+  "cat_filter": {
+   "en": "320f0bf9f139fe4f",
+   "value": "EQ et filtres"
+  },
+  "cat_generate": {
+   "en": "6de6232584a0e498",
+   "value": "Génération"
+  },
+  "cat_modulation": {
+   "en": "ae4acabc326ab26d",
+   "value": "Modulation"
+  },
+  "cat_repair": {
+   "en": "b2d092f7055bcc9d",
+   "value": "Réparation"
+  },
+  "cat_space": {
+   "en": "82dd231086d87f3b",
+   "value": "Espace"
+  },
+  "cat_time_pitch": {
+   "en": "78bd87503dd3477c",
+   "value": "Temps et hauteur"
+  },
+  "cat_volume": {
+   "en": "429bd43d726de417",
+   "value": "Volume"
+  },
+  "channel_audio": {
+   "en": "e5672dc7caf5e929",
+   "value": "Enregistrement et lecture"
+  },
+  "clip": {
+   "en": "e9460c035b2c3ba9",
+   "value": "CLIP"
+  },
+  "close": {
+   "en": "d7cf5045c01b2eb9",
+   "value": "Fermer"
+  },
+  "copy": {
+   "en": "4f60d1e142affa9c",
+   "value": "Copier"
+  },
+  "cursor": {
+   "en": "0bda315bcee009e9",
+   "value": "Curseur"
+  },
+  "cut": {
+   "en": "fa4b97d3aa600bcd",
+   "value": "Couper"
+  },
+  "db_value": {
+   "en": "bd06cba5b095ba36",
+   "value": "%1$d dB"
+  },
+  "delete": {
+   "en": "b26de372b4b0eaac",
+   "value": "Supprimer"
+  },
+  "done": {
+   "en": "16552c2580bbe8b8",
+   "value": "Terminé"
+  },
+  "edit": {
+   "en": "f7e6729d30cf78fb",
+   "value": "Modifier"
+  },
+  "ef_flac": {
+   "en": "e66e9606c3914bab",
+   "value": "FLAC (sans perte, plus petit)"
+  },
+  "ef_m4a": {
+   "en": "07a911ae75f92d1e",
+   "value": "M4A / AAC (petit, se lit partout)"
+  },
+  "ef_opus": {
+   "en": "819004a03e8467a9",
+   "value": "Opus (le plus petit à qualité égale)"
+  },
+  "ef_wav": {
+   "en": "43bf62369a99fe72",
+   "value": "WAV (non compressé)"
+  },
+  "effects": {
+   "en": "a15abcea22e43bd9",
+   "value": "Effets"
+  },
+  "end": {
+   "en": "135874d189176d13",
+   "value": "Fin"
+  },
+  "eq_125": {
+   "en": "0fa03deff82af288",
+   "value": "125 Hz"
+  },
+  "eq_16k": {
+   "en": "7956f303daf1bac2",
+   "value": "16 kHz"
+  },
+  "eq_1k": {
+   "en": "d24b470cfcf5ada6",
+   "value": "1 kHz"
+  },
+  "eq_250": {
+   "en": "a51038db2046f4de",
+   "value": "250 Hz"
+  },
+  "eq_2k": {
+   "en": "251923dc6ff10fe2",
+   "value": "2 kHz"
+  },
+  "eq_31": {
+   "en": "8674da312c5a6240",
+   "value": "31 Hz"
+  },
+  "eq_4k": {
+   "en": "0d4b804d24773e1b",
+   "value": "4 kHz"
+  },
+  "eq_500": {
+   "en": "ebdcfaa65ad6d7cb",
+   "value": "500 Hz"
+  },
+  "eq_62": {
+   "en": "a80c85a690721ad1",
+   "value": "62 Hz"
+  },
+  "eq_8k": {
+   "en": "cb4312d716638d7d",
+   "value": "8 kHz"
+  },
+  "error_busy_open": {
+   "en": "dc7c2fd0aad4e4d6",
+   "value": "Terminez l’enregistrement ou attendez la fin de l’opération en cours avant d’ouvrir un autre fichier."
+  },
+  "error_cant_decode": {
+   "en": "5ed478ce7730f8e2",
+   "value": "Ce téléphone ne peut pas décoder %1$s."
+  },
+  "error_export": {
+   "en": "54e3ecdcf14e831b",
+   "value": "Impossible d’exporter : %1$s"
+  },
+  "error_mic_busy": {
+   "en": "a9e7c331f13fb42a",
+   "value": "Le microphone est occupé ou indisponible."
+  },
+  "error_mic_failed": {
+   "en": "d7e9c43c745e83ed",
+   "value": "Le microphone a cessé de fonctionner (erreur %1$d)."
+  },
+  "error_mic_permission": {
+   "en": "402285be32b551ed",
+   "value": "Pour enregistrer, autorisez l’accès au microphone."
+  },
+  "error_no_audio": {
+   "en": "cb87603f1260037e",
+   "value": "Ce fichier ne contient pas d’audio."
+  },
+  "error_open": {
+   "en": "5a68ac77423394d8",
+   "value": "Impossible d’ouvrir le fichier : %1$s"
+  },
+  "error_record_format": {
+   "en": "7a941ae209a98dfd",
+   "value": "Ce téléphone ne peut pas enregistrer dans ce format."
+  },
+  "error_record_start": {
+   "en": "758db8b791b6e838",
+   "value": "Impossible de démarrer l’enregistrement : %1$s"
+  },
+  "error_record_stopped": {
+   "en": "c63fca63943d234e",
+   "value": "L’enregistrement s’est arrêté : %1$s"
+  },
+  "export_bits": {
+   "en": "051002756d722108",
+   "value": "Profondeur de bits"
+  },
+  "export_format": {
+   "en": "cf36dd0bba1ca6bb",
+   "value": "Format"
+  },
+  "export_name": {
+   "en": "6cc5df35f0338e23",
+   "value": "Nom"
+  },
+  "export_quality": {
+   "en": "bfeb28708d3d10ce",
+   "value": "Qualité"
+  },
+  "export_selection": {
+   "en": "221ca7dd94bc86ff",
+   "value": "La sélection seulement"
+  },
+  "export_size": {
+   "en": "0e07d51856bef35a",
+   "value": "Environ %1$s"
+  },
+  "export_title": {
+   "en": "99926cd22134f3db",
+   "value": "Exporter"
+  },
+  "export_what": {
+   "en": "e64c3b72966fbce1",
+   "value": "Contenu"
+  },
+  "format_line": {
+   "en": "d11453c26ce7492a",
+   "value": "%1$s kHz %2$s"
+  },
+  "fx_adjustable_fade": {
+   "en": "aebbea6fc90fbd88",
+   "value": "Fondu réglable"
+  },
+  "fx_adjustable_fade_about": {
+   "en": "557f6c59a4a157e2",
+   "value": "Fait un fondu entre deux niveaux quelconques, pour un fondu partiel ou une baisse sous la voix"
+  },
+  "fx_adjustable_fade_keywords": {
+   "en": "89d4ed2ceb055dc0",
+   "value": [
+    "fade",
+    "fondu",
+    "ducking",
+    "niveau",
+    "volume"
+   ]
+  },
+  "fx_amplify": {
+   "en": "d08a199a500b6fed",
+   "value": "Amplifier"
+  },
+  "fx_amplify_about": {
+   "en": "9674dc9e4c18c519",
+   "value": "Monte ou baisse le volume"
+  },
+  "fx_amplify_keywords": {
+   "en": "7713b3d31717605e",
+   "value": [
+    "volume",
+    "amplification",
+    "gain",
+    "niveau",
+    "atténuer"
+   ]
+  },
+  "fx_band_pass": {
+   "en": "939c2c7821d2534f",
+   "value": "Passe-bande"
+  },
+  "fx_band_pass_about": {
+   "en": "714a9ef5c8619e36",
+   "value": "Garde seulement une bande de fréquences"
+  },
+  "fx_band_pass_keywords": {
+   "en": "a8e20e170ecd2f03",
+   "value": [
+    "passe-bande",
+    "bpf",
+    "radio",
+    "téléphone",
+    "bande de fréquences"
+   ]
+  },
+  "fx_bass_treble": {
+   "en": "59da158281cd24cf",
+   "value": "Graves et aigus"
+  },
+  "fx_bass_treble_about": {
+   "en": "215dc397f07aecec",
+   "value": "Monte ou baisse les graves et les aigus"
+  },
+  "fx_bass_treble_keywords": {
+   "en": "932e4ae5eb95bcf0",
+   "value": [
+    "basses",
+    "graves",
+    "aigus",
+    "eq",
+    "tonalité"
+   ]
+  },
+  "fx_bitcrush": {
+   "en": "e86cadc3d87a66f4",
+   "value": "Bitcrush"
+  },
+  "fx_bitcrush_about": {
+   "en": "8053b8f74a732517",
+   "value": "Moins de bits et une fréquence d’échantillonnage plus basse, comme les vieux échantillonneurs et jeux"
+  },
+  "fx_bitcrush_keywords": {
+   "en": "ce3a8847d8d67c15",
+   "value": [
+    "8 bits",
+    "lo-fi",
+    "chiptune",
+    "rétro",
+    "jeu vidéo",
+    "échantillonneur"
+   ]
+  },
+  "fx_chirp": {
+   "en": "975ba3def98f36a4",
+   "value": "Ton glissant"
+  },
+  "fx_chirp_about": {
+   "en": "1175f68d82a95888",
+   "value": "Une tonalité qui glisse d’une hauteur à une autre"
+  },
+  "fx_chirp_keywords": {
+   "en": "3f2c0e4792b6b714",
+   "value": [
+    "chirp",
+    "balayage",
+    "sirène",
+    "glissando",
+    "fréquence",
+    "test"
+   ]
+  },
+  "fx_chorus": {
+   "en": "66295998f44907cb",
+   "value": "Chorus"
+  },
+  "fx_chorus_about": {
+   "en": "985039ebe2d6f963",
+   "value": "Étoffe le son, comme si plusieurs jouaient en même temps"
+  },
+  "fx_chorus_keywords": {
+   "en": "f15522881011309a",
+   "value": [
+    "chorus",
+    "chœur",
+    "doubler",
+    "largeur",
+    "modulation"
+   ]
+  },
+  "fx_click_removal": {
+   "en": "aff93df581ba7fc1",
+   "value": "Retirer les clics"
+  },
+  "fx_click_removal_about": {
+   "en": "aed525786a01fddf",
+   "value": "Retire les clics et craquements de vinyle ou de bouche"
+  },
+  "fx_click_removal_keywords": {
+   "en": "6b38b1ec04673d8d",
+   "value": [
+    "clic",
+    "craquement",
+    "vinyle",
+    "tourne-disque",
+    "bouche",
+    "declick"
+   ]
+  },
+  "fx_clip_fix": {
+   "en": "385465f326e7c335",
+   "value": "Réparer l’écrêtage"
+  },
+  "fx_clip_fix_about": {
+   "en": "f4cac02d587c9e4b",
+   "value": "Reconstitue les crêtes aplaties parce qu’elles étaient trop fortes"
+  },
+  "fx_clip_fix_keywords": {
+   "en": "701ca8d93996e29e",
+   "value": [
+    "clipping",
+    "écrêtage",
+    "declip",
+    "saturation",
+    "crête",
+    "surcharge"
+   ]
+  },
+  "fx_compressor": {
+   "en": "dc4da0617916895f",
+   "value": "Compresseur"
+  },
+  "fx_compressor_about": {
+   "en": "0985ae4d3f0606fd",
+   "value": "Réduit l’écart entre les passages forts et faibles"
+  },
+  "fx_compressor_keywords": {
+   "en": "79abfe00eb1083d2",
+   "value": [
+    "compression",
+    "dynamique",
+    "égaliser le niveau",
+    "compresseur"
+   ]
+  },
+  "fx_dc_offset": {
+   "en": "f1f8391bcbd047aa",
+   "value": "Retirer la composante continue"
+  },
+  "fx_dc_offset_about": {
+   "en": "a6a37d8d569b1811",
+   "value": "Recentre une forme d’onde décalée"
+  },
+  "fx_dc_offset_keywords": {
+   "en": "c1386f66b676dab3",
+   "value": [
+    "dc",
+    "offset",
+    "composante continue",
+    "centrer",
+    "décalage"
+   ]
+  },
+  "fx_distortion": {
+   "en": "fb766753dec5d221",
+   "value": "Distorsion"
+  },
+  "fx_distortion_about": {
+   "en": "590700bd3c8b82f8",
+   "value": "Overdrive, fuzz et écrêtage"
+  },
+  "fx_distortion_keywords": {
+   "en": "e46ef3a1bc21967e",
+   "value": [
+    "overdrive",
+    "fuzz",
+    "crunch",
+    "saturation",
+    "guitare",
+    "mégaphone"
+   ]
+  },
+  "fx_dtmf": {
+   "en": "07d91ce72fc197b7",
+   "value": "Tonalités téléphoniques"
+  },
+  "fx_dtmf_about": {
+   "en": "01f40f88e6e408bf",
+   "value": "Les tonalités du clavier d’un téléphone (DTMF)"
+  },
+  "fx_dtmf_keywords": {
+   "en": "21d251c24ca0811c",
+   "value": [
+    "dtmf",
+    "composer",
+    "clavier",
+    "téléphone",
+    "bip"
+   ]
+  },
+  "fx_echo": {
+   "en": "85811ed2aeaf4095",
+   "value": "Écho"
+  },
+  "fx_echo_about": {
+   "en": "e6229c2de2462511",
+   "value": "Des répétitions qui s’estompent"
+  },
+  "fx_echo_keywords": {
+   "en": "890eeeceeadcefa3",
+   "value": [
+    "delay",
+    "délai",
+    "répétition",
+    "slapback",
+    "retard"
+   ]
+  },
+  "fx_fade_in": {
+   "en": "baf93eb4a5f48a59",
+   "value": "Fondu d’entrée"
+  },
+  "fx_fade_in_about": {
+   "en": "63873977e2e46b2b",
+   "value": "Monte progressivement à partir du silence"
+  },
+  "fx_fade_in_keywords": {
+   "en": "8dd17e3a97e9e976",
+   "value": [
+    "fade in",
+    "intro",
+    "début",
+    "montée",
+    "fondu"
+   ]
+  },
+  "fx_fade_out": {
+   "en": "ccff6d79d669057f",
+   "value": "Fondu de sortie"
+  },
+  "fx_fade_out_about": {
+   "en": "b479402adf103a85",
+   "value": "Baisse progressivement jusqu’au silence"
+  },
+  "fx_fade_out_keywords": {
+   "en": "6c505ee10ce77a38",
+   "value": [
+    "fade out",
+    "finale",
+    "fin",
+    "baisse",
+    "fondu"
+   ]
+  },
+  "fx_find_speech": {
+   "en": "2b5909da3b17d105",
+   "value": "Détecter la parole"
+  },
+  "fx_find_speech_about": {
+   "en": "6f79c4b4bdbfa925",
+   "value": "Repère la parole et retire ou atténue les passages entre les paroles, ou la parole elle-même"
+  },
+  "fx_find_speech_keywords": {
+   "en": "bd58d488fc86d17e",
+   "value": [
+    "parole",
+    "voix",
+    "vad",
+    "silence",
+    "balado",
+    "bruit de fond"
+   ]
+  },
+  "fx_flanger": {
+   "en": "baacd786ab40ef53",
+   "value": "Flanger"
+  },
+  "fx_flanger_about": {
+   "en": "dfd3c8ac49f4a43a",
+   "value": "Un souffle qui balaie le son, comme un avion à réaction"
+  },
+  "fx_flanger_keywords": {
+   "en": "00bac7350d284601",
+   "value": [
+    "flanger",
+    "avion",
+    "balayage",
+    "filtre en peigne",
+    "modulation"
+   ]
+  },
+  "fx_gate": {
+   "en": "e9d87178fc503297",
+   "value": "Porte de bruit"
+  },
+  "fx_gate_about": {
+   "en": "fff9900d2160ebe2",
+   "value": "Atténue les passages faibles entre les sons"
+  },
+  "fx_gate_keywords": {
+   "en": "ce0d7d0a4f872677",
+   "value": [
+    "noise gate",
+    "gate",
+    "porte de bruit",
+    "souffle",
+    "respiration"
+   ]
+  },
+  "fx_graphic_eq": {
+   "en": "bc66990657957599",
+   "value": "EQ graphique"
+  },
+  "fx_graphic_eq_about": {
+   "en": "9364be35b80b926e",
+   "value": "Dix bandes pour régler la tonalité"
+  },
+  "fx_graphic_eq_keywords": {
+   "en": "a4b974fdc5a8fab9",
+   "value": [
+    "égaliseur",
+    "equalizer",
+    "eq",
+    "bandes",
+    "fréquences"
+   ]
+  },
+  "fx_high_pass": {
+   "en": "5aeec6eb9c944b38",
+   "value": "Passe-haut"
+  },
+  "fx_high_pass_about": {
+   "en": "9836e394e4babf7c",
+   "value": "Retire ce qui est sous une fréquence : grondement, vent, bruits de manipulation"
+  },
+  "fx_high_pass_keywords": {
+   "en": "af722af105deb853",
+   "value": [
+    "passe-haut",
+    "coupe-bas",
+    "hpf",
+    "vent",
+    "grondement"
+   ]
+  },
+  "fx_invert": {
+   "en": "57a101a63fcc1d52",
+   "value": "Inverser"
+  },
+  "fx_invert_about": {
+   "en": "b8c47dbbd8bdf316",
+   "value": "Retourne la forme d’onde de haut en bas"
+  },
+  "fx_invert_keywords": {
+   "en": "d22b73728b371ade",
+   "value": [
+    "polarité",
+    "phase",
+    "inverser",
+    "forme d’onde"
+   ]
+  },
+  "fx_limiter": {
+   "en": "07e904dfd81f9e97",
+   "value": "Limiteur"
+  },
+  "fx_limiter_about": {
+   "en": "e86a332dcb4e43ca",
+   "value": "Garde les crêtes sous un plafond et augmente le volume général"
+  },
+  "fx_limiter_keywords": {
+   "en": "ee1d19a953718da6",
+   "value": [
+    "limiteur",
+    "crêtes",
+    "écrêtage",
+    "brickwall",
+    "plafond"
+   ]
+  },
+  "fx_loudness": {
+   "en": "28ec7ec0b2dd5de3",
+   "value": "Normaliser la sonie"
+  },
+  "fx_loudness_about": {
+   "en": "723e5d30adf962b1",
+   "value": "Règle l’intensité sonore perçue, en LUFS"
+  },
+  "fx_loudness_keywords": {
+   "en": "7d7ce02627e77f75",
+   "value": [
+    "lufs",
+    "sonie",
+    "intensité sonore",
+    "balado",
+    "ebu",
+    "r128"
+   ]
+  },
+  "fx_low_pass": {
+   "en": "86b4f032c2f4a1ab",
+   "value": "Passe-bas"
+  },
+  "fx_low_pass_about": {
+   "en": "514f0aba4397c9fe",
+   "value": "Retire ce qui est au-dessus d’une fréquence : souffle et sons agressifs"
+  },
+  "fx_low_pass_keywords": {
+   "en": "a7c6cfb947cdcbcf",
+   "value": [
+    "passe-bas",
+    "coupe-haut",
+    "lpf",
+    "souffle",
+    "étouffé"
+   ]
+  },
+  "fx_metronome": {
+   "en": "54344efa00cb4d33",
+   "value": "Métronome"
+  },
+  "fx_metronome_about": {
+   "en": "abc42f05468a75a6",
+   "value": "Un clic à chaque temps"
+  },
+  "fx_metronome_keywords": {
+   "en": "0af2496621ce6b56",
+   "value": [
+    "métronome",
+    "clic",
+    "bpm",
+    "rythme",
+    "temps",
+    "décompte"
+   ]
+  },
+  "fx_mid_side": {
+   "en": "9f09d1808a1ed98f",
+   "value": "Centre/côtés"
+  },
+  "fx_mid_side_about": {
+   "en": "58a945d0ca8d0cd9",
+   "value": "Monte ou baisse le centre et les côtés de la stéréo pour élargir, rétrécir ou retirer le centre"
+  },
+  "fx_mid_side_keywords": {
+   "en": "b78dcf0a99b53558",
+   "value": [
+    "mid side",
+    "m/s",
+    "largeur stéréo",
+    "centre",
+    "karaoké",
+    "enlever la voix"
+   ]
+  },
+  "fx_noise": {
+   "en": "39a3d782138bef7f",
+   "value": "Bruit"
+  },
+  "fx_noise_about": {
+   "en": "30636704795e4d67",
+   "value": "Bruit blanc, rose ou brun"
+  },
+  "fx_noise_keywords": {
+   "en": "958821ce69411685",
+   "value": [
+    "bruit blanc",
+    "bruit rose",
+    "bruit brun",
+    "souffle"
+   ]
+  },
+  "fx_noise_reduction": {
+   "en": "be1f1749dc03768d",
+   "value": "Réduction du bruit"
+  },
+  "fx_noise_reduction_about": {
+   "en": "593d79f4941c25a0",
+   "value": "Apprend à reconnaître un bruit, puis le retire"
+  },
+  "fx_noise_reduction_keywords": {
+   "en": "74d24769e021dcd7",
+   "value": [
+    "denoise",
+    "bruit de fond",
+    "souffle",
+    "ronflement",
+    "ventilateur"
+   ]
+  },
+  "fx_normalize": {
+   "en": "ed2d6edfb1839577",
+   "value": "Normaliser"
+  },
+  "fx_normalize_about": {
+   "en": "c410fd0ccaa9c4ee",
+   "value": "Amène la crête la plus forte au niveau choisi"
+  },
+  "fx_normalize_keywords": {
+   "en": "3fa9728c91b6d913",
+   "value": [
+    "normalisation",
+    "crête",
+    "niveau",
+    "volume"
+   ]
+  },
+  "fx_notch": {
+   "en": "9e76508c7871dd42",
+   "value": "Filtre réjecteur"
+  },
+  "fx_notch_about": {
+   "en": "c8ee5c5e11cc18ed",
+   "value": "Retire une fréquence, comme le ronflement du secteur"
+  },
+  "fx_notch_keywords": {
+   "en": "58941da4c1c92443",
+   "value": [
+    "notch",
+    "coupe-bande",
+    "ronflement",
+    "60 hz",
+    "50 hz"
+   ]
+  },
+  "fx_pan": {
+   "en": "101b6a54c377049a",
+   "value": "Panoramique"
+  },
+  "fx_pan_about": {
+   "en": "59156715b0c45493",
+   "value": "Déplace le son vers la gauche ou la droite"
+  },
+  "fx_pan_keywords": {
+   "en": "2e688e4f851df71c",
+   "value": [
+    "pan",
+    "panoramique",
+    "balance",
+    "gauche",
+    "droite",
+    "stéréo"
+   ]
+  },
+  "fx_paulstretch": {
+   "en": "90436526bdcb0509",
+   "value": "Paulstretch"
+  },
+  "fx_paulstretch_about": {
+   "en": "96dc94cfc997f981",
+   "value": "Étire énormément le son pour en faire une nappe lente et chatoyante"
+  },
+  "fx_paulstretch_keywords": {
+   "en": "bd24dfe824d1f6a0",
+   "value": [
+    "nappe",
+    "drone",
+    "ambiant",
+    "étirement",
+    "time stretch"
+   ]
+  },
+  "fx_phaser": {
+   "en": "b11e2e2d9ae0825e",
+   "value": "Phaser"
+  },
+  "fx_phaser_about": {
+   "en": "79d668b699f8d920",
+   "value": "Un balayage qui tourbillonne"
+  },
+  "fx_phaser_keywords": {
+   "en": "252de27a9b5fcee5",
+   "value": [
+    "phaser",
+    "phase",
+    "tourbillon",
+    "balayage",
+    "modulation"
+   ]
+  },
+  "fx_pitch": {
+   "en": "df18a2f4a3f57b1a",
+   "value": "Transposer"
+  },
+  "fx_pitch_about": {
+   "en": "5bff27055d6723bb",
+   "value": "Plus aigu ou plus grave, sans changer la durée"
+  },
+  "fx_pitch_keywords": {
+   "en": "08dbf392a89249b9",
+   "value": [
+    "transposer",
+    "pitch",
+    "demi-ton",
+    "hauteur",
+    "tonalité",
+    "voix"
+   ]
+  },
+  "fx_repair": {
+   "en": "b2d092f7055bcc9d",
+   "value": "Réparer"
+  },
+  "fx_repair_about": {
+   "en": "41729ab36e313315",
+   "value": "Comble un défaut bref avec le son de part et d’autre"
+  },
+  "fx_repair_keywords": {
+   "en": "f07c18a5c30370cc",
+   "value": [
+    "défaut",
+    "accroc",
+    "décrochage",
+    "clic",
+    "trou",
+    "interpolation"
+   ]
+  },
+  "fx_repeat": {
+   "en": "da8cb6d87f3d83f1",
+   "value": "Répéter"
+  },
+  "fx_repeat_about": {
+   "en": "989bdbbb7f952182",
+   "value": "Lit la sélection plusieurs fois de suite"
+  },
+  "fx_repeat_keywords": {
+   "en": "d956061b55e7cedc",
+   "value": [
+    "boucle",
+    "loop",
+    "répéter",
+    "dupliquer"
+   ]
+  },
+  "fx_reverb": {
+   "en": "16c6a9d2f7b0a444",
+   "value": "Réverbération"
+  },
+  "fx_reverb_about": {
+   "en": "db9d27ea2c837d7c",
+   "value": "Donne l’impression d’être dans une pièce ou une salle"
+  },
+  "fx_reverb_keywords": {
+   "en": "9d9692328a27f3dd",
+   "value": [
+    "reverb",
+    "réverb",
+    "pièce",
+    "salle",
+    "acoustique"
+   ]
+  },
+  "fx_reverse": {
+   "en": "6acca1dd2338c730",
+   "value": "Lire à l’envers"
+  },
+  "fx_reverse_about": {
+   "en": "2d60ff4697e8b91d",
+   "value": "Lit l’audio à l’envers"
+  },
+  "fx_reverse_keywords": {
+   "en": "8fd6f3c5bd46c409",
+   "value": [
+    "envers",
+    "reculons",
+    "reverse",
+    "lecture inversée"
+   ]
+  },
+  "fx_ring_mod": {
+   "en": "7372813d09b4bbed",
+   "value": "Modulateur en anneau"
+  },
+  "fx_ring_mod_about": {
+   "en": "80344780fcb61f6d",
+   "value": "Des sons métalliques de robot ou de cloche"
+  },
+  "fx_ring_mod_keywords": {
+   "en": "14d37e5138e35e60",
+   "value": [
+    "ring mod",
+    "dalek",
+    "métallique",
+    "cloche",
+    "robot"
+   ]
+  },
+  "fx_robot": {
+   "en": "fbb26e469ed0c787",
+   "value": "Voix de robot"
+  },
+  "fx_robot_about": {
+   "en": "025926d065c55d01",
+   "value": "Transforme la parole en voix de robot ou en chuchotement (vocodeur)"
+  },
+  "fx_robot_keywords": {
+   "en": "84e8d8fd2f2ea570",
+   "value": [
+    "robot",
+    "vocodeur",
+    "vocoder",
+    "chuchotement",
+    "changer la voix"
+   ]
+  },
+  "fx_sample_rate": {
+   "en": "89207b47e50a7535",
+   "value": "Rééchantillonner"
+  },
+  "fx_sample_rate_about": {
+   "en": "ad230c2010b766a4",
+   "value": "Change la fréquence d’échantillonnage sans modifier le son"
+  },
+  "fx_sample_rate_keywords": {
+   "en": "68dcfe54130d3e00",
+   "value": [
+    "échantillonnage",
+    "khz",
+    "44100",
+    "48000",
+    "resample",
+    "sample rate"
+   ]
+  },
+  "fx_silence": {
+   "en": "7f35f4119918d6bf",
+   "value": "Silence"
+  },
+  "fx_silence_about": {
+   "en": "ee8bd0e929e3b7ca",
+   "value": "Un passage sans son"
+  },
+  "fx_silence_keywords": {
+   "en": "f7bcd926d2746dd8",
+   "value": [
+    "silence",
+    "pause",
+    "vide",
+    "muet",
+    "mute"
+   ]
+  },
+  "fx_speed": {
+   "en": "3b006be0b1f0493f",
+   "value": "Vitesse"
+  },
+  "fx_speed_about": {
+   "en": "fa680cf96a7121a1",
+   "value": "Plus vite et plus aigu, ou plus lent et plus grave, comme sur un disque"
+  },
+  "fx_speed_keywords": {
+   "en": "dbe1cdbe71add68b",
+   "value": [
+    "accélérer",
+    "ralentir",
+    "vitesse de lecture",
+    "vinyle",
+    "hauteur"
+   ]
+  },
+  "fx_studio_fade": {
+   "en": "0978834b85d21871",
+   "value": "Fondu de sortie studio"
+  },
+  "fx_studio_fade_about": {
+   "en": "e2bc43b818ae52c0",
+   "value": "Un fondu musical : les aigus s’effacent en premier, comme à la fin d’un morceau joué en groupe"
+  },
+  "fx_studio_fade_keywords": {
+   "en": "57b788a91ec7a54a",
+   "value": [
+    "fade out",
+    "finale",
+    "fin de chanson",
+    "fondu",
+    "radio"
+   ]
+  },
+  "fx_subtract": {
+   "en": "f56255db88eab3b8",
+   "value": "Soustraire les canaux"
+  },
+  "fx_subtract_about": {
+   "en": "78259dc896d01321",
+   "value": "Soustrait un canal de l’autre pour annuler le bruit capté seulement par un deuxième microphone"
+  },
+  "fx_subtract_keywords": {
+   "en": "71db27edb8cdd9c0",
+   "value": [
+    "annuler le bruit",
+    "micro de référence",
+    "différence",
+    "phase",
+    "soustraction"
+   ]
+  },
+  "fx_tempo": {
+   "en": "3c5e9572363560b7",
+   "value": "Tempo"
+  },
+  "fx_tempo_about": {
+   "en": "bf7e78f6fdc15fb6",
+   "value": "Plus vite ou plus lentement, à la même hauteur"
+  },
+  "fx_tempo_keywords": {
+   "en": "05e2ff70bf743f0b",
+   "value": [
+    "tempo",
+    "bpm",
+    "time stretch",
+    "accélérer",
+    "ralentir",
+    "durée"
+   ]
+  },
+  "fx_to_mono": {
+   "en": "bf07cf2c8fdcd6fa",
+   "value": "Convertir en mono"
+  },
+  "fx_to_mono_about": {
+   "en": "91039c66252476a4",
+   "value": "Mixe les canaux en un seul"
+  },
+  "fx_to_mono_keywords": {
+   "en": "3f515e8350a4e739",
+   "value": [
+    "mono",
+    "canal unique",
+    "downmix",
+    "fusionner les canaux"
+   ]
+  },
+  "fx_to_stereo": {
+   "en": "22b8dadce1b64a18",
+   "value": "Convertir en stéréo"
+  },
+  "fx_to_stereo_about": {
+   "en": "df6e5e62c726e06f",
+   "value": "Le même son à gauche et à droite"
+  },
+  "fx_to_stereo_keywords": {
+   "en": "7799a8718bfe42a5",
+   "value": [
+    "stéréo",
+    "deux canaux",
+    "gauche",
+    "droite",
+    "dupliquer"
+   ]
+  },
+  "fx_tone": {
+   "en": "984ede66dea3cc8e",
+   "value": "Tonalité"
+  },
+  "fx_tone_about": {
+   "en": "5246fefafbab1568",
+   "value": "Une note stable : sinusoïdale, carrée, en dent de scie ou triangulaire"
+  },
+  "fx_tone_keywords": {
+   "en": "f108785a56c00cba",
+   "value": [
+    "bip",
+    "oscillateur",
+    "tonalité d’essai",
+    "sinus",
+    "fréquence",
+    "synthé"
+   ]
+  },
+  "fx_tremolo": {
+   "en": "8cb03f7a2788e5a2",
+   "value": "Trémolo"
+  },
+  "fx_tremolo_about": {
+   "en": "b0122ae349131f80",
+   "value": "Monte et baisse le volume par pulsations"
+  },
+  "fx_tremolo_keywords": {
+   "en": "69a0c1f6e701c32f",
+   "value": [
+    "trémolo",
+    "pulsation",
+    "volume",
+    "hélicoptère",
+    "modulation"
+   ]
+  },
+  "fx_truncate_silence": {
+   "en": "323a922793fd164f",
+   "value": "Raccourcir les pauses"
+  },
+  "fx_truncate_silence_about": {
+   "en": "7bee05d956aa9617",
+   "value": "Raccourcit les longs silences"
+  },
+  "fx_truncate_silence_keywords": {
+   "en": "1b4b95f21e8bb019",
+   "value": [
+    "pause",
+    "silence",
+    "blanc",
+    "couper les silences",
+    "temps mort"
+   ]
+  },
+  "fx_vibrato": {
+   "en": "98ea310c27724a5e",
+   "value": "Vibrato"
+  },
+  "fx_vibrato_about": {
+   "en": "8e4ff9e617905e63",
+   "value": "Fait osciller la hauteur"
+  },
+  "fx_vibrato_keywords": {
+   "en": "92edd377345aad0a",
+   "value": [
+    "vibrato",
+    "hauteur",
+    "oscillation",
+    "modulation"
+   ]
+  },
+  "fx_wah": {
+   "en": "76e746f4753da0a0",
+   "value": "Wah-wah"
+  },
+  "fx_wah_about": {
+   "en": "4449cc91b4f51330",
+   "value": "Un filtre à balayage qui imite une voix"
+  },
+  "fx_wah_keywords": {
+   "en": "ab0654a7b33a4fbc",
+   "value": [
+    "wah",
+    "funk",
+    "guitare",
+    "pédale",
+    "filtre"
+   ]
+  },
+  "go_to_start": {
+   "en": "3f4052b8a620eec2",
+   "value": "Aller au début"
+  },
+  "h_insert": {
+   "en": "db7cdc7573e1b6b9",
+   "value": "Insérer un fichier"
+  },
+  "h_new": {
+   "en": "e9f7cceb39860c56",
+   "value": "Nouveau"
+  },
+  "h_open": {
+   "en": "3e52f04f92e08070",
+   "value": "Ouvrir"
+  },
+  "h_recovered": {
+   "en": "97b5ada78afacad6",
+   "value": "Enregistrement (récupéré)"
+  },
+  "h_silence": {
+   "en": "7f35f4119918d6bf",
+   "value": "Silence"
+  },
+  "history": {
+   "en": "4a420f71fffa9e49",
+   "value": "Historique"
+  },
+  "info_dc": {
+   "en": "bfba91a8804f3a14",
+   "value": "Composante continue de %1$.0f dB"
+  },
+  "info_estimated_noise": {
+   "en": "5ea7f246c746654e",
+   "value": "Le bruit a été estimé à partir des passages les plus faibles. Pour une meilleure estimation, sélectionnez un passage de bruit seul et apprenez-le."
+  },
+  "info_learn_noise": {
+   "en": "7cc1a9e4fc901bab",
+   "value": "Sélectionnez un passage qui contient seulement le bruit, puis apprenez-le. Sélectionnez ensuite quoi nettoyer."
+  },
+  "info_learned_noise": {
+   "en": "1297f8e6b1bb4901",
+   "value": "Bruit appris à partir de %1$.1f s"
+  },
+  "info_lufs": {
+   "en": "d98de0ff1fe6753b",
+   "value": "Actuellement %1$.1f LUFS"
+  },
+  "info_needs_stereo": {
+   "en": "d2b9484d2c3fa96b",
+   "value": "Il faut de l’audio stéréo : il n’y a rien à retirer en mono."
+  },
+  "info_no_dc": {
+   "en": "8dfbdc9bda2d527d",
+   "value": "Aucune composante continue à retirer"
+  },
+  "info_no_pauses": {
+   "en": "7b542f4a3daadb8c",
+   "value": "Aucune pause aussi longue"
+  },
+  "info_no_speech": {
+   "en": "e49d273b9426e6f8",
+   "value": "Aucune parole détectée"
+  },
+  "info_pauses": {
+   "en": "8ae932919f114053",
+   "value": "Pauses trouvées : %1$d. Gain de temps : %2$.1f s."
+  },
+  "info_repair": {
+   "en": "a701716fe9e43887",
+   "value": "Comblé avec le son de part et d’autre"
+  },
+  "info_repair_too_long": {
+   "en": "ed2f61de421b5568",
+   "value": "Sélectionnez un défaut bref, de moins d’un quart de seconde."
+  },
+  "info_silent": {
+   "en": "a6c3d4370403150a",
+   "value": "C’est silencieux : rien à mesurer"
+  },
+  "info_speech": {
+   "en": "c2b3d10635efa537",
+   "value": "Parole sur %1$.0f%% du passage"
+  },
+  "info_subtract_match": {
+   "en": "4860e77d14fbcbe7",
+   "value": "Meilleur alignement : %1$.0f%%, décalage de %2$.2f ms, annule %3$.1f dB"
+  },
+  "input_builtin": {
+   "en": "f278a4ae9d2589a5",
+   "value": "Microphone du téléphone"
+  },
+  "input_headset": {
+   "en": "5f72da64f060b3a5",
+   "value": "Microphone du casque"
+  },
+  "input_usb": {
+   "en": "ce7a0e7e5ac719ee",
+   "value": "USB : %1$s"
+  },
+  "insert_file": {
+   "en": "765b04550c97bdb2",
+   "value": "Insérer un fichier…"
+  },
+  "insert_silence": {
+   "en": "8d3268d0d1c41ded",
+   "value": "Insérer un silence"
+  },
+  "insert_silence_menu": {
+   "en": "0f6c1ec3e8b7883b",
+   "value": "Insérer un silence…"
+  },
+  "kbps": {
+   "en": "2f2b90b6b2f76255",
+   "value": "%1$d kbps"
+  },
+  "keep_screen_on": {
+   "en": "3bbc6a9cf04c274f",
+   "value": "Garder l’écran allumé"
+  },
+  "khz": {
+   "en": "527946b1aa0dcb68",
+   "value": "%1$s kHz"
+  },
+  "learn_from_selection": {
+   "en": "6299b16117a469f7",
+   "value": "Apprendre le bruit de la sélection"
+  },
+  "length": {
+   "en": "643687bc3adaac76",
+   "value": "Durée"
+  },
+  "loop": {
+   "en": "06064e8c514b058c",
+   "value": "Boucle"
+  },
+  "measuring": {
+   "en": "894bf8cc1f8a881b",
+   "value": "Mesure…"
+  },
+  "menu_analyse": {
+   "en": "b4a983b3c69cbcf8",
+   "value": "Analyser…"
+  },
+  "menu_export": {
+   "en": "e26befc88c232a9a",
+   "value": "Exporter…"
+  },
+  "menu_history": {
+   "en": "5b34129805d9dd6d",
+   "value": "Historique…"
+  },
+  "menu_new": {
+   "en": "e9f7cceb39860c56",
+   "value": "Nouveau"
+  },
+  "menu_open": {
+   "en": "d464dd012d44dafc",
+   "value": "Ouvrir…"
+  },
+  "menu_settings": {
+   "en": "83909f82446ee9c3",
+   "value": "Paramètres"
+  },
+  "mic_camcorder": {
+   "en": "584754868fb6f7db",
+   "value": "Caméra vidéo"
+  },
+  "mic_camcorder_about": {
+   "en": "3526519aba926618",
+   "value": "Adapté au microphone orienté dans le même sens que la caméra."
+  },
+  "mic_standard": {
+   "en": "d998c212030bc7c2",
+   "value": "Standard"
+  },
+  "mic_standard_about": {
+   "en": "840028a91434a26b",
+   "value": "Les réglages habituels du téléphone pour l’enregistrement."
+  },
+  "mic_unprocessed": {
+   "en": "3fb29ee322c15c66",
+   "value": "Sans traitement"
+  },
+  "mic_unprocessed_about": {
+   "en": "2951f30651b5d6f1",
+   "value": "Signal brut du microphone. Idéal pour la musique."
+  },
+  "mic_voice": {
+   "en": "75d5a120334e208c",
+   "value": "Voix"
+  },
+  "mic_voice_about": {
+   "en": "46ac59a2cd32e6b2",
+   "value": "Adapté à la parole."
+  },
+  "mono": {
+   "en": "a7014c705fdd2baf",
+   "value": "mono"
+  },
+  "more": {
+   "en": "01c2cb66faeb38d5",
+   "value": "Plus"
+  },
+  "ms_value": {
+   "en": "a2f230a93b6015b7",
+   "value": "%1$d ms"
+  },
+  "n_channels": {
+   "en": "a6e7f2b458f9cbaa",
+   "value": {
+    "one": "%1$d canal",
+    "many": "%1$d canaux",
+    "other": "%1$d canaux"
+   }
+  },
+  "no_effects_found": {
+   "en": "f1871d1dfe884ec6",
+   "value": "Aucun effet ne correspond."
+  },
+  "no_settings_found": {
+   "en": "a5f2eda2927e188f",
+   "value": "Aucun paramètre ne correspond."
+  },
+  "note_converted": {
+   "en": "7c0c72004cdf475b",
+   "value": "Converti en %1$s"
+  },
+  "note_copied": {
+   "en": "07e04484867c17d3",
+   "value": "Copié"
+  },
+  "note_learned": {
+   "en": "c3e17c387cf6fdea",
+   "value": "Appris"
+  },
+  "note_recovered": {
+   "en": "3f00a5cc50ecfdee",
+   "value": "L’enregistrement en cours a été récupéré"
+  },
+  "note_saved": {
+   "en": "1c4fc8c5ffba2b0b",
+   "value": "%1$s enregistré"
+  },
+  "o_12": {
+   "en": "f9cacf3cb91a12e0",
+   "value": "12"
+  },
+  "o_4": {
+   "en": "2bf175f9655e7bb7",
+   "value": "4"
+  },
+  "o_6": {
+   "en": "92e9e7e5922d26e1",
+   "value": "6"
+  },
+  "o_8": {
+   "en": "ade1a1c2a61af0f2",
+   "value": "8"
+  },
+  "o_beep": {
+   "en": "b845f0274108a86c",
+   "value": "Bip"
+  },
+  "o_both": {
+   "en": "69578b7dd7723fa1",
+   "value": "Les deux"
+  },
+  "o_both_mixed": {
+   "en": "a491ca3e5a0d867e",
+   "value": "Les deux, mixés"
+  },
+  "o_brown": {
+   "en": "df769e91953723fe",
+   "value": "Brun"
+  },
+  "o_buzz": {
+   "en": "145cc2d6447709c2",
+   "value": "Bourdonnement"
+  },
+  "o_click": {
+   "en": "a18387bc0be54c32",
+   "value": "Clic"
+  },
+  "o_cut_out": {
+   "en": "5af05fb6661e4d6a",
+   "value": "Retirer"
+  },
+  "o_even_hertz": {
+   "en": "5b7a669a2fee0e30",
+   "value": "Intervalles égaux en Hz"
+  },
+  "o_even_loudness": {
+   "en": "bf8a927d0e44fe35",
+   "value": "Sonie uniforme"
+  },
+  "o_even_pitch": {
+   "en": "bfa4ed9f7a5f6d92",
+   "value": "Intervalles égaux en hauteur"
+  },
+  "o_fast_start": {
+   "en": "d273dff2f9ed5253",
+   "value": "Départ rapide"
+  },
+  "o_fuzz": {
+   "en": "795db18c71f1e8c6",
+   "value": "Fuzz"
+  },
+  "o_hard_clip": {
+   "en": "d15b234b20c53fc4",
+   "value": "Écrêtage dur"
+  },
+  "o_left_minus_right": {
+   "en": "9502ab62cc465336",
+   "value": "Gauche moins droite"
+  },
+  "o_left_only": {
+   "en": "2bc90a5d5b97faa0",
+   "value": "Gauche seulement"
+  },
+  "o_linear": {
+   "en": "d442a8d2da1d814b",
+   "value": "Linéaire"
+  },
+  "o_mix_in": {
+   "en": "4ac84fc2e7502d85",
+   "value": "Ajouter au mixage"
+  },
+  "o_not_speech": {
+   "en": "e1ce32a135039e6f",
+   "value": "Les passages sans parole"
+  },
+  "o_overdrive": {
+   "en": "b593ed1491c58fbd",
+   "value": "Overdrive"
+  },
+  "o_pink": {
+   "en": "c22d32e96577651b",
+   "value": "Rose"
+  },
+  "o_rate_16k": {
+   "en": "8c1f73942112be98",
+   "value": "16 kHz (parole)"
+  },
+  "o_rate_22k": {
+   "en": "999bfa3c30764a50",
+   "value": "22.05 kHz"
+  },
+  "o_rate_32k": {
+   "en": "bc1e869f60fa11e6",
+   "value": "32 kHz"
+  },
+  "o_rate_44k": {
+   "en": "bf7b658cf3f52cf6",
+   "value": "44.1 kHz (CD)"
+  },
+  "o_rate_48k": {
+   "en": "0921c485db72176b",
+   "value": "48 kHz (vidéo)"
+  },
+  "o_rate_8k": {
+   "en": "60ec7af5fe37aa14",
+   "value": "8 kHz (ligne téléphonique)"
+  },
+  "o_rate_96k": {
+   "en": "5c4f92ef875f99f5",
+   "value": "96 kHz"
+  },
+  "o_replace": {
+   "en": "b010c8a5dc2768ff",
+   "value": "Remplacer"
+  },
+  "o_right_minus_left": {
+   "en": "ecf65f617478791a",
+   "value": "Droite moins gauche"
+  },
+  "o_right_only": {
+   "en": "d86ce3cb05bc7a68",
+   "value": "Droite seulement"
+  },
+  "o_saw": {
+   "en": "543f4d4b40fc6d46",
+   "value": "Dent de scie"
+  },
+  "o_sine": {
+   "en": "2a2586beab08bd28",
+   "value": "Sinusoïdale"
+  },
+  "o_slope_12": {
+   "en": "4adb6b26d5545bfa",
+   "value": "Douce (12 dB/octave)"
+  },
+  "o_slope_24": {
+   "en": "71710a05a781be01",
+   "value": "Marquée (24 dB/octave)"
+  },
+  "o_slope_48": {
+   "en": "e1b180ca1f5e70a0",
+   "value": "Raide (48 dB/octave)"
+  },
+  "o_slow_start": {
+   "en": "5670eaa7b1215872",
+   "value": "Départ lent"
+  },
+  "o_smooth": {
+   "en": "354c8bc5c8da5a6e",
+   "value": "Douce"
+  },
+  "o_square": {
+   "en": "39287346366fc206",
+   "value": "Carrée"
+  },
+  "o_the_speech": {
+   "en": "a094bf75afccb678",
+   "value": "La parole"
+  },
+  "o_triangle": {
+   "en": "266246f09e1d9d73",
+   "value": "Triangulaire"
+  },
+  "o_tube": {
+   "en": "7869ecd126c017fd",
+   "value": "Lampe"
+  },
+  "o_turn_down": {
+   "en": "6ce65f223e443265",
+   "value": "Atténuer"
+  },
+  "o_whisper": {
+   "en": "6d013c3daaa98bde",
+   "value": "Chuchotement"
+  },
+  "o_white": {
+   "en": "44866e4d8a839726",
+   "value": "Blanc"
+  },
+  "o_wood": {
+   "en": "d47b561414043c5a",
+   "value": "Bloc de bois"
+  },
+  "off": {
+   "en": "50accd740fa2e736",
+   "value": "Désactivé"
+  },
+  "ok": {
+   "en": "98c4922bb641c65c",
+   "value": "OK"
+  },
+  "p_accent": {
+   "en": "6741427f8cdadb9a",
+   "value": "Accentuer le premier temps"
+  },
+  "p_amount": {
+   "en": "0c734d6891788564",
+   "value": "Quantité"
+  },
+  "p_attack": {
+   "en": "96540023dafdb96c",
+   "value": "Attaque"
+  },
+  "p_balance": {
+   "en": "619ef58e1d896d5b",
+   "value": "Balance (gauche à droite)"
+  },
+  "p_base_freq": {
+   "en": "ade683f4f821c7e7",
+   "value": "Fréquence la plus basse"
+  },
+  "p_bass": {
+   "en": "d35775cbe73a6a25",
+   "value": "Graves"
+  },
+  "p_beats_per_bar": {
+   "en": "d0700ab06c53ad95",
+   "value": "Temps par mesure"
+  },
+  "p_bits": {
+   "en": "b560dec775a82651",
+   "value": "Bits"
+  },
+  "p_bpm": {
+   "en": "8dc61aed6f9a5104",
+   "value": "Temps par minute"
+  },
+  "p_carrier": {
+   "en": "75d5a120334e208c",
+   "value": "Voix"
+  },
+  "p_ceiling": {
+   "en": "4275c05172abd7fb",
+   "value": "Plafond"
+  },
+  "p_centre": {
+   "en": "b1e72573148f9b0e",
+   "value": "Centre"
+  },
+  "p_channels_which": {
+   "en": "dd66de3ebcac10f1",
+   "value": "Canaux"
+  },
+  "p_clip_threshold": {
+   "en": "c39c32cee628092e",
+   "value": "Seuil d’écrêtage"
+  },
+  "p_colour": {
+   "en": "6171f3a02c02dd0b",
+   "value": "Couleur"
+  },
+  "p_cutoff": {
+   "en": "dc3b100b8cdb3a36",
+   "value": "Fréquence de coupure"
+  },
+  "p_damping": {
+   "en": "afc3e5d6a751f581",
+   "value": "Amortissement"
+  },
+  "p_delay": {
+   "en": "4a400818d5d271ad",
+   "value": "Délai"
+  },
+  "p_depth": {
+   "en": "99ac4d03c3061f3a",
+   "value": "Profondeur"
+  },
+  "p_depth_ms": {
+   "en": "99ac4d03c3061f3a",
+   "value": "Profondeur"
+  },
+  "p_depth_semitones": {
+   "en": "99ac4d03c3061f3a",
+   "value": "Profondeur"
+  },
+  "p_digits": {
+   "en": "0e861fd3ad2071a4",
+   "value": "Chiffres"
+  },
+  "p_downsample": {
+   "en": "a89404c814211cf2",
+   "value": "Fréquence d’échantillonnage divisée par"
+  },
+  "p_drive": {
+   "en": "5d8a71f71bc680c9",
+   "value": "Saturation"
+  },
+  "p_dry": {
+   "en": "f57ad74be6b510fb",
+   "value": "Niveau d’origine"
+  },
+  "p_duration": {
+   "en": "643687bc3adaac76",
+   "value": "Durée"
+  },
+  "p_echo_level": {
+   "en": "a559ae6ed4ad0ca9",
+   "value": "Niveau de l’écho"
+  },
+  "p_end_freq": {
+   "en": "7f13a5171025012a",
+   "value": "Fréquence finale"
+  },
+  "p_end_level": {
+   "en": "5c1fc39bd0a2ab53",
+   "value": "Niveau final"
+  },
+  "p_feedback": {
+   "en": "ce7780b9cd7ed16a",
+   "value": "Rétroaction"
+  },
+  "p_frequency": {
+   "en": "4f05115238cf73e9",
+   "value": "Fréquence"
+  },
+  "p_gain": {
+   "en": "83889f2e8b7d42d7",
+   "value": "Gain"
+  },
+  "p_gap": {
+   "en": "df708ece3529bcba",
+   "value": "Intervalle"
+  },
+  "p_harmonics": {
+   "en": "aa6913813265c4c3",
+   "value": "Ses harmoniques aussi"
+  },
+  "p_hold": {
+   "en": "ab0032a1fb28d37a",
+   "value": "Maintien"
+  },
+  "p_how": {
+   "en": "3762523ec9a7e4f1",
+   "value": "Sur la sélection"
+  },
+  "p_input_gain": {
+   "en": "99cbc34f2be441ff",
+   "value": "Gain d’entrée"
+  },
+  "p_knee": {
+   "en": "a0712c8461bb0758",
+   "value": "Coude"
+  },
+  "p_level": {
+   "en": "0608743fc1736d86",
+   "value": "Niveau"
+  },
+  "p_limit_peaks": {
+   "en": "3a822bc096f427fa",
+   "value": "Garder les crêtes sous −1 dB"
+  },
+  "p_make_room": {
+   "en": "9be1d1f797e4abed",
+   "value": "Baisser pour faire de la place"
+  },
+  "p_makeup": {
+   "en": "59acdb75b68b3cbb",
+   "value": "Gain de compensation"
+  },
+  "p_match_automatically": {
+   "en": "f760cfe7bb29d727",
+   "value": "Aligner automatiquement"
+  },
+  "p_max_width": {
+   "en": "fb1056e00a4be8ba",
+   "value": "Clic le plus long"
+  },
+  "p_middle": {
+   "en": "23f876845c5fdc93",
+   "value": "Centre"
+  },
+  "p_mix": {
+   "en": "8f9aac5d060d23c2",
+   "value": "Mixage"
+  },
+  "p_narrowness": {
+   "en": "f9cbd7e42906b043",
+   "value": "Étroitesse"
+  },
+  "p_offset": {
+   "en": "0f0e13abf9b2bb67",
+   "value": "Décalage temporel"
+  },
+  "p_padding": {
+   "en": "7b55f4b79a8e5633",
+   "value": "Garder autour de la parole"
+  },
+  "p_pan": {
+   "en": "a541b5d06678a575",
+   "value": "Panoramique (gauche à droite)"
+  },
+  "p_pauses_longer": {
+   "en": "63db4335e1721dd7",
+   "value": "Pauses de plus de"
+  },
+  "p_peak": {
+   "en": "2d3d576dede9bf2d",
+   "value": "Niveau de crête"
+  },
+  "p_rate": {
+   "en": "abd6544c587c1bc4",
+   "value": "Fréquence"
+  },
+  "p_ratio": {
+   "en": "a2564c658142815f",
+   "value": "Ratio"
+  },
+  "p_reduction": {
+   "en": "cde1c92a97a787bb",
+   "value": "Réduire de"
+  },
+  "p_release": {
+   "en": "3c449ba17a333bf2",
+   "value": "Relâchement"
+  },
+  "p_resonance": {
+   "en": "687f952941f5addb",
+   "value": "Résonance"
+  },
+  "p_ring_on": {
+   "en": "35a00084d89a042a",
+   "value": "Prolonger la résonance"
+  },
+  "p_robot_pitch": {
+   "en": "a9224dbb7ef9dc53",
+   "value": "Hauteur du robot"
+  },
+  "p_room_size": {
+   "en": "5e5dd59429e19a1a",
+   "value": "Taille de la pièce"
+  },
+  "p_sample_rate": {
+   "en": "56d427a070ad46b2",
+   "value": "Fréquence d’échantillonnage"
+  },
+  "p_semitones": {
+   "en": "844f349cdae66781",
+   "value": "Demi-tons"
+  },
+  "p_sensitivity": {
+   "en": "37eaa09132c0b648",
+   "value": "Sensibilité"
+  },
+  "p_separate_channels": {
+   "en": "46b1b4b352573767",
+   "value": "Chaque canal séparément"
+  },
+  "p_shape": {
+   "en": "85ea1d3c8b749680",
+   "value": "Forme"
+  },
+  "p_shorten_to": {
+   "en": "59f76ab05aaa7fe2",
+   "value": "Les raccourcir à"
+  },
+  "p_shortest_gap": {
+   "en": "c1f0a811c6dcb571",
+   "value": "Intervalle minimal"
+  },
+  "p_sides": {
+   "en": "a3c72c286896ec04",
+   "value": "Côtés"
+  },
+  "p_slope": {
+   "en": "e6d82e606b8c9301",
+   "value": "Pente"
+  },
+  "p_smoothing": {
+   "en": "51dfcf0d4c8ad5e1",
+   "value": "Lissage"
+  },
+  "p_sound": {
+   "en": "4e1288ba9755d7cd",
+   "value": "Son"
+  },
+  "p_speech_act": {
+   "en": "807acbb7307555ca",
+   "value": "Action"
+  },
+  "p_speech_which": {
+   "en": "b3214a20e45a7aed",
+   "value": "Sur"
+  },
+  "p_speed": {
+   "en": "3b006be0b1f0493f",
+   "value": "Vitesse"
+  },
+  "p_stages": {
+   "en": "12207bddf83de35c",
+   "value": "Étages"
+  },
+  "p_start_freq": {
+   "en": "60be2e4455f977e5",
+   "value": "Fréquence initiale"
+  },
+  "p_start_level": {
+   "en": "44cbc2024ff57547",
+   "value": "Niveau initial"
+  },
+  "p_stretch": {
+   "en": "0a5f867d58502797",
+   "value": "Facteur d’étirement"
+  },
+  "p_subtract_order": {
+   "en": "0ab775318887c560",
+   "value": "Soustraire"
+  },
+  "p_sweep": {
+   "en": "4e0f8b363503efff",
+   "value": "Balayage"
+  },
+  "p_take": {
+   "en": "380784056ec47a5e",
+   "value": "Utiliser"
+  },
+  "p_target": {
+   "en": "4eabc67ba8776d2f",
+   "value": "Cible"
+  },
+  "p_tempo": {
+   "en": "3c5e9572363560b7",
+   "value": "Tempo"
+  },
+  "p_threshold": {
+   "en": "f165d6c05be2b651",
+   "value": "Seuil"
+  },
+  "p_times": {
+   "en": "d60d1f8138a20711",
+   "value": "Nombre de répétitions"
+  },
+  "p_tone": {
+   "en": "984ede66dea3cc8e",
+   "value": "Tonalité"
+  },
+  "p_tone_length": {
+   "en": "fbb3ebb7709357d6",
+   "value": "Durée de la tonalité"
+  },
+  "p_treble": {
+   "en": "2b2f4a596d092b58",
+   "value": "Aigus"
+  },
+  "p_type": {
+   "en": "c44f7ab8bbd24858",
+   "value": "Type"
+  },
+  "p_waveform": {
+   "en": "2ff5d5014cea45bc",
+   "value": "Forme d’onde"
+  },
+  "p_wet": {
+   "en": "91a108c2d9f728cc",
+   "value": "Niveau de réverbération"
+  },
+  "p_width": {
+   "en": "3a0ccd6c46877a87",
+   "value": "Largeur"
+  },
+  "p_width_octaves": {
+   "en": "63c1c4388c86b783",
+   "value": "Largeur (octaves)"
+  },
+  "p_window": {
+   "en": "aa3c35ed33e181e5",
+   "value": "Fenêtre"
+  },
+  "paste": {
+   "en": "9f61e78a8d007103",
+   "value": "Coller"
+  },
+  "paste_over": {
+   "en": "4642ced8eeeafc6e",
+   "value": "Coller par-dessus la sélection"
+  },
+  "pause": {
+   "en": "1550d72740e66f77",
+   "value": "Pause"
+  },
+  "play": {
+   "en": "c7b10382e01914ad",
+   "value": "Lire"
+  },
+  "pr_ambient": {
+   "en": "0ed8ca0fd65435ea",
+   "value": "Ambiance"
+  },
+  "pr_bell": {
+   "en": "87cc64dbf5fb4ebd",
+   "value": "Cloche"
+  },
+  "pr_brighter": {
+   "en": "d566c5cd04eabfa2",
+   "value": "Plus brillant"
+  },
+  "pr_broadcast": {
+   "en": "08ca1fe568a242e8",
+   "value": "Radiodiffusion, EBU R128 (−23 LUFS)"
+  },
+  "pr_canyon": {
+   "en": "87ade08d112e565b",
+   "value": "Canyon"
+  },
+  "pr_cathedral": {
+   "en": "7c13329022d5626c",
+   "value": "Cathédrale"
+  },
+  "pr_chipmunk": {
+   "en": "4e316028adf8f747",
+   "value": "Tamia"
+  },
+  "pr_crunch": {
+   "en": "033148b07c3ab1fc",
+   "value": "Crunch"
+  },
+  "pr_dalek": {
+   "en": "c2f224c517c19caf",
+   "value": "Dalek"
+  },
+  "pr_deeper": {
+   "en": "d30c2947942ed44f",
+   "value": "Voix plus grave"
+  },
+  "pr_double_speed": {
+   "en": "818478840402e739",
+   "value": "Vitesse double"
+  },
+  "pr_duck": {
+   "en": "40e813a5e141b785",
+   "value": "Baisser sous la voix"
+  },
+  "pr_duck_background": {
+   "en": "1f22c01f900d81b1",
+   "value": "Atténuer entre les mots"
+  },
+  "pr_eight_bit": {
+   "en": "0f1fc8b3301d4dc7",
+   "value": "Jeu 8 bits"
+  },
+  "pr_faster_speech": {
+   "en": "71634593949bbe8f",
+   "value": "Parole accélérée"
+  },
+  "pr_fuzz_box": {
+   "en": "4bda84df660f5ddc",
+   "value": "Pédale fuzz"
+  },
+  "pr_gentle": {
+   "en": "4bcd78036f113e8e",
+   "value": "Léger"
+  },
+  "pr_half_speed": {
+   "en": "ce0b05ae5404f5cf",
+   "value": "Demi-vitesse"
+  },
+  "pr_hall": {
+   "en": "a990937d4574c28a",
+   "value": "Salle"
+  },
+  "pr_heavy": {
+   "en": "fdebfac05413abcf",
+   "value": "Fort"
+  },
+  "pr_helicopter": {
+   "en": "f345e9bd7721b67d",
+   "value": "Hélicoptère"
+  },
+  "pr_hiss": {
+   "en": "745113a8a2003df1",
+   "value": "Atténuer le souffle"
+  },
+  "pr_hum_50": {
+   "en": "2e8a5df8850c9b0b",
+   "value": "Ronflement secteur (50 Hz)"
+  },
+  "pr_hum_60": {
+   "en": "bfaf81649188976a",
+   "value": "Ronflement secteur (60 Hz)"
+  },
+  "pr_jet": {
+   "en": "ccf34faf84595a11",
+   "value": "Avion à réaction"
+  },
+  "pr_louder": {
+   "en": "f673b45c3e88c30d",
+   "value": "Plus fort"
+  },
+  "pr_loudness": {
+   "en": "9599dd0ae311defb",
+   "value": "Courbe de sonie"
+  },
+  "pr_lush": {
+   "en": "d8b804cadef17458",
+   "value": "Ample"
+  },
+  "pr_megaphone": {
+   "en": "31606c7fd3a4a709",
+   "value": "Mégaphone"
+  },
+  "pr_more_bass": {
+   "en": "48afdc1bae1b1cea",
+   "value": "Plus de graves"
+  },
+  "pr_mouth_clicks": {
+   "en": "f37ca0919a799c67",
+   "value": "Clics de bouche"
+  },
+  "pr_muffled": {
+   "en": "c2b751b9bfe41a0f",
+   "value": "Étouffé"
+  },
+  "pr_narrower": {
+   "en": "60982781d56f9978",
+   "value": "Plus étroit"
+  },
+  "pr_octave_down": {
+   "en": "13ff94f0330dc467",
+   "value": "Une octave plus bas"
+  },
+  "pr_octave_up": {
+   "en": "a0c571b76148caa7",
+   "value": "Une octave plus haut"
+  },
+  "pr_podcast": {
+   "en": "e40b504dbbda1a65",
+   "value": "Balado (−16 LUFS)"
+  },
+  "pr_radio": {
+   "en": "f927fcc47232ce25",
+   "value": "Vieille radio"
+  },
+  "pr_remove_centre": {
+   "en": "d827f6dcc5f2c10d",
+   "value": "Retirer le centre"
+  },
+  "pr_remove_sides": {
+   "en": "905057a8d44bfda1",
+   "value": "Retirer les côtés (mono)"
+  },
+  "pr_remove_talking": {
+   "en": "8304472aad376f9e",
+   "value": "Retirer la parole"
+  },
+  "pr_robot_high": {
+   "en": "33449464f8994a33",
+   "value": "Petit robot"
+  },
+  "pr_robot_low": {
+   "en": "a2f5d868a8efcc70",
+   "value": "Grand robot"
+  },
+  "pr_rumble": {
+   "en": "4f8fd35539bd39f7",
+   "value": "Retirer le grondement"
+  },
+  "pr_slapback": {
+   "en": "66107937887ac38c",
+   "value": "Slapback"
+  },
+  "pr_slower_speech": {
+   "en": "6059c27975c6e661",
+   "value": "Parole ralentie"
+  },
+  "pr_small_room": {
+   "en": "803decdfa55a0a4c",
+   "value": "Petite pièce"
+  },
+  "pr_streaming": {
+   "en": "527bef1c895b0f00",
+   "value": "Musique en continu (−14 LUFS)"
+  },
+  "pr_strong": {
+   "en": "f82927a01d4c5e45",
+   "value": "Prononcé"
+  },
+  "pr_subtle": {
+   "en": "284ddd673188daf0",
+   "value": "Subtil"
+  },
+  "pr_sweep_test": {
+   "en": "180a6c9445fec950",
+   "value": "Balayage pleine bande"
+  },
+  "pr_telephone": {
+   "en": "04ea324552de981b",
+   "value": "Téléphone"
+  },
+  "pr_test_tone": {
+   "en": "24e6ff4a794e1f21",
+   "value": "Tonalité d’essai (1 kHz)"
+  },
+  "pr_tighten_talk": {
+   "en": "3e0b41f7354c25bf",
+   "value": "Raccourcir les pauses"
+  },
+  "pr_unduck": {
+   "en": "8e0df03545b8a3b1",
+   "value": "Remonter le niveau"
+  },
+  "pr_vinyl": {
+   "en": "4c15c69620db6cb3",
+   "value": "Vinyle"
+  },
+  "pr_voice": {
+   "en": "75d5a120334e208c",
+   "value": "Voix"
+  },
+  "pr_voice_clarity": {
+   "en": "e58a95cdd99466c6",
+   "value": "Voix plus claire"
+  },
+  "pr_voice_clean": {
+   "en": "ce9359cfec7d063b",
+   "value": "Nettoyer la voix"
+  },
+  "pr_warmer": {
+   "en": "42280d529306ddb1",
+   "value": "Plus chaud"
+  },
+  "pr_whisper": {
+   "en": "6d013c3daaa98bde",
+   "value": "Chuchotement"
+  },
+  "pr_wider": {
+   "en": "37fb593a5c0977e1",
+   "value": "Plus large"
+  },
+  "preset_default": {
+   "en": "4ca0e0e73229540c",
+   "value": "Par défaut"
+  },
+  "presets": {
+   "en": "c87892627e37b582",
+   "value": "Préréglages"
+  },
+  "preview": {
+   "en": "20226b68d5467072",
+   "value": "Préécouter"
+  },
+  "recent": {
+   "en": "40dffab858cb0dde",
+   "value": "Récents"
+  },
+  "record": {
+   "en": "0ec585eb691c9a5b",
+   "value": "Enregistrer"
+  },
+  "record_over": {
+   "en": "346dbbc163b6cd6f",
+   "value": "Enregistrer par-dessus la sélection"
+  },
+  "recording": {
+   "en": "b35872b56f1995a5",
+   "value": "Enregistrement"
+  },
+  "recording_paused": {
+   "en": "dcde8e1661d98586",
+   "value": "Enregistrement en pause"
+  },
+  "redo": {
+   "en": "edbb8c17ae5dc86b",
+   "value": "Rétablir"
+  },
+  "resume": {
+   "en": "77f38f38bc77e26f",
+   "value": "Reprendre"
+  },
+  "s_auto_gain": {
+   "en": "b15f559f5b46d714",
+   "value": "Gain automatique"
+  },
+  "s_auto_gain_about": {
+   "en": "2cf0412b76bb8998",
+   "value": "Égalise les passages forts et faibles. Peut faire fluctuer le volume de la musique."
+  },
+  "s_auto_gain_keywords": {
+   "en": "67b1add98aa84972",
+   "value": [
+    "agc",
+    "niveau automatique",
+    "gain",
+    "volume",
+    "compression"
+   ]
+  },
+  "s_channels": {
+   "en": "dd66de3ebcac10f1",
+   "value": "Canaux"
+  },
+  "s_channels_about": {
+   "en": "a8eae46654f988c6",
+   "value": "Mono ou stéréo."
+  },
+  "s_channels_keywords": {
+   "en": "e567c9faebe93eb1",
+   "value": [
+    "mono",
+    "stéréo",
+    "canal",
+    "gauche",
+    "droite"
+   ]
+  },
+  "s_crossfade": {
+   "en": "a89097061fd9ae79",
+   "value": "Fondu enchaîné aux raccords"
+  },
+  "s_crossfade_about": {
+   "en": "02e6d46c7283be7f",
+   "value": "Mélange le son aux endroits où deux passages sont raccordés après une coupe, un collage ou une suppression, pour éviter les clics."
+  },
+  "s_crossfade_keywords": {
+   "en": "b8d7e25250a03b98",
+   "value": [
+    "crossfade",
+    "fondu enchaîné",
+    "clic",
+    "raccord",
+    "transition",
+    "lissage"
+   ]
+  },
+  "s_editing": {
+   "en": "9bacee5dbd658209",
+   "value": "Montage"
+  },
+  "s_hang_time": {
+   "en": "09720f3d73107ca0",
+   "value": "Fait une pause après"
+  },
+  "s_hang_time_about": {
+   "en": "f296e21c213fa94a",
+   "value": "Durée du silence avant que l’enregistrement se remette en attente."
+  },
+  "s_input": {
+   "en": "16f5bcbec8284809",
+   "value": "Entrée"
+  },
+  "s_input_about": {
+   "en": "f977aaf5cc004498",
+   "value": "Choisissez le microphone à utiliser pour l’enregistrement."
+  },
+  "s_input_keywords": {
+   "en": "e04a25187926abc0",
+   "value": [
+    "micro",
+    "microphone",
+    "source audio",
+    "usb",
+    "casque",
+    "interface audio"
+   ]
+  },
+  "s_keep_screen_on": {
+   "en": "3bbc6a9cf04c274f",
+   "value": "Garder l’écran allumé"
+  },
+  "s_keep_screen_on_about": {
+   "en": "25247cf55058a084",
+   "value": "Pendant l’enregistrement. L’enregistrement se poursuit même si l’écran est éteint."
+  },
+  "s_keep_screen_on_keywords": {
+   "en": "710b87131dd8fa35",
+   "value": [
+    "écran",
+    "veille",
+    "verrouillage",
+    "affichage"
+   ]
+  },
+  "s_mic_mode": {
+   "en": "fc949827207adcc9",
+   "value": "Mode du microphone"
+  },
+  "s_mic_mode_about": {
+   "en": "54f0166feec1a078",
+   "value": "Comment le téléphone ajuste le signal du microphone avant l’enregistrement."
+  },
+  "s_mic_mode_keywords": {
+   "en": "e2763be8aaca2bd7",
+   "value": [
+    "micro",
+    "traitement",
+    "voix",
+    "musique",
+    "brut",
+    "caméra"
+   ]
+  },
+  "s_new_recordings": {
+   "en": "45e6dea5f672dc10",
+   "value": "Nouveaux enregistrements"
+  },
+  "s_new_recordings_about": {
+   "en": "bbb0465b076b09b7",
+   "value": "Pour enregistrer dans un document vide. Si le document contient déjà de l’audio, son format est utilisé."
+  },
+  "s_noise_suppression": {
+   "en": "d8ce80d839a5af73",
+   "value": "Suppression du bruit"
+  },
+  "s_noise_suppression_about": {
+   "en": "7366669e0a913a38",
+   "value": "Celle du téléphone, appliquée pendant l’enregistrement."
+  },
+  "s_noise_suppression_keywords": {
+   "en": "6ce945e596ba5e74",
+   "value": [
+    "bruit de fond",
+    "souffle",
+    "antibruit",
+    "denoise",
+    "micro"
+   ]
+  },
+  "s_recording": {
+   "en": "b35872b56f1995a5",
+   "value": "Enregistrement"
+  },
+  "s_sample_rate": {
+   "en": "56d427a070ad46b2",
+   "value": "Fréquence d’échantillonnage"
+  },
+  "s_sample_rate_about": {
+   "en": "ff987a5d086894ed",
+   "value": "Le nombre de mesures du son par seconde. 48 kHz convient à presque tout."
+  },
+  "s_sample_rate_keywords": {
+   "en": "7d69ff3fa89dac64",
+   "value": [
+    "échantillonnage",
+    "fréquence",
+    "khz",
+    "44100",
+    "48000",
+    "sample rate"
+   ]
+  },
+  "s_sound_activated": {
+   "en": "c670d9ffc850df0c",
+   "value": "Enregistrement déclenché par le son"
+  },
+  "s_sound_activated_about": {
+   "en": "cb36b232ef05e69c",
+   "value": "Enregistre seulement quand il y a du son et se met en pause pendant les silences. Garde l’instant qui précède chaque son."
+  },
+  "s_sound_activated_keywords": {
+   "en": "5012c8688f55e279",
+   "value": [
+    "vox",
+    "voix",
+    "silence",
+    "enregistrement automatique",
+    "déclenchement",
+    "seuil"
+   ]
+  },
+  "s_storage": {
+   "en": "d1596647cd84ade3",
+   "value": "Stockage"
+  },
+  "s_storage_about": {
+   "en": "3980d8e4c0ad8c0e",
+   "value": "Comment les enregistrements sont stockés."
+  },
+  "s_storage_keywords": {
+   "en": "49eef5872232d802",
+   "value": [
+    "profondeur de bits",
+    "16 bits",
+    "32 bits",
+    "float",
+    "espace",
+    "taille"
+   ]
+  },
+  "s_trigger_level": {
+   "en": "2e99c7ba19c6744e",
+   "value": "Démarre à"
+  },
+  "s_trigger_level_about": {
+   "en": "6dc5708229c08c70",
+   "value": "Niveau sonore qui déclenche l’enregistrement. Il est indiqué par un trait blanc sur l’indicateur de niveau."
+  },
+  "same_as_file": {
+   "en": "c4bef99371863cb4",
+   "value": "Valeur actuelle (%1$s)"
+  },
+  "save": {
+   "en": "c1db83d165ed908a",
+   "value": "Enregistrer"
+  },
+  "search_effects": {
+   "en": "66275049f228fb94",
+   "value": "Rechercher des effets"
+  },
+  "search_settings": {
+   "en": "1ed7c56c02650ee7",
+   "value": "Rechercher dans les paramètres"
+  },
+  "seconds_value": {
+   "en": "3fd14fcaacbc9973",
+   "value": "%1$.1f s"
+  },
+  "select_all": {
+   "en": "e909b897a838f9c0",
+   "value": "Tout sélectionner"
+  },
+  "selection_end": {
+   "en": "3051d5ae2b4f6654",
+   "value": "Fin de la sélection"
+  },
+  "selection_length": {
+   "en": "eec5a5f6814f6c12",
+   "value": "Durée de la sélection"
+  },
+  "selection_start": {
+   "en": "e8aa1cb14e3150bc",
+   "value": "Début de la sélection"
+  },
+  "share": {
+   "en": "331e1584943b09b9",
+   "value": "Partager"
+  },
+  "share_target": {
+   "en": "2e46582557d2e157",
+   "value": "Modifier dans Resample"
+  },
+  "show_spectrogram": {
+   "en": "60b1bee8d8edfc08",
+   "value": "Afficher le spectrogramme"
+  },
+  "show_waveform": {
+   "en": "2bccc61a834151d3",
+   "value": "Afficher la forme d’onde"
+  },
+  "sound_activated": {
+   "en": "8202ba1c352ae871",
+   "value": "Déclenché par le son"
+  },
+  "spectrum_bars": {
+   "en": "9be4b68bff8c5238",
+   "value": "Barres par tiers d’octave"
+  },
+  "spectrum_line": {
+   "en": "5fa1ba25fa03d6af",
+   "value": "Spectre"
+  },
+  "star": {
+   "en": "88e833096e1e7bab",
+   "value": "Ajouter aux favoris"
+  },
+  "start": {
+   "en": "0a26a1e61c825660",
+   "value": "Début"
+  },
+  "stat_clipped": {
+   "en": "6ecc9799baac07f2",
+   "value": "Échantillons écrêtés"
+  },
+  "stat_dc": {
+   "en": "15180c9dad9e6036",
+   "value": "Composante continue"
+  },
+  "stat_loudness": {
+   "en": "797d48433099a877",
+   "value": "Sonie"
+  },
+  "stat_peak": {
+   "en": "450d6e41a21c9943",
+   "value": "Crête"
+  },
+  "stat_rms": {
+   "en": "b4ea47ead94c2f9e",
+   "value": "Moyenne (RMS)"
+  },
+  "stereo": {
+   "en": "996b1c233c4b077b",
+   "value": "stéréo"
+  },
+  "stop": {
+   "en": "4a784e3e95a08715",
+   "value": "Arrêter"
+  },
+  "stop_recording": {
+   "en": "7b21d5ed3498ebfe",
+   "value": "Arrêter l’enregistrement"
+  },
+  "target_cursor": {
+   "en": "dff2f8dcf6204cc4",
+   "value": "Au curseur"
+  },
+  "target_format": {
+   "en": "81a6b1c9f8fab08f",
+   "value": "Le fichier entier, maintenant en %1$s"
+  },
+  "target_mix_selection": {
+   "en": "2fb9107d7eca313f",
+   "value": "Mixé avec la sélection"
+  },
+  "target_replace_selection": {
+   "en": "c9c3a1b3fd9da8ad",
+   "value": "À la place de la sélection"
+  },
+  "target_selection": {
+   "en": "67b5b9e17fa16ff7",
+   "value": "La sélection (%1$.1f s)"
+  },
+  "target_whole": {
+   "en": "77e2fd7fd5fd9d3d",
+   "value": "Le fichier entier"
+  },
+  "time_hint": {
+   "en": "711b70e89e64956b",
+   "value": "P. ex. 1:02,5 ou en secondes"
+  },
+  "time_left_hours": {
+   "en": "28447ceede311301",
+   "value": "Reste %1$d h %2$d min"
+  },
+  "time_left_minutes": {
+   "en": "0e4c54c336c4e21a",
+   "value": "Reste %1$d min"
+  },
+  "trim": {
+   "en": "297f4e727fa686ae",
+   "value": "Garder la sélection"
+  },
+  "undo": {
+   "en": "675036bd3758c1f7",
+   "value": "Annuler"
+  },
+  "unstar": {
+   "en": "b67901e8746b2363",
+   "value": "Retirer des favoris"
+  },
+  "untitled": {
+   "en": "6547a4c0c368042a",
+   "value": "Sans titre"
+  },
+  "use_automatic": {
+   "en": "228d0a33b683da03",
+   "value": "Estimer automatiquement"
+  },
+  "view": {
+   "en": "a5a22c78e84a093d",
+   "value": "Affichage"
+  },
+  "waiting_for_sound": {
+   "en": "ffacd413477170a3",
+   "value": "En attente de son"
+  },
+  "zoom_fit": {
+   "en": "c5d56d9a11d70789",
+   "value": "Afficher la piste entière"
+  },
+  "zoom_selection": {
+   "en": "8b1a17dd8e31bd9b",
+   "value": "Zoom sur la sélection"
+  }
+ }
+}
