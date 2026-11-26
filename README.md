@@ -5,6 +5,7 @@ Audio editor for Android, `net.bitplane.android.resample`.
 - `app/` - the app. Only a placeholder so far.
 - `docs/design.md` - what it's for and how it works.
 - `scratchpad/` - scratch space. Not committed.
+- `tools/` - fixture generation and the remote build script.
 - `build-env/` - local JDK, SDK and Gradle home. Not committed. `. build-env/env.sh` to use it.
 - `RELEASING.md` - how releases work.
 
@@ -38,4 +39,14 @@ and `local.properties`:
 
 ```properties
 sdk.dir=/home/gaz/src/resample/build-env/sdk
+```
+
+Tests on the phone (the platform's codecs can't be tested on the JVM): build on brett, then
+install and run from wherever the phone is connected.
+
+```sh
+tools/remote-build.sh assembleDebug assembleDebugAndroidTest
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb shell am instrument -w net.bitplane.android.resample.test/androidx.test.runner.AndroidJUnitRunner
 ```

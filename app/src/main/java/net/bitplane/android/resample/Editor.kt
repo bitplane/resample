@@ -49,6 +49,8 @@ import net.bitplane.android.resample.fx.TailMix
 import net.bitplane.android.resample.fx.ToMono
 import net.bitplane.android.resample.fx.ToStereo
 import net.bitplane.android.resample.fx.Values
+import net.bitplane.android.resample.io.ExportOptions
+import net.bitplane.android.resample.io.Exporter
 import net.bitplane.android.resample.io.Importer
 import net.bitplane.android.resample.io.RecordConfig
 import net.bitplane.android.resample.io.Recorder
@@ -70,6 +72,7 @@ object Labels {
     const val TRIM = "trim"
     const val SILENCE = "silence"
     const val RECORD = "record"
+    const val INSERT = "insert"
     const val RECOVERED = Session.RECOVERED
     const val EFFECT = "fx:"
 }
@@ -101,7 +104,7 @@ class Editor(
         private set
 
     /** The document as shown: the current step, or while recording, that with the take so far. */
-    val document: Document get() = live?.document ?: history.current.document
+    val document: Document get() = live?.document ?: opening?.document ?: history.current.document
     val title: String get() = history.current.name ?: text(R.string.untitled)
 
     var clipboard by mutableStateOf<Document?>(null)
@@ -199,12 +202,14 @@ class Editor(
     }
 
     fun cut() {
+        if (busy != null) return
         val sel = selection ?: return
         clipboard = document.crop(sel.start, sel.end)
         edit(Labels.CUT, document.delete(sel.start, sel.end), sel.start, null)
     }
 
     fun delete() {
+        if (busy != null) return
         val sel = selection ?: return
         edit(Labels.DELETE, document.delete(sel.start, sel.end), sel.start, null)
     }
@@ -214,22 +219,27 @@ class Editor(
      * What's copied from a file of another format is converted to this one first.
      */
     fun paste() {
-        val clip = clipboard ?: return
+        if (busy != null) return
+        insert(clipboard ?: return, Labels.PASTE)
+    }
+
+    /** Puts [clip] over the selection or at the cursor, converting its format if it differs. */
+    private fun insert(clip: Document, label: String) {
         val doc = document
         if (doc.frames == 0L) {
-            // Nothing here yet: take the clipboard's format.
-            edit(Labels.PASTE, Document(clip.sampleRate, clip.channels, clip.pieces), 0, Selection.between(0, clip.frames))
+            // Nothing here yet: take the clip's format.
+            edit(label, Document(clip.sampleRate, clip.channels, clip.pieces), 0, Selection.between(0, clip.frames))
             return
         }
         val a = selection?.start ?: cursor
         val b = selection?.end ?: cursor
         if (clip.sampleRate == doc.sampleRate && clip.channels == doc.channels) {
-            edit(Labels.PASTE, doc.replace(a, b, clip.pieces), a, Selection.between(a, a + clip.frames))
+            edit(label, doc.replace(a, b, clip.pieces), a, Selection.between(a, a + clip.frames))
             return
         }
         render(convert(clip, doc.sampleRate, doc.channels), doc.sampleRate) { source ->
             note = text(R.string.note_converted, format(doc))
-            edit(Labels.PASTE, doc.replace(a, b, listOf(Piece(source, 0, source.frames))), a, Selection.between(a, a + source.frames))
+            edit(label, doc.replace(a, b, listOf(Piece(source, 0, source.frames))), a, Selection.between(a, a + source.frames))
         }
     }
 
@@ -244,12 +254,13 @@ class Editor(
     }
 
     fun trim() {
+        if (busy != null) return
         val sel = selection ?: return
         edit(Labels.TRIM, document.crop(sel.start, sel.end), 0, null)
     }
 
     fun insertSilence(frames: Long) {
-        if (frames <= 0) return
+        if (frames <= 0 || busy != null) return
         val a = selection?.start ?: cursor
         val b = selection?.end ?: cursor
         edit(Labels.SILENCE, document.replace(a, b, listOf(Piece.silence(frames))), a, Selection.between(a, a + frames))
@@ -257,18 +268,17 @@ class Editor(
 
     /** A fresh, blank document, as a step that can be undone. */
     fun newDocument() {
-        if (recording) return
+        if (recording || busy != null) return
         val (rate, channels) = settings.newFormat()
         edit(Labels.NEW, Document.empty(rate, channels), 0, null, name = null)
     }
 
-    fun format(d: Document): String {
-        val ch = when (d.channels) {
-            1 -> text(R.string.mono)
-            2 -> text(R.string.stereo)
-            else -> context.resources.getQuantityString(R.plurals.n_channels, d.channels, d.channels)
-        }
-        return text(R.string.format_line, net.bitplane.android.resample.ui.kiloHertz(d.sampleRate), ch)
+    fun format(d: Document) = text(R.string.format_line, net.bitplane.android.resample.ui.kiloHertz(d.sampleRate), channelsName(d.channels))
+
+    fun channelsName(channels: Int): String = when (channels) {
+        1 -> text(R.string.mono)
+        2 -> text(R.string.stereo)
+        else -> context.resources.getQuantityString(R.plurals.n_channels, channels, channels)
     }
 
     // Opening
@@ -282,8 +292,12 @@ class Editor(
             val me = coroutineContext[Job]!!
             try {
                 val (source, title) = withContext(Dispatchers.IO) {
-                    importer.import(uri, progress(me), { !me.isActive }) to importer.name(uri)
+                    importer.import(uri, progress(me), { !me.isActive }) { source, expected ->
+                        // Show it as it decodes, laid out for the length it's expected to be.
+                        scope.launch { if (job === me) startOpening(source, expected) }
+                    } to importer.name(uri)
                 }
+                opening = null
                 edit(Labels.OPEN, Document.of(source), 0, null, name = title)
                 store.unpin(source.id)
                 zoomToFit()
@@ -292,6 +306,98 @@ class Editor(
             } catch (e: Exception) {
                 Log.w(TAG, "Opening $uri", e)
                 error = text(R.string.error_open, e.message ?: e.javaClass.simpleName)
+            } finally {
+                if (job === me) {
+                    busy = null
+                    opening = null
+                }
+            }
+        }
+    }
+
+    /** A file being opened: shown as it decodes. */
+    private class Opening(val source: Source, val expected: Long) {
+        var document by mutableStateOf(Document.of(source))
+    }
+
+    private var opening by mutableStateOf<Opening?>(null)
+
+    /** Whether a file is being opened, and so being drawn as it arrives. */
+    val isOpening get() = opening != null
+
+    private fun startOpening(source: Source, expected: Long?) {
+        val o = Opening(source, expected ?: 0L)
+        opening = o
+        selection = null
+        cursor = 0
+        viewport = Viewport(width = viewport.width, total = maxOf(o.expected, 1L)).fit()
+    }
+
+    /** Inserts a file at the cursor, or over the selection, converting it to this format if needed. */
+    fun insertFile(uri: Uri) {
+        if (recording || busy != null) return
+        stop()
+        error = null
+        busy = 0f
+        job = scope.launch {
+            val me = coroutineContext[Job]!!
+            try {
+                val source = withContext(Dispatchers.IO) { importer.import(uri, progress(me), { !me.isActive }) }
+                busy = null
+                insert(Document.of(source), Labels.INSERT)
+                store.unpin(source.id)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Inserting $uri", e)
+                error = text(R.string.error_open, e.message ?: e.javaClass.simpleName)
+            } finally {
+                if (job === me) busy = null
+            }
+        }
+    }
+
+    // Exporting
+
+    /** A file ready to hand to the share sheet; the UI takes it and sets this back to null. */
+    var shareFile by mutableStateOf<File?>(null)
+
+    /**
+     * Exports the selection, or the whole file, as [options] say, named [name]. Then copies it
+     * to [destination] if given, or offers it to share.
+     */
+    fun export(options: ExportOptions, name: String, selectionOnly: Boolean, destination: Uri?) {
+        if (recording || busy != null) return
+        stop()
+        val doc = document
+        val sel = selection
+        val (a, b) = if (selectionOnly && sel != null) sel.start to sel.end else 0L to doc.frames
+        if (b <= a) return
+        val rate = options.rateFor(doc.sampleRate)
+        val samples = convert(doc.crop(a, b), rate, options.channelsFor(doc.channels))
+        val file = File(File(context.cacheDir, "exports").apply { mkdirs() }, name)
+        error = null
+        busy = 0f
+        job = scope.launch {
+            val me = coroutineContext[Job]!!
+            try {
+                withContext(Dispatchers.IO) {
+                    File(context.cacheDir, "exports").listFiles()?.forEach { if (it != file) it.delete() }
+                    Exporter.export(samples, rate, options, file, progress(me)) { !me.isActive }
+                    if (destination != null) {
+                        context.contentResolver.openOutputStream(destination, "wt")!!.use { out ->
+                            file.inputStream().use { it.copyTo(out, 1 shl 16) }
+                        }
+                        file.delete()
+                    }
+                }
+                if (destination != null) note = text(R.string.note_saved, name) else shareFile = file
+            } catch (e: CancellationException) {
+                file.delete()
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Exporting", e)
+                error = text(R.string.error_export, e.message ?: e.javaClass.simpleName)
             } finally {
                 if (job === me) busy = null
             }
@@ -794,8 +900,12 @@ class Editor(
         error = text(R.string.error_record_stopped, message)
     }
 
-    /** Called every screen frame while playing or recording. */
+    /** Called every screen frame while playing, recording or opening. */
     fun tick() {
+        opening?.let { o ->
+            o.document = Document.of(o.source)
+            if (o.source.frames > viewport.total) viewport = viewport.copy(total = o.source.frames)
+        }
         if (playing) {
             val at = player.position()
             if (at >= 0) {

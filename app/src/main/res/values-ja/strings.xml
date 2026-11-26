@@ -307,4 +307,28 @@
     <string-array name="fx_silence_keywords">
         <item>サイレンス</item><item>間</item><item>空白</item><item>ミュート</item><item>静か</item>
     </string-array>
+
+    <string name="share_target">Resampleで編集</string>
+    <string name="insert_file">ファイルを挿入…</string>
+    <string name="h_insert">ファイルを挿入</string>
+    <string name="error_busy_open">録音を終えるか、処理が終わるまで待ってから別のファイルを開いてください。</string>
+    <string name="export_title">書き出し</string>
+    <string name="export_name">名前</string>
+    <string name="export_format">形式</string>
+    <string name="export_bits">ビット深度</string>
+    <string name="export_quality">音質</string>
+    <string name="export_what">範囲</string>
+    <string name="export_selection">選択範囲のみ</string>
+    <string name="export_size">約%1$s</string>
+    <string name="bits_n">%1$dビット</string>
+    <string name="kbps">%1$d kbps</string>
+    <string name="same_as_file">現在と同じ（%1$s）</string>
+    <string name="share">共有</string>
+    <string name="save">保存</string>
+    <string name="note_saved">%1$sを保存しました</string>
+    <string name="error_export">書き出せませんでした：%1$s</string>
+    <string name="ef_wav">WAV（非圧縮）</string>
+    <string name="ef_flac">FLAC（可逆圧縮、小さめ）</string>
+    <string name="ef_m4a">M4A / AAC（小さく、どこでも再生可能）</string>
+    <string name="ef_opus">Opus（音質の割に最も小さい）</string>
 </resources>

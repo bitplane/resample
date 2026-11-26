@@ -126,20 +126,38 @@ off. A "keep screen on" toggle sits on the recording bar.
 
 ## Getting audio in and out
 
-- **Home:** recent files, a big Record button, Open.
-- **Share target** for audio and video. A video's audio track is taken out; the picture is ignored.
-- **Export:** format, quality preset, sample rate, channels, whole file or just the selection.
-  Then save (system file picker) or share.
+- **Home:** the editor, blank, ready to record. Open, New and Export are in the menu.
+- **Share target and Open with** for audio and video. A video's audio track is taken out; the
+  picture is ignored. **Insert file** puts one at the cursor or over the selection, converted to
+  the document's format.
+- **Opening** shows the waveform filling in as it decodes, laid out for the length the header
+  gives. Decoders' end padding is trimmed to that length (if they overshoot it by under a second).
+- **Export:** format, quality, sample rate, channels, whole file or just the selection, and a
+  size estimate. Then save (system file picker) or share. Written to a temporary file first, since
+  cloud providers may hand back a stream that can't seek and the headers are filled in at the end.
 
 | Format | Import | Export |
 |---|---|---|
-| WAV (16/24-bit, float) | own reader | own writer |
-| FLAC | MediaCodec | MediaCodec |
-| AAC in M4A | MediaCodec | MediaCodec + MediaMuxer |
-| Opus in Ogg | MediaCodec | MediaCodec + MediaMuxer, Android 10+ |
-| MP3 | MediaCodec | LAME, native. Later |
-| Ogg Vorbis | MediaCodec | libvorbis, native. Later |
-| Video (MP4, WebM, MKV...) | audio track via MediaExtractor | - |
+| WAV (8 to 32-bit, float, RF64) | own reader | own writer: 16/24-bit or float, RF64 past 4 GB |
+| FLAC | platform (16-bit) | own encoder: 16/24-bit, fixed predictors, MD5 |
+| AAC in M4A | platform | platform encoder and MP4 muxer |
+| Opus in Ogg | platform | platform encoder, own Ogg writer (Android 10+) |
+| MP3 | platform | LAME, native. Later |
+| Ogg Vorbis | platform | libvorbis, native. Later |
+| Video (MP4, WebM, MKV...) | audio track | - |
+
+Timing, checked on a Pixel 8a by the instrumented tests (a click at exactly one second, through
+each encoder and decoder, ours and ffmpeg's): every path puts it within two frames.
+
+- The platform's AAC encoder adds 2048 frames of start-up. Timestamps are written from -2048
+  frames, so the MP4 muxer writes an edit list and players skip it. It can't mark the end padding:
+  up to one block (1024 frames) of silence stays on the end.
+- The platform's Ogg muxer writes granule positions a strict decoder reads as 312 frames of extra
+  trimming, so Opus goes through our own Ogg writer, whose last granule marks the exact end.
+- Asking the platform for float output must not be done for raw PCM (FLAC and WAV come out of the
+  extractor already decoded): it relabels 16-bit data as float.
+- The platform's FLAC extractor gives 16-bit even for 24-bit files. Our own FLAC reader would fix
+  that; later.
 
 ## Settings
 
@@ -176,19 +194,17 @@ noise suppression and automatic gain on/off, default export format, theme.
 3. ~~Recording service, settings, background playback.~~
 4. ~~Effects framework, browser, live preview, ghost waveform; first batch of effects; search;
    translations.~~
-5. Export formats.
-6. More effects, in batches by category.
-7. Share target.
+5. ~~Import and export: share target, open with, insert file, progressive opening; WAV, FLAC,
+   M4A and Opus export.~~
+6. More effects, in batches by category. Then translations.
 8. Later: spectrogram, MP3 and Vorbis export, the Smart category, user presets, effect chains.
 
 ## Large files
 
 What's done: 16-bit sources, peaks in files, recording straight to disk. Still to do:
 
-- Show a file as it decodes, waveform filling in, rather than a progress bar.
 - A disk budget for the undo history once effects can make large sources; show each step's cost.
 - Long effects, imports and exports in the foreground service, with progress and cancel.
-- RF64 when exporting WAV over 4 GB.
 
 ## Open questions
 

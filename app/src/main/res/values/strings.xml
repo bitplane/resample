@@ -325,4 +325,29 @@
     <string-array name="fx_silence_keywords">
         <item>gap</item><item>pause</item><item>quiet</item><item>blank</item><item>space</item><item>mute</item>
     </string-array>
+
+    <!-- Import and export -->
+    <string name="share_target">Edit in Resample</string>
+    <string name="insert_file">Insert file…</string>
+    <string name="h_insert">Insert file</string>
+    <string name="error_busy_open">Finish recording or wait for the current job before opening another file.</string>
+    <string name="export_title">Export</string>
+    <string name="export_name">Name</string>
+    <string name="export_format">Format</string>
+    <string name="export_bits">Bit depth</string>
+    <string name="export_quality">Quality</string>
+    <string name="export_what">What</string>
+    <string name="export_selection">Just the selection</string>
+    <string name="export_size">About %1$s</string>
+    <string name="bits_n">%1$d-bit</string>
+    <string name="kbps">%1$d kbps</string>
+    <string name="same_as_file">Same as now (%1$s)</string>
+    <string name="share">Share</string>
+    <string name="save">Save</string>
+    <string name="note_saved">Saved %1$s</string>
+    <string name="error_export">Couldn’t export: %1$s</string>
+    <string name="ef_wav">WAV (uncompressed)</string>
+    <string name="ef_flac">FLAC (lossless, smaller)</string>
+    <string name="ef_m4a">M4A / AAC (small, plays anywhere)</string>
+    <string name="ef_opus">Opus (smallest for its quality)</string>
 </resources>

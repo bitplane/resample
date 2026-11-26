@@ -74,9 +74,12 @@ import net.bitplane.android.resample.audio.Selection
 import kotlin.math.log10
 
 @Composable
-fun EditorScreen(editor: Editor, settings: Settings, onOpen: () -> Unit, onRecord: () -> Unit, onSettings: () -> Unit) {
-    LaunchedEffect(editor.playing, editor.recording) {
-        while (editor.playing || editor.recording) withFrameNanos { editor.tick() }
+fun EditorScreen(
+    editor: Editor, settings: Settings,
+    onOpen: () -> Unit, onInsert: () -> Unit, onExport: () -> Unit, onRecord: () -> Unit, onSettings: () -> Unit,
+) {
+    LaunchedEffect(editor.playing, editor.recording, editor.isOpening) {
+        while (editor.playing || editor.recording || editor.isOpening) withFrameNanos { editor.tick() }
     }
     val view = LocalView.current
     SideEffect { view.keepScreenOn = editor.recording && settings.keepScreenOn }
@@ -84,7 +87,7 @@ fun EditorScreen(editor: Editor, settings: Settings, onOpen: () -> Unit, onRecor
     var dialog by remember { mutableStateOf<Dialog?>(null) }
     Box(Modifier.fillMaxSize().background(Studio.background)) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
-            TopBar(editor, onOpen, onSettings) { dialog = it }
+            TopBar(editor, onOpen, onExport, onSettings) { dialog = it }
             val busy = editor.busy
             if (busy != null && !editor.effectsOpen) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -108,7 +111,7 @@ fun EditorScreen(editor: Editor, settings: Settings, onOpen: () -> Unit, onRecor
             } else {
                 Readout(editor, doc)
                 Transport(editor, onRecord)
-                BottomBar(editor) { dialog = it }
+                BottomBar(editor, onInsert) { dialog = it }
             }
         }
         Note(editor, Modifier.align(Alignment.BottomCenter).padding(bottom = 140.dp))
@@ -156,7 +159,7 @@ private fun Note(editor: Editor, modifier: Modifier) {
 }
 
 @Composable
-private fun TopBar(editor: Editor, onOpen: () -> Unit, onSettings: () -> Unit, show: (Dialog) -> Unit) {
+private fun TopBar(editor: Editor, onOpen: () -> Unit, onExport: () -> Unit, onSettings: () -> Unit, show: (Dialog) -> Unit) {
     Row(Modifier.fillMaxWidth().height(52.dp).padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(
             editor.title, Modifier.weight(1f),
@@ -172,7 +175,7 @@ private fun TopBar(editor: Editor, onOpen: () -> Unit, onSettings: () -> Unit, s
                 val close = { menu = false }
                 MenuItem(stringResource(R.string.menu_new), idle, close, editor::newDocument)
                 MenuItem(stringResource(R.string.menu_open), idle, close, onOpen)
-                MenuItem(stringResource(R.string.menu_export), false, close) {}
+                MenuItem(stringResource(R.string.menu_export), idle && editor.document.frames > 0, close, onExport)
                 MenuItem(stringResource(R.string.menu_history), idle, close) { show(Dialog.History) }
                 MenuItem(stringResource(R.string.menu_settings), true, close, onSettings)
             }
@@ -388,14 +391,14 @@ private fun Meter(level: Float, clipped: Boolean, onClear: () -> Unit) {
 }
 
 @Composable
-private fun BottomBar(editor: Editor, show: (Dialog) -> Unit) {
+private fun BottomBar(editor: Editor, onInsert: () -> Unit, show: (Dialog) -> Unit) {
     Row(Modifier.fillMaxWidth().background(Studio.surface).height(56.dp)) {
         var edit by remember { mutableStateOf(false) }
         var view by remember { mutableStateOf(false) }
         val sel = editor.selection != null
         val any = editor.document.frames > 0
         Box(Modifier.weight(1f)) {
-            Tab(R.drawable.ic_cut, stringResource(R.string.edit)) { edit = true }
+            Tab(R.drawable.ic_cut, stringResource(R.string.edit), enabled = editor.busy == null) { edit = true }
             DropdownMenu(edit, { edit = false }) {
                 val close = { edit = false }
                 MenuItem(stringResource(R.string.cut), sel, close, editor::cut)
@@ -403,11 +406,14 @@ private fun BottomBar(editor: Editor, show: (Dialog) -> Unit) {
                 MenuItem(stringResource(if (sel) R.string.paste_over else R.string.paste), editor.clipboard != null, close, editor::paste)
                 MenuItem(stringResource(R.string.delete), sel, close, editor::delete)
                 MenuItem(stringResource(R.string.trim), sel, close, editor::trim)
+                MenuItem(stringResource(R.string.insert_file), true, close, onInsert)
                 MenuItem(stringResource(R.string.insert_silence_menu), true, close) { show(Dialog.Silence) }
                 MenuItem(stringResource(R.string.select_all), any, close, editor::selectAll)
             }
         }
-        Box(Modifier.weight(1f)) { Tab(R.drawable.ic_effects, stringResource(R.string.effects), enabled = editor.ready) { editor.openEffects() } }
+        Box(Modifier.weight(1f)) {
+            Tab(R.drawable.ic_effects, stringResource(R.string.effects), enabled = editor.ready && editor.busy == null) { editor.openEffects() }
+        }
         Box(Modifier.weight(1f)) {
             Tab(R.drawable.ic_view, stringResource(R.string.view)) { view = true }
             DropdownMenu(view, { view = false }) {
@@ -466,6 +472,7 @@ private fun historyLabel(key: String): String {
             Labels.SILENCE -> R.string.h_silence
             Labels.RECORD -> R.string.record
             Labels.RECOVERED -> R.string.h_recovered
+            Labels.INSERT -> R.string.h_insert
             else -> return key
         },
     )

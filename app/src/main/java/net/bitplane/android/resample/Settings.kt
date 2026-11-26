@@ -11,6 +11,8 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.content.edit
 import net.bitplane.android.resample.audio.Encoding
+import net.bitplane.android.resample.io.ExportFormat
+import net.bitplane.android.resample.io.ExportOptions
 import kotlin.reflect.KProperty
 
 /** How the microphone's signal is processed before we get it. */
@@ -61,6 +63,37 @@ class Settings(private val context: Context) {
     var noiseSuppression by boolPref("noiseSuppression", false)
     var autoGain by boolPref("autoGain", false)
     var keepScreenOn by boolPref("keepScreenOn", false)
+
+    var exportFormat by enumPref("exportFormat", ExportFormat.Wav)
+    private var wavBits by intPref("wavBits", 16)
+    private var flacBits by intPref("flacBits", 16)
+    private var m4aKbps by intPref("m4aKbps", 192)
+    private var opusKbps by intPref("opusKbps", 96)
+    private var exportRate by intPref("exportRate", 0)
+    private var exportChannels by intPref("exportChannels", 0)
+
+    /** The last export's settings, each format remembering its own quality. */
+    var export: ExportOptions
+        get() {
+            val f = exportFormat.takeIf { it in ExportFormat.available } ?: ExportFormat.Wav
+            return ExportOptions(
+                f,
+                bits = if (f == ExportFormat.Flac) flacBits else wavBits,
+                kbps = if (f == ExportFormat.Opus) opusKbps else m4aKbps,
+                rate = exportRate, channels = exportChannels,
+            )
+        }
+        set(o) {
+            exportFormat = o.format
+            when (o.format) {
+                ExportFormat.Wav -> wavBits = o.bits
+                ExportFormat.Flac -> flacBits = o.bits
+                ExportFormat.M4a -> m4aKbps = o.kbps
+                ExportFormat.Opus -> opusKbps = o.kbps
+            }
+            exportRate = o.rate
+            exportChannels = o.channels
+        }
 
     private fun listPref(key: String) = Pref(
         key, emptyList<String>(),
