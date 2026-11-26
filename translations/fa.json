@@ -1,0 +1,2762 @@
+{
+ "code": "fa",
+ "strings": {
+  "ab_effect": {
+   "en": "8adc6d6b13bdcc68",
+   "value": "در حال شنیدن: با افکت"
+  },
+  "ab_original": {
+   "en": "def940054e920571",
+   "value": "در حال شنیدن: صدای اصلی"
+  },
+  "analyse_selection": {
+   "en": "c7c30798be4c08b5",
+   "value": "بخش انتخاب‌شده"
+  },
+  "analyse_whole": {
+   "en": "77e2fd7fd5fd9d3d",
+   "value": "کل فایل"
+  },
+  "apply": {
+   "en": "417cf9c08b0b8d6c",
+   "value": "اعمال"
+  },
+  "automatic": {
+   "en": "d18036b75b2c3e4f",
+   "value": "خودکار"
+  },
+  "automatic_value": {
+   "en": "1bf7f27e9eb615e9",
+   "value": "خودکار (%1$s)"
+  },
+  "back": {
+   "en": "7ceade8f25b58fe9",
+   "value": "بازگشت"
+  },
+  "bits_16": {
+   "en": "0800e6e29cb624ab",
+   "value": "۱۶ بیت"
+  },
+  "bits_16_about": {
+   "en": "6b9d2b3f99d20e47",
+   "value": "نصف فضا را می‌گیرد. برای میکروفون گوشی کاملاً کافی است."
+  },
+  "bits_32f": {
+   "en": "d5c6efaa67598757",
+   "value": "۳۲ بیت شناور"
+  },
+  "bits_32f_about": {
+   "en": "d645d1aa3c289550",
+   "value": "برای سطح بالاتر از بیشینه و منابع بسیار کم‌صدا جا دارد. دو برابر فضا می‌گیرد."
+  },
+  "bits_n": {
+   "en": "bc0d93d6936a8885",
+   "value": "%1$d بیت"
+  },
+  "blank_hint": {
+   "en": "3421df91b261b385",
+   "value": "برای ضبط روی ● بزنید،\nیا از منوی ⋮ فایلی باز کنید."
+  },
+  "cancel": {
+   "en": "c0774c185060fc13",
+   "value": "لغو"
+  },
+  "cat_channels": {
+   "en": "e02e0e33baa8bf30",
+   "value": "کانال‌ها و قالب"
+  },
+  "cat_distortion": {
+   "en": "fb766753dec5d221",
+   "value": "دیستورشن"
+  },
+  "cat_filter": {
+   "en": "320f0bf9f139fe4f",
+   "value": "EQ و فیلترها"
+  },
+  "cat_generate": {
+   "en": "6de6232584a0e498",
+   "value": "تولید"
+  },
+  "cat_modulation": {
+   "en": "ae4acabc326ab26d",
+   "value": "مدولاسیون"
+  },
+  "cat_repair": {
+   "en": "b2d092f7055bcc9d",
+   "value": "ترمیم"
+  },
+  "cat_space": {
+   "en": "82dd231086d87f3b",
+   "value": "فضا"
+  },
+  "cat_time_pitch": {
+   "en": "78bd87503dd3477c",
+   "value": "زمان و زیر و بمی"
+  },
+  "cat_volume": {
+   "en": "429bd43d726de417",
+   "value": "ولوم"
+  },
+  "channel_audio": {
+   "en": "e5672dc7caf5e929",
+   "value": "ضبط و پخش"
+  },
+  "clip": {
+   "en": "e9460c035b2c3ba9",
+   "value": "CLIP"
+  },
+  "close": {
+   "en": "d7cf5045c01b2eb9",
+   "value": "بستن"
+  },
+  "copy": {
+   "en": "4f60d1e142affa9c",
+   "value": "کپی"
+  },
+  "cursor": {
+   "en": "0bda315bcee009e9",
+   "value": "نشانگر"
+  },
+  "cut": {
+   "en": "fa4b97d3aa600bcd",
+   "value": "برش"
+  },
+  "db_value": {
+   "en": "bd06cba5b095ba36",
+   "value": "%1$d dB"
+  },
+  "delete": {
+   "en": "b26de372b4b0eaac",
+   "value": "حذف"
+  },
+  "done": {
+   "en": "16552c2580bbe8b8",
+   "value": "تمام"
+  },
+  "edit": {
+   "en": "f7e6729d30cf78fb",
+   "value": "ویرایش"
+  },
+  "ef_flac": {
+   "en": "e66e9606c3914bab",
+   "value": "FLAC (بدون افت، کم‌حجم‌تر)"
+  },
+  "ef_m4a": {
+   "en": "07a911ae75f92d1e",
+   "value": "M4A / AAC (کم‌حجم، قابل پخش همه‌جا)"
+  },
+  "ef_opus": {
+   "en": "819004a03e8467a9",
+   "value": "Opus (کم‌حجم‌ترین برای این کیفیت)"
+  },
+  "ef_wav": {
+   "en": "43bf62369a99fe72",
+   "value": "WAV (فشرده‌نشده)"
+  },
+  "effects": {
+   "en": "a15abcea22e43bd9",
+   "value": "افکت‌ها"
+  },
+  "end": {
+   "en": "135874d189176d13",
+   "value": "پایان"
+  },
+  "eq_125": {
+   "en": "0fa03deff82af288",
+   "value": "۱۲۵ Hz"
+  },
+  "eq_16k": {
+   "en": "7956f303daf1bac2",
+   "value": "۱۶ kHz"
+  },
+  "eq_1k": {
+   "en": "d24b470cfcf5ada6",
+   "value": "۱ kHz"
+  },
+  "eq_250": {
+   "en": "a51038db2046f4de",
+   "value": "۲۵۰ Hz"
+  },
+  "eq_2k": {
+   "en": "251923dc6ff10fe2",
+   "value": "۲ kHz"
+  },
+  "eq_31": {
+   "en": "8674da312c5a6240",
+   "value": "۳۱ Hz"
+  },
+  "eq_4k": {
+   "en": "0d4b804d24773e1b",
+   "value": "۴ kHz"
+  },
+  "eq_500": {
+   "en": "ebdcfaa65ad6d7cb",
+   "value": "۵۰۰ Hz"
+  },
+  "eq_62": {
+   "en": "a80c85a690721ad1",
+   "value": "۶۲ Hz"
+  },
+  "eq_8k": {
+   "en": "cb4312d716638d7d",
+   "value": "۸ kHz"
+  },
+  "error_busy_open": {
+   "en": "dc7c2fd0aad4e4d6",
+   "value": "قبل از باز کردن فایل دیگری، ضبط را تمام کنید یا صبر کنید کار فعلی تمام شود."
+  },
+  "error_cant_decode": {
+   "en": "5ed478ce7730f8e2",
+   "value": "این گوشی نمی‌تواند %1$s را دیکد کند."
+  },
+  "error_export": {
+   "en": "54e3ecdcf14e831b",
+   "value": "خروجی گرفته نشد: %1$s"
+  },
+  "error_mic_busy": {
+   "en": "a9e7c331f13fb42a",
+   "value": "میکروفون مشغول یا در دسترس نیست."
+  },
+  "error_mic_failed": {
+   "en": "d7e9c43c745e83ed",
+   "value": "میکروفون از کار افتاد (خطای %1$d)."
+  },
+  "error_mic_permission": {
+   "en": "402285be32b551ed",
+   "value": "برای ضبط باید اجازهٔ استفاده از میکروفون را بدهید."
+  },
+  "error_no_audio": {
+   "en": "cb87603f1260037e",
+   "value": "این فایل ترک صوتی ندارد."
+  },
+  "error_open": {
+   "en": "5a68ac77423394d8",
+   "value": "باز نشد: %1$s"
+  },
+  "error_record_format": {
+   "en": "7a941ae209a98dfd",
+   "value": "این گوشی نمی‌تواند با این قالب ضبط کند."
+  },
+  "error_record_start": {
+   "en": "758db8b791b6e838",
+   "value": "ضبط شروع نشد: %1$s"
+  },
+  "error_record_stopped": {
+   "en": "c63fca63943d234e",
+   "value": "ضبط متوقف شد: %1$s"
+  },
+  "export_bits": {
+   "en": "051002756d722108",
+   "value": "عمق بیت"
+  },
+  "export_format": {
+   "en": "cf36dd0bba1ca6bb",
+   "value": "قالب"
+  },
+  "export_name": {
+   "en": "6cc5df35f0338e23",
+   "value": "نام"
+  },
+  "export_quality": {
+   "en": "bfeb28708d3d10ce",
+   "value": "کیفیت"
+  },
+  "export_selection": {
+   "en": "221ca7dd94bc86ff",
+   "value": "فقط بخش انتخاب‌شده"
+  },
+  "export_size": {
+   "en": "0e07d51856bef35a",
+   "value": "حدود %1$s"
+  },
+  "export_title": {
+   "en": "99926cd22134f3db",
+   "value": "خروجی گرفتن"
+  },
+  "export_what": {
+   "en": "e64c3b72966fbce1",
+   "value": "محدودهٔ خروجی"
+  },
+  "format_line": {
+   "en": "d11453c26ce7492a",
+   "value": "%1$s kHz %2$s"
+  },
+  "fx_adjustable_fade": {
+   "en": "aebbea6fc90fbd88",
+   "value": "محو قابل تنظیم"
+  },
+  "fx_adjustable_fade_about": {
+   "en": "557f6c59a4a157e2",
+   "value": "صدا را تدریجی بین دو سطح دلخواه تغییر می‌دهد، برای محو جزئی یا کاهش موقت"
+  },
+  "fx_adjustable_fade_keywords": {
+   "en": "89d4ed2ceb055dc0",
+   "value": [
+    "فید",
+    "محو تدریجی",
+    "محو جزئی",
+    "داکینگ",
+    "کم کردن پس‌زمینه"
+   ]
+  },
+  "fx_amplify": {
+   "en": "d08a199a500b6fed",
+   "value": "تقویت"
+  },
+  "fx_amplify_about": {
+   "en": "9674dc9e4c18c519",
+   "value": "صدا را بلندتر یا آرام‌تر می‌کند"
+  },
+  "fx_amplify_keywords": {
+   "en": "7713b3d31717605e",
+   "value": [
+    "تقویت",
+    "بهره",
+    "گین",
+    "ولوم",
+    "بلندتر",
+    "کم کردن صدا"
+   ]
+  },
+  "fx_band_pass": {
+   "en": "939c2c7821d2534f",
+   "value": "میان‌گذر"
+  },
+  "fx_band_pass_about": {
+   "en": "714a9ef5c8619e36",
+   "value": "فقط یک باند فرکانسی را نگه می‌دارد"
+  },
+  "fx_band_pass_keywords": {
+   "en": "a8e20e170ecd2f03",
+   "value": [
+    "میان‌گذر",
+    "band pass",
+    "BPF",
+    "باند فرکانس",
+    "افکت تلفنی"
+   ]
+  },
+  "fx_bass_treble": {
+   "en": "59da158281cd24cf",
+   "value": "بیس و تریبل"
+  },
+  "fx_bass_treble_about": {
+   "en": "215dc397f07aecec",
+   "value": "فرکانس‌های پایین و بالا را تقویت یا تضعیف می‌کند"
+  },
+  "fx_bass_treble_keywords": {
+   "en": "932e4ae5eb95bcf0",
+   "value": [
+    "بیس",
+    "باس",
+    "تریبل",
+    "کنترل تُن",
+    "EQ"
+   ]
+  },
+  "fx_bitcrush": {
+   "en": "e86cadc3d87a66f4",
+   "value": "بیت‌کراش"
+  },
+  "fx_bitcrush_about": {
+   "en": "8053b8f74a732517",
+   "value": "بیت کمتر و نرخ نمونه‌برداری پایین‌تر، مثل سمپلرها و بازی‌های قدیمی"
+  },
+  "fx_bitcrush_keywords": {
+   "en": "ce3a8847d8d67c15",
+   "value": [
+    "بیت‌کراش",
+    "bitcrush",
+    "۸ بیت",
+    "لوفای",
+    "چیپ‌تیون",
+    "بازی قدیمی"
+   ]
+  },
+  "fx_chirp": {
+   "en": "975ba3def98f36a4",
+   "value": "تون لغزان"
+  },
+  "fx_chirp_about": {
+   "en": "1175f68d82a95888",
+   "value": "تونی که به‌تدریج از یک زیر و بمی به زیر و بمی دیگر می‌رسد"
+  },
+  "fx_chirp_keywords": {
+   "en": "3f2c0e4792b6b714",
+   "value": [
+    "chirp",
+    "sweep",
+    "جاروب فرکانس",
+    "آژیر",
+    "سیگنال آزمایشی"
+   ]
+  },
+  "fx_chorus": {
+   "en": "66295998f44907cb",
+   "value": "کورس"
+  },
+  "fx_chorus_about": {
+   "en": "985039ebe2d6f963",
+   "value": "صدا را پُرتر می‌کند، انگار چند نفر هم‌زمان می‌نوازند"
+  },
+  "fx_chorus_keywords": {
+   "en": "f15522881011309a",
+   "value": [
+    "کورس",
+    "chorus",
+    "دوبل کردن",
+    "هم‌نوازی",
+    "مدولاسیون"
+   ]
+  },
+  "fx_click_removal": {
+   "en": "aff93df581ba7fc1",
+   "value": "حذف تق‌تق"
+  },
+  "fx_click_removal_about": {
+   "en": "aed525786a01fddf",
+   "value": "تق‌تق و ترق‌تروق، مثل صدای صفحه یا دهان را حذف می‌کند"
+  },
+  "fx_click_removal_keywords": {
+   "en": "6b38b1ec04673d8d",
+   "value": [
+    "تق‌تق",
+    "خش‌خش",
+    "صفحه گرامافون",
+    "صدای دهان",
+    "declick"
+   ]
+  },
+  "fx_clip_fix": {
+   "en": "385465f326e7c335",
+   "value": "ترمیم قله‌های بریده"
+  },
+  "fx_clip_fix_about": {
+   "en": "f4cac02d587c9e4b",
+   "value": "قله‌هایی را که بر اثر بلندی زیاد صاف شده‌اند بازسازی می‌کند"
+  },
+  "fx_clip_fix_keywords": {
+   "en": "701ca8d93996e29e",
+   "value": [
+    "declip",
+    "کلیپینگ",
+    "اضافه‌بار",
+    "قله‌های بریده"
+   ]
+  },
+  "fx_compressor": {
+   "en": "dc4da0617916895f",
+   "value": "کمپرسور"
+  },
+  "fx_compressor_about": {
+   "en": "0985ae4d3f0606fd",
+   "value": "اختلاف صداهای بلند و آرام را کم می‌کند"
+  },
+  "fx_compressor_keywords": {
+   "en": "79abfe00eb1083d2",
+   "value": [
+    "کمپرسور",
+    "کمپرس",
+    "دینامیک",
+    "یکنواختی سطح"
+   ]
+  },
+  "fx_dc_offset": {
+   "en": "f1f8391bcbd047aa",
+   "value": "حذف آفست DC"
+  },
+  "fx_dc_offset_about": {
+   "en": "a6a37d8d569b1811",
+   "value": "شکل موجی را که از مرکز جابه‌جا شده به مرکز برمی‌گرداند"
+  },
+  "fx_dc_offset_keywords": {
+   "en": "c1386f66b676dab3",
+   "value": [
+    "آفست DC",
+    "DC offset",
+    "مؤلفه DC",
+    "مرکز موج"
+   ]
+  },
+  "fx_distortion": {
+   "en": "fb766753dec5d221",
+   "value": "دیستورشن"
+  },
+  "fx_distortion_about": {
+   "en": "590700bd3c8b82f8",
+   "value": "اوردرایو، Fuzz و بریده‌شدن قله‌ها"
+  },
+  "fx_distortion_keywords": {
+   "en": "e46ef3a1bc21967e",
+   "value": [
+    "دیستورشن",
+    "اعوجاج",
+    "اوردرایو",
+    "fuzz",
+    "کلیپینگ",
+    "گیتار"
+   ]
+  },
+  "fx_dtmf": {
+   "en": "07d91ce72fc197b7",
+   "value": "تون‌های تلفن"
+  },
+  "fx_dtmf_about": {
+   "en": "01f40f88e6e408bf",
+   "value": "تون‌های صفحه‌کلید تلفن (DTMF)"
+  },
+  "fx_dtmf_keywords": {
+   "en": "21d251c24ca0811c",
+   "value": [
+    "DTMF",
+    "صفحه‌کلید تلفن",
+    "شماره‌گیری",
+    "بوق کلیدها"
+   ]
+  },
+  "fx_echo": {
+   "en": "85811ed2aeaf4095",
+   "value": "اکو"
+  },
+  "fx_echo_about": {
+   "en": "e6229c2de2462511",
+   "value": "تکرارهایی که کم‌کم محو می‌شوند"
+  },
+  "fx_echo_keywords": {
+   "en": "890eeeceeadcefa3",
+   "value": [
+    "اکو",
+    "دیلی",
+    "delay",
+    "تأخیر",
+    "اسلپ‌بک"
+   ]
+  },
+  "fx_fade_in": {
+   "en": "baf93eb4a5f48a59",
+   "value": "افزایش تدریجی"
+  },
+  "fx_fade_in_about": {
+   "en": "63873977e2e46b2b",
+   "value": "صدا از سکوت به‌تدریج بلند می‌شود"
+  },
+  "fx_fade_in_keywords": {
+   "en": "8dd17e3a97e9e976",
+   "value": [
+    "فید این",
+    "fade in",
+    "ورود تدریجی",
+    "شروع نرم"
+   ]
+  },
+  "fx_fade_out": {
+   "en": "ccff6d79d669057f",
+   "value": "کاهش تدریجی"
+  },
+  "fx_fade_out_about": {
+   "en": "b479402adf103a85",
+   "value": "صدا کم‌کم به سکوت می‌رسد"
+  },
+  "fx_fade_out_keywords": {
+   "en": "6c505ee10ce77a38",
+   "value": [
+    "فید اوت",
+    "fade out",
+    "خروج تدریجی",
+    "پایان نرم"
+   ]
+  },
+  "fx_find_speech": {
+   "en": "2b5909da3b17d105",
+   "value": "یافتن گفتار"
+  },
+  "fx_find_speech_about": {
+   "en": "6f79c4b4bdbfa925",
+   "value": "گفتار را پیدا می‌کند و بخش‌های بدون گفتار یا خود گفتار را حذف می‌کند یا صدایشان را پایین می‌آورد"
+  },
+  "fx_find_speech_keywords": {
+   "en": "bd58d488fc86d17e",
+   "value": [
+    "گفتار",
+    "صدا",
+    "VAD",
+    "پادکست",
+    "حذف سکوت",
+    "تشخیص دیالوگ"
+   ]
+  },
+  "fx_flanger": {
+   "en": "baacd786ab40ef53",
+   "value": "فلنجر"
+  },
+  "fx_flanger_about": {
+   "en": "dfd3c8ac49f4a43a",
+   "value": "صدایی گذرا مثل عبور جت"
+  },
+  "fx_flanger_keywords": {
+   "en": "00bac7350d284601",
+   "value": [
+    "فلنجر",
+    "flanger",
+    "جت",
+    "فیلتر شانه‌ای",
+    "مدولاسیون"
+   ]
+  },
+  "fx_gate": {
+   "en": "e9d87178fc503297",
+   "value": "نویز گیت"
+  },
+  "fx_gate_about": {
+   "en": "fff9900d2160ebe2",
+   "value": "بخش‌های کم‌صدا بین صداها را آرام‌تر می‌کند"
+  },
+  "fx_gate_keywords": {
+   "en": "ce0d7d0a4f872677",
+   "value": [
+    "نویز گیت",
+    "noise gate",
+    "نویز پس‌زمینه",
+    "نفس",
+    "هیس"
+   ]
+  },
+  "fx_graphic_eq": {
+   "en": "bc66990657957599",
+   "value": "اکولایزر گرافیکی"
+  },
+  "fx_graphic_eq_about": {
+   "en": "9364be35b80b926e",
+   "value": "رنگ صدا را در ده باند تنظیم می‌کند"
+  },
+  "fx_graphic_eq_keywords": {
+   "en": "a4b974fdc5a8fab9",
+   "value": [
+    "اکولایزر",
+    "EQ",
+    "اکولایز",
+    "باند فرکانسی",
+    "تنظیم تُن"
+   ]
+  },
+  "fx_high_pass": {
+   "en": "5aeec6eb9c944b38",
+   "value": "بالاگذر"
+  },
+  "fx_high_pass_about": {
+   "en": "9836e394e4babf7c",
+   "value": "صداهای زیر یک فرکانس را حذف می‌کند، مثل غرش بم، باد و نویز دست‌زدن به میکروفون"
+  },
+  "fx_high_pass_keywords": {
+   "en": "af722af105deb853",
+   "value": [
+    "بالاگذر",
+    "high pass",
+    "low cut",
+    "HPF",
+    "برش بیس",
+    "نویز باد"
+   ]
+  },
+  "fx_invert": {
+   "en": "57a101a63fcc1d52",
+   "value": "وارونگی قطبیت"
+  },
+  "fx_invert_about": {
+   "en": "b8c47dbbd8bdf316",
+   "value": "شکل موج را سر و ته می‌کند"
+  },
+  "fx_invert_keywords": {
+   "en": "d22b73728b371ade",
+   "value": [
+    "قطبیت",
+    "فاز",
+    "وارونگی",
+    "وارونه کردن شکل موج"
+   ]
+  },
+  "fx_limiter": {
+   "en": "07e904dfd81f9e97",
+   "value": "لیمیتر"
+  },
+  "fx_limiter_about": {
+   "en": "e86a332dcb4e43ca",
+   "value": "نمی‌گذارد قله‌ها از سقف بالاتر بروند و صدا در مجموع بلندتر می‌شود"
+  },
+  "fx_limiter_keywords": {
+   "en": "ee1d19a953718da6",
+   "value": [
+    "لیمیتر",
+    "limiter",
+    "سقف",
+    "قله",
+    "کلیپینگ",
+    "brickwall"
+   ]
+  },
+  "fx_loudness": {
+   "en": "28ec7ec0b2dd5de3",
+   "value": "نرمال‌سازی بلندی صدا"
+  },
+  "fx_loudness_about": {
+   "en": "723e5d30adf962b1",
+   "value": "بلندی ادراکی صدا را بر حسب LUFS تنظیم می‌کند"
+  },
+  "fx_loudness_keywords": {
+   "en": "7d7ce02627e77f75",
+   "value": [
+    "LUFS",
+    "بلندی ادراکی",
+    "نرمال‌سازی",
+    "EBU R128",
+    "پادکست"
+   ]
+  },
+  "fx_low_pass": {
+   "en": "86b4f032c2f4a1ab",
+   "value": "پایین‌گذر"
+  },
+  "fx_low_pass_about": {
+   "en": "514f0aba4397c9fe",
+   "value": "صداهای بالای یک فرکانس را حذف می‌کند، مثل هیس و تیزی صدا"
+  },
+  "fx_low_pass_keywords": {
+   "en": "a7c6cfb947cdcbcf",
+   "value": [
+    "پایین‌گذر",
+    "low pass",
+    "high cut",
+    "LPF",
+    "برش تریبل",
+    "هیس"
+   ]
+  },
+  "fx_metronome": {
+   "en": "54344efa00cb4d33",
+   "value": "مترونوم"
+  },
+  "fx_metronome_about": {
+   "en": "abc42f05468a75a6",
+   "value": "یک تق در هر ضرب"
+  },
+  "fx_metronome_keywords": {
+   "en": "0af2496621ce6b56",
+   "value": [
+    "مترونوم",
+    "ریتم",
+    "BPM",
+    "تمپو",
+    "ترک کلیک"
+   ]
+  },
+  "fx_mid_side": {
+   "en": "9f09d1808a1ed98f",
+   "value": "Mid/side"
+  },
+  "fx_mid_side_about": {
+   "en": "58a945d0ca8d0cd9",
+   "value": "مرکز و کناره‌های استریو را تقویت یا تضعیف می‌کند تا صدا پهن‌تر یا باریک‌تر شود یا مرکز حذف شود"
+  },
+  "fx_mid_side_keywords": {
+   "en": "b78dcf0a99b53558",
+   "value": [
+    "mid/side",
+    "M/S",
+    "پهنای استریو",
+    "حذف مرکز",
+    "کارائوکه",
+    "حذف وکال"
+   ]
+  },
+  "fx_noise": {
+   "en": "39a3d782138bef7f",
+   "value": "نویز"
+  },
+  "fx_noise_about": {
+   "en": "30636704795e4d67",
+   "value": "نویز سفید، صورتی یا قهوه‌ای"
+  },
+  "fx_noise_keywords": {
+   "en": "958821ce69411685",
+   "value": [
+    "نویز سفید",
+    "نویز صورتی",
+    "نویز قهوه‌ای",
+    "مولد نویز"
+   ]
+  },
+  "fx_noise_reduction": {
+   "en": "be1f1749dc03768d",
+   "value": "کاهش نویز"
+  },
+  "fx_noise_reduction_about": {
+   "en": "593d79f4941c25a0",
+   "value": "نویز را یاد می‌گیرد و بعد حذفش می‌کند"
+  },
+  "fx_noise_reduction_keywords": {
+   "en": "74d24769e021dcd7",
+   "value": [
+    "نویزگیری",
+    "حذف نویز",
+    "denoise",
+    "هیس",
+    "صدای فن"
+   ]
+  },
+  "fx_normalize": {
+   "en": "ed2d6edfb1839577",
+   "value": "نرمال‌سازی"
+  },
+  "fx_normalize_about": {
+   "en": "c410fd0ccaa9c4ee",
+   "value": "بلندترین قله را به سطح تعیین‌شده می‌رساند"
+  },
+  "fx_normalize_keywords": {
+   "en": "3fa9728c91b6d913",
+   "value": [
+    "نرمال‌سازی",
+    "نرمالایز",
+    "قله",
+    "بیشینه سطح",
+    "normalize"
+   ]
+  },
+  "fx_notch": {
+   "en": "9e76508c7871dd42",
+   "value": "فیلتر ناچ"
+  },
+  "fx_notch_about": {
+   "en": "c8ee5c5e11cc18ed",
+   "value": "یک فرکانس را حذف می‌کند، مثل هوم برق شهر"
+  },
+  "fx_notch_keywords": {
+   "en": "58941da4c1c92443",
+   "value": [
+    "ناچ",
+    "notch",
+    "هوم برق",
+    "۵۰ Hz",
+    "۶۰ Hz"
+   ]
+  },
+  "fx_pan": {
+   "en": "101b6a54c377049a",
+   "value": "پن"
+  },
+  "fx_pan_about": {
+   "en": "59156715b0c45493",
+   "value": "صدا را به چپ یا راست می‌برد"
+  },
+  "fx_pan_keywords": {
+   "en": "2e688e4f851df71c",
+   "value": [
+    "پن",
+    "پن کردن",
+    "pan",
+    "جایگاه استریو",
+    "چپ",
+    "راست"
+   ]
+  },
+  "fx_paulstretch": {
+   "en": "90436526bdcb0509",
+   "value": "Paulstretch"
+  },
+  "fx_paulstretch_about": {
+   "en": "96dc94cfc997f981",
+   "value": "صدا را بسیار می‌کشد و به بستری آهسته و درخشان تبدیل می‌کند"
+  },
+  "fx_paulstretch_keywords": {
+   "en": "bd24dfe824d1f6a0",
+   "value": [
+    "paulstretch",
+    "کشش شدید صدا",
+    "امبینت",
+    "صدای کشیده",
+    "time stretch"
+   ]
+  },
+  "fx_phaser": {
+   "en": "b11e2e2d9ae0825e",
+   "value": "فیزر"
+  },
+  "fx_phaser_about": {
+   "en": "79d668b699f8d920",
+   "value": "صدایی چرخان و متحرک"
+  },
+  "fx_phaser_keywords": {
+   "en": "252de27a9b5fcee5",
+   "value": [
+    "فیزر",
+    "phaser",
+    "چرخش",
+    "فاز",
+    "مدولاسیون"
+   ]
+  },
+  "fx_pitch": {
+   "en": "df18a2f4a3f57b1a",
+   "value": "تغییر زیر و بمی"
+  },
+  "fx_pitch_about": {
+   "en": "5bff27055d6723bb",
+   "value": "زیرتر یا بم‌تر، با همان مدت"
+  },
+  "fx_pitch_keywords": {
+   "en": "08dbf392a89249b9",
+   "value": [
+    "پیچ شیفت",
+    "pitch shift",
+    "ترنسپوز",
+    "نیم‌پرده",
+    "اکتاو"
+   ]
+  },
+  "fx_repair": {
+   "en": "b2d092f7055bcc9d",
+   "value": "ترمیم"
+  },
+  "fx_repair_about": {
+   "en": "41729ab36e313315",
+   "value": "ایرادی کوتاه را با صدای دو طرف آن پر می‌کند"
+  },
+  "fx_repair_keywords": {
+   "en": "f07c18a5c30370cc",
+   "value": [
+    "ترمیم",
+    "قطع صدا",
+    "ایراد صدا",
+    "درون‌یابی"
+   ]
+  },
+  "fx_repeat": {
+   "en": "da8cb6d87f3d83f1",
+   "value": "تکرار"
+  },
+  "fx_repeat_about": {
+   "en": "989bdbbb7f952182",
+   "value": "بخش انتخاب‌شده را چند بار پشت سر هم پخش می‌کند"
+  },
+  "fx_repeat_keywords": {
+   "en": "d956061b55e7cedc",
+   "value": [
+    "تکرار",
+    "لوپ",
+    "loop",
+    "تکثیر صدا"
+   ]
+  },
+  "fx_reverb": {
+   "en": "16c6a9d2f7b0a444",
+   "value": "ریورب"
+  },
+  "fx_reverb_about": {
+   "en": "db9d27ea2c837d7c",
+   "value": "صدا را طوری درمی‌آورد که انگار در اتاق یا تالار است"
+  },
+  "fx_reverb_keywords": {
+   "en": "9d9692328a27f3dd",
+   "value": [
+    "ریورب",
+    "reverb",
+    "طنین",
+    "آکوستیک",
+    "فضای سالن"
+   ]
+  },
+  "fx_reverse": {
+   "en": "6acca1dd2338c730",
+   "value": "پخش وارونه"
+  },
+  "fx_reverse_about": {
+   "en": "2d60ff4697e8b91d",
+   "value": "صدا را از آخر به اول پخش می‌کند"
+  },
+  "fx_reverse_keywords": {
+   "en": "8fd6f3c5bd46c409",
+   "value": [
+    "وارونه",
+    "معکوس",
+    "از آخر به اول",
+    "reverse"
+   ]
+  },
+  "fx_ring_mod": {
+   "en": "7372813d09b4bbed",
+   "value": "مدولاتور حلقوی"
+  },
+  "fx_ring_mod_about": {
+   "en": "80344780fcb61f6d",
+   "value": "تون‌های فلزی، رباتی و شبیه زنگ"
+  },
+  "fx_ring_mod_keywords": {
+   "en": "14d37e5138e35e60",
+   "value": [
+    "ring mod",
+    "مدولاسیون حلقوی",
+    "صدای فلزی",
+    "ربات",
+    "زنگ"
+   ]
+  },
+  "fx_robot": {
+   "en": "fbb26e469ed0c787",
+   "value": "صدای ربات"
+  },
+  "fx_robot_about": {
+   "en": "025926d065c55d01",
+   "value": "گفتار را به صدای ربات یا نجوا تبدیل می‌کند (وکودر)"
+  },
+  "fx_robot_keywords": {
+   "en": "84e8d8fd2f2ea570",
+   "value": [
+    "ربات",
+    "وکودر",
+    "صدای مصنوعی",
+    "نجوا",
+    "تغییر صدا"
+   ]
+  },
+  "fx_sample_rate": {
+   "en": "89207b47e50a7535",
+   "value": "تغییر نرخ نمونه‌برداری"
+  },
+  "fx_sample_rate_about": {
+   "en": "ad230c2010b766a4",
+   "value": "نرخ نمونه‌برداری را عوض می‌کند و صدا همان‌طور می‌ماند"
+  },
+  "fx_sample_rate_keywords": {
+   "en": "68dcfe54130d3e00",
+   "value": [
+    "سمپل ریت",
+    "نرخ نمونه‌برداری",
+    "ری‌سمپل",
+    "sample rate",
+    "۴۸ kHz"
+   ]
+  },
+  "fx_silence": {
+   "en": "7f35f4119918d6bf",
+   "value": "سکوت"
+  },
+  "fx_silence_about": {
+   "en": "ee8bd0e929e3b7ca",
+   "value": "بخشی که هیچ صدایی ندارد"
+  },
+  "fx_silence_keywords": {
+   "en": "f7bcd926d2746dd8",
+   "value": [
+    "سکوت",
+    "مکث",
+    "بخش خالی",
+    "بی‌صدا"
+   ]
+  },
+  "fx_speed": {
+   "en": "3b006be0b1f0493f",
+   "value": "سرعت"
+  },
+  "fx_speed_about": {
+   "en": "fa680cf96a7121a1",
+   "value": "تندتر و زیرتر یا کندتر و بم‌تر، مثل صفحهٔ گرامافون"
+  },
+  "fx_speed_keywords": {
+   "en": "dbe1cdbe71add68b",
+   "value": [
+    "سرعت پخش",
+    "تند کردن",
+    "کند کردن",
+    "گرامافون",
+    "دور صفحه"
+   ]
+  },
+  "fx_studio_fade": {
+   "en": "0978834b85d21871",
+   "value": "محو پایانی استودیویی"
+  },
+  "fx_studio_fade_about": {
+   "en": "e2bc43b818ae52c0",
+   "value": "محو موسیقایی: اول فرکانس‌های بالا محو می‌شوند، مثل وقتی گروهی به پایان اجرا می‌رسد"
+  },
+  "fx_studio_fade_keywords": {
+   "en": "57b788a91ec7a54a",
+   "value": [
+    "fade out",
+    "فید اوت",
+    "پایان آهنگ",
+    "محو پایانی"
+   ]
+  },
+  "fx_subtract": {
+   "en": "f56255db88eab3b8",
+   "value": "تفریق کانال‌ها"
+  },
+  "fx_subtract_about": {
+   "en": "78259dc896d01321",
+   "value": "یک کانال منهای دیگری: نویزی را حذف می‌کند که فقط میکروفون دوم گرفته است"
+  },
+  "fx_subtract_keywords": {
+   "en": "71db27edb8cdd9c0",
+   "value": [
+    "تفریق کانال‌ها",
+    "میکروفون مرجع",
+    "اختلاف کانال‌ها",
+    "حذف نویز",
+    "فاز"
+   ]
+  },
+  "fx_tempo": {
+   "en": "3c5e9572363560b7",
+   "value": "تمپو"
+  },
+  "fx_tempo_about": {
+   "en": "bf7e78f6fdc15fb6",
+   "value": "تندتر یا کندتر، با همان زیر و بمی"
+  },
+  "fx_tempo_keywords": {
+   "en": "05e2ff70bf743f0b",
+   "value": [
+    "تمپو",
+    "BPM",
+    "time stretch",
+    "تغییر سرعت بدون تغییر زیر و بمی"
+   ]
+  },
+  "fx_to_mono": {
+   "en": "bf07cf2c8fdcd6fa",
+   "value": "تبدیل به مونو"
+  },
+  "fx_to_mono_about": {
+   "en": "91039c66252476a4",
+   "value": "کانال‌ها را در یک کانال ترکیب می‌کند"
+  },
+  "fx_to_mono_keywords": {
+   "en": "3f515e8350a4e739",
+   "value": [
+    "مونو",
+    "تک کانال",
+    "ادغام کانال‌ها",
+    "downmix"
+   ]
+  },
+  "fx_to_stereo": {
+   "en": "22b8dadce1b64a18",
+   "value": "تبدیل به استریو"
+  },
+  "fx_to_stereo_about": {
+   "en": "df6e5e62c726e06f",
+   "value": "همان صدا در کانال‌های چپ و راست"
+  },
+  "fx_to_stereo_keywords": {
+   "en": "7799a8718bfe42a5",
+   "value": [
+    "استریو",
+    "دو کانال",
+    "تکثیر کانال"
+   ]
+  },
+  "fx_tone": {
+   "en": "984ede66dea3cc8e",
+   "value": "تون"
+  },
+  "fx_tone_about": {
+   "en": "5246fefafbab1568",
+   "value": "نتی ثابت با موج سینوسی، مربعی، دندانه‌اره‌ای یا مثلثی"
+  },
+  "fx_tone_keywords": {
+   "en": "f108785a56c00cba",
+   "value": [
+    "تون آزمایشی",
+    "موج سینوسی",
+    "اسیلاتور",
+    "سیگنال تست",
+    "بوق"
+   ]
+  },
+  "fx_tremolo": {
+   "en": "8cb03f7a2788e5a2",
+   "value": "ترمولو"
+  },
+  "fx_tremolo_about": {
+   "en": "b0122ae349131f80",
+   "value": "بلندی صدا را ضربان‌وار بالا و پایین می‌برد"
+  },
+  "fx_tremolo_keywords": {
+   "en": "69a0c1f6e701c32f",
+   "value": [
+    "ترمولو",
+    "tremolo",
+    "ضربان",
+    "مدولاسیون ولوم",
+    "هلیکوپتر"
+   ]
+  },
+  "fx_truncate_silence": {
+   "en": "323a922793fd164f",
+   "value": "کوتاه کردن مکث‌ها"
+  },
+  "fx_truncate_silence_about": {
+   "en": "7bee05d956aa9617",
+   "value": "سکوت‌های طولانی را کوتاه می‌کند"
+  },
+  "fx_truncate_silence_keywords": {
+   "en": "1b4b95f21e8bb019",
+   "value": [
+    "مکث",
+    "سکوت",
+    "حذف مکث",
+    "فاصله بین جمله‌ها"
+   ]
+  },
+  "fx_vibrato": {
+   "en": "98ea310c27724a5e",
+   "value": "ویبراتو"
+  },
+  "fx_vibrato_about": {
+   "en": "8e4ff9e617905e63",
+   "value": "زیر و بمی صدا را به نوسان می‌اندازد"
+  },
+  "fx_vibrato_keywords": {
+   "en": "92edd377345aad0a",
+   "value": [
+    "ویبراتو",
+    "vibrato",
+    "لرزش صدا",
+    "نوسان زیر و بمی",
+    "مدولاسیون"
+   ]
+  },
+  "fx_wah": {
+   "en": "76e746f4753da0a0",
+   "value": "وا-وا"
+  },
+  "fx_wah_about": {
+   "en": "4449cc91b4f51330",
+   "value": "فیلتری متغیر که انگار حرف می‌زند"
+  },
+  "fx_wah_keywords": {
+   "en": "ab0654a7b33a4fbc",
+   "value": [
+    "wah",
+    "واوا",
+    "اتو وا",
+    "پدال گیتار",
+    "فانک"
+   ]
+  },
+  "go_to_start": {
+   "en": "3f4052b8a620eec2",
+   "value": "رفتن به آغاز"
+  },
+  "h_insert": {
+   "en": "db7cdc7573e1b6b9",
+   "value": "درج فایل"
+  },
+  "h_new": {
+   "en": "e9f7cceb39860c56",
+   "value": "جدید"
+  },
+  "h_open": {
+   "en": "3e52f04f92e08070",
+   "value": "باز کردن"
+  },
+  "h_recovered": {
+   "en": "97b5ada78afacad6",
+   "value": "ضبط (بازیابی‌شده)"
+  },
+  "h_silence": {
+   "en": "7f35f4119918d6bf",
+   "value": "سکوت"
+  },
+  "history": {
+   "en": "4a420f71fffa9e49",
+   "value": "تاریخچه"
+  },
+  "info_dc": {
+   "en": "bfba91a8804f3a14",
+   "value": "آفست %1$.0f dB"
+  },
+  "info_estimated_noise": {
+   "en": "5ea7f246c746654e",
+   "value": "نویز از آرام‌ترین لحظه‌ها تخمین زده شده است. برای نتیجهٔ دقیق‌تر بخشی را که فقط نویز دارد انتخاب کنید تا نویز آن یاد گرفته شود."
+  },
+  "info_learn_noise": {
+   "en": "7cc1a9e4fc901bab",
+   "value": "بخشی را که فقط نویز دارد انتخاب کنید تا نویز آن یاد گرفته شود. سپس بخش موردنظر برای پاک‌سازی را انتخاب کنید."
+  },
+  "info_learned_noise": {
+   "en": "1297f8e6b1bb4901",
+   "value": "نویز از %1$.1f s نویز یاد گرفته شد"
+  },
+  "info_lufs": {
+   "en": "d98de0ff1fe6753b",
+   "value": "اکنون %1$.1f LUFS"
+  },
+  "info_needs_stereo": {
+   "en": "d2b9484d2c3fa96b",
+   "value": "صدای استریو لازم است. در مونو چیزی برای حذف نیست."
+  },
+  "info_no_dc": {
+   "en": "8dfbdc9bda2d527d",
+   "value": "آفستی برای حذف نیست"
+  },
+  "info_no_pauses": {
+   "en": "7b542f4a3daadb8c",
+   "value": "مکثی به این طول نیست"
+  },
+  "info_no_speech": {
+   "en": "e49d273b9426e6f8",
+   "value": "گفتاری پیدا نشد"
+  },
+  "info_pauses": {
+   "en": "8ae932919f114053",
+   "value": "مکث‌های پیدا شده: %1$d. صرفه‌جویی: %2$.1f s."
+  },
+  "info_repair": {
+   "en": "a701716fe9e43887",
+   "value": "با صدای دو طرف پر شد"
+  },
+  "info_repair_too_long": {
+   "en": "ed2f61de421b5568",
+   "value": "ایرادی کوتاه‌تر از یک‌چهارم ثانیه را انتخاب کنید."
+  },
+  "info_silent": {
+   "en": "a6c3d4370403150a",
+   "value": "سکوت است. چیزی برای اندازه‌گیری نیست"
+  },
+  "info_speech": {
+   "en": "c2b3d10635efa537",
+   "value": "گفتار در %1$.0f%%"
+  },
+  "info_subtract_match": {
+   "en": "4860e77d14fbcbe7",
+   "value": "بهترین تطبیق: %1$.0f%%، آفست %2$.2f ms، حذف %3$.1f dB"
+  },
+  "input_builtin": {
+   "en": "f278a4ae9d2589a5",
+   "value": "میکروفون گوشی"
+  },
+  "input_headset": {
+   "en": "5f72da64f060b3a5",
+   "value": "میکروفون هدست"
+  },
+  "input_usb": {
+   "en": "ce7a0e7e5ac719ee",
+   "value": "USB: %1$s"
+  },
+  "insert_file": {
+   "en": "765b04550c97bdb2",
+   "value": "درج فایل…"
+  },
+  "insert_silence": {
+   "en": "8d3268d0d1c41ded",
+   "value": "درج سکوت"
+  },
+  "insert_silence_menu": {
+   "en": "0f6c1ec3e8b7883b",
+   "value": "درج سکوت…"
+  },
+  "kbps": {
+   "en": "2f2b90b6b2f76255",
+   "value": "%1$d kbps"
+  },
+  "keep_screen_on": {
+   "en": "3bbc6a9cf04c274f",
+   "value": "صفحه روشن بماند"
+  },
+  "khz": {
+   "en": "527946b1aa0dcb68",
+   "value": "%1$s kHz"
+  },
+  "learn_from_selection": {
+   "en": "6299b16117a469f7",
+   "value": "یادگیری نویز از بخش انتخاب‌شده"
+  },
+  "length": {
+   "en": "643687bc3adaac76",
+   "value": "مدت"
+  },
+  "loop": {
+   "en": "06064e8c514b058c",
+   "value": "پخش تکراری"
+  },
+  "measuring": {
+   "en": "894bf8cc1f8a881b",
+   "value": "در حال اندازه‌گیری…"
+  },
+  "menu_analyse": {
+   "en": "b4a983b3c69cbcf8",
+   "value": "تحلیل…"
+  },
+  "menu_export": {
+   "en": "e26befc88c232a9a",
+   "value": "خروجی گرفتن…"
+  },
+  "menu_history": {
+   "en": "5b34129805d9dd6d",
+   "value": "تاریخچه…"
+  },
+  "menu_new": {
+   "en": "e9f7cceb39860c56",
+   "value": "جدید"
+  },
+  "menu_open": {
+   "en": "d464dd012d44dafc",
+   "value": "باز کردن…"
+  },
+  "menu_settings": {
+   "en": "83909f82446ee9c3",
+   "value": "تنظیمات"
+  },
+  "mic_camcorder": {
+   "en": "584754868fb6f7db",
+   "value": "دوربین فیلم‌برداری"
+  },
+  "mic_camcorder_about": {
+   "en": "3526519aba926618",
+   "value": "برای میکروفونی تنظیم شده که هم‌جهت با دوربین است."
+  },
+  "mic_standard": {
+   "en": "d998c212030bc7c2",
+   "value": "استاندارد"
+  },
+  "mic_standard_about": {
+   "en": "840028a91434a26b",
+   "value": "تنظیم معمول گوشی برای ضبط."
+  },
+  "mic_unprocessed": {
+   "en": "3fb29ee322c15c66",
+   "value": "بدون پردازش"
+  },
+  "mic_unprocessed_about": {
+   "en": "2951f30651b5d6f1",
+   "value": "صدای خام میکروفون. بهترین گزینه برای موسیقی."
+  },
+  "mic_voice": {
+   "en": "75d5a120334e208c",
+   "value": "صدا"
+  },
+  "mic_voice_about": {
+   "en": "46ac59a2cd32e6b2",
+   "value": "برای گفتار تنظیم شده است."
+  },
+  "mono": {
+   "en": "a7014c705fdd2baf",
+   "value": "مونو"
+  },
+  "more": {
+   "en": "01c2cb66faeb38d5",
+   "value": "بیشتر"
+  },
+  "ms_value": {
+   "en": "a2f230a93b6015b7",
+   "value": "%1$d ms"
+  },
+  "n_channels": {
+   "en": "a6e7f2b458f9cbaa",
+   "value": {
+    "one": "%1$d کانال",
+    "other": "%1$d کانال"
+   }
+  },
+  "no_effects_found": {
+   "en": "f1871d1dfe884ec6",
+   "value": "افکت مطابق جست‌وجو پیدا نشد."
+  },
+  "no_settings_found": {
+   "en": "a5f2eda2927e188f",
+   "value": "تنظیمات مطابق جست‌وجو پیدا نشد."
+  },
+  "note_converted": {
+   "en": "7c0c72004cdf475b",
+   "value": "به %1$s تبدیل شد"
+  },
+  "note_copied": {
+   "en": "07e04484867c17d3",
+   "value": "کپی شد"
+  },
+  "note_learned": {
+   "en": "c3e17c387cf6fdea",
+   "value": "نویز یاد گرفته شد"
+  },
+  "note_recovered": {
+   "en": "3f00a5cc50ecfdee",
+   "value": "ضبطی که در جریان بود بازیابی شد"
+  },
+  "note_saved": {
+   "en": "1c4fc8c5ffba2b0b",
+   "value": "ذخیره شد: %1$s"
+  },
+  "o_12": {
+   "en": "f9cacf3cb91a12e0",
+   "value": "۱۲"
+  },
+  "o_4": {
+   "en": "2bf175f9655e7bb7",
+   "value": "۴"
+  },
+  "o_6": {
+   "en": "92e9e7e5922d26e1",
+   "value": "۶"
+  },
+  "o_8": {
+   "en": "ade1a1c2a61af0f2",
+   "value": "۸"
+  },
+  "o_beep": {
+   "en": "b845f0274108a86c",
+   "value": "بوق"
+  },
+  "o_both": {
+   "en": "69578b7dd7723fa1",
+   "value": "هر دو"
+  },
+  "o_both_mixed": {
+   "en": "a491ca3e5a0d867e",
+   "value": "هر دو، ترکیب‌شده"
+  },
+  "o_brown": {
+   "en": "df769e91953723fe",
+   "value": "قهوه‌ای"
+  },
+  "o_buzz": {
+   "en": "145cc2d6447709c2",
+   "value": "وزوز"
+  },
+  "o_click": {
+   "en": "a18387bc0be54c32",
+   "value": "تق"
+  },
+  "o_cut_out": {
+   "en": "5af05fb6661e4d6a",
+   "value": "حذف بخش"
+  },
+  "o_even_hertz": {
+   "en": "5b7a669a2fee0e30",
+   "value": "یکنواخت بر حسب هرتز"
+  },
+  "o_even_loudness": {
+   "en": "bf8a927d0e44fe35",
+   "value": "یکنواخت بر حسب بلندی صدا"
+  },
+  "o_even_pitch": {
+   "en": "bfa4ed9f7a5f6d92",
+   "value": "یکنواخت بر حسب زیر و بمی"
+  },
+  "o_fast_start": {
+   "en": "d273dff2f9ed5253",
+   "value": "شروع سریع"
+  },
+  "o_fuzz": {
+   "en": "795db18c71f1e8c6",
+   "value": "Fuzz"
+  },
+  "o_hard_clip": {
+   "en": "d15b234b20c53fc4",
+   "value": "برش سخت قله‌ها"
+  },
+  "o_left_minus_right": {
+   "en": "9502ab62cc465336",
+   "value": "راست از چپ"
+  },
+  "o_left_only": {
+   "en": "2bc90a5d5b97faa0",
+   "value": "فقط چپ"
+  },
+  "o_linear": {
+   "en": "d442a8d2da1d814b",
+   "value": "خطی"
+  },
+  "o_mix_in": {
+   "en": "4ac84fc2e7502d85",
+   "value": "ترکیب"
+  },
+  "o_not_speech": {
+   "en": "e1ce32a135039e6f",
+   "value": "بخش‌های بدون گفتار"
+  },
+  "o_overdrive": {
+   "en": "b593ed1491c58fbd",
+   "value": "اوردرایو"
+  },
+  "o_pink": {
+   "en": "c22d32e96577651b",
+   "value": "صورتی"
+  },
+  "o_rate_16k": {
+   "en": "8c1f73942112be98",
+   "value": "۱۶ kHz (گفتار)"
+  },
+  "o_rate_22k": {
+   "en": "999bfa3c30764a50",
+   "value": "۲۲٫۰۵ kHz"
+  },
+  "o_rate_32k": {
+   "en": "bc1e869f60fa11e6",
+   "value": "۳۲ kHz"
+  },
+  "o_rate_44k": {
+   "en": "bf7b658cf3f52cf6",
+   "value": "۴۴٫۱ kHz (CD)"
+  },
+  "o_rate_48k": {
+   "en": "0921c485db72176b",
+   "value": "۴۸ kHz (ویدیو)"
+  },
+  "o_rate_8k": {
+   "en": "60ec7af5fe37aa14",
+   "value": "۸ kHz (خط تلفن)"
+  },
+  "o_rate_96k": {
+   "en": "5c4f92ef875f99f5",
+   "value": "۹۶ kHz"
+  },
+  "o_replace": {
+   "en": "b010c8a5dc2768ff",
+   "value": "جایگزینی"
+  },
+  "o_right_minus_left": {
+   "en": "ecf65f617478791a",
+   "value": "چپ از راست"
+  },
+  "o_right_only": {
+   "en": "d86ce3cb05bc7a68",
+   "value": "فقط راست"
+  },
+  "o_saw": {
+   "en": "543f4d4b40fc6d46",
+   "value": "دندانه‌اره‌ای"
+  },
+  "o_sine": {
+   "en": "2a2586beab08bd28",
+   "value": "سینوسی"
+  },
+  "o_slope_12": {
+   "en": "4adb6b26d5545bfa",
+   "value": "ملایم (۱۲ dB/اکتاو)"
+  },
+  "o_slope_24": {
+   "en": "71710a05a781be01",
+   "value": "متوسط (۲۴ dB/اکتاو)"
+  },
+  "o_slope_48": {
+   "en": "e1b180ca1f5e70a0",
+   "value": "تند (۴۸ dB/اکتاو)"
+  },
+  "o_slow_start": {
+   "en": "5670eaa7b1215872",
+   "value": "شروع آهسته"
+  },
+  "o_smooth": {
+   "en": "354c8bc5c8da5a6e",
+   "value": "نرم"
+  },
+  "o_square": {
+   "en": "39287346366fc206",
+   "value": "مربعی"
+  },
+  "o_the_speech": {
+   "en": "a094bf75afccb678",
+   "value": "گفتار"
+  },
+  "o_triangle": {
+   "en": "266246f09e1d9d73",
+   "value": "مثلثی"
+  },
+  "o_tube": {
+   "en": "7869ecd126c017fd",
+   "value": "لامپی"
+  },
+  "o_turn_down": {
+   "en": "6ce65f223e443265",
+   "value": "کاهش سطح"
+  },
+  "o_whisper": {
+   "en": "6d013c3daaa98bde",
+   "value": "نجوا"
+  },
+  "o_white": {
+   "en": "44866e4d8a839726",
+   "value": "سفید"
+  },
+  "o_wood": {
+   "en": "d47b561414043c5a",
+   "value": "قطعهٔ چوبی"
+  },
+  "off": {
+   "en": "50accd740fa2e736",
+   "value": "خاموش"
+  },
+  "ok": {
+   "en": "98c4922bb641c65c",
+   "value": "تأیید"
+  },
+  "p_accent": {
+   "en": "6741427f8cdadb9a",
+   "value": "تأکید روی ضرب اول"
+  },
+  "p_amount": {
+   "en": "0c734d6891788564",
+   "value": "مقدار"
+  },
+  "p_attack": {
+   "en": "96540023dafdb96c",
+   "value": "حمله"
+  },
+  "p_balance": {
+   "en": "619ef58e1d896d5b",
+   "value": "توازن (چپ تا راست)"
+  },
+  "p_base_freq": {
+   "en": "ade683f4f821c7e7",
+   "value": "پایین‌ترین فرکانس"
+  },
+  "p_bass": {
+   "en": "d35775cbe73a6a25",
+   "value": "بیس"
+  },
+  "p_beats_per_bar": {
+   "en": "d0700ab06c53ad95",
+   "value": "ضرب در هر میزان"
+  },
+  "p_bits": {
+   "en": "b560dec775a82651",
+   "value": "بیت"
+  },
+  "p_bpm": {
+   "en": "8dc61aed6f9a5104",
+   "value": "ضرب در دقیقه"
+  },
+  "p_carrier": {
+   "en": "75d5a120334e208c",
+   "value": "صدا"
+  },
+  "p_ceiling": {
+   "en": "4275c05172abd7fb",
+   "value": "سقف"
+  },
+  "p_centre": {
+   "en": "b1e72573148f9b0e",
+   "value": "مرکز"
+  },
+  "p_channels_which": {
+   "en": "dd66de3ebcac10f1",
+   "value": "کانال‌ها"
+  },
+  "p_clip_threshold": {
+   "en": "c39c32cee628092e",
+   "value": "کلیپینگ بالاتر از"
+  },
+  "p_colour": {
+   "en": "6171f3a02c02dd0b",
+   "value": "رنگ"
+  },
+  "p_cutoff": {
+   "en": "dc3b100b8cdb3a36",
+   "value": "فرکانس قطع"
+  },
+  "p_damping": {
+   "en": "afc3e5d6a751f581",
+   "value": "میرایی"
+  },
+  "p_delay": {
+   "en": "4a400818d5d271ad",
+   "value": "تأخیر"
+  },
+  "p_depth": {
+   "en": "99ac4d03c3061f3a",
+   "value": "عمق"
+  },
+  "p_depth_ms": {
+   "en": "99ac4d03c3061f3a",
+   "value": "عمق"
+  },
+  "p_depth_semitones": {
+   "en": "99ac4d03c3061f3a",
+   "value": "عمق"
+  },
+  "p_digits": {
+   "en": "0e861fd3ad2071a4",
+   "value": "رقم‌ها"
+  },
+  "p_downsample": {
+   "en": "a89404c814211cf2",
+   "value": "مقسوم‌علیه نرخ نمونه‌برداری"
+  },
+  "p_drive": {
+   "en": "5d8a71f71bc680c9",
+   "value": "درایو"
+  },
+  "p_dry": {
+   "en": "f57ad74be6b510fb",
+   "value": "سطح صدای اصلی"
+  },
+  "p_duration": {
+   "en": "643687bc3adaac76",
+   "value": "مدت"
+  },
+  "p_echo_level": {
+   "en": "a559ae6ed4ad0ca9",
+   "value": "سطح اکو"
+  },
+  "p_end_freq": {
+   "en": "7f13a5171025012a",
+   "value": "فرکانس پایان"
+  },
+  "p_end_level": {
+   "en": "5c1fc39bd0a2ab53",
+   "value": "سطح پایان"
+  },
+  "p_feedback": {
+   "en": "ce7780b9cd7ed16a",
+   "value": "بازخورد"
+  },
+  "p_frequency": {
+   "en": "4f05115238cf73e9",
+   "value": "فرکانس"
+  },
+  "p_gain": {
+   "en": "83889f2e8b7d42d7",
+   "value": "بهره"
+  },
+  "p_gap": {
+   "en": "df708ece3529bcba",
+   "value": "فاصله"
+  },
+  "p_harmonics": {
+   "en": "aa6913813265c4c3",
+   "value": "همراه با هارمونیک‌هایش"
+  },
+  "p_hold": {
+   "en": "ab0032a1fb28d37a",
+   "value": "زمان نگه‌داری"
+  },
+  "p_how": {
+   "en": "3762523ec9a7e4f1",
+   "value": "روی بخش انتخاب‌شده"
+  },
+  "p_input_gain": {
+   "en": "99cbc34f2be441ff",
+   "value": "بهرهٔ ورودی"
+  },
+  "p_knee": {
+   "en": "a0712c8461bb0758",
+   "value": "زانویی"
+  },
+  "p_level": {
+   "en": "0608743fc1736d86",
+   "value": "سطح"
+  },
+  "p_limit_peaks": {
+   "en": "3a822bc096f427fa",
+   "value": "قله‌ها زیر −۱ dB بمانند"
+  },
+  "p_make_room": {
+   "en": "9be1d1f797e4abed",
+   "value": "کاهش صدا برای باز کردن جا"
+  },
+  "p_makeup": {
+   "en": "59acdb75b68b3cbb",
+   "value": "بهرهٔ جبرانی"
+  },
+  "p_match_automatically": {
+   "en": "f760cfe7bb29d727",
+   "value": "تطبیق خودکار"
+  },
+  "p_max_width": {
+   "en": "fb1056e00a4be8ba",
+   "value": "طولانی‌ترین تق"
+  },
+  "p_middle": {
+   "en": "23f876845c5fdc93",
+   "value": "مرکز"
+  },
+  "p_mix": {
+   "en": "8f9aac5d060d23c2",
+   "value": "ترکیب"
+  },
+  "p_narrowness": {
+   "en": "f9cbd7e42906b043",
+   "value": "باریکی"
+  },
+  "p_offset": {
+   "en": "0f0e13abf9b2bb67",
+   "value": "آفست"
+  },
+  "p_padding": {
+   "en": "7b55f4b79a8e5633",
+   "value": "حفظ اطراف گفتار"
+  },
+  "p_pan": {
+   "en": "a541b5d06678a575",
+   "value": "پن (چپ تا راست)"
+  },
+  "p_pauses_longer": {
+   "en": "63db4335e1721dd7",
+   "value": "مکث‌های طولانی‌تر از"
+  },
+  "p_peak": {
+   "en": "2d3d576dede9bf2d",
+   "value": "سطح قله"
+  },
+  "p_rate": {
+   "en": "abd6544c587c1bc4",
+   "value": "نرخ"
+  },
+  "p_ratio": {
+   "en": "a2564c658142815f",
+   "value": "نسبت"
+  },
+  "p_reduction": {
+   "en": "cde1c92a97a787bb",
+   "value": "مقدار کاهش"
+  },
+  "p_release": {
+   "en": "3c449ba17a333bf2",
+   "value": "رهایی"
+  },
+  "p_resonance": {
+   "en": "687f952941f5addb",
+   "value": "تشدید"
+  },
+  "p_ring_on": {
+   "en": "35a00084d89a042a",
+   "value": "ادامهٔ دنبالهٔ اکو"
+  },
+  "p_robot_pitch": {
+   "en": "a9224dbb7ef9dc53",
+   "value": "زیر و بمی صدای ربات"
+  },
+  "p_room_size": {
+   "en": "5e5dd59429e19a1a",
+   "value": "اندازهٔ اتاق"
+  },
+  "p_sample_rate": {
+   "en": "56d427a070ad46b2",
+   "value": "نرخ نمونه‌برداری"
+  },
+  "p_semitones": {
+   "en": "844f349cdae66781",
+   "value": "نیم‌پرده"
+  },
+  "p_sensitivity": {
+   "en": "37eaa09132c0b648",
+   "value": "حساسیت"
+  },
+  "p_separate_channels": {
+   "en": "46b1b4b352573767",
+   "value": "هر کانال جداگانه"
+  },
+  "p_shape": {
+   "en": "85ea1d3c8b749680",
+   "value": "شکل"
+  },
+  "p_shorten_to": {
+   "en": "59f76ab05aaa7fe2",
+   "value": "کوتاه کردن تا"
+  },
+  "p_shortest_gap": {
+   "en": "c1f0a811c6dcb571",
+   "value": "کوتاه‌ترین مکث"
+  },
+  "p_sides": {
+   "en": "a3c72c286896ec04",
+   "value": "کناره‌ها"
+  },
+  "p_slope": {
+   "en": "e6d82e606b8c9301",
+   "value": "شیب"
+  },
+  "p_smoothing": {
+   "en": "51dfcf0d4c8ad5e1",
+   "value": "هموارسازی"
+  },
+  "p_sound": {
+   "en": "4e1288ba9755d7cd",
+   "value": "صدا"
+  },
+  "p_speech_act": {
+   "en": "807acbb7307555ca",
+   "value": "عمل"
+  },
+  "p_speech_which": {
+   "en": "b3214a20e45a7aed",
+   "value": "بخش هدف"
+  },
+  "p_speed": {
+   "en": "3b006be0b1f0493f",
+   "value": "سرعت"
+  },
+  "p_stages": {
+   "en": "12207bddf83de35c",
+   "value": "مرحله‌ها"
+  },
+  "p_start_freq": {
+   "en": "60be2e4455f977e5",
+   "value": "فرکانس آغاز"
+  },
+  "p_start_level": {
+   "en": "44cbc2024ff57547",
+   "value": "سطح آغاز"
+  },
+  "p_stretch": {
+   "en": "0a5f867d58502797",
+   "value": "ضریب کشش"
+  },
+  "p_subtract_order": {
+   "en": "0ab775318887c560",
+   "value": "تفریق"
+  },
+  "p_sweep": {
+   "en": "4e0f8b363503efff",
+   "value": "جاروب فرکانس"
+  },
+  "p_take": {
+   "en": "380784056ec47a5e",
+   "value": "برداشت از"
+  },
+  "p_target": {
+   "en": "4eabc67ba8776d2f",
+   "value": "هدف"
+  },
+  "p_tempo": {
+   "en": "3c5e9572363560b7",
+   "value": "تمپو"
+  },
+  "p_threshold": {
+   "en": "f165d6c05be2b651",
+   "value": "آستانه"
+  },
+  "p_times": {
+   "en": "d60d1f8138a20711",
+   "value": "تعداد تکرار"
+  },
+  "p_tone": {
+   "en": "984ede66dea3cc8e",
+   "value": "تون"
+  },
+  "p_tone_length": {
+   "en": "fbb3ebb7709357d6",
+   "value": "مدت تون"
+  },
+  "p_treble": {
+   "en": "2b2f4a596d092b58",
+   "value": "تریبل"
+  },
+  "p_type": {
+   "en": "c44f7ab8bbd24858",
+   "value": "نوع"
+  },
+  "p_waveform": {
+   "en": "2ff5d5014cea45bc",
+   "value": "شکل موج"
+  },
+  "p_wet": {
+   "en": "91a108c2d9f728cc",
+   "value": "سطح ریورب"
+  },
+  "p_width": {
+   "en": "3a0ccd6c46877a87",
+   "value": "پهنای استریو"
+  },
+  "p_width_octaves": {
+   "en": "63c1c4388c86b783",
+   "value": "پهنا (اکتاو)"
+  },
+  "p_window": {
+   "en": "aa3c35ed33e181e5",
+   "value": "پنجره"
+  },
+  "paste": {
+   "en": "9f61e78a8d007103",
+   "value": "جای‌گذاری"
+  },
+  "paste_over": {
+   "en": "4642ced8eeeafc6e",
+   "value": "جای‌گذاری به‌جای بخش انتخاب‌شده"
+  },
+  "pause": {
+   "en": "1550d72740e66f77",
+   "value": "مکث"
+  },
+  "play": {
+   "en": "c7b10382e01914ad",
+   "value": "پخش"
+  },
+  "pr_ambient": {
+   "en": "0ed8ca0fd65435ea",
+   "value": "امبینت"
+  },
+  "pr_bell": {
+   "en": "87cc64dbf5fb4ebd",
+   "value": "زنگ"
+  },
+  "pr_brighter": {
+   "en": "d566c5cd04eabfa2",
+   "value": "درخشان‌تر"
+  },
+  "pr_broadcast": {
+   "en": "08ca1fe568a242e8",
+   "value": "پخش همگانی، EBU R128 (−۲۳ LUFS)"
+  },
+  "pr_canyon": {
+   "en": "87ade08d112e565b",
+   "value": "درهٔ عمیق"
+  },
+  "pr_cathedral": {
+   "en": "7c13329022d5626c",
+   "value": "کلیسای جامع"
+  },
+  "pr_chipmunk": {
+   "en": "4e316028adf8f747",
+   "value": "صدای سنجاب"
+  },
+  "pr_crunch": {
+   "en": "033148b07c3ab1fc",
+   "value": "کرانچ"
+  },
+  "pr_dalek": {
+   "en": "c2f224c517c19caf",
+   "value": "دالک"
+  },
+  "pr_deeper": {
+   "en": "d30c2947942ed44f",
+   "value": "صدای بم‌تر"
+  },
+  "pr_double_speed": {
+   "en": "818478840402e739",
+   "value": "دو برابر سرعت"
+  },
+  "pr_duck": {
+   "en": "40e813a5e141b785",
+   "value": "کاهش صدای پس‌زمینه هنگام گفتار"
+  },
+  "pr_duck_background": {
+   "en": "1f22c01f900d81b1",
+   "value": "کاهش صدا بین واژه‌ها"
+  },
+  "pr_eight_bit": {
+   "en": "0f1fc8b3301d4dc7",
+   "value": "بازی ۸ بیتی"
+  },
+  "pr_faster_speech": {
+   "en": "71634593949bbe8f",
+   "value": "گفتار تندتر"
+  },
+  "pr_fuzz_box": {
+   "en": "4bda84df660f5ddc",
+   "value": "پدال Fuzz"
+  },
+  "pr_gentle": {
+   "en": "4bcd78036f113e8e",
+   "value": "ملایم"
+  },
+  "pr_half_speed": {
+   "en": "ce0b05ae5404f5cf",
+   "value": "نصف سرعت"
+  },
+  "pr_hall": {
+   "en": "a990937d4574c28a",
+   "value": "تالار"
+  },
+  "pr_heavy": {
+   "en": "fdebfac05413abcf",
+   "value": "سنگین"
+  },
+  "pr_helicopter": {
+   "en": "f345e9bd7721b67d",
+   "value": "هلیکوپتر"
+  },
+  "pr_hiss": {
+   "en": "745113a8a2003df1",
+   "value": "کاهش هیس"
+  },
+  "pr_hum_50": {
+   "en": "2e8a5df8850c9b0b",
+   "value": "هوم برق شهر (۵۰ Hz)"
+  },
+  "pr_hum_60": {
+   "en": "bfaf81649188976a",
+   "value": "هوم برق شهر (۶۰ Hz)"
+  },
+  "pr_jet": {
+   "en": "ccf34faf84595a11",
+   "value": "جت"
+  },
+  "pr_louder": {
+   "en": "f673b45c3e88c30d",
+   "value": "بلندتر"
+  },
+  "pr_loudness": {
+   "en": "9599dd0ae311defb",
+   "value": "منحنی بلندی ادراکی"
+  },
+  "pr_lush": {
+   "en": "d8b804cadef17458",
+   "value": "پُر و غنی"
+  },
+  "pr_megaphone": {
+   "en": "31606c7fd3a4a709",
+   "value": "بلندگوی دستی"
+  },
+  "pr_more_bass": {
+   "en": "48afdc1bae1b1cea",
+   "value": "بیس بیشتر"
+  },
+  "pr_mouth_clicks": {
+   "en": "f37ca0919a799c67",
+   "value": "تق‌تق دهان"
+  },
+  "pr_muffled": {
+   "en": "c2b751b9bfe41a0f",
+   "value": "خفه"
+  },
+  "pr_narrower": {
+   "en": "60982781d56f9978",
+   "value": "باریک‌تر"
+  },
+  "pr_octave_down": {
+   "en": "13ff94f0330dc467",
+   "value": "یک اکتاو پایین‌تر"
+  },
+  "pr_octave_up": {
+   "en": "a0c571b76148caa7",
+   "value": "یک اکتاو بالاتر"
+  },
+  "pr_podcast": {
+   "en": "e40b504dbbda1a65",
+   "value": "پادکست (−۱۶ LUFS)"
+  },
+  "pr_radio": {
+   "en": "f927fcc47232ce25",
+   "value": "رادیوی قدیمی"
+  },
+  "pr_remove_centre": {
+   "en": "d827f6dcc5f2c10d",
+   "value": "حذف مرکز"
+  },
+  "pr_remove_sides": {
+   "en": "905057a8d44bfda1",
+   "value": "حذف کناره‌ها (مونو)"
+  },
+  "pr_remove_talking": {
+   "en": "8304472aad376f9e",
+   "value": "حذف گفتار"
+  },
+  "pr_robot_high": {
+   "en": "33449464f8994a33",
+   "value": "ربات کوچک"
+  },
+  "pr_robot_low": {
+   "en": "a2f5d868a8efcc70",
+   "value": "ربات بزرگ"
+  },
+  "pr_rumble": {
+   "en": "4f8fd35539bd39f7",
+   "value": "حذف غرش فرکانس پایین"
+  },
+  "pr_slapback": {
+   "en": "66107937887ac38c",
+   "value": "اسلپ‌بک"
+  },
+  "pr_slower_speech": {
+   "en": "6059c27975c6e661",
+   "value": "گفتار کندتر"
+  },
+  "pr_small_room": {
+   "en": "803decdfa55a0a4c",
+   "value": "اتاق کوچک"
+  },
+  "pr_streaming": {
+   "en": "527bef1c895b0f00",
+   "value": "استریم موسیقی (−۱۴ LUFS)"
+  },
+  "pr_strong": {
+   "en": "f82927a01d4c5e45",
+   "value": "قوی"
+  },
+  "pr_subtle": {
+   "en": "284ddd673188daf0",
+   "value": "ظریف"
+  },
+  "pr_sweep_test": {
+   "en": "180a6c9445fec950",
+   "value": "جاروب کل گستره"
+  },
+  "pr_telephone": {
+   "en": "04ea324552de981b",
+   "value": "تلفن"
+  },
+  "pr_test_tone": {
+   "en": "24e6ff4a794e1f21",
+   "value": "تون آزمایشی (۱ kHz)"
+  },
+  "pr_tighten_talk": {
+   "en": "3e0b41f7354c25bf",
+   "value": "کوتاه کردن مکث‌های گفتار"
+  },
+  "pr_unduck": {
+   "en": "8e0df03545b8a3b1",
+   "value": "افزایش دوباره"
+  },
+  "pr_vinyl": {
+   "en": "4c15c69620db6cb3",
+   "value": "وینیل"
+  },
+  "pr_voice": {
+   "en": "75d5a120334e208c",
+   "value": "صدا"
+  },
+  "pr_voice_clarity": {
+   "en": "e58a95cdd99466c6",
+   "value": "وضوح صدای گوینده"
+  },
+  "pr_voice_clean": {
+   "en": "ce9359cfec7d063b",
+   "value": "پاک‌سازی صدای گوینده"
+  },
+  "pr_warmer": {
+   "en": "42280d529306ddb1",
+   "value": "گرم‌تر"
+  },
+  "pr_whisper": {
+   "en": "6d013c3daaa98bde",
+   "value": "نجوا"
+  },
+  "pr_wider": {
+   "en": "37fb593a5c0977e1",
+   "value": "پهن‌تر"
+  },
+  "preset_default": {
+   "en": "4ca0e0e73229540c",
+   "value": "پیش‌فرض"
+  },
+  "presets": {
+   "en": "c87892627e37b582",
+   "value": "پیش‌تنظیم‌ها"
+  },
+  "preview": {
+   "en": "20226b68d5467072",
+   "value": "پیش‌شنوی"
+  },
+  "recent": {
+   "en": "40dffab858cb0dde",
+   "value": "اخیر"
+  },
+  "record": {
+   "en": "0ec585eb691c9a5b",
+   "value": "ضبط"
+  },
+  "record_over": {
+   "en": "346dbbc163b6cd6f",
+   "value": "ضبط به‌جای بخش انتخاب‌شده"
+  },
+  "recording": {
+   "en": "b35872b56f1995a5",
+   "value": "در حال ضبط"
+  },
+  "recording_paused": {
+   "en": "dcde8e1661d98586",
+   "value": "ضبط در حالت مکث"
+  },
+  "redo": {
+   "en": "edbb8c17ae5dc86b",
+   "value": "انجام دوباره"
+  },
+  "resume": {
+   "en": "77f38f38bc77e26f",
+   "value": "ادامه"
+  },
+  "s_auto_gain": {
+   "en": "b15f559f5b46d714",
+   "value": "بهرهٔ خودکار"
+  },
+  "s_auto_gain_about": {
+   "en": "2cf0412b76bb8998",
+   "value": "صداهای بلند و آرام را هم‌سطح می‌کند. در موسیقی سطح صدا بالا و پایین می‌رود."
+  },
+  "s_auto_gain_keywords": {
+   "en": "67b1add98aa84972",
+   "value": [
+    "AGC",
+    "سطح خودکار",
+    "ولوم خودکار",
+    "بهره میکروفون"
+   ]
+  },
+  "s_channels": {
+   "en": "dd66de3ebcac10f1",
+   "value": "کانال‌ها"
+  },
+  "s_channels_about": {
+   "en": "a8eae46654f988c6",
+   "value": "مونو یا استریو."
+  },
+  "s_channels_keywords": {
+   "en": "e567c9faebe93eb1",
+   "value": [
+    "مونو",
+    "استریو",
+    "تک کانال",
+    "دو کانال",
+    "کانال صوتی"
+   ]
+  },
+  "s_crossfade": {
+   "en": "a89097061fd9ae79",
+   "value": "محو متقاطع در ویرایش"
+  },
+  "s_crossfade_about": {
+   "en": "02e6d46c7283be7f",
+   "value": "صدا را در محل اتصال دو بخش پس از برش، جای‌گذاری یا حذف ترکیب می‌کند تا اتصال‌ها تق نزنند."
+  },
+  "s_crossfade_keywords": {
+   "en": "b8d7e25250a03b98",
+   "value": [
+    "کراس‌فید",
+    "crossfade",
+    "محو متقاطع",
+    "اتصال نرم",
+    "تق محل برش"
+   ]
+  },
+  "s_editing": {
+   "en": "9bacee5dbd658209",
+   "value": "ویرایش"
+  },
+  "s_hang_time": {
+   "en": "09720f3d73107ca0",
+   "value": "مکث پس از"
+  },
+  "s_hang_time_about": {
+   "en": "f296e21c213fa94a",
+   "value": "سکوت چقدر طول بکشد تا ضبط دوباره در حالت انتظار بماند."
+  },
+  "s_input": {
+   "en": "16f5bcbec8284809",
+   "value": "ورودی"
+  },
+  "s_input_about": {
+   "en": "f977aaf5cc004498",
+   "value": "میکروفونی که صدا از آن ضبط می‌شود."
+  },
+  "s_input_keywords": {
+   "en": "e04a25187926abc0",
+   "value": [
+    "میکروفون",
+    "ورودی صدا",
+    "میکروفون داخلی",
+    "هدست",
+    "کارت صدا",
+    "USB"
+   ]
+  },
+  "s_keep_screen_on": {
+   "en": "3bbc6a9cf04c274f",
+   "value": "صفحه روشن بماند"
+  },
+  "s_keep_screen_on_about": {
+   "en": "25247cf55058a084",
+   "value": "هنگام ضبط. ضبط در هر حالت با صفحهٔ خاموش هم ادامه دارد."
+  },
+  "s_keep_screen_on_keywords": {
+   "en": "710b87131dd8fa35",
+   "value": [
+    "صفحه‌نمایش",
+    "خاموشی صفحه",
+    "قفل صفحه",
+    "روشن نگه داشتن صفحه"
+   ]
+  },
+  "s_mic_mode": {
+   "en": "fc949827207adcc9",
+   "value": "حالت میکروفون"
+  },
+  "s_mic_mode_about": {
+   "en": "54f0166feec1a078",
+   "value": "گوشی چگونه میکروفون را پیش از ضبط تنظیم می‌کند."
+  },
+  "s_mic_mode_keywords": {
+   "en": "e2763be8aaca2bd7",
+   "value": [
+    "حالت میکروفون",
+    "صدای خام",
+    "بدون پردازش",
+    "ضبط موسیقی",
+    "گفتار",
+    "دوربین"
+   ]
+  },
+  "s_new_recordings": {
+   "en": "45e6dea5f672dc10",
+   "value": "ضبط‌های جدید"
+  },
+  "s_new_recordings_about": {
+   "en": "bbb0465b076b09b7",
+   "value": "برای ضبط در سند خالی. هنگام ضبط روی صدای موجود، از قالب همان صدا استفاده می‌شود."
+  },
+  "s_noise_suppression": {
+   "en": "d8ce80d839a5af73",
+   "value": "سرکوب نویز"
+  },
+  "s_noise_suppression_about": {
+   "en": "7366669e0a913a38",
+   "value": "سرکوب نویز خود گوشی، هنگام ضبط اعمال می‌شود."
+  },
+  "s_noise_suppression_keywords": {
+   "en": "6ce945e596ba5e74",
+   "value": [
+    "نویز پس‌زمینه",
+    "هیس",
+    "سرکوب نویز",
+    "ضبط تمیز",
+    "denoise"
+   ]
+  },
+  "s_recording": {
+   "en": "b35872b56f1995a5",
+   "value": "ضبط"
+  },
+  "s_sample_rate": {
+   "en": "56d427a070ad46b2",
+   "value": "نرخ نمونه‌برداری"
+  },
+  "s_sample_rate_about": {
+   "en": "ff987a5d086894ed",
+   "value": "صدا چند بار در ثانیه اندازه‌گیری می‌شود. ۴۸ kHz تقریباً برای همه‌چیز مناسب است."
+  },
+  "s_sample_rate_keywords": {
+   "en": "7d69ff3fa89dac64",
+   "value": [
+    "نرخ نمونه‌برداری",
+    "سمپل ریت",
+    "sample rate",
+    "۴۴٫۱ kHz",
+    "۴۸ kHz",
+    "44100",
+    "48000"
+   ]
+  },
+  "s_sound_activated": {
+   "en": "c670d9ffc850df0c",
+   "value": "ضبط با فعال‌سازی صوتی"
+  },
+  "s_sound_activated_about": {
+   "en": "cb36b232ef05e69c",
+   "value": "فقط وقتی صدا هست ضبط می‌کند و در سکوت مکث می‌کند. لحظهٔ پیش از آغاز هر صدا را هم نگه می‌دارد."
+  },
+  "s_sound_activated_keywords": {
+   "en": "5012c8688f55e279",
+   "value": [
+    "فعال‌سازی با صدا",
+    "فعال‌سازی با گفتار",
+    "VOX",
+    "ضبط خودکار",
+    "مکث در سکوت"
+   ]
+  },
+  "s_storage": {
+   "en": "d1596647cd84ade3",
+   "value": "ذخیره‌سازی"
+  },
+  "s_storage_about": {
+   "en": "3980d8e4c0ad8c0e",
+   "value": "ضبط‌ها چگونه ذخیره می‌شوند."
+  },
+  "s_storage_keywords": {
+   "en": "49eef5872232d802",
+   "value": [
+    "عمق بیت",
+    "۱۶ بیت",
+    "۳۲ بیت",
+    "float",
+    "فضای ذخیره",
+    "حجم ضبط"
+   ]
+  },
+  "s_trigger_level": {
+   "en": "2e99c7ba19c6744e",
+   "value": "شروع در"
+  },
+  "s_trigger_level_about": {
+   "en": "6dc5708229c08c70",
+   "value": "سطح صدایی که ضبط را آغاز می‌کند. روی سطح‌سنج با خط سفید نشان داده می‌شود."
+  },
+  "same_as_file": {
+   "en": "c4bef99371863cb4",
+   "value": "مثل حالا (%1$s)"
+  },
+  "save": {
+   "en": "c1db83d165ed908a",
+   "value": "ذخیره"
+  },
+  "search_effects": {
+   "en": "66275049f228fb94",
+   "value": "جست‌وجوی افکت‌ها"
+  },
+  "search_settings": {
+   "en": "1ed7c56c02650ee7",
+   "value": "جست‌وجو در تنظیمات"
+  },
+  "seconds_value": {
+   "en": "3fd14fcaacbc9973",
+   "value": "%1$.1f s"
+  },
+  "select_all": {
+   "en": "e909b897a838f9c0",
+   "value": "انتخاب همه"
+  },
+  "selection_end": {
+   "en": "3051d5ae2b4f6654",
+   "value": "پایان بخش انتخاب‌شده"
+  },
+  "selection_length": {
+   "en": "eec5a5f6814f6c12",
+   "value": "مدت بخش انتخاب‌شده"
+  },
+  "selection_start": {
+   "en": "e8aa1cb14e3150bc",
+   "value": "آغاز بخش انتخاب‌شده"
+  },
+  "share": {
+   "en": "331e1584943b09b9",
+   "value": "اشتراک‌گذاری"
+  },
+  "share_target": {
+   "en": "2e46582557d2e157",
+   "value": "ویرایش در Resample"
+  },
+  "show_spectrogram": {
+   "en": "60b1bee8d8edfc08",
+   "value": "نمایش طیف‌نگاشت"
+  },
+  "show_waveform": {
+   "en": "2bccc61a834151d3",
+   "value": "نمایش شکل موج"
+  },
+  "sound_activated": {
+   "en": "8202ba1c352ae871",
+   "value": "فعال‌سازی با صدا"
+  },
+  "spectrum_bars": {
+   "en": "9be4b68bff8c5238",
+   "value": "ستون‌های یک‌سوم اکتاو"
+  },
+  "spectrum_line": {
+   "en": "5fa1ba25fa03d6af",
+   "value": "طیف"
+  },
+  "star": {
+   "en": "88e833096e1e7bab",
+   "value": "افزودن به علاقه‌مندی‌ها"
+  },
+  "start": {
+   "en": "0a26a1e61c825660",
+   "value": "آغاز"
+  },
+  "stat_clipped": {
+   "en": "6ecc9799baac07f2",
+   "value": "نمونه‌های دارای کلیپینگ"
+  },
+  "stat_dc": {
+   "en": "15180c9dad9e6036",
+   "value": "آفست DC"
+  },
+  "stat_loudness": {
+   "en": "797d48433099a877",
+   "value": "بلندی ادراکی صدا"
+  },
+  "stat_peak": {
+   "en": "450d6e41a21c9943",
+   "value": "قله"
+  },
+  "stat_rms": {
+   "en": "b4ea47ead94c2f9e",
+   "value": "میانگین (RMS)"
+  },
+  "stereo": {
+   "en": "996b1c233c4b077b",
+   "value": "استریو"
+  },
+  "stop": {
+   "en": "4a784e3e95a08715",
+   "value": "توقف"
+  },
+  "stop_recording": {
+   "en": "7b21d5ed3498ebfe",
+   "value": "توقف ضبط"
+  },
+  "target_cursor": {
+   "en": "dff2f8dcf6204cc4",
+   "value": "در محل نشانگر"
+  },
+  "target_format": {
+   "en": "81a6b1c9f8fab08f",
+   "value": "کل فایل، اکنون %1$s"
+  },
+  "target_mix_selection": {
+   "en": "2fb9107d7eca313f",
+   "value": "آمیخته با بخش انتخاب‌شده"
+  },
+  "target_replace_selection": {
+   "en": "c9c3a1b3fd9da8ad",
+   "value": "به‌جای بخش انتخاب‌شده"
+  },
+  "target_selection": {
+   "en": "67b5b9e17fa16ff7",
+   "value": "بخش انتخاب‌شده (%1$.1f s)"
+  },
+  "target_whole": {
+   "en": "77e2fd7fd5fd9d3d",
+   "value": "کل فایل"
+  },
+  "time_hint": {
+   "en": "711b70e89e64956b",
+   "value": "مثلاً ⁦۱:۰۲٫۵⁩ یا بر حسب ثانیه"
+  },
+  "time_left_hours": {
+   "en": "28447ceede311301",
+   "value": "%1$d ساعت و %2$d دقیقه مانده"
+  },
+  "time_left_minutes": {
+   "en": "0e4c54c336c4e21a",
+   "value": "%1$d دقیقه مانده"
+  },
+  "trim": {
+   "en": "297f4e727fa686ae",
+   "value": "فقط بخش انتخاب‌شده بماند"
+  },
+  "undo": {
+   "en": "675036bd3758c1f7",
+   "value": "واگرد"
+  },
+  "unstar": {
+   "en": "b67901e8746b2363",
+   "value": "حذف از علاقه‌مندی‌ها"
+  },
+  "untitled": {
+   "en": "6547a4c0c368042a",
+   "value": "بدون عنوان"
+  },
+  "use_automatic": {
+   "en": "228d0a33b683da03",
+   "value": "تخمین از روی صدا"
+  },
+  "view": {
+   "en": "a5a22c78e84a093d",
+   "value": "نما"
+  },
+  "waiting_for_sound": {
+   "en": "ffacd413477170a3",
+   "value": "در انتظار صدا"
+  },
+  "zoom_fit": {
+   "en": "c5d56d9a11d70789",
+   "value": "نمایش کل ضبط"
+  },
+  "zoom_selection": {
+   "en": "8b1a17dd8e31bd9b",
+   "value": "نمایش بخش انتخاب‌شده در تمام عرض"
+  }
+ }
+}
