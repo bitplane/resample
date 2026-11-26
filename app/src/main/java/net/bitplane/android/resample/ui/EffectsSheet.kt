@@ -3,6 +3,17 @@ package net.bitplane.android.resample.ui
 import android.content.Context
 import android.content.res.Configuration
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
+import net.bitplane.android.resample.fx.EQ_BANDS
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -68,6 +79,7 @@ import net.bitplane.android.resample.fx.Kind
 import net.bitplane.android.resample.fx.NumberParam
 import net.bitplane.android.resample.fx.Param
 import net.bitplane.android.resample.fx.TextParam
+import net.bitplane.android.resample.fx.Values
 import net.bitplane.android.resample.fx.ToggleParam
 import net.bitplane.android.resample.search.Search
 import net.bitplane.android.resample.search.Searchable
@@ -258,7 +270,11 @@ private fun ColumnScope.Panel(editor: Editor, settings: Settings, e: Effect) {
             Text(stringResource(e.about), color = Studio.dim, modifier = Modifier.padding(vertical = 12.dp))
         }
         val selected = editor.selection != null
-        for (p in e.params) if (e.shows(p, selected, values)) {
+        val shown = e.params.filter { e.shows(it, selected, values) }
+        if (e.bands) {
+            Bands(e, shown.filterIsInstance<NumberParam>(), values, editor.document.sampleRate) { id, v -> editor.setValue(id, v) }
+        }
+        for (p in shown) if (!e.bands || p !is NumberParam) {
             if (p is TextParam) TextRow(p, values.text(p.id)) { editor.setText(p.id, it) }
             else ParamRow(p, values.number(p.id)) { editor.setValue(p.id, it) }
         }
@@ -317,6 +333,90 @@ private fun ParamRow(p: Param, value: Double, onChange: (Double) -> Unit) {
             Text(stringResource(p.label), Modifier.weight(1f), color = Studio.text)
             Switch(value != 0.0, { onChange(if (it) 1.0 else 0.0) })
         }
+    }
+}
+
+/**
+ * A graphic equaliser's faders: one vertical slider per band, its value above (tap to type) and its
+ * name below, over the effect's frequency response on the same log scale. Double-tap a slider to
+ * put it back to its default.
+ */
+@Composable
+private fun Bands(e: Effect, params: List<NumberParam>, values: Values, rate: Int, onChange: (String, Double) -> Unit) {
+    var typing by remember { mutableStateOf<NumberParam?>(null) }
+    val current = params.map { values.number(it.id) }
+    val locale = LocalConfiguration.current.locales[0]
+    Box(Modifier.fillMaxWidth().height(230.dp).padding(vertical = 6.dp)) {
+        // The response behind: the bands are an octave apart, so each slider's column is its frequency.
+        Canvas(Modifier.fillMaxSize().padding(top = 22.dp, bottom = 22.dp)) {
+            val n = params.size
+            val col = size.width / n
+            val p0 = params.first()
+            fun y(db: Double) = (size.height * (1 - (db - p0.min) / (p0.max - p0.min))).toFloat()
+            drawLine(Studio.grid, Offset(0f, y(0.0)), Offset(size.width, y(0.0)), 1.dp.toPx())
+            val path = Path()
+            val steps = 200
+            for (k in 0..steps) {
+                // Column centres are octaves from the first band: x maps to log frequency.
+                val octave = -0.5 + k.toDouble() / steps * n
+                val hz = EQ_BANDS.first() * Math.pow(2.0, octave)
+                if (hz >= rate / 2.0) break
+                val db = (e.response(values, rate, hz) ?: 0.0).coerceIn(p0.min, p0.max)
+                val px = ((octave + 0.5) * col).toFloat()
+                if (k == 0) path.moveTo(px, y(db)) else path.lineTo(px, y(db))
+            }
+            drawPath(path, Studio.accent.copy(alpha = 0.7f), style = Stroke(2.dp.toPx()))
+        }
+        Row(Modifier.fillMaxSize()) {
+            params.forEachIndexed { i, p ->
+                Column(Modifier.weight(1f).fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        String.format(locale, "%+.0f", current[i]).replace('-', '−'),
+                        Modifier.clickable { typing = p }.height(22.dp), color = Studio.accent, fontSize = 11.sp,
+                    )
+                    VerticalSlider(
+                        ((current[i] - p.min) / (p.max - p.min)).toFloat(),
+                        { onChange(p.id, round(p, p.min + it * (p.max - p.min))) },
+                        { onChange(p.id, p.default) },
+                        Modifier.weight(1f).fillMaxWidth(),
+                    )
+                    Text(stringResource(p.label), Modifier.height(22.dp), color = Studio.dim, fontSize = 10.sp, maxLines = 1)
+                }
+            }
+        }
+    }
+    typing?.let { p ->
+        NumberDialog(p, values.number(p.id), { typing = null }) {
+            onChange(p.id, it.coerceIn(p.min, p.max))
+            typing = null
+        }
+    }
+}
+
+/** A slider standing up: drag anywhere on it, from the bottom (0) to the top (1). */
+@Composable
+private fun VerticalSlider(value: Float, onChange: (Float) -> Unit, onReset: () -> Unit, modifier: Modifier) {
+    val latest by rememberUpdatedState(onChange)
+    val reset by rememberUpdatedState(onReset)
+    Canvas(
+        modifier
+            .pointerInput(Unit) {
+                detectTapGestures(onDoubleTap = { reset() }, onPress = { latest((1 - it.y / size.height).coerceIn(0f, 1f)) })
+            }
+            .pointerInput(Unit) {
+                detectVerticalDragGestures { change, _ ->
+                    change.consume()
+                    latest((1 - change.position.y / size.height).coerceIn(0f, 1f))
+                }
+            },
+    ) {
+        val x = size.width / 2
+        val thumb = size.height * (1 - value)
+        val mid = size.height / 2
+        drawLine(Studio.grid, Offset(x, 0f), Offset(x, size.height), 3.dp.toPx(), cap = StrokeCap.Round)
+        // Filled from the middle (flat) to the value: up for boost, down for cut.
+        drawLine(Studio.accent, Offset(x, mid), Offset(x, thumb), 3.dp.toPx())
+        drawCircle(Studio.accent, 8.dp.toPx(), Offset(x, thumb))
     }
 }
 

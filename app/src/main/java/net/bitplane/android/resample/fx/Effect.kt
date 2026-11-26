@@ -168,6 +168,15 @@ abstract class Effect(
     /** A line about the input, from what was measured or learned: "Now −23.1 LUFS". */
     open fun info(analysis: Any?, rate: Int, channels: Int): Info? = null
 
+    /**
+     * Whether the number parameters are bands to show side by side as vertical sliders, like a
+     * graphic equaliser's, rather than as rows.
+     */
+    open val bands = false
+
+    /** The gain in dB at [hz], for drawing a frequency response; null if it doesn't have one. */
+    open fun response(values: Values, rate: Int, hz: Double): Double? = null
+
     /** For generators whose length comes from their settings (DTMF digits): that length. */
     open fun fixedLength(values: Values, rate: Int): Long? = null
 }

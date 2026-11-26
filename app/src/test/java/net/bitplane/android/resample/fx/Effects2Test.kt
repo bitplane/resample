@@ -67,6 +67,14 @@ class Effects2Test {
         assertTrue(abs(gainAt(GraphicEq, 250.0, "b1000" to 6.0)) < 1.0)
     }
 
+    @Test fun eqResponseMatchesWhatItDoes() {
+        // The curve the panel draws agrees with the measured gain.
+        val v = values(GraphicEq, "b1000" to 6.0, "b125" to -4.0)
+        assertEquals(gainAt(GraphicEq, 1000.0, "b1000" to 6.0, "b125" to -4.0), GraphicEq.response(v, rate, 1000.0)!!, 0.3)
+        assertEquals(gainAt(GraphicEq, 125.0, "b1000" to 6.0, "b125" to -4.0), GraphicEq.response(v, rate, 125.0)!!, 0.3)
+        assertEquals(0.0, GraphicEq.response(Values(GraphicEq), rate, 3000.0)!!, 1e-9)
+    }
+
     @Test fun compressorFollowsItsCurve() {
         // A steady sine 12 dB over the threshold at 4:1 should come out 3 dB over it.
         val input = sine(1000.0, rate, amp = Math.pow(10.0, -6.0 / 20))

@@ -13,6 +13,20 @@ enum class Shape { LowPass, HighPass, BandPass, Notch, Peak, LowShelf, HighShelf
 
 /** One second-order section's coefficients, normalised so a0 is 1. */
 class Biquad(val b0: Double, val b1: Double, val b2: Double, val a1: Double, val a2: Double) {
+    /** How much it boosts or cuts [hz] at [rate], in dB: |H(e^jw)|. */
+    fun gainDb(hz: Double, rate: Int): Double {
+        val w = 2 * PI * hz / rate
+        val c1 = cos(w)
+        val s1 = sin(w)
+        val c2 = cos(2 * w)
+        val s2 = sin(2 * w)
+        val nr = b0 + b1 * c1 + b2 * c2
+        val ni = -(b1 * s1 + b2 * s2)
+        val dr = 1 + a1 * c1 + a2 * c2
+        val di = -(a1 * s1 + a2 * s2)
+        return 10 * kotlin.math.log10((nr * nr + ni * ni) / (dr * dr + di * di))
+    }
+
     companion object {
         /** [shape] at [freq] Hz for [rate], with [q] (or shelf slope 1), and [gainDb] for peaks and shelves. */
         fun of(shape: Shape, freq: Double, rate: Int, q: Double = 0.7071, gainDb: Double = 0.0): Biquad {
@@ -209,9 +223,14 @@ object GraphicEq : Effect(
         Preset(R.string.pr_loudness, eq(5.0, 4.0, 2.0, 0.0, -1.0, 0.0, 0.0, 1.0, 3.0, 4.0)),
     ),
 ) {
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?) = filtered(input) {
-        // An octave apart, Q a touch under 1.5 so neighbours blend without a dip between.
-        // Every band always, flat ones too, so moving one from 0 doesn't reset the others' state.
+    override val bands = true
+
+    // An octave apart, Q a touch under 1.5 so neighbours blend without a dip between.
+    // Every band always, flat ones too, so moving one from 0 doesn't reset the others' state.
+    private fun sections(values: Values, rate: Int) =
         EQ_BANDS.filter { it < rate * 0.45 }.map { f -> Biquad.of(Shape.Peak, f.toDouble(), rate, 1.4, values.number("b$f")) }
-    }
+
+    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?) = filtered(input) { sections(values, rate) }
+
+    override fun response(values: Values, rate: Int, hz: Double) = sections(values, rate).sumOf { it.gainDb(hz, rate) }
 }
