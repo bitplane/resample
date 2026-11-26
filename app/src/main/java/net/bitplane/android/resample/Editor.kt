@@ -37,6 +37,8 @@ import net.bitplane.android.resample.audio.Store
 import net.bitplane.android.resample.fx.Effect
 import net.bitplane.android.resample.fx.Empty
 import net.bitplane.android.resample.fx.Kind
+import net.bitplane.android.resample.fx.Mixed
+import net.bitplane.android.resample.fx.Padded
 import net.bitplane.android.resample.fx.Preset
 import net.bitplane.android.resample.fx.RandomAccess
 import net.bitplane.android.resample.fx.Range
@@ -525,11 +527,19 @@ class Editor(
         val sel = selection
         return when {
             e.kind == Kind.Format -> text(R.string.target_format, format(document))
-            e.kind == Kind.Generate -> if (sel != null) text(R.string.target_replace_selection) else text(R.string.target_cursor)
+            e.kind == Kind.Generate -> when {
+                sel == null -> text(R.string.target_cursor)
+                mixing(e) -> text(R.string.target_mix_selection)
+                else -> text(R.string.target_replace_selection)
+            }
             sel != null -> text(R.string.target_selection, seconds(sel.frames))
             else -> text(R.string.target_whole)
         }
     }
+
+    /** Whether a generator is set to mix into the selection rather than replace it. */
+    private fun mixing(e: Effect, v: Values? = values) =
+        selection != null && e.params.any { it.id == "how" } && v?.choice("how") == 1
 
     private class Built(val output: Samples, val rate: Int, val a: Long, val b: Long)
 
@@ -545,7 +555,12 @@ class Editor(
                 if (tail > 0) TailMix(wet, doc, a, b - a) else wet
             }
             Kind.Resize -> e.output(Range(doc, a, b), rate, v, 0)
-            Kind.Generate -> e.output(Empty(doc.channels), rate, v, 0)
+            Kind.Generate -> {
+                // As long as the selection, or else the Length setting.
+                val frames = if (b > a) b - a else (v.number("duration") * rate).toLong()
+                val made = e.output(Padded(Empty(doc.channels), frames), rate, v, 0)
+                if (b > a && mixing(e, v)) Mixed(Range(doc, a, b), made) else made
+            }
             Kind.Format -> e.output(Range(doc, 0, doc.frames), rate, v, 0)
         }
         return Built(out, if (e.kind == Kind.Format) e.outRate(rate, v) else rate, a, b)
@@ -585,7 +600,7 @@ class Editor(
         val label = Labels.EFFECT + e.id
         if (e === Silence) {
             val (a, b) = target(e)
-            val frames = (v.number("duration") * doc.sampleRate).toLong()
+            val frames = if (b > a) b - a else (v.number("duration") * doc.sampleRate).toLong()
             edit(label, doc.replace(a, b, listOf(Piece.silence(frames))), a, Selection.between(a, a + frames))
             return
         }

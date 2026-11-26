@@ -171,3 +171,17 @@ class Switch(private val wet: Samples, private val dry: Samples) : Samples {
         scratch.copyInto(out, offset, 0, count * channels)
     }
 }
+
+/** [a] and [b] added together: generated audio mixed into the selection. As long as [a]. */
+class Mixed(private val a: Samples, private val b: Samples) : Samples {
+    override val channels = a.channels
+    override val frames = a.frames
+    private var scratch = FloatArray(0)
+
+    override fun read(start: Long, count: Int, out: FloatArray, offset: Int) = synchronized(this) {
+        a.read(start, count, out, offset)
+        if (scratch.size < count * channels) scratch = FloatArray(count * channels)
+        b.read(start, count, scratch)
+        for (i in 0 until count * channels) out[offset + i] += scratch[i]
+    }
+}

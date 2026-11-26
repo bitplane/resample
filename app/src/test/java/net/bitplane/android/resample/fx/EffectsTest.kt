@@ -148,19 +148,27 @@ class EffectsTest {
 
     @Test fun toneIsInTuneAndNoiseIsRepeatable() {
         val v = values(Tone, "freq" to 1000.0, "level" to 0.0, "duration" to 1.0)
-        val tone = Tone.output(Empty(1), rate, v, 0).all()
+        val tone = Tone.output(Padded(Empty(1), rate.toLong()), rate, v, 0).all()
         assertEquals(rate, tone.size)
         near(1000, crossings(tone), 1)
         assertEquals(1 / sqrt(2.0), rms(tone), 0.01)
         for (wave in 1..3) {
-            val w = Tone.output(Empty(1), rate, values(Tone, "wave" to wave.toDouble(), "level" to 0.0), 0).all()
+            val w = Tone.output(Padded(Empty(1), 4800), rate, values(Tone, "wave" to wave.toDouble(), "level" to 0.0), 0).all()
             assertTrue(w.all { abs(it) < 1.2f })
         }
         val nv = values(Noise, "colour" to 1.0, "duration" to 0.5)
-        val a = Noise.output(Empty(2), rate, nv, 0).all()
-        val b = Noise.output(Empty(2), rate, nv, 0).all()
+        val a = Noise.output(Padded(Empty(2), 24000), rate, nv, 0).all()
+        val b = Noise.output(Padded(Empty(2), 24000), rate, nv, 0).all()
         assertArrayEquals(a, b, 0f)
         assertTrue(rms(a) > 0.01)
+    }
+
+    @Test fun generatorsMixIntoTheSelection() {
+        val d = doc(FloatArray(4800) { 0.25f })
+        val noise = Noise.output(Padded(Empty(1), 4800), rate, values(Noise, "level" to -6.0), 0)
+        val mixed = Mixed(Range(d, 0, 4800), noise).all()
+        val alone = noise.all()
+        for (i in mixed.indices) assertEquals(0.25f + alone[i], mixed[i], 1e-6f)
     }
 
     @Test fun monoAndStereoConvert() {

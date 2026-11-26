@@ -233,7 +233,8 @@ private fun ColumnScope.Panel(editor: Editor, settings: Settings, e: Effect) {
         if (e.params.isEmpty()) {
             Text(stringResource(e.about), color = Studio.dim, modifier = Modifier.padding(vertical = 12.dp))
         }
-        for (p in e.params) ParamRow(p, values.number(p.id)) { editor.setValue(p.id, it) }
+        val selected = editor.selection != null
+        for (p in e.params) if (e.shows(p, selected)) ParamRow(p, values.number(p.id)) { editor.setValue(p.id, it) }
     }
 
     val busy = editor.busy

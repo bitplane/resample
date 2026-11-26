@@ -107,7 +107,7 @@ object Reverse : Effect(
 
 object Speed : Effect(
     "speed", R.string.fx_speed, R.string.fx_speed_about, R.array.fx_speed_keywords, Category.TimePitch,
-    listOf(NumberParam("speed", R.string.p_speed, 25.0, 400.0, 125.0, Units.Percent, log = true, decimals = 0)),
+    listOf(NumberParam("speed", R.string.p_speed, 25.0, 400.0, 100.0, Units.Percent, log = true, decimals = 0)),
     listOf(
         Preset(R.string.pr_half_speed, mapOf("speed" to 50.0)),
         Preset(R.string.pr_double_speed, mapOf("speed" to 200.0)),
@@ -223,20 +223,38 @@ val RATES = listOf(
 
 private val DURATION = NumberParam("duration", R.string.p_duration, 0.1, 600.0, 2.0, Units.Seconds, log = true, decimals = 2)
 
-object Tone : Effect(
-    "tone", R.string.fx_tone, R.string.fx_tone_about, R.array.fx_tone_keywords, Category.Generate,
+/** With a selection: replace it (0) or mix into it (1). */
+private fun how(default: Int) = ChoiceParam("how", R.string.p_how, listOf(R.string.o_replace, R.string.o_mix_in), default)
+
+/**
+ * Something that makes audio. Its input is silence as long as what it should make: the selection,
+ * or else its Length. With a selection it can replace it or mix in, and Length doesn't apply.
+ */
+abstract class Generator(
+    id: String, name: Int, about: Int, keywords: Int, params: List<Param>, presets: List<Preset> = emptyList(),
+) : Effect(id, name, about, keywords, Category.Generate, params, presets) {
+    override val kind = Kind.Generate
+
+    override fun shows(p: Param, selection: Boolean) = when (p.id) {
+        "duration" -> !selection
+        "how" -> selection
+        else -> true
+    }
+}
+
+object Tone : Generator(
+    "tone", R.string.fx_tone, R.string.fx_tone_about, R.array.fx_tone_keywords,
     listOf(
         ChoiceParam("wave", R.string.p_waveform, listOf(R.string.o_sine, R.string.o_square, R.string.o_saw, R.string.o_triangle)),
         NumberParam("freq", R.string.p_frequency, 20.0, 20000.0, 440.0, Units.Hertz, log = true, decimals = 0),
         NumberParam("level", R.string.p_level, -60.0, 0.0, -6.0, Units.Decibels),
         DURATION,
+        how(0),
     ),
     listOf(Preset(R.string.pr_test_tone, mapOf("wave" to 0.0, "freq" to 1000.0, "level" to -18.0))),
 ) {
-    override val kind = Kind.Generate
     override fun output(input: Samples, rate: Int, values: Values, tail: Long): Samples {
-        val frames = (values.number("duration") * rate).toLong()
-        return Mapped(input, frames) { buf, o, start, n ->
+        return Mapped(input) { buf, o, start, n ->
             val dt = values.number("freq") / rate
             val g = gain(values.number("level"))
             val wave = values.choice("wave")
@@ -255,21 +273,21 @@ object Tone : Effect(
     }
 }
 
-object Noise : Effect(
-    "noise", R.string.fx_noise, R.string.fx_noise_about, R.array.fx_noise_keywords, Category.Generate,
+object Noise : Generator(
+    "noise", R.string.fx_noise, R.string.fx_noise_about, R.array.fx_noise_keywords,
     listOf(
         ChoiceParam("colour", R.string.p_colour, listOf(R.string.o_white, R.string.o_pink, R.string.o_brown)),
         NumberParam("level", R.string.p_level, -60.0, 0.0, -18.0, Units.Decibels),
         DURATION,
+        how(1),
     ),
 ) {
-    override val kind = Kind.Generate
     override fun output(input: Samples, rate: Int, values: Values, tail: Long): Samples {
-        val frames = (values.number("duration") * rate).toLong()
+        val frames = input.frames
         val ch = input.channels
         // Each block remembers its filter state, so this streams; white noise doesn't need it but
         // keeping one path is simpler.
-        return Streamed(Padded(input, frames), frames) {
+        return Streamed(input, frames) {
             var n = 0L
             val pink = Array(ch) { FloatArray(7) }
             val brown = FloatArray(ch)
@@ -307,13 +325,12 @@ object Noise : Effect(
     }
 }
 
-object Silence : Effect(
-    "silence", R.string.fx_silence, R.string.fx_silence_about, R.array.fx_silence_keywords, Category.Generate,
+/** Mixing in silence would do nothing, so this only replaces. */
+object Silence : Generator(
+    "silence", R.string.fx_silence, R.string.fx_silence_about, R.array.fx_silence_keywords,
     listOf(DURATION),
 ) {
-    override val kind = Kind.Generate
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long): Samples =
-        Padded(input, (values.number("duration") * rate).toLong())
+    override fun output(input: Samples, rate: Int, values: Values, tail: Long): Samples = input
 }
 
 /** [input] made [frames] long with silence. */

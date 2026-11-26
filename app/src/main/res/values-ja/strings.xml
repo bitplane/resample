@@ -166,6 +166,10 @@
     <string name="target_whole">ファイル全体</string>
     <string name="target_cursor">カーソル位置</string>
     <string name="target_replace_selection">選択範囲と置き換え</string>
+    <string name="target_mix_selection">選択範囲にミックス</string>
+    <string name="p_how">選択範囲に対して</string>
+    <string name="o_replace">置き換える</string>
+    <string name="o_mix_in">ミックスする</string>
     <string name="target_format">ファイル全体（現在 %1$s）</string>
 
     <string name="cat_volume">音量</string>

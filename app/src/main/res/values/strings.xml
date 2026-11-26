@@ -178,6 +178,10 @@
     <string name="target_whole">The whole file</string>
     <string name="target_cursor">At the cursor</string>
     <string name="target_replace_selection">In place of the selection</string>
+    <string name="target_mix_selection">Mixed into the selection</string>
+    <string name="p_how">Over the selection</string>
+    <string name="o_replace">Replace it</string>
+    <string name="o_mix_in">Mix in</string>
     <string name="target_format">The whole file, now %1$s</string>
 
     <string name="cat_volume">Volume</string>

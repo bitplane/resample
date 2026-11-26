@@ -116,6 +116,9 @@ abstract class Effect(
     /** Frames of tail it makes with [values] at [rate]. */
     open fun tail(values: Values, rate: Int): Long = 0
 
+    /** Whether the panel shows [p], given whether there's a selection. */
+    open fun shows(p: Param, selection: Boolean) = true
+
     /** The document's sample rate after a [Kind.Format] effect. */
     open fun outRate(inRate: Int, values: Values) = inRate
 
