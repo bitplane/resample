@@ -173,6 +173,11 @@ fun Waveform(editor: Editor, doc: Document, modifier: Modifier = Modifier) {
             val b = vp.xOf(sel.end).coerceIn(-1f, size.width + 1)
             drawRect(Studio.selection, Offset(a, 0f), size.copy(width = b - a, height = waveHeight))
         }
+        editor.take?.let { t ->
+            val a = vp.xOf(t.start).coerceIn(-1f, size.width + 1)
+            val b = vp.xOf(t.end).coerceIn(-1f, size.width + 1)
+            drawRect(Studio.record.copy(alpha = 0.16f), Offset(a, 0f), size.copy(width = b - a, height = waveHeight))
+        }
         drawIntoCanvas {
             renderer.draw(it.nativeCanvas, doc, vp, 0f, 0f, waveHeight, Studio.wave, Studio.waveSelected, sel, d)
         }

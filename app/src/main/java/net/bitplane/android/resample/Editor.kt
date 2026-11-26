@@ -364,7 +364,10 @@ class Editor(
         recordingPaused = false
         clipped = false
         selection = null
-        if (base.frames == 0L) viewport = Viewport(perPixel = base.sampleRate * 10.0 / maxOf(viewport.width, 1), width = viewport.width)
+        // Start about ten seconds wide, or closer if already zoomed in there.
+        val tenSeconds = base.sampleRate * 10.0 / maxOf(viewport.width, 1)
+        val per = if (base.frames == 0L) tenSeconds else minOf(viewport.perPixel, tenSeconds)
+        viewport = recordingView(viewport.copy(perPixel = per), a, a)
         save()
         updateService()
     }
@@ -391,8 +394,11 @@ class Editor(
         level = 0f
         if (source.frames > 0) {
             val doc = l.base.replace(l.a, l.b, listOf(Piece(source, 0, source.frames)))
-            history = history.push(State("Record", doc, history.current.name, l.a + source.frames, null))
+            // The take, selected: play hears it, and recording again re-takes it.
+            val takeSel = Selection(l.a, l.a + source.frames)
+            history = history.push(State("Record", doc, history.current.name, l.a, takeSel))
             restore(history.current)
+            viewport = if (doc.frames == source.frames) viewport.fit() else viewport.showing(takeSel.start, takeSel.end)
             save()
             store.unpin(source.id)
         } else {
@@ -427,12 +433,25 @@ class Editor(
         level = maxOf(l.recorder.takeLevel(), level * 0.9f)
         checkSpace(l)
         clipped = l.recorder.clipped
-        // Keep the zoom, and the recording head about 85% of the way across.
-        var vp = viewport.copy(total = maxOf(l.document.frames, (viewport.width * viewport.perPixel).toLong()))
-        val lead = vp.width * vp.perPixel * 0.85
-        if (head > vp.start + lead) vp = vp.copy(start = head - lead)
-        viewport = vp.clamped()
+        viewport = recordingView(viewport, l.a, head)
     }
+
+    /**
+     * The view while recording: the take from a little before its start, zoomed out by halves
+     * whenever the head gets 90% of the way across. Steps rather than a smooth zoom, so the
+     * waveform holds still between them.
+     */
+    private fun recordingView(vp: Viewport, a: Long, head: Long): Viewport {
+        val width = maxOf(vp.width, 1)
+        var per = vp.perPixel
+        fun start(p: Double) = maxOf(0.0, a - width * p * 0.1)
+        while (head > start(per) + width * per * 0.9) per *= 2
+        val s = start(per)
+        return Viewport(s, per, vp.width, total = maxOf(live?.document?.frames ?: 0L, kotlin.math.ceil(s + width * per).toLong()))
+    }
+
+    /** The take so far, while recording: shown as a growing region. */
+    val take: Selection? get() = live?.let { Selection.between(it.a, it.a + it.source.frames) }
 
     // Moving about
 
