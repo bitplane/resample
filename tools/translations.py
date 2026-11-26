@@ -7,7 +7,9 @@ English until it's done again. See translations/README.md.
 
     tools/translations.py status [--strict] [CODE...]   what's done, stale or missing
     tools/translations.py export CODE                   work file of what CODE needs: translations/work/CODE.todo.json
+    tools/translations.py export --all                  every language's gaps in one file, for small updates: work/all.todo.json
     tools/translations.py import CODE [FILE]            validate and merge CODE.done.json into translations/CODE.json
+    tools/translations.py import --all [FILE]           the same for work/all.done.json, every language at once
     tools/translations.py generate OUTDIR               Android res/values-*/strings.xml for the build
     tools/translations.py check                         validate every translation file (CI)
 
@@ -185,7 +187,54 @@ def cmd_status(args):
             sys.exit(1)
 
 
+def relevant(glossary, entry):
+    """The glossary terms that appear in [entry]'s English: all a small update needs to see."""
+    text = json.dumps(entry["value"], ensure_ascii=False).lower()
+    out = {}
+    for term, meaning in glossary.items():
+        words = [w.strip() for part in term.lower().split("/") for w in [part] if w.strip()]
+        if any(re.search(r"\b" + re.escape(w.split(" (")[0]) + r"\b", text) for w in words):
+            out[term] = meaning
+    return out
+
+
+def cmd_export_all():
+    """Every language's missing and stale entries in one file. For updates after the first run,
+    when each language needs only a few strings: one pass over everything, not one per language."""
+    eng = english()
+    terms = json.loads((DIR / "glossary.json").read_text())["terms"]
+    todo = {"brief": "Small update: see \"Small updates\" in translations/README.md.", "languages": []}
+    count = 0
+    for loc in load_locales():
+        code = loc["code"]
+        data = load(code)
+        _, stale, missing = state(eng, data)
+        if not stale and not missing:
+            continue
+        gfile = DIR / "glossary" / f"{code}.json"
+        translated = json.loads(gfile.read_text()) if gfile.exists() else {}
+        entries = []
+        for name in missing + stale:
+            e = eng[name]
+            used = relevant(terms, e)
+            item = {"id": name, "kind": e["kind"], "english": e["value"], "note": e["note"],
+                    "glossary": {t: translated.get(t, "(not settled yet: " + used[t] + ")") for t in used}}
+            if name in stale:
+                item["previous_translation"] = data["strings"][name]["value"]
+            item["translation"] = None
+            entries.append(item)
+        count += len(entries)
+        todo["languages"].append({"code": code, "language": loc["name"],
+                                  "plural_forms": PLURALS.get(code.split("-")[0], ["one", "other"]), "entries": entries})
+    WORK.mkdir(parents=True, exist_ok=True)
+    out = WORK / "all.todo.json"
+    out.write_text(json.dumps(todo, ensure_ascii=False, indent=1) + "\n")
+    print(f"{out}: {count} entries across {len(todo['languages'])} languages")
+
+
 def cmd_export(args):
+    if args and args[0] == "--all":
+        return cmd_export_all()
     code = args[0]
     loc = next(l for l in load_locales() if l["code"] == code)
     eng = english()
@@ -215,13 +264,27 @@ def cmd_export(args):
 
 
 def cmd_import(args):
+    if args and args[0] == "--all":
+        src = Path(args[1]) if len(args) > 1 else WORK / "all.done.json"
+        failed = False
+        for lang in json.loads(src.read_text())["languages"]:
+            try:
+                import_entries(lang["code"], lang["entries"])
+            except SystemExit:
+                failed = True
+        if failed:
+            sys.exit(1)
+        return
     code = args[0]
     src = Path(args[1]) if len(args) > 1 else WORK / f"{code}.done.json"
-    done = json.loads(src.read_text())
+    import_entries(code, json.loads(src.read_text())["entries"])
+
+
+def import_entries(code, items):
     eng = english()
     data = load(code)
     errors, warnings, merged = [], [], 0
-    for item in done["entries"]:
+    for item in items:
         name = item["id"]
         value = item.get("translation")
         if name not in eng:

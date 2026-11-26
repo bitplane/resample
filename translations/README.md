@@ -105,3 +105,27 @@ python3 tools/translations.py status CODE
 
 Commit `CODE.json`, `glossary/CODE.json` and `reports/CODE.md` together, one language per commit.
 `translations/work/` isn't committed.
+
+## Small updates
+
+After the first run, most changes are a few strings: a reworded label, a new effect. Doing those one
+language at a time would spend most of the effort re-reading this brief 76 times, so do them in one
+pass instead:
+
+```sh
+python3 tools/translations.py export --all   # translations/work/all.todo.json
+```
+
+The file lists, per language, only what's missing or stale. Each entry carries just the glossary
+terms its English uses, already translated for that language. A term marked "not settled yet"
+needs adding to `glossary/CODE.json` first. Then, for every language in the file, the same steps as
+above for its few entries: translate, back-translate blind, compare meaning, fix. Fill in
+`"translation"` in place and save as `translations/work/all.done.json`, then:
+
+```sh
+python3 tools/translations.py import --all
+python3 tools/translations.py check
+```
+
+Commit every changed `CODE.json` (and any glossary additions) as one commit. If the round trip
+flagged anything worth a person's look, add a dated line to that language's report.
