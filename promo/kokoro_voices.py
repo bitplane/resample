@@ -9,10 +9,13 @@ from pathlib import Path
 import soundfile as sf
 from kokoro_onnx import Kokoro
 
-VOICES = {"emma": ("bf_emma", "en-gb"), "george": ("bm_george", "en-gb"),
+VOICES = {"emma": ("bf_emma", "en-gb"), "george": ("bm_george", "en-gb"), "alice": ("bf_alice", "en-gb"),
+          "isabella": ("bf_isabella", "en-gb"), "lily": ("bf_lily", "en-gb"), "daniel": ("bm_daniel", "en-gb"),
+          "fable": ("bm_fable", "en-gb"), "lewis": ("bm_lewis", "en-gb"),
           "heart": ("af_heart", "en-us"), "onyx": ("am_onyx", "en-us"), "fenrir": ("am_fenrir", "en-us")}
-WORDS = {"resample": "Resample.", "resample_excited": "Resample!", "sample": "Sample.", "re": "Re!",
-         "re_sample": "Re... sample."}
+# Spelt "Ree-sample": plain "Resample" comes out as "risample" (/ɹɪˈsampəl/), not "ree-sample".
+WORDS = {"resample": "Ree-sample.", "resample_excited": "Ree-sample!", "sample": "Sample.", "re": "Ree!",
+         "re_sample": "Ree... sample."}
 
 model, out = Path(sys.argv[1]), Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)

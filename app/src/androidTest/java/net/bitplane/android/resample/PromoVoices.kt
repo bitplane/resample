@@ -37,7 +37,8 @@ class PromoVoices {
                 !it.isNetworkConnectionRequired && "notInstalled" !in it.features
         }.sortedBy { it.name }
         Log.i(TAG, "voices: ${voices.joinToString { it.name }}")
-        val words = mapOf("resample" to "Resample.", "resample_excited" to "Resample!", "sample" to "Sample.", "re" to "Re!")
+        // "Ree-sample": spelt plainly, it comes out as "risample".
+        val words = mapOf("resample" to "Ree-sample.", "resample_excited" to "Ree-sample!", "sample" to "Sample.", "re" to "Ree!")
         for (v in voices) {
             tts.voice = v
             for ((word, text) in words) {

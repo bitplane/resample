@@ -15,7 +15,6 @@ import net.bitplane.android.resample.fx.Effect
 import net.bitplane.android.resample.fx.Flanger
 import net.bitplane.android.resample.fx.Limiter
 import net.bitplane.android.resample.fx.LoudnessNormalize
-import net.bitplane.android.resample.fx.LowPass
 import net.bitplane.android.resample.fx.Paulstretch
 import net.bitplane.android.resample.fx.Phaser
 import net.bitplane.android.resample.fx.PitchShift
@@ -58,8 +57,8 @@ class Soundtrack {
     private val promo = File("../promo")
     private lateinit var store: Store
 
-    private val bars = 20
-    private val mix = FloatArray(((bars * bar + 2) * rate).toInt() * 2)
+    private val bars = 13
+    private val mix = FloatArray(((bars * bar + 0.2) * rate).toInt() * 2)
     private val cues = StringBuilder("time\tend\tevent\tdetail\n")
 
     @Test fun render() {
@@ -74,7 +73,7 @@ class Soundtrack {
         place(george, at = 0.2)
         cue(1.4, bar, "select", "sample ${secs(re.frames)} ${secs(george.frames)}")
 
-        // Bars 2-9: "sample" on every beat, a new effect each bar.
+        // Bars 2-5: "sample" on every beat, a new effect every two beats.
         val loopFx: List<Pair<String, (Samples) -> Samples>> = listOf(
             "loop" to { x -> x },
             "echo" to { x -> fx(x, Echo, "delay" to beat * 500, "feedback" to 45.0, "level" to -4.0) },
@@ -86,55 +85,59 @@ class Soundtrack {
             "reverb" to { x -> fx(fx(x, PitchShift, "semitones" to -5.0), Reverb, "room" to 85.0, "wet" to -3.0) },
         )
         for ((i, step) in loopFx.withIndex()) {
-            val b = 1 + i
+            val at = bar + i * 2 * beat
             val (name, f) = step
             val chop = f(sample)
-            cue(b * bar, bar, "effect", name)
-            for (k in 0 until 4) place(chop, at = b * bar + k * beat, maxSeconds = beat, gainDb = -1.0)
+            cue(at, 2 * beat, "effect", name)
+            for (k in 0 until 2) place(chop, at = at + k * beat, maxSeconds = beat, gainDb = -2.0)
         }
 
-        // Bars 10-13: "re" stutters in sixteenths, voice to voice, a low-pass opening up.
-        val voices = listOf("flite/resample", "google/en-gb-x-gbd-local_resample", "kokoro/heart_resample",
-            "kokoro/onyx_resample", "google/en-us-x-iol-local_resample", "kokoro/emma_resample")
+        // Bars 6-9: "re" takes over, voice to voice: quarters, eighths, sixteenths, then a stutter
+        // climbing an octave, and a beat of silence.
+        val voices = listOf("kokoro/george_resample", "kokoro/emma_resample", "google/en-gb-x-gbd-local_resample",
+            "kokoro/lily_resample", "kokoro/daniel_resample", "google/en-gb-x-gbb-local_resample", "kokoro/fable_resample",
+            "kokoro/isabella_resample", "google/en-gb-x-rjs-local_resample", "kokoro/lewis_resample", "kokoro/alice_resample")
         val res = voices.map { split(voice(it)).first }
-        cue(9 * bar, 4 * bar, "effect", "re-re-re")
-        for (b in 9 until 13) {
-            val open = 700.0 * (20000.0 / 700.0).pow((b - 9) / 3.0)
-            cue(b * bar, bar, "low_pass", "%.0f".format(open))
-            for (k in 0 until 16) {
-                val r = res[(k + b) % res.size]
-                val up = fx(r, PitchShift, "semitones" to ((b - 9) * 3 + k / 4).toDouble().coerceAtMost(12.0))
-                place(fx(up, LowPass, "freq" to open), at = b * bar + k * beat / 4, maxSeconds = beat / 4, gainDb = -2.0,
-                    pan = if (k % 2 == 0) -0.4 else 0.4)
-            }
+        cue(5 * bar, 4 * bar, "effect", "re-re-re")
+        var hit = 0
+        fun re(at: Double, len: Double, semitones: Double = 0.0, pan: Double = 0.0) {
+            val r = res[hit++ % res.size]
+            place(if (semitones == 0.0) r else fx(r, PitchShift, "semitones" to semitones), at = at, maxSeconds = len, gainDb = 2.0, pan = pan)
         }
+        for (k in 0 until 4) re(5 * bar + k * beat, beat)
+        for (k in 0 until 8) re(6 * bar + k * beat / 2, beat / 2, pan = if (k % 2 == 0) -0.3 else 0.3)
+        for (k in 0 until 16) re(7 * bar + k * beat / 4, beat / 4, semitones = (k / 4).toDouble(), pan = if (k % 2 == 0) -0.4 else 0.4)
+        cue(8 * bar, 3 * beat, "pitch", "rising")
+        for (k in 0 until 24) re(8 * bar + k * beat / 8, beat / 8, semitones = k / 2.0, pan = if (k % 2 == 0) -0.5 else 0.5)
 
-        // Bars 14-17: the drop. "Resample!" every half bar, each voice its own effect.
+        // Bars 10-11: the drop. Each voice: "re-re-Resample!", through its own effect.
         val drop: List<Triple<String, String, (Samples) -> Samples>> = listOf(
-            Triple("kokoro/fenrir_resample_excited", "distortion") { x -> fx(x, Distortion, "drive" to 24.0) },
+            Triple("kokoro/lewis_resample_excited", "distortion") { x -> fx(x, Distortion, "drive" to 24.0) },
             Triple("google/en-gb-x-gba-local_resample_excited", "wah") { x -> fx(x, WahWah, "depth" to 90.0) },
-            Triple("kokoro/heart_resample_excited", "phaser") { x -> fx(x, Phaser, "depth" to 90.0, "feedback" to 60.0) },
+            Triple("kokoro/alice_resample_excited", "phaser") { x -> fx(x, Phaser, "depth" to 90.0, "feedback" to 60.0) },
             Triple("flite/resample", "ring_mod") { x -> fx(x, RingModulator, "freq" to 220.0) },
         )
         for ((i, d) in drop.withIndex()) {
-            val b = 13 + i
+            val at = 9 * bar + i * 2 * beat
             val (path, name, f) = d
-            val v = f(voice(path))
-            cue(b * bar, bar, "effect", name)
-            cue(b * bar, bar, "voice", path.substringBefore('/') + " " + path.substringAfter('/').substringBefore('_'))
-            place(v, at = b * bar, maxSeconds = 2 * beat)
-            place(fx(v, Reverse), at = b * bar + 2 * beat, maxSeconds = beat, gainDb = -4.0)
-            place(fx(sample, PitchShift, "semitones" to 12.0), at = b * bar + 3.5 * beat, maxSeconds = beat / 2, gainDb = -3.0)
+            val raw = voice(path)
+            val v = f(raw)
+            val vre = f(split(raw).first)
+            cue(at, 2 * beat, "effect", name)
+            cue(at, 2 * beat, "voice", path.substringBefore('/') + " " + path.substringAfter('/').substringBefore('_'))
+            place(vre, at = at, maxSeconds = beat / 4, gainDb = 2.0, pan = -0.3)
+            place(vre, at = at + beat / 4, maxSeconds = beat / 4, gainDb = 2.0, pan = 0.3)
+            place(v, at = at + beat / 2, maxSeconds = 1.5 * beat)
         }
 
-        // Bars 18-19: the whole word stretched into a wash.
-        val wash = fx(fx(george, Paulstretch, "stretch" to 6.0, "window" to 0.25), Reverb, "room" to 95.0, "wet" to 0.0, "dry" to -12.0)
-        cue(17 * bar, 2 * bar, "effect", "paulstretch")
-        place(wash, at = 17 * bar, maxSeconds = 2 * bar + beat, gainDb = -3.0)
+        // Bar 12: the whole word stretched into a wash.
+        val wash = fx(fx(george, Paulstretch, "stretch" to 3.0, "window" to 0.25), Reverb, "room" to 90.0, "wet" to 0.0, "dry" to -12.0)
+        cue(11 * bar, bar, "effect", "paulstretch")
+        place(wash, at = 11 * bar, maxSeconds = bar, gainDb = -3.0)
 
-        // Bar 20: the word again, as it was.
-        cue(19 * bar, bar, "effect", "original")
-        place(george, at = 19 * bar + 0.2)
+        // Bar 13: the word again, as it was.
+        cue(12 * bar, bar, "effect", "original")
+        place(george, at = 12 * bar + 0.2)
 
         master()
     }
