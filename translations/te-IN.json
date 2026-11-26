@@ -1,0 +1,2780 @@
+{
+ "code": "te-IN",
+ "strings": {
+  "ab_effect": {
+   "en": "8adc6d6b13bdcc68",
+   "value": "వినిపిస్తున్నది: ఎఫెక్ట్"
+  },
+  "ab_original": {
+   "en": "def940054e920571",
+   "value": "వినిపిస్తున్నది: అసలు"
+  },
+  "analyse_selection": {
+   "en": "c7c30798be4c08b5",
+   "value": "ఎంపిక"
+  },
+  "analyse_whole": {
+   "en": "77e2fd7fd5fd9d3d",
+   "value": "ఫైల్ మొత్తం"
+  },
+  "apply": {
+   "en": "417cf9c08b0b8d6c",
+   "value": "వర్తింపజేయి"
+  },
+  "automatic": {
+   "en": "d18036b75b2c3e4f",
+   "value": "ఆటోమేటిక్"
+  },
+  "automatic_value": {
+   "en": "1bf7f27e9eb615e9",
+   "value": "ఆటోమేటిక్ (%1$s)"
+  },
+  "back": {
+   "en": "7ceade8f25b58fe9",
+   "value": "వెనుకకు"
+  },
+  "bits_16": {
+   "en": "0800e6e29cb624ab",
+   "value": "16 బిట్"
+  },
+  "bits_16_about": {
+   "en": "6b9d2b3f99d20e47",
+   "value": "సగం స్థలమే పడుతుంది. ఫోన్ మైక్రోఫోన్‌కు ఇది సరిపోతుంది."
+  },
+  "bits_32f": {
+   "en": "d5c6efaa67598757",
+   "value": "32 బిట్ ఫ్లోట్"
+  },
+  "bits_32f_about": {
+   "en": "d645d1aa3c289550",
+   "value": "పూర్తి స్కేల్‌ను మించిన ధ్వనికీ, చాలా మెల్లని ధ్వనికీ చోటుంటుంది. రెట్టింపు స్థలం పడుతుంది."
+  },
+  "bits_n": {
+   "en": "bc0d93d6936a8885",
+   "value": "%1$d బిట్"
+  },
+  "blank_hint": {
+   "en": "3421df91b261b385",
+   "value": "రికార్డ్ చేయడానికి ● నొక్కండి,\nలేదా ⋮ మెనూ నుంచి ఫైల్ తెరవండి."
+  },
+  "cancel": {
+   "en": "c0774c185060fc13",
+   "value": "రద్దు"
+  },
+  "cat_channels": {
+   "en": "e02e0e33baa8bf30",
+   "value": "ఛానళ్లు, ఫార్మాట్"
+  },
+  "cat_distortion": {
+   "en": "fb766753dec5d221",
+   "value": "డిస్టార్షన్"
+  },
+  "cat_filter": {
+   "en": "320f0bf9f139fe4f",
+   "value": "EQ, ఫిల్టర్‌లు"
+  },
+  "cat_generate": {
+   "en": "6de6232584a0e498",
+   "value": "ధ్వని సృష్టి"
+  },
+  "cat_modulation": {
+   "en": "ae4acabc326ab26d",
+   "value": "మాడ్యులేషన్"
+  },
+  "cat_repair": {
+   "en": "b2d092f7055bcc9d",
+   "value": "మరమ్మతు"
+  },
+  "cat_space": {
+   "en": "82dd231086d87f3b",
+   "value": "ధ్వని స్థలం"
+  },
+  "cat_time_pitch": {
+   "en": "78bd87503dd3477c",
+   "value": "సమయం, పిచ్"
+  },
+  "cat_volume": {
+   "en": "429bd43d726de417",
+   "value": "వాల్యూమ్"
+  },
+  "channel_audio": {
+   "en": "e5672dc7caf5e929",
+   "value": "రికార్డింగ్, ప్లేబ్యాక్"
+  },
+  "clip": {
+   "en": "e9460c035b2c3ba9",
+   "value": "CLIP"
+  },
+  "close": {
+   "en": "d7cf5045c01b2eb9",
+   "value": "మూసివేయి"
+  },
+  "copy": {
+   "en": "4f60d1e142affa9c",
+   "value": "కాపీ"
+  },
+  "cursor": {
+   "en": "0bda315bcee009e9",
+   "value": "కర్సర్"
+  },
+  "cut": {
+   "en": "fa4b97d3aa600bcd",
+   "value": "కత్తిరించు"
+  },
+  "db_value": {
+   "en": "bd06cba5b095ba36",
+   "value": "%1$d dB"
+  },
+  "delete": {
+   "en": "b26de372b4b0eaac",
+   "value": "తొలగించు"
+  },
+  "done": {
+   "en": "16552c2580bbe8b8",
+   "value": "పూర్తయింది"
+  },
+  "edit": {
+   "en": "f7e6729d30cf78fb",
+   "value": "ఎడిట్"
+  },
+  "ef_flac": {
+   "en": "e66e9606c3914bab",
+   "value": "FLAC (నాణ్యత నష్టం లేదు, పరిమాణం తక్కువ)"
+  },
+  "ef_m4a": {
+   "en": "07a911ae75f92d1e",
+   "value": "M4A / AAC (చిన్నది, ఎక్కడైనా ప్లే అవుతుంది)"
+  },
+  "ef_opus": {
+   "en": "819004a03e8467a9",
+   "value": "Opus (అదే నాణ్యతకు అతి చిన్నది)"
+  },
+  "ef_wav": {
+   "en": "43bf62369a99fe72",
+   "value": "WAV (కుదించనిది)"
+  },
+  "effects": {
+   "en": "a15abcea22e43bd9",
+   "value": "ఎఫెక్ట్‌లు"
+  },
+  "end": {
+   "en": "135874d189176d13",
+   "value": "ముగింపు"
+  },
+  "eq_125": {
+   "en": "0fa03deff82af288",
+   "value": "125 Hz"
+  },
+  "eq_16k": {
+   "en": "7956f303daf1bac2",
+   "value": "16 kHz"
+  },
+  "eq_1k": {
+   "en": "d24b470cfcf5ada6",
+   "value": "1 kHz"
+  },
+  "eq_250": {
+   "en": "a51038db2046f4de",
+   "value": "250 Hz"
+  },
+  "eq_2k": {
+   "en": "251923dc6ff10fe2",
+   "value": "2 kHz"
+  },
+  "eq_31": {
+   "en": "8674da312c5a6240",
+   "value": "31 Hz"
+  },
+  "eq_4k": {
+   "en": "0d4b804d24773e1b",
+   "value": "4 kHz"
+  },
+  "eq_500": {
+   "en": "ebdcfaa65ad6d7cb",
+   "value": "500 Hz"
+  },
+  "eq_62": {
+   "en": "a80c85a690721ad1",
+   "value": "62 Hz"
+  },
+  "eq_8k": {
+   "en": "cb4312d716638d7d",
+   "value": "8 kHz"
+  },
+  "error_busy_open": {
+   "en": "dc7c2fd0aad4e4d6",
+   "value": "మరో ఫైల్ తెరిచే ముందు రికార్డింగ్ పూర్తి చేయండి లేదా ప్రస్తుతం నడుస్తున్న పని పూర్తయ్యే వరకు వేచి ఉండండి."
+  },
+  "error_cant_decode": {
+   "en": "5ed478ce7730f8e2",
+   "value": "ఈ ఫోన్ %1$sను డీకోడ్ చేయలేకపోతుంది."
+  },
+  "error_export": {
+   "en": "54e3ecdcf14e831b",
+   "value": "ఎగుమతి చేయలేకపోయాం: %1$s"
+  },
+  "error_mic_busy": {
+   "en": "a9e7c331f13fb42a",
+   "value": "మైక్రోఫోన్ వాడుకలో ఉంది లేదా అందుబాటులో లేదు."
+  },
+  "error_mic_failed": {
+   "en": "d7e9c43c745e83ed",
+   "value": "మైక్రోఫోన్ పనిచేయడం ఆగిపోయింది (లోపం %1$d)."
+  },
+  "error_mic_permission": {
+   "en": "402285be32b551ed",
+   "value": "రికార్డ్ చేయడానికి మైక్రోఫోన్ అనుమతి అవసరం."
+  },
+  "error_no_audio": {
+   "en": "cb87603f1260037e",
+   "value": "ఈ ఫైల్‌లో ఆడియో లేదు."
+  },
+  "error_open": {
+   "en": "5a68ac77423394d8",
+   "value": "ఫైల్ తెరవలేకపోయాం: %1$s"
+  },
+  "error_record_format": {
+   "en": "7a941ae209a98dfd",
+   "value": "ఈ ఫోన్‌లో ఆ ఫార్మాట్‌లో రికార్డ్ చేయడం సాధ్యం కాదు."
+  },
+  "error_record_start": {
+   "en": "758db8b791b6e838",
+   "value": "రికార్డింగ్ మొదలుపెట్టలేకపోయాం: %1$s"
+  },
+  "error_record_stopped": {
+   "en": "c63fca63943d234e",
+   "value": "రికార్డింగ్ ఆగింది: %1$s"
+  },
+  "export_bits": {
+   "en": "051002756d722108",
+   "value": "బిట్ డెప్త్"
+  },
+  "export_format": {
+   "en": "cf36dd0bba1ca6bb",
+   "value": "ఫార్మాట్"
+  },
+  "export_name": {
+   "en": "6cc5df35f0338e23",
+   "value": "పేరు"
+  },
+  "export_quality": {
+   "en": "bfeb28708d3d10ce",
+   "value": "నాణ్యత"
+  },
+  "export_selection": {
+   "en": "221ca7dd94bc86ff",
+   "value": "ఎంపిక మాత్రమే"
+  },
+  "export_size": {
+   "en": "0e07d51856bef35a",
+   "value": "దాదాపు %1$s"
+  },
+  "export_title": {
+   "en": "99926cd22134f3db",
+   "value": "ఎగుమతి"
+  },
+  "export_what": {
+   "en": "e64c3b72966fbce1",
+   "value": "ఏ భాగం"
+  },
+  "format_line": {
+   "en": "d11453c26ce7492a",
+   "value": "%1$s kHz %2$s"
+  },
+  "fx_adjustable_fade": {
+   "en": "aebbea6fc90fbd88",
+   "value": "సర్దుబాటు చేయగల ఫేడ్"
+  },
+  "fx_adjustable_fade_about": {
+   "en": "557f6c59a4a157e2",
+   "value": "ఎంచుకున్న ఏ రెండు స్థాయిల మధ్యైనా వాల్యూమ్‌ను క్రమంగా మారుస్తుంది: పాక్షిక ఫేడ్‌లు, డకింగ్ కోసం"
+  },
+  "fx_adjustable_fade_keywords": {
+   "en": "89d4ed2ceb055dc0",
+   "value": [
+    "పాక్షిక ఫేడ్",
+    "వాల్యూమ్ మార్పు",
+    "నేపథ్యం తగ్గించు",
+    "ducking",
+    "fade"
+   ]
+  },
+  "fx_amplify": {
+   "en": "d08a199a500b6fed",
+   "value": "గెయిన్ మార్చు"
+  },
+  "fx_amplify_about": {
+   "en": "9674dc9e4c18c519",
+   "value": "ధ్వనిని గట్టిగా లేదా మెల్లగా చేస్తుంది"
+  },
+  "fx_amplify_keywords": {
+   "en": "7713b3d31717605e",
+   "value": [
+    "గెయిన్",
+    "వాల్యూమ్",
+    "గట్టిగా",
+    "మెల్లగా",
+    "బూస్ట్",
+    "gain",
+    "attenuate"
+   ]
+  },
+  "fx_band_pass": {
+   "en": "939c2c7821d2534f",
+   "value": "బ్యాండ్ పాస్"
+  },
+  "fx_band_pass_about": {
+   "en": "714a9ef5c8619e36",
+   "value": "ఒక ఫ్రీక్వెన్సీ బ్యాండ్‌ను మాత్రమే ఉంచుతుంది"
+  },
+  "fx_band_pass_keywords": {
+   "en": "a8e20e170ecd2f03",
+   "value": [
+    "బ్యాండ్ పాస్ ఫిల్టర్",
+    "పాస్‌బ్యాండ్",
+    "ఫోన్ ధ్వని",
+    "ఫ్రీక్వెన్సీ పరిధి",
+    "bandpass"
+   ]
+  },
+  "fx_bass_treble": {
+   "en": "59da158281cd24cf",
+   "value": "బాస్, ట్రెబుల్"
+  },
+  "fx_bass_treble_about": {
+   "en": "215dc397f07aecec",
+   "value": "తక్కువ, ఎక్కువ ఫ్రీక్వెన్సీలను పెంచుతుంది లేదా తగ్గిస్తుంది"
+  },
+  "fx_bass_treble_keywords": {
+   "en": "932e4ae5eb95bcf0",
+   "value": [
+    "బాస్",
+    "ట్రెబుల్",
+    "టోన్ కంట్రోల్",
+    "EQ",
+    "లో ఎండ్",
+    "హై ఎండ్"
+   ]
+  },
+  "fx_bitcrush": {
+   "en": "e86cadc3d87a66f4",
+   "value": "బిట్‌క్రష్"
+  },
+  "fx_bitcrush_about": {
+   "en": "8053b8f74a732517",
+   "value": "తక్కువ బిట్‌లు, తక్కువ శాంపిల్ రేట్: పాత శాంప్లర్‌లు, గేమ్‌ల మాదిరిగా"
+  },
+  "fx_bitcrush_keywords": {
+   "en": "ce3a8847d8d67c15",
+   "value": [
+    "bitcrush",
+    "8 బిట్",
+    "లో ఫై",
+    "చిప్‌ట్యూన్",
+    "రెట్రో ధ్వని",
+    "బిట్ డెప్త్"
+   ]
+  },
+  "fx_chirp": {
+   "en": "975ba3def98f36a4",
+   "value": "స్వీప్ టోన్"
+  },
+  "fx_chirp_about": {
+   "en": "1175f68d82a95888",
+   "value": "ఒక పిచ్ నుంచి మరో పిచ్‌కు మారుతూ వినిపించే టోన్"
+  },
+  "fx_chirp_keywords": {
+   "en": "3f2c0e4792b6b714",
+   "value": [
+    "chirp",
+    "ఫ్రీక్వెన్సీ స్వీప్",
+    "సైరన్",
+    "పరీక్ష టోన్",
+    "sweep"
+   ]
+  },
+  "fx_chorus": {
+   "en": "66295998f44907cb",
+   "value": "కోరస్"
+  },
+  "fx_chorus_about": {
+   "en": "985039ebe2d6f963",
+   "value": "ఒకేసారి పలు ధ్వనులు ప్లే అవుతున్నట్టు ధ్వనిని నిండుగా చేస్తుంది"
+  },
+  "fx_chorus_keywords": {
+   "en": "f15522881011309a",
+   "value": [
+    "chorus",
+    "బృంద గానం",
+    "డబ్లింగ్",
+    "ఎన్‌సెంబుల్",
+    "మాడ్యులేషన్"
+   ]
+  },
+  "fx_click_removal": {
+   "en": "aff93df581ba7fc1",
+   "value": "క్లిక్‌లు తొలగించు"
+  },
+  "fx_click_removal_about": {
+   "en": "aed525786a01fddf",
+   "value": "వినైల్ లేదా నోటి నుంచి వచ్చే క్లిక్‌లు, చిటపటలను తొలగిస్తుంది"
+  },
+  "fx_click_removal_keywords": {
+   "en": "6b38b1ec04673d8d",
+   "value": [
+    "వినైల్ చిటపటలు",
+    "నోటి క్లిక్‌లు",
+    "పాప్ ధ్వని",
+    "declick",
+    "రికార్డు గరగర"
+   ]
+  },
+  "fx_clip_fix": {
+   "en": "385465f326e7c335",
+   "value": "క్లిప్పింగ్ సరిచేయి"
+  },
+  "fx_clip_fix_about": {
+   "en": "f4cac02d587c9e4b",
+   "value": "అతి గట్టిగా ఉండటం వల్ల చదునైన పీక్‌లను తిరిగి నిర్మిస్తుంది"
+  },
+  "fx_clip_fix_keywords": {
+   "en": "701ca8d93996e29e",
+   "value": [
+    "declip",
+    "క్లిప్పింగ్",
+    "కత్తిరించిన పీక్‌లు",
+    "ఓవర్‌లోడ్",
+    "డిస్టార్ట్ అయిన ధ్వని"
+   ]
+  },
+  "fx_compressor": {
+   "en": "dc4da0617916895f",
+   "value": "కంప్రెసర్"
+  },
+  "fx_compressor_about": {
+   "en": "0985ae4d3f0606fd",
+   "value": "గట్టిగా, మెల్లగా ఉన్న ధ్వనుల మధ్య తేడాను తగ్గిస్తుంది"
+  },
+  "fx_compressor_keywords": {
+   "en": "79abfe00eb1083d2",
+   "value": [
+    "కంప్రెషన్",
+    "డైనమిక్ రేంజ్",
+    "స్థాయిలు సమం",
+    "compressor"
+   ]
+  },
+  "fx_dc_offset": {
+   "en": "f1f8391bcbd047aa",
+   "value": "DC ఆఫ్‌సెట్ తొలగించు"
+  },
+  "fx_dc_offset_about": {
+   "en": "a6a37d8d569b1811",
+   "value": "మధ్య నుంచి పక్కకు జరగిన తరంగ రూపాన్ని మధ్యలోకి తెస్తుంది"
+  },
+  "fx_dc_offset_keywords": {
+   "en": "c1386f66b676dab3",
+   "value": [
+    "DC offset",
+    "DC భాగం",
+    "సున్నా స్థాయి",
+    "తరంగ రూపాన్ని మధ్యకు"
+   ]
+  },
+  "fx_distortion": {
+   "en": "fb766753dec5d221",
+   "value": "డిస్టార్షన్"
+  },
+  "fx_distortion_about": {
+   "en": "590700bd3c8b82f8",
+   "value": "ఓవర్‌డ్రైవ్, ఫజ్, క్లిప్పింగ్"
+  },
+  "fx_distortion_keywords": {
+   "en": "e46ef3a1bc21967e",
+   "value": [
+    "గిటార్ డిస్టార్షన్",
+    "overdrive",
+    "fuzz",
+    "క్రంచ్",
+    "సాచురేషన్",
+    "clipping"
+   ]
+  },
+  "fx_dtmf": {
+   "en": "07d91ce72fc197b7",
+   "value": "ఫోన్ టోన్‌లు"
+  },
+  "fx_dtmf_about": {
+   "en": "01f40f88e6e408bf",
+   "value": "ఫోన్ కీప్యాడ్ టోన్‌లు (DTMF)"
+  },
+  "fx_dtmf_keywords": {
+   "en": "21d251c24ca0811c",
+   "value": [
+    "DTMF",
+    "టోన్ డయలింగ్",
+    "ఫోన్ కీప్యాడ్",
+    "నంబర్ డయల్",
+    "కీ టోన్"
+   ]
+  },
+  "fx_echo": {
+   "en": "85811ed2aeaf4095",
+   "value": "ప్రతిధ్వని"
+  },
+  "fx_echo_about": {
+   "en": "e6229c2de2462511",
+   "value": "మళ్లీ మళ్లీ వినిపిస్తూ క్రమంగా తగ్గుతుంది"
+  },
+  "fx_echo_keywords": {
+   "en": "890eeeceeadcefa3",
+   "value": [
+    "ఎకో",
+    "డిలే",
+    "ధ్వని పునరావృతం",
+    "echo",
+    "delay",
+    "slapback"
+   ]
+  },
+  "fx_fade_in": {
+   "en": "baf93eb4a5f48a59",
+   "value": "ఫేడ్ ఇన్"
+  },
+  "fx_fade_in_about": {
+   "en": "63873977e2e46b2b",
+   "value": "నిశ్శబ్దం నుంచి ధ్వని క్రమంగా పెరుగుతుంది"
+  },
+  "fx_fade_in_keywords": {
+   "en": "8dd17e3a97e9e976",
+   "value": [
+    "fade in",
+    "మెల్లగా మొదలు",
+    "క్రమంగా పెంచు",
+    "వాల్యూమ్ పెరగడం"
+   ]
+  },
+  "fx_fade_out": {
+   "en": "ccff6d79d669057f",
+   "value": "ఫేడ్ అవుట్"
+  },
+  "fx_fade_out_about": {
+   "en": "b479402adf103a85",
+   "value": "ధ్వని క్రమంగా తగ్గి నిశ్శబ్దమవుతుంది"
+  },
+  "fx_fade_out_keywords": {
+   "en": "6c505ee10ce77a38",
+   "value": [
+    "fade out",
+    "మెల్లగా ముగింపు",
+    "క్రమంగా తగ్గించు",
+    "పాట ముగింపు"
+   ]
+  },
+  "fx_find_speech": {
+   "en": "2b5909da3b17d105",
+   "value": "మాటలు కనుగొను"
+  },
+  "fx_find_speech_about": {
+   "en": "6f79c4b4bdbfa925",
+   "value": "మాటలను గుర్తించి, మాటల మధ్య భాగాలనో మాటలనే కత్తిరిస్తుంది లేదా వాటి ధ్వనిని తగ్గిస్తుంది"
+  },
+  "fx_find_speech_keywords": {
+   "en": "bd58d488fc86d17e",
+   "value": [
+    "మాటలు గుర్తించడం",
+    "వాయిస్ డిటెక్షన్",
+    "VAD",
+    "నిశ్శబ్దం కత్తిరించు",
+    "పాడ్‌కాస్ట్",
+    "మాటలు తొలగించు"
+   ]
+  },
+  "fx_flanger": {
+   "en": "baacd786ab40ef53",
+   "value": "ఫ్లాంజర్"
+  },
+  "fx_flanger_about": {
+   "en": "dfd3c8ac49f4a43a",
+   "value": "జెట్ విమానం దూసుకెళ్లినట్టుగా వినిపిస్తుంది"
+  },
+  "fx_flanger_keywords": {
+   "en": "00bac7350d284601",
+   "value": [
+    "flanger",
+    "జెట్ ధ్వని",
+    "స్వీప్",
+    "దూసుకెళ్లే ధ్వని",
+    "comb filter"
+   ]
+  },
+  "fx_gate": {
+   "en": "e9d87178fc503297",
+   "value": "నాయిస్ గేట్"
+  },
+  "fx_gate_about": {
+   "en": "fff9900d2160ebe2",
+   "value": "ధ్వనుల మధ్య మెల్లని భాగాలను మరింత తగ్గిస్తుంది"
+  },
+  "fx_gate_keywords": {
+   "en": "ce0d7d0a4f872677",
+   "value": [
+    "noise gate",
+    "గేట్",
+    "నేపథ్య శబ్దం",
+    "ఊపిరి శబ్దం",
+    "హిస్"
+   ]
+  },
+  "fx_graphic_eq": {
+   "en": "bc66990657957599",
+   "value": "గ్రాఫిక్ EQ"
+  },
+  "fx_graphic_eq_about": {
+   "en": "9364be35b80b926e",
+   "value": "పది ఫ్రీక్వెన్సీ బ్యాండ్‌లలో టోన్‌ను మార్చవచ్చు"
+  },
+  "fx_graphic_eq_keywords": {
+   "en": "a4b974fdc5a8fab9",
+   "value": [
+    "ఈక్వలైజర్",
+    "EQ",
+    "టోన్ కంట్రోల్",
+    "ఫ్రీక్వెన్సీ బ్యాండ్",
+    "equalizer"
+   ]
+  },
+  "fx_high_pass": {
+   "en": "5aeec6eb9c944b38",
+   "value": "హై పాస్"
+  },
+  "fx_high_pass_about": {
+   "en": "9836e394e4babf7c",
+   "value": "ఒక ఫ్రీక్వెన్సీకి దిగువన ఉన్న గర్జన, గాలి, పరికరం పట్టుకున్నప్పుడు వచ్చే ధ్వని వంటివి తొలగిస్తుంది"
+  },
+  "fx_high_pass_keywords": {
+   "en": "af722af105deb853",
+   "value": [
+    "హై పాస్ ఫిల్టర్",
+    "బాస్ కట్",
+    "గాలి శబ్దం",
+    "గర్జన",
+    "HPF",
+    "low cut"
+   ]
+  },
+  "fx_invert": {
+   "en": "57a101a63fcc1d52",
+   "value": "పోలారిటీ తిప్పు"
+  },
+  "fx_invert_about": {
+   "en": "b8c47dbbd8bdf316",
+   "value": "తరంగ రూపాన్ని తలకిందులు చేస్తుంది"
+  },
+  "fx_invert_keywords": {
+   "en": "d22b73728b371ade",
+   "value": [
+    "పోలారిటీ",
+    "ఫేజ్ రివర్స్",
+    "తరంగ రూపం తిప్పు",
+    "invert"
+   ]
+  },
+  "fx_limiter": {
+   "en": "07e904dfd81f9e97",
+   "value": "లిమిటర్"
+  },
+  "fx_limiter_about": {
+   "en": "e86a332dcb4e43ca",
+   "value": "పీక్‌లు పరిమితి దాటకుండా ఆపి మొత్తం ధ్వనిని గట్టిగా చేస్తుంది"
+  },
+  "fx_limiter_keywords": {
+   "en": "ee1d19a953718da6",
+   "value": [
+    "పీక్ పరిమితి",
+    "క్లిప్పింగ్",
+    "గరిష్ఠ స్థాయి",
+    "limiter",
+    "ceiling"
+   ]
+  },
+  "fx_loudness": {
+   "en": "28ec7ec0b2dd5de3",
+   "value": "లౌడ్‌నెస్ నార్మలైజ్"
+  },
+  "fx_loudness_about": {
+   "en": "723e5d30adf962b1",
+   "value": "ధ్వని ఎంత గట్టిగా వినిపించాలో LUFSలో నిర్ణయిస్తుంది"
+  },
+  "fx_loudness_keywords": {
+   "en": "7d7ce02627e77f75",
+   "value": [
+    "లౌడ్‌నెస్",
+    "LUFS",
+    "EBU R128",
+    "పాడ్‌కాస్ట్",
+    "ప్రసార స్థాయి",
+    "loudness"
+   ]
+  },
+  "fx_low_pass": {
+   "en": "86b4f032c2f4a1ab",
+   "value": "లో పాస్"
+  },
+  "fx_low_pass_about": {
+   "en": "514f0aba4397c9fe",
+   "value": "ఒక ఫ్రీక్వెన్సీకి ఎగువన ఉన్న హిస్, కటువైన ధ్వని వంటివి తొలగిస్తుంది"
+  },
+  "fx_low_pass_keywords": {
+   "en": "a7c6cfb947cdcbcf",
+   "value": [
+    "లో పాస్ ఫిల్టర్",
+    "ట్రెబుల్ కట్",
+    "హిస్",
+    "ఎత్తైన ఫ్రీక్వెన్సీలు తగ్గించు",
+    "LPF",
+    "high cut"
+   ]
+  },
+  "fx_metronome": {
+   "en": "54344efa00cb4d33",
+   "value": "మెట్రోనోమ్"
+  },
+  "fx_metronome_about": {
+   "en": "abc42f05468a75a6",
+   "value": "ప్రతి బీట్‌కూ ఒక క్లిక్"
+  },
+  "fx_metronome_keywords": {
+   "en": "0af2496621ce6b56",
+   "value": [
+    "క్లిక్ ట్రాక్",
+    "లయ",
+    "బీట్",
+    "BPM",
+    "టెంపో",
+    "కౌంట్ ఇన్"
+   ]
+  },
+  "fx_mid_side": {
+   "en": "9f09d1808a1ed98f",
+   "value": "మిడ్/సైడ్ (M/S)"
+  },
+  "fx_mid_side_about": {
+   "en": "58a945d0ca8d0cd9",
+   "value": "స్టీరియో మధ్య, పక్క భాగాల స్థాయిలను మార్చి ధ్వనిని వెడల్పు చేస్తుంది, ఇరుకు చేస్తుంది లేదా మధ్య భాగాన్ని తొలగిస్తుంది"
+  },
+  "fx_mid_side_keywords": {
+   "en": "b78dcf0a99b53558",
+   "value": [
+    "స్టీరియో వెడల్పు",
+    "mid side",
+    "M/S",
+    "మధ్య భాగం తొలగించు",
+    "కరావోకే",
+    "గొంతు తొలగించు"
+   ]
+  },
+  "fx_noise": {
+   "en": "39a3d782138bef7f",
+   "value": "నాయిస్"
+  },
+  "fx_noise_about": {
+   "en": "30636704795e4d67",
+   "value": "వైట్, పింక్ లేదా బ్రౌన్ నాయిస్"
+  },
+  "fx_noise_keywords": {
+   "en": "958821ce69411685",
+   "value": [
+    "వైట్ నాయిస్",
+    "పింక్ నాయిస్",
+    "బ్రౌన్ నాయిస్",
+    "హిస్",
+    "noise generator"
+   ]
+  },
+  "fx_noise_reduction": {
+   "en": "be1f1749dc03768d",
+   "value": "నాయిస్ తగ్గింపు"
+  },
+  "fx_noise_reduction_about": {
+   "en": "593d79f4941c25a0",
+   "value": "నాయిస్ ప్రొఫైల్ గుర్తించి ఆ నాయిస్‌ను తొలగిస్తుంది"
+  },
+  "fx_noise_reduction_keywords": {
+   "en": "74d24769e021dcd7",
+   "value": [
+    "denoise",
+    "నేపథ్య శబ్దం",
+    "హిస్",
+    "హమ్",
+    "ఫ్యాన్ శబ్దం",
+    "ధ్వని శుభ్రం"
+   ]
+  },
+  "fx_normalize": {
+   "en": "ed2d6edfb1839577",
+   "value": "నార్మలైజ్"
+  },
+  "fx_normalize_about": {
+   "en": "c410fd0ccaa9c4ee",
+   "value": "అత్యధిక పీక్‌ను నిర్ణయించిన స్థాయికి తెస్తుంది"
+  },
+  "fx_normalize_keywords": {
+   "en": "3fa9728c91b6d913",
+   "value": [
+    "పీక్ నార్మలైజేషన్",
+    "గరిష్ఠ స్థాయి",
+    "పీక్",
+    "normalize"
+   ]
+  },
+  "fx_notch": {
+   "en": "9e76508c7871dd42",
+   "value": "నాచ్ ఫిల్టర్"
+  },
+  "fx_notch_about": {
+   "en": "c8ee5c5e11cc18ed",
+   "value": "విద్యుత్ హమ్ వంటి ఒక ఫ్రీక్వెన్సీని తొలగిస్తుంది"
+  },
+  "fx_notch_keywords": {
+   "en": "58941da4c1c92443",
+   "value": [
+    "notch",
+    "బ్యాండ్ స్టాప్",
+    "విద్యుత్ హమ్",
+    "50 Hz",
+    "60 Hz",
+    "హమ్ తొలగింపు"
+   ]
+  },
+  "fx_pan": {
+   "en": "101b6a54c377049a",
+   "value": "పాన్"
+  },
+  "fx_pan_about": {
+   "en": "59156715b0c45493",
+   "value": "ధ్వనిని ఎడమకు లేదా కుడికి కదిలిస్తుంది"
+  },
+  "fx_pan_keywords": {
+   "en": "2e688e4f851df71c",
+   "value": [
+    "పానింగ్",
+    "బ్యాలెన్స్",
+    "ఎడమ",
+    "కుడి",
+    "స్టీరియో స్థానం",
+    "panning"
+   ]
+  },
+  "fx_paulstretch": {
+   "en": "90436526bdcb0509",
+   "value": "Paulstretch"
+  },
+  "fx_paulstretch_about": {
+   "en": "96dc94cfc997f981",
+   "value": "ధ్వనిని చాలా సాగదీసి, నెమ్మదిగా సాగే మెరిసే ధ్వని పొరగా మారుస్తుంది"
+  },
+  "fx_paulstretch_keywords": {
+   "en": "bd24dfe824d1f6a0",
+   "value": [
+    "ధ్వని సాగదీయి",
+    "బాగా నెమ్మది చేయి",
+    "అంబియంట్",
+    "డ్రోన్",
+    "time stretch"
+   ]
+  },
+  "fx_phaser": {
+   "en": "b11e2e2d9ae0825e",
+   "value": "ఫేజర్"
+  },
+  "fx_phaser_about": {
+   "en": "79d668b699f8d920",
+   "value": "సుడులు తిరుగుతూ కదిలే స్వీప్ ధ్వని"
+  },
+  "fx_phaser_keywords": {
+   "en": "252de27a9b5fcee5",
+   "value": [
+    "phaser",
+    "ఫేజ్",
+    "ఫేజ్ షిఫ్ట్",
+    "మాడ్యులేషన్",
+    "స్వీప్"
+   ]
+  },
+  "fx_pitch": {
+   "en": "df18a2f4a3f57b1a",
+   "value": "పిచ్ మార్చు"
+  },
+  "fx_pitch_about": {
+   "en": "5bff27055d6723bb",
+   "value": "నిడివి మారకుండా పిచ్ పెంచుతుంది లేదా తగ్గిస్తుంది"
+  },
+  "fx_pitch_keywords": {
+   "en": "08dbf392a89249b9",
+   "value": [
+    "పిచ్ షిఫ్ట్",
+    "సెమిటోన్",
+    "ట్రాన్స్‌పోజ్",
+    "కీ మార్చు",
+    "pitch shift"
+   ]
+  },
+  "fx_repair": {
+   "en": "b2d092f7055bcc9d",
+   "value": "సరిచేయి"
+  },
+  "fx_repair_about": {
+   "en": "41729ab36e313315",
+   "value": "ఇరువైపుల ధ్వనితో చిన్న లోపాన్ని నింపుతుంది"
+  },
+  "fx_repair_keywords": {
+   "en": "f07c18a5c30370cc",
+   "value": [
+    "గ్లిచ్",
+    "ధ్వని తెగడం",
+    "క్లిక్",
+    "ఇంటర్‌పొలేషన్",
+    "ఆడియో మరమ్మతు"
+   ]
+  },
+  "fx_repeat": {
+   "en": "da8cb6d87f3d83f1",
+   "value": "పునరావృతం"
+  },
+  "fx_repeat_about": {
+   "en": "989bdbbb7f952182",
+   "value": "ఎంపికను వరుసగా పలుమార్లు ప్లే చేస్తుంది"
+  },
+  "fx_repeat_keywords": {
+   "en": "d956061b55e7cedc",
+   "value": [
+    "మళ్లీ ప్లే",
+    "భాగం పునరావృతం",
+    "లూప్",
+    "నకలు",
+    "loop"
+   ]
+  },
+  "fx_reverb": {
+   "en": "16c6a9d2f7b0a444",
+   "value": "రివర్బ్"
+  },
+  "fx_reverb_about": {
+   "en": "db9d27ea2c837d7c",
+   "value": "గదిలో లేదా హాలులో ఉన్నట్టు ధ్వని వినిపిస్తుంది"
+  },
+  "fx_reverb_keywords": {
+   "en": "9d9692328a27f3dd",
+   "value": [
+    "reverb",
+    "గది ధ్వని",
+    "హాల్",
+    "అంబియన్స్",
+    "ధ్వని పరావర్తనం"
+   ]
+  },
+  "fx_reverse": {
+   "en": "6acca1dd2338c730",
+   "value": "రివర్స్"
+  },
+  "fx_reverse_about": {
+   "en": "2d60ff4697e8b91d",
+   "value": "ధ్వనిని వెనుక నుంచి ముందుకు ప్లే చేస్తుంది"
+  },
+  "fx_reverse_keywords": {
+   "en": "8fd6f3c5bd46c409",
+   "value": [
+    "రివర్స్ ఆడియో",
+    "వెనుక నుంచి ప్లే",
+    "తిరగేసి ప్లే",
+    "reverse"
+   ]
+  },
+  "fx_ring_mod": {
+   "en": "7372813d09b4bbed",
+   "value": "రింగ్ మాడ్యులేటర్"
+  },
+  "fx_ring_mod_about": {
+   "en": "80344780fcb61f6d",
+   "value": "లోహంలా, రోబోలా, గంటలా వినిపించే టోన్‌లు"
+  },
+  "fx_ring_mod_keywords": {
+   "en": "14d37e5138e35e60",
+   "value": [
+    "ring mod",
+    "రింగ్ మాడ్యులేషన్",
+    "లోహ ధ్వని",
+    "డాలెక్",
+    "గంట"
+   ]
+  },
+  "fx_robot": {
+   "en": "fbb26e469ed0c787",
+   "value": "రోబో గొంతు"
+  },
+  "fx_robot_about": {
+   "en": "025926d065c55d01",
+   "value": "మాటలను రోబో గొంతుగా లేదా గుసగుసగా మారుస్తుంది (వోకోడర్)"
+  },
+  "fx_robot_keywords": {
+   "en": "84e8d8fd2f2ea570",
+   "value": [
+    "vocoder",
+    "వోకోడర్",
+    "రోబో గొంతు",
+    "వాయిస్ ఛేంజర్",
+    "గుసగుస",
+    "డాలెక్"
+   ]
+  },
+  "fx_sample_rate": {
+   "en": "89207b47e50a7535",
+   "value": "శాంపిల్ రేట్ మార్చు"
+  },
+  "fx_sample_rate_about": {
+   "en": "ad230c2010b766a4",
+   "value": "ధ్వని మారకుండా వేరే శాంపిల్ రేట్‌కు మారుస్తుంది"
+  },
+  "fx_sample_rate_keywords": {
+   "en": "68dcfe54130d3e00",
+   "value": [
+    "రీశాంప్లింగ్",
+    "sample rate",
+    "kHz",
+    "శాంప్లింగ్ ఫ్రీక్వెన్సీ",
+    "resample"
+   ]
+  },
+  "fx_silence": {
+   "en": "7f35f4119918d6bf",
+   "value": "నిశ్శబ్దం"
+  },
+  "fx_silence_about": {
+   "en": "ee8bd0e929e3b7ca",
+   "value": "ధ్వని లేని ఖాళీ"
+  },
+  "fx_silence_keywords": {
+   "en": "f7bcd926d2746dd8",
+   "value": [
+    "మౌనం",
+    "విరామం",
+    "ధ్వని లేదు",
+    "ఖాళీ భాగం",
+    "silence"
+   ]
+  },
+  "fx_speed": {
+   "en": "3b006be0b1f0493f",
+   "value": "వేగం"
+  },
+  "fx_speed_about": {
+   "en": "fa680cf96a7121a1",
+   "value": "రికార్డు ప్లేటులా వేగం పెరిగితే పిచ్ పెరుగుతుంది, తగ్గితే పిచ్ తగ్గుతుంది"
+  },
+  "fx_speed_keywords": {
+   "en": "dbe1cdbe71add68b",
+   "value": [
+    "ప్లేబ్యాక్ వేగం",
+    "వేగం పెంచు",
+    "వేగం తగ్గించు",
+    "పిచ్",
+    "వినైల్"
+   ]
+  },
+  "fx_studio_fade": {
+   "en": "0978834b85d21871",
+   "value": "స్టూడియో ఫేడ్ అవుట్"
+  },
+  "fx_studio_fade_about": {
+   "en": "e2bc43b818ae52c0",
+   "value": "బ్యాండ్ పాట ముగిస్తున్నట్టుగా చేసే ఫేడ్: ఎత్తైన ఫ్రీక్వెన్సీలు ముందుగా తగ్గుతాయి"
+  },
+  "fx_studio_fade_keywords": {
+   "en": "57b788a91ec7a54a",
+   "value": [
+    "fade out",
+    "పాట ముగింపు",
+    "ఔట్రో",
+    "రేడియో ఫేడ్",
+    "క్రమంగా తగ్గించు"
+   ]
+  },
+  "fx_subtract": {
+   "en": "f56255db88eab3b8",
+   "value": "ఛానళ్ల వ్యత్యాసం"
+  },
+  "fx_subtract_about": {
+   "en": "78259dc896d01321",
+   "value": "ఒక ఛానల్ నుంచి మరో ఛానల్ సిగ్నల్‌ను తీసేస్తుంది. రెండో మైక్రోఫోన్‌కే చిక్కిన నాయిస్‌ను రద్దు చేస్తుంది"
+  },
+  "fx_subtract_keywords": {
+   "en": "71db27edb8cdd9c0",
+   "value": [
+    "ఛానళ్ల తేడా",
+    "రిఫరెన్స్ మైక్రోఫోన్",
+    "నాయిస్ క్యాన్సిలేషన్",
+    "ఫేజ్",
+    "వ్యవకలనం"
+   ]
+  },
+  "fx_tempo": {
+   "en": "3c5e9572363560b7",
+   "value": "టెంపో"
+  },
+  "fx_tempo_about": {
+   "en": "bf7e78f6fdc15fb6",
+   "value": "పిచ్ మారకుండా వేగంగా లేదా నెమ్మదిగా"
+  },
+  "fx_tempo_keywords": {
+   "en": "05e2ff70bf743f0b",
+   "value": [
+    "టెంపో మార్చు",
+    "BPM",
+    "పిచ్ మారకుండా",
+    "టైమ్ స్ట్రెచ్",
+    "time stretch"
+   ]
+  },
+  "fx_to_mono": {
+   "en": "bf07cf2c8fdcd6fa",
+   "value": "మోనోకు మార్చు"
+  },
+  "fx_to_mono_about": {
+   "en": "91039c66252476a4",
+   "value": "ఛానళ్లను ఒకటిగా కలుపుతుంది"
+  },
+  "fx_to_mono_keywords": {
+   "en": "3f515e8350a4e739",
+   "value": [
+    "మోనో",
+    "ఒక ఛానల్",
+    "ఛానళ్లు కలుపు",
+    "downmix"
+   ]
+  },
+  "fx_to_stereo": {
+   "en": "22b8dadce1b64a18",
+   "value": "స్టీరియోకు మార్చు"
+  },
+  "fx_to_stereo_about": {
+   "en": "df6e5e62c726e06f",
+   "value": "ఎడమ, కుడి రెండింట్లోనూ ఒకే ధ్వని"
+  },
+  "fx_to_stereo_keywords": {
+   "en": "7799a8718bfe42a5",
+   "value": [
+    "స్టీరియో",
+    "రెండు ఛానళ్లు",
+    "ఛానల్ నకలు",
+    "ఎడమ కుడి"
+   ]
+  },
+  "fx_tone": {
+   "en": "984ede66dea3cc8e",
+   "value": "టోన్"
+  },
+  "fx_tone_about": {
+   "en": "5246fefafbab1568",
+   "value": "స్థిరమైన టోన్: సైన్, స్క్వేర్, సా టూత్ లేదా త్రిభుజం"
+  },
+  "fx_tone_keywords": {
+   "en": "f108785a56c00cba",
+   "value": [
+    "బీప్",
+    "పరీక్ష టోన్",
+    "ఆసిలేటర్",
+    "tone generator",
+    "సైన్ తరంగం"
+   ]
+  },
+  "fx_tremolo": {
+   "en": "8cb03f7a2788e5a2",
+   "value": "ట్రెమోలో"
+  },
+  "fx_tremolo_about": {
+   "en": "b0122ae349131f80",
+   "value": "వాల్యూమ్ లయబద్ధంగా పెరుగుతూ తగ్గుతుంది"
+  },
+  "fx_tremolo_keywords": {
+   "en": "69a0c1f6e701c32f",
+   "value": [
+    "tremolo",
+    "వాల్యూమ్ పల్స్",
+    "వాల్యూమ్ మాడ్యులేషన్",
+    "హెలికాప్టర్"
+   ]
+  },
+  "fx_truncate_silence": {
+   "en": "323a922793fd164f",
+   "value": "విరామాలు కుదించు"
+  },
+  "fx_truncate_silence_about": {
+   "en": "7bee05d956aa9617",
+   "value": "పొడవైన నిశ్శబ్ద భాగాలను కుదిస్తుంది"
+  },
+  "fx_truncate_silence_keywords": {
+   "en": "1b4b95f21e8bb019",
+   "value": [
+    "పొడవైన విరామాలు",
+    "నిశ్శబ్దం తొలగించు",
+    "ఖాళీలు కుదించు",
+    "trim silence"
+   ]
+  },
+  "fx_vibrato": {
+   "en": "98ea310c27724a5e",
+   "value": "వైబ్రాటో"
+  },
+  "fx_vibrato_about": {
+   "en": "8e4ff9e617905e63",
+   "value": "పిచ్ పైకీ కిందికీ ఊగుతుంది"
+  },
+  "fx_vibrato_keywords": {
+   "en": "92edd377345aad0a",
+   "value": [
+    "vibrato",
+    "పిచ్ ఊగడం",
+    "పిచ్ మాడ్యులేషన్",
+    "టోన్ కంపనం"
+   ]
+  },
+  "fx_wah": {
+   "en": "76e746f4753da0a0",
+   "value": "వా-వా"
+  },
+  "fx_wah_about": {
+   "en": "4449cc91b4f51330",
+   "value": "ఫ్రీక్వెన్సీ మారుతూ మాట్లాడుతున్నట్టు వినిపించే ఫిల్టర్"
+  },
+  "fx_wah_keywords": {
+   "en": "ab0654a7b33a4fbc",
+   "value": [
+    "wah",
+    "auto wah",
+    "గిటార్ పెడల్",
+    "ఫంక్",
+    "వా ఫిల్టర్"
+   ]
+  },
+  "go_to_start": {
+   "en": "3f4052b8a620eec2",
+   "value": "మొదటికి వెళ్లు"
+  },
+  "h_insert": {
+   "en": "db7cdc7573e1b6b9",
+   "value": "ఫైల్ చేర్చు"
+  },
+  "h_new": {
+   "en": "e9f7cceb39860c56",
+   "value": "కొత్తది"
+  },
+  "h_open": {
+   "en": "3e52f04f92e08070",
+   "value": "తెరువు"
+  },
+  "h_recovered": {
+   "en": "97b5ada78afacad6",
+   "value": "రికార్డింగ్ (తిరిగి పొందినది)"
+  },
+  "h_silence": {
+   "en": "7f35f4119918d6bf",
+   "value": "నిశ్శబ్దం"
+  },
+  "history": {
+   "en": "4a420f71fffa9e49",
+   "value": "చరిత్ర"
+  },
+  "info_dc": {
+   "en": "bfba91a8804f3a14",
+   "value": "%1$.0f dB ఆఫ్‌సెట్"
+  },
+  "info_estimated_noise": {
+   "en": "5ea7f246c746654e",
+   "value": "అతి మెల్లని భాగాల నుంచి నాయిస్‌ను అంచనా వేశాం. మరింత కచ్చితంగా ఉండాలంటే నాయిస్ మాత్రమే ఉన్న భాగాన్ని ఎంచుకుని దాని ప్రొఫైల్ తీసుకోండి."
+  },
+  "info_learn_noise": {
+   "en": "7cc1a9e4fc901bab",
+   "value": "నాయిస్ మాత్రమే ఉన్న భాగాన్ని ఎంచుకుని దాని ప్రొఫైల్ తీసుకోండి. తర్వాత శుభ్రం చేయాల్సిన భాగాన్ని ఎంచుకోండి."
+  },
+  "info_learned_noise": {
+   "en": "1297f8e6b1bb4901",
+   "value": "%1$.1f సె నాయిస్ నుంచి ప్రొఫైల్ తీసుకున్నాం"
+  },
+  "info_lufs": {
+   "en": "d98de0ff1fe6753b",
+   "value": "ఇప్పుడు %1$.1f LUFS"
+  },
+  "info_needs_stereo": {
+   "en": "d2b9484d2c3fa96b",
+   "value": "స్టీరియో ఆడియో కావాలి: మోనోలో తొలగించడానికి ఏమీ లేదు."
+  },
+  "info_no_dc": {
+   "en": "8dfbdc9bda2d527d",
+   "value": "తొలగించాల్సిన ఆఫ్‌సెట్ లేదు"
+  },
+  "info_no_pauses": {
+   "en": "7b542f4a3daadb8c",
+   "value": "అంత పొడవైన విరామాలు లేవు"
+  },
+  "info_no_speech": {
+   "en": "e49d273b9426e6f8",
+   "value": "మాటలు కనబడలేదు"
+  },
+  "info_pauses": {
+   "en": "8ae932919f114053",
+   "value": "దొరికిన విరామాలు: %1$d. %2$.1f సె ఆదా అవుతుంది."
+  },
+  "info_repair": {
+   "en": "a701716fe9e43887",
+   "value": "ఇరువైపుల ధ్వనితో నింపాం"
+  },
+  "info_repair_too_long": {
+   "en": "ed2f61de421b5568",
+   "value": "పావు సెకను కంటే తక్కువ నిడివి ఉన్న లోపాన్ని ఎంచుకోండి."
+  },
+  "info_silent": {
+   "en": "a6c3d4370403150a",
+   "value": "నిశ్శబ్దంగా ఉంది: కొలవడానికి ఏమీ లేదు"
+  },
+  "info_speech": {
+   "en": "c2b3d10635efa537",
+   "value": "%1$.0f%% భాగంలో మాటలు ఉన్నాయి"
+  },
+  "info_subtract_match": {
+   "en": "4860e77d14fbcbe7",
+   "value": "అత్యుత్తమ సరిపోలిక: %1$.0f%%, ఆఫ్‌సెట్ %2$.2f ms, తగ్గింపు %3$.1f dB"
+  },
+  "input_builtin": {
+   "en": "f278a4ae9d2589a5",
+   "value": "ఫోన్ మైక్రోఫోన్"
+  },
+  "input_headset": {
+   "en": "5f72da64f060b3a5",
+   "value": "హెడ్‌సెట్ మైక్రోఫోన్"
+  },
+  "input_usb": {
+   "en": "ce7a0e7e5ac719ee",
+   "value": "USB: %1$s"
+  },
+  "insert_file": {
+   "en": "765b04550c97bdb2",
+   "value": "ఫైల్ చేర్చు…"
+  },
+  "insert_silence": {
+   "en": "8d3268d0d1c41ded",
+   "value": "నిశ్శబ్దాన్ని చేర్చు"
+  },
+  "insert_silence_menu": {
+   "en": "0f6c1ec3e8b7883b",
+   "value": "నిశ్శబ్దాన్ని చేర్చు…"
+  },
+  "kbps": {
+   "en": "2f2b90b6b2f76255",
+   "value": "%1$d kbps"
+  },
+  "keep_screen_on": {
+   "en": "3bbc6a9cf04c274f",
+   "value": "స్క్రీన్ ఆరిపోకుండా ఉంచు"
+  },
+  "khz": {
+   "en": "527946b1aa0dcb68",
+   "value": "%1$s kHz"
+  },
+  "learn_from_selection": {
+   "en": "6299b16117a469f7",
+   "value": "ఎంపిక నుంచి నాయిస్ ప్రొఫైల్ తీసుకో"
+  },
+  "length": {
+   "en": "643687bc3adaac76",
+   "value": "నిడివి"
+  },
+  "loop": {
+   "en": "06064e8c514b058c",
+   "value": "లూప్"
+  },
+  "measuring": {
+   "en": "894bf8cc1f8a881b",
+   "value": "కొలుస్తోంది…"
+  },
+  "menu_analyse": {
+   "en": "b4a983b3c69cbcf8",
+   "value": "విశ్లేషించు…"
+  },
+  "menu_export": {
+   "en": "e26befc88c232a9a",
+   "value": "ఎగుమతి…"
+  },
+  "menu_history": {
+   "en": "5b34129805d9dd6d",
+   "value": "చరిత్ర…"
+  },
+  "menu_new": {
+   "en": "e9f7cceb39860c56",
+   "value": "కొత్తది"
+  },
+  "menu_open": {
+   "en": "d464dd012d44dafc",
+   "value": "తెరువు…"
+  },
+  "menu_settings": {
+   "en": "83909f82446ee9c3",
+   "value": "సెట్టింగ్‌లు"
+  },
+  "mic_camcorder": {
+   "en": "584754868fb6f7db",
+   "value": "వీడియో కెమెరా"
+  },
+  "mic_camcorder_about": {
+   "en": "3526519aba926618",
+   "value": "కెమెరా చూస్తున్న వైపే ఉన్న మైక్రోఫోన్‌కు సరిపోయే సర్దుబాటు."
+  },
+  "mic_standard": {
+   "en": "d998c212030bc7c2",
+   "value": "ప్రామాణికం"
+  },
+  "mic_standard_about": {
+   "en": "840028a91434a26b",
+   "value": "రికార్డింగ్ కోసం ఫోన్ సాధారణంగా వాడే సర్దుబాటు."
+  },
+  "mic_unprocessed": {
+   "en": "3fb29ee322c15c66",
+   "value": "ప్రాసెసింగ్ లేదు"
+  },
+  "mic_unprocessed_about": {
+   "en": "2951f30651b5d6f1",
+   "value": "మైక్రోఫోన్ నుంచి నేరుగా వచ్చే ధ్వని. సంగీతానికి ఇదే ఉత్తమం."
+  },
+  "mic_voice": {
+   "en": "75d5a120334e208c",
+   "value": "వాయిస్"
+  },
+  "mic_voice_about": {
+   "en": "46ac59a2cd32e6b2",
+   "value": "మాటలు రికార్డ్ చేయడానికి తగిన సర్దుబాటు."
+  },
+  "mono": {
+   "en": "a7014c705fdd2baf",
+   "value": "మోనో"
+  },
+  "more": {
+   "en": "01c2cb66faeb38d5",
+   "value": "మరిన్ని"
+  },
+  "ms_value": {
+   "en": "a2f230a93b6015b7",
+   "value": "%1$d ms"
+  },
+  "n_channels": {
+   "en": "a6e7f2b458f9cbaa",
+   "value": {
+    "one": "%1$d ఛానల్",
+    "other": "%1$d ఛానళ్లు"
+   }
+  },
+  "no_effects_found": {
+   "en": "f1871d1dfe884ec6",
+   "value": "సరిపోలే ఎఫెక్ట్‌లు లేవు."
+  },
+  "no_settings_found": {
+   "en": "a5f2eda2927e188f",
+   "value": "సరిపోలే సెట్టింగ్‌లు లేవు."
+  },
+  "note_converted": {
+   "en": "7c0c72004cdf475b",
+   "value": "%1$sకు మార్చబడింది"
+  },
+  "note_copied": {
+   "en": "07e04484867c17d3",
+   "value": "కాపీ అయింది"
+  },
+  "note_learned": {
+   "en": "c3e17c387cf6fdea",
+   "value": "నాయిస్ ప్రొఫైల్ సిద్ధం"
+  },
+  "note_recovered": {
+   "en": "3f00a5cc50ecfdee",
+   "value": "కొనసాగుతున్న రికార్డింగ్‌ను తిరిగి పొందాం"
+  },
+  "note_saved": {
+   "en": "1c4fc8c5ffba2b0b",
+   "value": "%1$s సేవ్ అయింది"
+  },
+  "o_12": {
+   "en": "f9cacf3cb91a12e0",
+   "value": "12"
+  },
+  "o_4": {
+   "en": "2bf175f9655e7bb7",
+   "value": "4"
+  },
+  "o_6": {
+   "en": "92e9e7e5922d26e1",
+   "value": "6"
+  },
+  "o_8": {
+   "en": "ade1a1c2a61af0f2",
+   "value": "8"
+  },
+  "o_beep": {
+   "en": "b845f0274108a86c",
+   "value": "బీప్"
+  },
+  "o_both": {
+   "en": "69578b7dd7723fa1",
+   "value": "రెండూ"
+  },
+  "o_both_mixed": {
+   "en": "a491ca3e5a0d867e",
+   "value": "రెండూ కలిపి"
+  },
+  "o_brown": {
+   "en": "df769e91953723fe",
+   "value": "గోధుమ"
+  },
+  "o_buzz": {
+   "en": "145cc2d6447709c2",
+   "value": "బజ్"
+  },
+  "o_click": {
+   "en": "a18387bc0be54c32",
+   "value": "క్లిక్"
+  },
+  "o_cut_out": {
+   "en": "5af05fb6661e4d6a",
+   "value": "కత్తిరించి తీసివేయి"
+  },
+  "o_even_hertz": {
+   "en": "5b7a669a2fee0e30",
+   "value": "హెర్ట్జ్‌లో సమంగా"
+  },
+  "o_even_loudness": {
+   "en": "bf8a927d0e44fe35",
+   "value": "లౌడ్‌నెస్‌లో సమంగా"
+  },
+  "o_even_pitch": {
+   "en": "bfa4ed9f7a5f6d92",
+   "value": "పిచ్‌లో సమంగా"
+  },
+  "o_fast_start": {
+   "en": "d273dff2f9ed5253",
+   "value": "వేగంగా మొదలు"
+  },
+  "o_fuzz": {
+   "en": "795db18c71f1e8c6",
+   "value": "ఫజ్"
+  },
+  "o_hard_clip": {
+   "en": "d15b234b20c53fc4",
+   "value": "హార్డ్ క్లిప్"
+  },
+  "o_left_minus_right": {
+   "en": "9502ab62cc465336",
+   "value": "ఎడమ మైనస్ కుడి"
+  },
+  "o_left_only": {
+   "en": "2bc90a5d5b97faa0",
+   "value": "ఎడమ మాత్రమే"
+  },
+  "o_linear": {
+   "en": "d442a8d2da1d814b",
+   "value": "లీనియర్"
+  },
+  "o_mix_in": {
+   "en": "4ac84fc2e7502d85",
+   "value": "కలుపు"
+  },
+  "o_not_speech": {
+   "en": "e1ce32a135039e6f",
+   "value": "మాటలు లేని భాగం"
+  },
+  "o_overdrive": {
+   "en": "b593ed1491c58fbd",
+   "value": "ఓవర్‌డ్రైవ్"
+  },
+  "o_pink": {
+   "en": "c22d32e96577651b",
+   "value": "గులాబీ"
+  },
+  "o_rate_16k": {
+   "en": "8c1f73942112be98",
+   "value": "16 kHz (మాటలు)"
+  },
+  "o_rate_22k": {
+   "en": "999bfa3c30764a50",
+   "value": "22.05 kHz"
+  },
+  "o_rate_32k": {
+   "en": "bc1e869f60fa11e6",
+   "value": "32 kHz"
+  },
+  "o_rate_44k": {
+   "en": "bf7b658cf3f52cf6",
+   "value": "44.1 kHz (CD)"
+  },
+  "o_rate_48k": {
+   "en": "0921c485db72176b",
+   "value": "48 kHz (వీడియో)"
+  },
+  "o_rate_8k": {
+   "en": "60ec7af5fe37aa14",
+   "value": "8 kHz (ఫోన్ లైన్)"
+  },
+  "o_rate_96k": {
+   "en": "5c4f92ef875f99f5",
+   "value": "96 kHz"
+  },
+  "o_replace": {
+   "en": "b010c8a5dc2768ff",
+   "value": "భర్తీ చేయి"
+  },
+  "o_right_minus_left": {
+   "en": "ecf65f617478791a",
+   "value": "కుడి మైనస్ ఎడమ"
+  },
+  "o_right_only": {
+   "en": "d86ce3cb05bc7a68",
+   "value": "కుడి మాత్రమే"
+  },
+  "o_saw": {
+   "en": "543f4d4b40fc6d46",
+   "value": "సా టూత్"
+  },
+  "o_sine": {
+   "en": "2a2586beab08bd28",
+   "value": "సైన్"
+  },
+  "o_slope_12": {
+   "en": "4adb6b26d5545bfa",
+   "value": "తక్కువ వాలు (12 dB/ఆక్టేవ్)"
+  },
+  "o_slope_24": {
+   "en": "71710a05a781be01",
+   "value": "మధ్యస్థ వాలు (24 dB/ఆక్టేవ్)"
+  },
+  "o_slope_48": {
+   "en": "e1b180ca1f5e70a0",
+   "value": "నిటారు వాలు (48 dB/ఆక్టేవ్)"
+  },
+  "o_slow_start": {
+   "en": "5670eaa7b1215872",
+   "value": "నెమ్మదిగా మొదలు"
+  },
+  "o_smooth": {
+   "en": "354c8bc5c8da5a6e",
+   "value": "మృదువుగా"
+  },
+  "o_square": {
+   "en": "39287346366fc206",
+   "value": "స్క్వేర్"
+  },
+  "o_the_speech": {
+   "en": "a094bf75afccb678",
+   "value": "మాటలు"
+  },
+  "o_triangle": {
+   "en": "266246f09e1d9d73",
+   "value": "త్రిభుజం"
+  },
+  "o_tube": {
+   "en": "7869ecd126c017fd",
+   "value": "ట్యూబ్ ధ్వని"
+  },
+  "o_turn_down": {
+   "en": "6ce65f223e443265",
+   "value": "ధ్వని తగ్గించు"
+  },
+  "o_whisper": {
+   "en": "6d013c3daaa98bde",
+   "value": "గుసగుస"
+  },
+  "o_white": {
+   "en": "44866e4d8a839726",
+   "value": "తెలుపు"
+  },
+  "o_wood": {
+   "en": "d47b561414043c5a",
+   "value": "చెక్క దిమ్మె"
+  },
+  "off": {
+   "en": "50accd740fa2e736",
+   "value": "ఆఫ్"
+  },
+  "ok": {
+   "en": "98c4922bb641c65c",
+   "value": "సరే"
+  },
+  "p_accent": {
+   "en": "6741427f8cdadb9a",
+   "value": "మొదటి బీట్‌కు ప్రాధాన్యం"
+  },
+  "p_amount": {
+   "en": "0c734d6891788564",
+   "value": "పరిమాణం"
+  },
+  "p_attack": {
+   "en": "96540023dafdb96c",
+   "value": "అటాక్"
+  },
+  "p_balance": {
+   "en": "619ef58e1d896d5b",
+   "value": "బ్యాలెన్స్ (ఎడమ నుంచి కుడికి)"
+  },
+  "p_base_freq": {
+   "en": "ade683f4f821c7e7",
+   "value": "అతి తక్కువ ఫ్రీక్వెన్సీ"
+  },
+  "p_bass": {
+   "en": "d35775cbe73a6a25",
+   "value": "బాస్"
+  },
+  "p_beats_per_bar": {
+   "en": "d0700ab06c53ad95",
+   "value": "ఒక్కో బార్‌లో బీట్‌లు"
+  },
+  "p_bits": {
+   "en": "b560dec775a82651",
+   "value": "బిట్‌లు"
+  },
+  "p_bpm": {
+   "en": "8dc61aed6f9a5104",
+   "value": "నిమిషానికి బీట్‌లు"
+  },
+  "p_carrier": {
+   "en": "75d5a120334e208c",
+   "value": "గొంతు"
+  },
+  "p_ceiling": {
+   "en": "4275c05172abd7fb",
+   "value": "గరిష్ఠ పరిమితి"
+  },
+  "p_centre": {
+   "en": "b1e72573148f9b0e",
+   "value": "మధ్యం"
+  },
+  "p_channels_which": {
+   "en": "dd66de3ebcac10f1",
+   "value": "ఛానళ్లు"
+  },
+  "p_clip_threshold": {
+   "en": "c39c32cee628092e",
+   "value": "పైన క్లిప్ అయ్యే స్థాయి"
+  },
+  "p_colour": {
+   "en": "6171f3a02c02dd0b",
+   "value": "నాయిస్ రంగు"
+  },
+  "p_cutoff": {
+   "en": "dc3b100b8cdb3a36",
+   "value": "కటాఫ్"
+  },
+  "p_damping": {
+   "en": "afc3e5d6a751f581",
+   "value": "డ్యాంపింగ్"
+  },
+  "p_delay": {
+   "en": "4a400818d5d271ad",
+   "value": "డిలే"
+  },
+  "p_depth": {
+   "en": "99ac4d03c3061f3a",
+   "value": "లోతు"
+  },
+  "p_depth_ms": {
+   "en": "99ac4d03c3061f3a",
+   "value": "లోతు"
+  },
+  "p_depth_semitones": {
+   "en": "99ac4d03c3061f3a",
+   "value": "లోతు"
+  },
+  "p_digits": {
+   "en": "0e861fd3ad2071a4",
+   "value": "అంకెలు"
+  },
+  "p_downsample": {
+   "en": "a89404c814211cf2",
+   "value": "శాంపిల్ రేట్‌ను దీనితో భాగించు"
+  },
+  "p_drive": {
+   "en": "5d8a71f71bc680c9",
+   "value": "డ్రైవ్"
+  },
+  "p_dry": {
+   "en": "f57ad74be6b510fb",
+   "value": "అసలు స్థాయి"
+  },
+  "p_duration": {
+   "en": "643687bc3adaac76",
+   "value": "నిడివి"
+  },
+  "p_echo_level": {
+   "en": "a559ae6ed4ad0ca9",
+   "value": "ప్రతిధ్వని స్థాయి"
+  },
+  "p_end_freq": {
+   "en": "7f13a5171025012a",
+   "value": "చివరి ఫ్రీక్వెన్సీ"
+  },
+  "p_end_level": {
+   "en": "5c1fc39bd0a2ab53",
+   "value": "చివరి స్థాయి"
+  },
+  "p_feedback": {
+   "en": "ce7780b9cd7ed16a",
+   "value": "ఫీడ్‌బ్యాక్"
+  },
+  "p_frequency": {
+   "en": "4f05115238cf73e9",
+   "value": "ఫ్రీక్వెన్సీ"
+  },
+  "p_gain": {
+   "en": "83889f2e8b7d42d7",
+   "value": "గెయిన్"
+  },
+  "p_gap": {
+   "en": "df708ece3529bcba",
+   "value": "విరామం"
+  },
+  "p_harmonics": {
+   "en": "aa6913813265c4c3",
+   "value": "దాని హార్మోనిక్స్ కూడా"
+  },
+  "p_hold": {
+   "en": "ab0032a1fb28d37a",
+   "value": "హోల్డ్"
+  },
+  "p_how": {
+   "en": "3762523ec9a7e4f1",
+   "value": "ఎంపికపై"
+  },
+  "p_input_gain": {
+   "en": "99cbc34f2be441ff",
+   "value": "ఇన్‌పుట్ గెయిన్"
+  },
+  "p_knee": {
+   "en": "a0712c8461bb0758",
+   "value": "Knee"
+  },
+  "p_level": {
+   "en": "0608743fc1736d86",
+   "value": "స్థాయి"
+  },
+  "p_limit_peaks": {
+   "en": "3a822bc096f427fa",
+   "value": "పీక్‌లను −1 dB కంటే దిగువన ఉంచు"
+  },
+  "p_make_room": {
+   "en": "9be1d1f797e4abed",
+   "value": "చోటు కోసం తగ్గించు"
+  },
+  "p_makeup": {
+   "en": "59acdb75b68b3cbb",
+   "value": "మేకప్ గెయిన్"
+  },
+  "p_match_automatically": {
+   "en": "f760cfe7bb29d727",
+   "value": "ఆటోమేటిక్‌గా సరిపోల్చు"
+  },
+  "p_max_width": {
+   "en": "fb1056e00a4be8ba",
+   "value": "అత్యంత పొడవైన క్లిక్"
+  },
+  "p_middle": {
+   "en": "23f876845c5fdc93",
+   "value": "మధ్యం"
+  },
+  "p_mix": {
+   "en": "8f9aac5d060d23c2",
+   "value": "మిక్స్"
+  },
+  "p_narrowness": {
+   "en": "f9cbd7e42906b043",
+   "value": "సన్నదనం"
+  },
+  "p_offset": {
+   "en": "0f0e13abf9b2bb67",
+   "value": "ఆఫ్‌సెట్"
+  },
+  "p_padding": {
+   "en": "7b55f4b79a8e5633",
+   "value": "మాటల చుట్టూ ఉంచు"
+  },
+  "p_pan": {
+   "en": "a541b5d06678a575",
+   "value": "పాన్ (ఎడమ నుంచి కుడికి)"
+  },
+  "p_pauses_longer": {
+   "en": "63db4335e1721dd7",
+   "value": "ఇంతకంటే పొడవైన విరామాలు"
+  },
+  "p_peak": {
+   "en": "2d3d576dede9bf2d",
+   "value": "పీక్ స్థాయి"
+  },
+  "p_rate": {
+   "en": "abd6544c587c1bc4",
+   "value": "రేట్"
+  },
+  "p_ratio": {
+   "en": "a2564c658142815f",
+   "value": "నిష్పత్తి"
+  },
+  "p_reduction": {
+   "en": "cde1c92a97a787bb",
+   "value": "ఇంత తగ్గించు"
+  },
+  "p_release": {
+   "en": "3c449ba17a333bf2",
+   "value": "రిలీజ్"
+  },
+  "p_resonance": {
+   "en": "687f952941f5addb",
+   "value": "రెజొనెన్స్"
+  },
+  "p_ring_on": {
+   "en": "35a00084d89a042a",
+   "value": "ఎఫెక్ట్ చివరి ధ్వని కొనసాగనివ్వు"
+  },
+  "p_robot_pitch": {
+   "en": "a9224dbb7ef9dc53",
+   "value": "రోబో పిచ్"
+  },
+  "p_room_size": {
+   "en": "5e5dd59429e19a1a",
+   "value": "గది పరిమాణం"
+  },
+  "p_sample_rate": {
+   "en": "56d427a070ad46b2",
+   "value": "శాంపిల్ రేట్"
+  },
+  "p_semitones": {
+   "en": "844f349cdae66781",
+   "value": "సెమిటోన్‌లు"
+  },
+  "p_sensitivity": {
+   "en": "37eaa09132c0b648",
+   "value": "సున్నితత్వం"
+  },
+  "p_separate_channels": {
+   "en": "46b1b4b352573767",
+   "value": "ఒక్కో ఛానల్ విడిగా"
+  },
+  "p_shape": {
+   "en": "85ea1d3c8b749680",
+   "value": "ఆకారం"
+  },
+  "p_shorten_to": {
+   "en": "59f76ab05aaa7fe2",
+   "value": "ఇంతకు కుదించు"
+  },
+  "p_shortest_gap": {
+   "en": "c1f0a811c6dcb571",
+   "value": "కనీస విరామం"
+  },
+  "p_sides": {
+   "en": "a3c72c286896ec04",
+   "value": "పక్కలు"
+  },
+  "p_slope": {
+   "en": "e6d82e606b8c9301",
+   "value": "వాలు"
+  },
+  "p_smoothing": {
+   "en": "51dfcf0d4c8ad5e1",
+   "value": "స్మూతింగ్"
+  },
+  "p_sound": {
+   "en": "4e1288ba9755d7cd",
+   "value": "ధ్వని"
+  },
+  "p_speech_act": {
+   "en": "807acbb7307555ca",
+   "value": "చర్య"
+  },
+  "p_speech_which": {
+   "en": "b3214a20e45a7aed",
+   "value": "దేనిపై"
+  },
+  "p_speed": {
+   "en": "3b006be0b1f0493f",
+   "value": "వేగం"
+  },
+  "p_stages": {
+   "en": "12207bddf83de35c",
+   "value": "దశలు"
+  },
+  "p_start_freq": {
+   "en": "60be2e4455f977e5",
+   "value": "మొదటి ఫ్రీక్వెన్సీ"
+  },
+  "p_start_level": {
+   "en": "44cbc2024ff57547",
+   "value": "మొదటి స్థాయి"
+  },
+  "p_stretch": {
+   "en": "0a5f867d58502797",
+   "value": "సాగదీసే గుణకం"
+  },
+  "p_subtract_order": {
+   "en": "0ab775318887c560",
+   "value": "వ్యవకలనం"
+  },
+  "p_sweep": {
+   "en": "4e0f8b363503efff",
+   "value": "స్వీప్"
+  },
+  "p_take": {
+   "en": "380784056ec47a5e",
+   "value": "తీసుకో"
+  },
+  "p_target": {
+   "en": "4eabc67ba8776d2f",
+   "value": "లక్ష్యం"
+  },
+  "p_tempo": {
+   "en": "3c5e9572363560b7",
+   "value": "టెంపో"
+  },
+  "p_threshold": {
+   "en": "f165d6c05be2b651",
+   "value": "థ్రెషోల్డ్"
+  },
+  "p_times": {
+   "en": "d60d1f8138a20711",
+   "value": "ప్లే అయ్యే సార్లు"
+  },
+  "p_tone": {
+   "en": "984ede66dea3cc8e",
+   "value": "టోన్"
+  },
+  "p_tone_length": {
+   "en": "fbb3ebb7709357d6",
+   "value": "టోన్ నిడివి"
+  },
+  "p_treble": {
+   "en": "2b2f4a596d092b58",
+   "value": "ట్రెబుల్"
+  },
+  "p_type": {
+   "en": "c44f7ab8bbd24858",
+   "value": "రకం"
+  },
+  "p_waveform": {
+   "en": "2ff5d5014cea45bc",
+   "value": "తరంగ రూపం"
+  },
+  "p_wet": {
+   "en": "91a108c2d9f728cc",
+   "value": "రివర్బ్ స్థాయి"
+  },
+  "p_width": {
+   "en": "3a0ccd6c46877a87",
+   "value": "వెడల్పు"
+  },
+  "p_width_octaves": {
+   "en": "63c1c4388c86b783",
+   "value": "వెడల్పు (ఆక్టేవ్‌లు)"
+  },
+  "p_window": {
+   "en": "aa3c35ed33e181e5",
+   "value": "విండో"
+  },
+  "paste": {
+   "en": "9f61e78a8d007103",
+   "value": "అతికించు"
+  },
+  "paste_over": {
+   "en": "4642ced8eeeafc6e",
+   "value": "ఎంపిక స్థానంలో అతికించు"
+  },
+  "pause": {
+   "en": "1550d72740e66f77",
+   "value": "పాజ్"
+  },
+  "play": {
+   "en": "c7b10382e01914ad",
+   "value": "ప్లే"
+  },
+  "pr_ambient": {
+   "en": "0ed8ca0fd65435ea",
+   "value": "అంబియంట్"
+  },
+  "pr_bell": {
+   "en": "87cc64dbf5fb4ebd",
+   "value": "గంట"
+  },
+  "pr_brighter": {
+   "en": "d566c5cd04eabfa2",
+   "value": "మరింత ప్రకాశవంతం"
+  },
+  "pr_broadcast": {
+   "en": "08ca1fe568a242e8",
+   "value": "ప్రసారం, EBU R128 (−23 LUFS)"
+  },
+  "pr_canyon": {
+   "en": "87ade08d112e565b",
+   "value": "లోతైన లోయ"
+  },
+  "pr_cathedral": {
+   "en": "7c13329022d5626c",
+   "value": "కేథడ్రల్"
+  },
+  "pr_chipmunk": {
+   "en": "4e316028adf8f747",
+   "value": "చారల ఉడుత"
+  },
+  "pr_crunch": {
+   "en": "033148b07c3ab1fc",
+   "value": "క్రంచ్"
+  },
+  "pr_dalek": {
+   "en": "c2f224c517c19caf",
+   "value": "డాలెక్"
+  },
+  "pr_deeper": {
+   "en": "d30c2947942ed44f",
+   "value": "లోతైన గొంతు"
+  },
+  "pr_double_speed": {
+   "en": "818478840402e739",
+   "value": "రెట్టింపు వేగం"
+  },
+  "pr_duck": {
+   "en": "40e813a5e141b785",
+   "value": "గొంతు కోసం నేపథ్యం తగ్గించు"
+  },
+  "pr_duck_background": {
+   "en": "1f22c01f900d81b1",
+   "value": "పదాల మధ్య ధ్వని తగ్గించు"
+  },
+  "pr_eight_bit": {
+   "en": "0f1fc8b3301d4dc7",
+   "value": "8 బిట్ గేమ్"
+  },
+  "pr_faster_speech": {
+   "en": "71634593949bbe8f",
+   "value": "మాటల వేగం పెంచు"
+  },
+  "pr_fuzz_box": {
+   "en": "4bda84df660f5ddc",
+   "value": "ఫజ్ పెడల్"
+  },
+  "pr_gentle": {
+   "en": "4bcd78036f113e8e",
+   "value": "స్వల్పం"
+  },
+  "pr_half_speed": {
+   "en": "ce0b05ae5404f5cf",
+   "value": "సగం వేగం"
+  },
+  "pr_hall": {
+   "en": "a990937d4574c28a",
+   "value": "హాలు"
+  },
+  "pr_heavy": {
+   "en": "fdebfac05413abcf",
+   "value": "తీవ్రం"
+  },
+  "pr_helicopter": {
+   "en": "f345e9bd7721b67d",
+   "value": "హెలికాప్టర్"
+  },
+  "pr_hiss": {
+   "en": "745113a8a2003df1",
+   "value": "హిస్ తగ్గించు"
+  },
+  "pr_hum_50": {
+   "en": "2e8a5df8850c9b0b",
+   "value": "విద్యుత్ హమ్ (50 Hz)"
+  },
+  "pr_hum_60": {
+   "en": "bfaf81649188976a",
+   "value": "విద్యుత్ హమ్ (60 Hz)"
+  },
+  "pr_jet": {
+   "en": "ccf34faf84595a11",
+   "value": "జెట్ విమానం"
+  },
+  "pr_louder": {
+   "en": "f673b45c3e88c30d",
+   "value": "మరింత గట్టిగా"
+  },
+  "pr_loudness": {
+   "en": "9599dd0ae311defb",
+   "value": "లౌడ్‌నెస్ వక్రం"
+  },
+  "pr_lush": {
+   "en": "d8b804cadef17458",
+   "value": "నిండైన ధ్వని"
+  },
+  "pr_megaphone": {
+   "en": "31606c7fd3a4a709",
+   "value": "మెగాఫోన్"
+  },
+  "pr_more_bass": {
+   "en": "48afdc1bae1b1cea",
+   "value": "మరింత బాస్"
+  },
+  "pr_mouth_clicks": {
+   "en": "f37ca0919a799c67",
+   "value": "నోటి క్లిక్‌లు"
+  },
+  "pr_muffled": {
+   "en": "c2b751b9bfe41a0f",
+   "value": "మందమైన ధ్వని"
+  },
+  "pr_narrower": {
+   "en": "60982781d56f9978",
+   "value": "మరింత సన్నం"
+  },
+  "pr_octave_down": {
+   "en": "13ff94f0330dc467",
+   "value": "ఒక ఆక్టేవ్ కిందికి"
+  },
+  "pr_octave_up": {
+   "en": "a0c571b76148caa7",
+   "value": "ఒక ఆక్టేవ్ పైకి"
+  },
+  "pr_podcast": {
+   "en": "e40b504dbbda1a65",
+   "value": "పాడ్‌కాస్ట్ (−16 LUFS)"
+  },
+  "pr_radio": {
+   "en": "f927fcc47232ce25",
+   "value": "పాత రేడియో"
+  },
+  "pr_remove_centre": {
+   "en": "d827f6dcc5f2c10d",
+   "value": "మధ్య భాగం తొలగించు"
+  },
+  "pr_remove_sides": {
+   "en": "905057a8d44bfda1",
+   "value": "పక్క భాగాలు తొలగించు (మోనో)"
+  },
+  "pr_remove_talking": {
+   "en": "8304472aad376f9e",
+   "value": "మాటలు తొలగించు"
+  },
+  "pr_robot_high": {
+   "en": "33449464f8994a33",
+   "value": "చిన్న రోబో"
+  },
+  "pr_robot_low": {
+   "en": "a2f5d868a8efcc70",
+   "value": "పెద్ద రోబో"
+  },
+  "pr_rumble": {
+   "en": "4f8fd35539bd39f7",
+   "value": "తక్కువ ఫ్రీక్వెన్సీ గరగరను తొలగించు"
+  },
+  "pr_slapback": {
+   "en": "66107937887ac38c",
+   "value": "స్లాప్‌బ్యాక్"
+  },
+  "pr_slower_speech": {
+   "en": "6059c27975c6e661",
+   "value": "మాటల వేగం తగ్గించు"
+  },
+  "pr_small_room": {
+   "en": "803decdfa55a0a4c",
+   "value": "చిన్న గది"
+  },
+  "pr_streaming": {
+   "en": "527bef1c895b0f00",
+   "value": "సంగీత స్ట్రీమింగ్ (−14 LUFS)"
+  },
+  "pr_strong": {
+   "en": "f82927a01d4c5e45",
+   "value": "బలంగా"
+  },
+  "pr_subtle": {
+   "en": "284ddd673188daf0",
+   "value": "స్వల్ప ఎఫెక్ట్"
+  },
+  "pr_sweep_test": {
+   "en": "180a6c9445fec950",
+   "value": "పూర్తి పరిధి స్వీప్"
+  },
+  "pr_telephone": {
+   "en": "04ea324552de981b",
+   "value": "టెలిఫోన్"
+  },
+  "pr_test_tone": {
+   "en": "24e6ff4a794e1f21",
+   "value": "పరీక్ష టోన్ (1 kHz)"
+  },
+  "pr_tighten_talk": {
+   "en": "3e0b41f7354c25bf",
+   "value": "మాటల మధ్య విరామాలు కుదించు"
+  },
+  "pr_unduck": {
+   "en": "8e0df03545b8a3b1",
+   "value": "మళ్లీ పెంచు"
+  },
+  "pr_vinyl": {
+   "en": "4c15c69620db6cb3",
+   "value": "వినైల్"
+  },
+  "pr_voice": {
+   "en": "75d5a120334e208c",
+   "value": "గొంతు"
+  },
+  "pr_voice_clarity": {
+   "en": "e58a95cdd99466c6",
+   "value": "స్పష్టమైన గొంతు"
+  },
+  "pr_voice_clean": {
+   "en": "ce9359cfec7d063b",
+   "value": "గొంతు ధ్వనిని శుభ్రం చేయి"
+  },
+  "pr_warmer": {
+   "en": "42280d529306ddb1",
+   "value": "మరింత వెచ్చని ధ్వని"
+  },
+  "pr_whisper": {
+   "en": "6d013c3daaa98bde",
+   "value": "గుసగుస"
+  },
+  "pr_wider": {
+   "en": "37fb593a5c0977e1",
+   "value": "మరింత వెడల్పు"
+  },
+  "preset_default": {
+   "en": "4ca0e0e73229540c",
+   "value": "డిఫాల్ట్"
+  },
+  "presets": {
+   "en": "c87892627e37b582",
+   "value": "ప్రీసెట్‌లు"
+  },
+  "preview": {
+   "en": "20226b68d5467072",
+   "value": "ముందుగా విను"
+  },
+  "recent": {
+   "en": "40dffab858cb0dde",
+   "value": "ఇటీవల వాడినవి"
+  },
+  "record": {
+   "en": "0ec585eb691c9a5b",
+   "value": "రికార్డ్"
+  },
+  "record_over": {
+   "en": "346dbbc163b6cd6f",
+   "value": "ఎంపిక స్థానంలో రికార్డ్ చేయి"
+  },
+  "recording": {
+   "en": "b35872b56f1995a5",
+   "value": "రికార్డ్ అవుతోంది"
+  },
+  "recording_paused": {
+   "en": "dcde8e1661d98586",
+   "value": "రికార్డింగ్ పాజ్ అయింది"
+  },
+  "redo": {
+   "en": "edbb8c17ae5dc86b",
+   "value": "చర్యను మళ్లీ చేయి"
+  },
+  "resume": {
+   "en": "77f38f38bc77e26f",
+   "value": "కొనసాగించు"
+  },
+  "s_auto_gain": {
+   "en": "b15f559f5b46d714",
+   "value": "ఆటో గెయిన్"
+  },
+  "s_auto_gain_about": {
+   "en": "2cf0412b76bb8998",
+   "value": "గట్టిగా, మెల్లగా ఉన్న ధ్వనుల స్థాయిలను దగ్గర చేస్తుంది. సంగీతంలో స్థాయి పెరుగుతూ తగ్గుతూ ఉండవచ్చు."
+  },
+  "s_auto_gain_keywords": {
+   "en": "67b1add98aa84972",
+   "value": [
+    "AGC",
+    "ఆటో గెయిన్",
+    "మైక్ స్థాయి",
+    "ఆటో వాల్యూమ్",
+    "వాల్యూమ్ సమం"
+   ]
+  },
+  "s_channels": {
+   "en": "dd66de3ebcac10f1",
+   "value": "ఛానళ్లు"
+  },
+  "s_channels_about": {
+   "en": "a8eae46654f988c6",
+   "value": "మోనో లేదా స్టీరియో."
+  },
+  "s_channels_keywords": {
+   "en": "e567c9faebe93eb1",
+   "value": [
+    "మోనో",
+    "స్టీరియో",
+    "ఎడమ ఛానల్",
+    "కుడి ఛానల్",
+    "mono",
+    "stereo"
+   ]
+  },
+  "s_crossfade": {
+   "en": "a89097061fd9ae79",
+   "value": "ఎడిట్ సంధుల్లో క్రాస్‌ఫేడ్"
+  },
+  "s_crossfade_about": {
+   "en": "02e6d46c7283be7f",
+   "value": "కత్తిరించినా, అతికించినా, తొలగించినా రెండు భాగాలు కలిసే చోట క్లిక్ వినిపించకుండా ఆడియోను కలుపుతుంది."
+  },
+  "s_crossfade_keywords": {
+   "en": "b8d7e25250a03b98",
+   "value": [
+    "crossfade",
+    "క్రాస్‌ఫేడ్",
+    "ఆడియో సంధి",
+    "మృదువైన మార్పు",
+    "కలిసే చోట క్లిక్"
+   ]
+  },
+  "s_editing": {
+   "en": "9bacee5dbd658209",
+   "value": "ఎడిటింగ్"
+  },
+  "s_hang_time": {
+   "en": "09720f3d73107ca0",
+   "value": "ఇంతసేపటి తర్వాత పాజ్"
+  },
+  "s_hang_time_about": {
+   "en": "f296e21c213fa94a",
+   "value": "మళ్లీ ధ్వని కోసం వేచి ఉండే ముందు ఎంతసేపు నిశ్శబ్దంగా ఉండాలో నిర్ణయిస్తుంది."
+  },
+  "s_input": {
+   "en": "16f5bcbec8284809",
+   "value": "ఇన్‌పుట్"
+  },
+  "s_input_about": {
+   "en": "f977aaf5cc004498",
+   "value": "ఏ మైక్రోఫోన్‌తో రికార్డ్ చేయాలో ఎంచుకోండి."
+  },
+  "s_input_keywords": {
+   "en": "e04a25187926abc0",
+   "value": [
+    "మైక్",
+    "మైక్రోఫోన్",
+    "బయటి మైక్",
+    "హెడ్‌సెట్",
+    "USB",
+    "ఆడియో ఇంటర్‌ఫేస్",
+    "ఇన్‌పుట్ పరికరం"
+   ]
+  },
+  "s_keep_screen_on": {
+   "en": "3bbc6a9cf04c274f",
+   "value": "స్క్రీన్ ఆరిపోకుండా ఉంచు"
+  },
+  "s_keep_screen_on_about": {
+   "en": "25247cf55058a084",
+   "value": "రికార్డింగ్ సమయంలో. స్క్రీన్ ఆరిపోయినా రికార్డింగ్ కొనసాగుతుంది."
+  },
+  "s_keep_screen_on_keywords": {
+   "en": "710b87131dd8fa35",
+   "value": [
+    "స్క్రీన్",
+    "డిస్‌ప్లే",
+    "స్క్రీన్ లాక్",
+    "స్లీప్",
+    "స్క్రీన్ టైమ్‌అవుట్"
+   ]
+  },
+  "s_mic_mode": {
+   "en": "fc949827207adcc9",
+   "value": "మైక్రోఫోన్ మోడ్"
+  },
+  "s_mic_mode_about": {
+   "en": "54f0166feec1a078",
+   "value": "రికార్డింగ్‌కు ముందు ఫోన్ మైక్రోఫోన్‌ను సర్దుబాటు చేసే విధానం."
+  },
+  "s_mic_mode_keywords": {
+   "en": "e2763be8aaca2bd7",
+   "value": [
+    "మైక్ ప్రాసెసింగ్",
+    "ప్రాసెసింగ్ లేకుండా",
+    "వాయిస్",
+    "మాటలు",
+    "మ్యూజిక్",
+    "వీడియో కెమెరా",
+    "raw"
+   ]
+  },
+  "s_new_recordings": {
+   "en": "45e6dea5f672dc10",
+   "value": "కొత్త రికార్డింగ్‌లు"
+  },
+  "s_new_recordings_about": {
+   "en": "bbb0465b076b09b7",
+   "value": "ఖాళీ డాక్యుమెంట్‌లో రికార్డ్ చేయడానికి. ఇప్పటికే ఆడియో ఉంటే దాని ఫార్మాట్‌లోనే రికార్డ్ అవుతుంది."
+  },
+  "s_noise_suppression": {
+   "en": "d8ce80d839a5af73",
+   "value": "నాయిస్ అణచివేత"
+  },
+  "s_noise_suppression_about": {
+   "en": "7366669e0a913a38",
+   "value": "రికార్డింగ్ అప్పుడే ఫోన్ నాయిస్‌ను అణచివేస్తుంది."
+  },
+  "s_noise_suppression_keywords": {
+   "en": "6ce945e596ba5e74",
+   "value": [
+    "నాయిస్ తగ్గింపు",
+    "నేపథ్య శబ్దం",
+    "హిస్",
+    "మైక్ నాయిస్",
+    "noise suppression",
+    "denoise"
+   ]
+  },
+  "s_recording": {
+   "en": "b35872b56f1995a5",
+   "value": "రికార్డింగ్"
+  },
+  "s_sample_rate": {
+   "en": "56d427a070ad46b2",
+   "value": "శాంపిల్ రేట్"
+  },
+  "s_sample_rate_about": {
+   "en": "ff987a5d086894ed",
+   "value": "ధ్వనిని సెకనుకు ఎన్నిసార్లు కొలుస్తుందో ఇది చెబుతుంది. దాదాపు అన్నిటికీ 48 kHz సరిపోతుంది."
+  },
+  "s_sample_rate_keywords": {
+   "en": "7d69ff3fa89dac64",
+   "value": [
+    "శాంప్లింగ్ ఫ్రీక్వెన్సీ",
+    "sample rate",
+    "kHz",
+    "44100",
+    "48000"
+   ]
+  },
+  "s_sound_activated": {
+   "en": "c670d9ffc850df0c",
+   "value": "ధ్వనితో మొదలయ్యే రికార్డింగ్"
+  },
+  "s_sound_activated_about": {
+   "en": "cb36b232ef05e69c",
+   "value": "ధ్వని ఉన్నప్పుడే రికార్డ్ చేస్తుంది, నిశ్శబ్దంలో పాజ్ అవుతుంది. ప్రతి ధ్వని మొదలయ్యే ముందరి క్షణాన్ని కూడా ఉంచుతుంది."
+  },
+  "s_sound_activated_keywords": {
+   "en": "5012c8688f55e279",
+   "value": [
+    "వాయిస్ యాక్టివేషన్",
+    "VOX",
+    "ఆటో రికార్డ్",
+    "నిశ్శబ్దం దాటవేయి",
+    "ధ్వని థ్రెషోల్డ్"
+   ]
+  },
+  "s_storage": {
+   "en": "d1596647cd84ade3",
+   "value": "నిల్వ"
+  },
+  "s_storage_about": {
+   "en": "3980d8e4c0ad8c0e",
+   "value": "రికార్డింగ్‌లు నిల్వ అయ్యే విధానం."
+  },
+  "s_storage_keywords": {
+   "en": "49eef5872232d802",
+   "value": [
+    "బిట్ డెప్త్",
+    "16 బిట్",
+    "32 బిట్",
+    "float",
+    "ఫైల్ పరిమాణం",
+    "నిల్వ స్థలం",
+    "రికార్డింగ్ ఫార్మాట్"
+   ]
+  },
+  "s_trigger_level": {
+   "en": "2e99c7ba19c6744e",
+   "value": "ఈ స్థాయికి మొదలు"
+  },
+  "s_trigger_level_about": {
+   "en": "6dc5708229c08c70",
+   "value": "రికార్డింగ్ మొదలయ్యే ధ్వని స్థాయి. మీటర్‌పై తెల్ల గీతతో చూపుతుంది."
+  },
+  "same_as_file": {
+   "en": "c4bef99371863cb4",
+   "value": "ఇప్పటిలాగే (%1$s)"
+  },
+  "save": {
+   "en": "c1db83d165ed908a",
+   "value": "సేవ్"
+  },
+  "search_effects": {
+   "en": "66275049f228fb94",
+   "value": "ఎఫెక్ట్‌లను వెతకండి"
+  },
+  "search_settings": {
+   "en": "1ed7c56c02650ee7",
+   "value": "సెట్టింగ్‌లలో వెతకండి"
+  },
+  "seconds_value": {
+   "en": "3fd14fcaacbc9973",
+   "value": "%1$.1f సె"
+  },
+  "select_all": {
+   "en": "e909b897a838f9c0",
+   "value": "అన్నీ ఎంచుకో"
+  },
+  "selection_end": {
+   "en": "3051d5ae2b4f6654",
+   "value": "ఎంపిక ముగింపు"
+  },
+  "selection_length": {
+   "en": "eec5a5f6814f6c12",
+   "value": "ఎంపిక నిడివి"
+  },
+  "selection_start": {
+   "en": "e8aa1cb14e3150bc",
+   "value": "ఎంపిక మొదలు"
+  },
+  "share": {
+   "en": "331e1584943b09b9",
+   "value": "షేర్"
+  },
+  "share_target": {
+   "en": "2e46582557d2e157",
+   "value": "Resampleలో ఎడిట్ చేయండి"
+  },
+  "show_spectrogram": {
+   "en": "60b1bee8d8edfc08",
+   "value": "స్పెక్ట్రోగ్రామ్ చూపు"
+  },
+  "show_waveform": {
+   "en": "2bccc61a834151d3",
+   "value": "తరంగ రూపం చూపు"
+  },
+  "sound_activated": {
+   "en": "8202ba1c352ae871",
+   "value": "ధ్వనితో సక్రియం"
+  },
+  "spectrum_bars": {
+   "en": "9be4b68bff8c5238",
+   "value": "మూడో వంతు ఆక్టేవ్ బార్‌లు"
+  },
+  "spectrum_line": {
+   "en": "5fa1ba25fa03d6af",
+   "value": "స్పెక్ట్రమ్"
+  },
+  "star": {
+   "en": "88e833096e1e7bab",
+   "value": "ఇష్టమైన వాటికి జోడించు"
+  },
+  "start": {
+   "en": "0a26a1e61c825660",
+   "value": "మొదలు"
+  },
+  "stat_clipped": {
+   "en": "6ecc9799baac07f2",
+   "value": "క్లిప్ అయిన శాంపిళ్లు"
+  },
+  "stat_dc": {
+   "en": "15180c9dad9e6036",
+   "value": "DC ఆఫ్‌సెట్"
+  },
+  "stat_loudness": {
+   "en": "797d48433099a877",
+   "value": "లౌడ్‌నెస్"
+  },
+  "stat_peak": {
+   "en": "450d6e41a21c9943",
+   "value": "పీక్"
+  },
+  "stat_rms": {
+   "en": "b4ea47ead94c2f9e",
+   "value": "సగటు (RMS)"
+  },
+  "stereo": {
+   "en": "996b1c233c4b077b",
+   "value": "స్టీరియో"
+  },
+  "stop": {
+   "en": "4a784e3e95a08715",
+   "value": "ఆపు"
+  },
+  "stop_recording": {
+   "en": "7b21d5ed3498ebfe",
+   "value": "రికార్డింగ్ ఆపు"
+  },
+  "target_cursor": {
+   "en": "dff2f8dcf6204cc4",
+   "value": "కర్సర్ వద్ద"
+  },
+  "target_format": {
+   "en": "81a6b1c9f8fab08f",
+   "value": "ఫైల్ మొత్తం, ఇప్పుడు %1$s"
+  },
+  "target_mix_selection": {
+   "en": "2fb9107d7eca313f",
+   "value": "ఎంపికలో కలుస్తుంది"
+  },
+  "target_replace_selection": {
+   "en": "c9c3a1b3fd9da8ad",
+   "value": "ఎంపిక స్థానంలో"
+  },
+  "target_selection": {
+   "en": "67b5b9e17fa16ff7",
+   "value": "ఎంపిక (%1$.1f సె)"
+  },
+  "target_whole": {
+   "en": "77e2fd7fd5fd9d3d",
+   "value": "ఫైల్ మొత్తం"
+  },
+  "time_hint": {
+   "en": "711b70e89e64956b",
+   "value": "ఉదా. 1:02.5 లేదా సెకన్లలో"
+  },
+  "time_left_hours": {
+   "en": "28447ceede311301",
+   "value": "ఇంకా %1$d గం %2$d ని"
+  },
+  "time_left_minutes": {
+   "en": "0e4c54c336c4e21a",
+   "value": "ఇంకా %1$d ని"
+  },
+  "trim": {
+   "en": "297f4e727fa686ae",
+   "value": "ఎంపికను మాత్రమే ఉంచు"
+  },
+  "undo": {
+   "en": "675036bd3758c1f7",
+   "value": "చర్యను వెనక్కి తిప్పు"
+  },
+  "unstar": {
+   "en": "b67901e8746b2363",
+   "value": "ఇష్టాల నుంచి తీసేయి"
+  },
+  "untitled": {
+   "en": "6547a4c0c368042a",
+   "value": "పేరు లేదు"
+  },
+  "use_automatic": {
+   "en": "228d0a33b683da03",
+   "value": "నాయిస్‌ను ఆటోమేటిక్‌గా అంచనా వేయి"
+  },
+  "view": {
+   "en": "a5a22c78e84a093d",
+   "value": "వీక్షణ"
+  },
+  "waiting_for_sound": {
+   "en": "ffacd413477170a3",
+   "value": "ధ్వని కోసం వేచి ఉంది"
+  },
+  "zoom_fit": {
+   "en": "c5d56d9a11d70789",
+   "value": "రికార్డింగ్ మొత్తం పట్టేలా జూమ్"
+  },
+  "zoom_selection": {
+   "en": "8b1a17dd8e31bd9b",
+   "value": "ఎంపికకు జూమ్"
+  }
+ }
+}

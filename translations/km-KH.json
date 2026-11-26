@@ -1,0 +1,2727 @@
+{
+ "code": "km-KH",
+ "strings": {
+  "ab_effect": {
+   "en": "8adc6d6b13bdcc68",
+   "value": "កំពុងស្តាប់៖ មានបែបផែន"
+  },
+  "ab_original": {
+   "en": "def940054e920571",
+   "value": "កំពុងស្តាប់៖ សំឡេងដើម"
+  },
+  "analyse_selection": {
+   "en": "c7c30798be4c08b5",
+   "value": "ផ្នែកដែលបានជ្រើស"
+  },
+  "analyse_whole": {
+   "en": "77e2fd7fd5fd9d3d",
+   "value": "ឯកសារទាំងមូល"
+  },
+  "apply": {
+   "en": "417cf9c08b0b8d6c",
+   "value": "អនុវត្ត"
+  },
+  "automatic": {
+   "en": "d18036b75b2c3e4f",
+   "value": "ស្វ័យប្រវត្តិ"
+  },
+  "automatic_value": {
+   "en": "1bf7f27e9eb615e9",
+   "value": "ស្វ័យប្រវត្តិ (%1$s)"
+  },
+  "back": {
+   "en": "7ceade8f25b58fe9",
+   "value": "ថយក្រោយ"
+  },
+  "bits_16": {
+   "en": "0800e6e29cb624ab",
+   "value": "16 ប៊ីត"
+  },
+  "bits_16_about": {
+   "en": "6b9d2b3f99d20e47",
+   "value": "ប្រើទំហំផ្ទុកត្រឹមពាក់កណ្តាល។ គ្រប់គ្រាន់សម្រាប់មីក្រូហ្វូនទូរសព្ទ។"
+  },
+  "bits_32f": {
+   "en": "d5c6efaa67598757",
+   "value": "32 ប៊ីត float"
+  },
+  "bits_32f_about": {
+   "en": "d645d1aa3c289550",
+   "value": "អាចរក្សាសញ្ញាលើសកម្រិតពេញខ្នាត និងសញ្ញាខ្សោយខ្លាំង។ ប្រើទំហំផ្ទុកទ្វេដង។"
+  },
+  "bits_n": {
+   "en": "bc0d93d6936a8885",
+   "value": "%1$d ប៊ីត"
+  },
+  "blank_hint": {
+   "en": "3421df91b261b385",
+   "value": "ចុច ● ដើម្បីថតសំឡេង\nឬបើកឯកសារពីម៉ឺនុយ ⋮។"
+  },
+  "cancel": {
+   "en": "c0774c185060fc13",
+   "value": "បោះបង់"
+  },
+  "cat_channels": {
+   "en": "e02e0e33baa8bf30",
+   "value": "ឆានែល និងទ្រង់ទ្រាយ"
+  },
+  "cat_distortion": {
+   "en": "fb766753dec5d221",
+   "value": "ការបង្ខូចសំឡេង"
+  },
+  "cat_filter": {
+   "en": "320f0bf9f139fe4f",
+   "value": "EQ និងតម្រង"
+  },
+  "cat_generate": {
+   "en": "6de6232584a0e498",
+   "value": "បង្កើត"
+  },
+  "cat_modulation": {
+   "en": "ae4acabc326ab26d",
+   "value": "ម៉ូឌុលកម្ម"
+  },
+  "cat_repair": {
+   "en": "b2d092f7055bcc9d",
+   "value": "ជួសជុល"
+  },
+  "cat_space": {
+   "en": "82dd231086d87f3b",
+   "value": "លំហ"
+  },
+  "cat_time_pitch": {
+   "en": "78bd87503dd3477c",
+   "value": "ពេល និងកម្ពស់សំឡេង"
+  },
+  "cat_volume": {
+   "en": "429bd43d726de417",
+   "value": "កម្រិតសំឡេង"
+  },
+  "channel_audio": {
+   "en": "e5672dc7caf5e929",
+   "value": "ការថត និងការចាក់"
+  },
+  "clip": {
+   "en": "e9460c035b2c3ba9",
+   "value": "កាត់កំពូល"
+  },
+  "close": {
+   "en": "d7cf5045c01b2eb9",
+   "value": "បិទ"
+  },
+  "copy": {
+   "en": "4f60d1e142affa9c",
+   "value": "ចម្លង"
+  },
+  "cursor": {
+   "en": "0bda315bcee009e9",
+   "value": "ទស្សន៍ទ្រនិច"
+  },
+  "cut": {
+   "en": "fa4b97d3aa600bcd",
+   "value": "កាត់"
+  },
+  "db_value": {
+   "en": "bd06cba5b095ba36",
+   "value": "%1$d dB"
+  },
+  "delete": {
+   "en": "b26de372b4b0eaac",
+   "value": "លុប"
+  },
+  "done": {
+   "en": "16552c2580bbe8b8",
+   "value": "រួចរាល់"
+  },
+  "edit": {
+   "en": "f7e6729d30cf78fb",
+   "value": "កែសម្រួល"
+  },
+  "ef_flac": {
+   "en": "e66e9606c3914bab",
+   "value": "FLAC (មិនបាត់គុណភាព ឯកសារតូចជាង)"
+  },
+  "ef_m4a": {
+   "en": "07a911ae75f92d1e",
+   "value": "M4A / AAC (ឯកសារតូច ចាក់បានគ្រប់ទីកន្លែង)"
+  },
+  "ef_opus": {
+   "en": "819004a03e8467a9",
+   "value": "Opus (ឯកសារតូចបំផុតសម្រាប់គុណភាពដូចគ្នា)"
+  },
+  "ef_wav": {
+   "en": "43bf62369a99fe72",
+   "value": "WAV (មិនបង្ហាប់)"
+  },
+  "effects": {
+   "en": "a15abcea22e43bd9",
+   "value": "បែបផែន"
+  },
+  "end": {
+   "en": "135874d189176d13",
+   "value": "បញ្ចប់"
+  },
+  "eq_125": {
+   "en": "0fa03deff82af288",
+   "value": "125 Hz"
+  },
+  "eq_16k": {
+   "en": "7956f303daf1bac2",
+   "value": "16 kHz"
+  },
+  "eq_1k": {
+   "en": "d24b470cfcf5ada6",
+   "value": "1 kHz"
+  },
+  "eq_250": {
+   "en": "a51038db2046f4de",
+   "value": "250 Hz"
+  },
+  "eq_2k": {
+   "en": "251923dc6ff10fe2",
+   "value": "2 kHz"
+  },
+  "eq_31": {
+   "en": "8674da312c5a6240",
+   "value": "31 Hz"
+  },
+  "eq_4k": {
+   "en": "0d4b804d24773e1b",
+   "value": "4 kHz"
+  },
+  "eq_500": {
+   "en": "ebdcfaa65ad6d7cb",
+   "value": "500 Hz"
+  },
+  "eq_62": {
+   "en": "a80c85a690721ad1",
+   "value": "62 Hz"
+  },
+  "eq_8k": {
+   "en": "cb4312d716638d7d",
+   "value": "8 kHz"
+  },
+  "error_busy_open": {
+   "en": "dc7c2fd0aad4e4d6",
+   "value": "បញ្ចប់ការថត ឬរង់ចាំឱ្យការងារបច្ចុប្បន្នចប់ មុននឹងបើកឯកសារផ្សេង។"
+  },
+  "error_cant_decode": {
+   "en": "5ed478ce7730f8e2",
+   "value": "ទូរសព្ទនេះមិនអាចឌិកូដ %1$s បានទេ។"
+  },
+  "error_export": {
+   "en": "54e3ecdcf14e831b",
+   "value": "មិនអាចនាំចេញបាន៖ %1$s"
+  },
+  "error_mic_busy": {
+   "en": "a9e7c331f13fb42a",
+   "value": "មីក្រូហ្វូនកំពុងប្រើ ឬមិនអាចប្រើបាន។"
+  },
+  "error_mic_failed": {
+   "en": "d7e9c43c745e83ed",
+   "value": "មីក្រូហ្វូនឈប់ដំណើរការ (កំហុស %1$d)។"
+  },
+  "error_mic_permission": {
+   "en": "402285be32b551ed",
+   "value": "ការថតត្រូវការសិទ្ធិប្រើមីក្រូហ្វូន។"
+  },
+  "error_no_audio": {
+   "en": "cb87603f1260037e",
+   "value": "ឯកសារនេះគ្មានសំឡេងទេ។"
+  },
+  "error_open": {
+   "en": "5a68ac77423394d8",
+   "value": "មិនអាចបើកបាន៖ %1$s"
+  },
+  "error_record_format": {
+   "en": "7a941ae209a98dfd",
+   "value": "ទូរសព្ទនេះមិនអាចថតក្នុងទ្រង់ទ្រាយនោះបានទេ។"
+  },
+  "error_record_start": {
+   "en": "758db8b791b6e838",
+   "value": "មិនអាចចាប់ផ្តើមថតបាន៖ %1$s"
+  },
+  "error_record_stopped": {
+   "en": "c63fca63943d234e",
+   "value": "ការថតបានឈប់៖ %1$s"
+  },
+  "export_bits": {
+   "en": "051002756d722108",
+   "value": "ជម្រៅប៊ីត"
+  },
+  "export_format": {
+   "en": "cf36dd0bba1ca6bb",
+   "value": "ទ្រង់ទ្រាយ"
+  },
+  "export_name": {
+   "en": "6cc5df35f0338e23",
+   "value": "ឈ្មោះ"
+  },
+  "export_quality": {
+   "en": "bfeb28708d3d10ce",
+   "value": "គុណភាព"
+  },
+  "export_selection": {
+   "en": "221ca7dd94bc86ff",
+   "value": "តែផ្នែកដែលបានជ្រើស"
+  },
+  "export_size": {
+   "en": "0e07d51856bef35a",
+   "value": "ប្រហែល %1$s"
+  },
+  "export_title": {
+   "en": "99926cd22134f3db",
+   "value": "នាំចេញ"
+  },
+  "export_what": {
+   "en": "e64c3b72966fbce1",
+   "value": "ផ្នែកដែលត្រូវនាំចេញ"
+  },
+  "format_line": {
+   "en": "d11453c26ce7492a",
+   "value": "%1$s kHz %2$s"
+  },
+  "fx_adjustable_fade": {
+   "en": "aebbea6fc90fbd88",
+   "value": "ការប្រែកម្រិតសំឡេងតាមចិត្ត"
+  },
+  "fx_adjustable_fade_about": {
+   "en": "557f6c59a4a157e2",
+   "value": "ប្តូរកម្រិតសំឡេងបន្តិចម្តងៗរវាងកម្រិតពីរណាមួយ សម្រាប់បន្ថយមិនដល់ស្ងាត់ ឬបន្ថយសំឡេងផ្ទៃក្រោយ"
+  },
+  "fx_adjustable_fade_keywords": {
+   "en": "89d4ed2ceb055dc0",
+   "value": [
+    "ប្តូរកម្រិតសំឡេងរលូន",
+    "បន្ថយតែមួយផ្នែក",
+    "បន្ថយសំឡេងផ្ទៃក្រោយពេលនិយាយ",
+    "ducking",
+    "fade"
+   ]
+  },
+  "fx_amplify": {
+   "en": "d08a199a500b6fed",
+   "value": "ពង្រីកសំឡេង"
+  },
+  "fx_amplify_about": {
+   "en": "9674dc9e4c18c519",
+   "value": "ធ្វើឱ្យសំឡេងឮខ្លាំង ឬខ្សោយជាងមុន"
+  },
+  "fx_amplify_keywords": {
+   "en": "7713b3d31717605e",
+   "value": [
+    "កម្រិតសំឡេង",
+    "ដំឡើងសំឡេង",
+    "បន្ថយសំឡេង",
+    "gain",
+    "boost"
+   ]
+  },
+  "fx_band_pass": {
+   "en": "939c2c7821d2534f",
+   "value": "តម្រងឱ្យជួរប្រេកង់ឆ្លង"
+  },
+  "fx_band_pass_about": {
+   "en": "714a9ef5c8619e36",
+   "value": "ទុកតែជួរប្រេកង់មួយ"
+  },
+  "fx_band_pass_keywords": {
+   "en": "a8e20e170ecd2f03",
+   "value": [
+    "សំឡេងទូរសព្ទ",
+    "វិទ្យុទាក់ទង",
+    "ជួរប្រេកង់",
+    "BPF",
+    "band pass"
+   ]
+  },
+  "fx_bass_treble": {
+   "en": "59da158281cd24cf",
+   "value": "បាស និងសំឡេងខ្ពស់"
+  },
+  "fx_bass_treble_about": {
+   "en": "215dc397f07aecec",
+   "value": "បង្កើន ឬបន្ថយកម្រិតប្រេកង់ទាប និងខ្ពស់"
+  },
+  "fx_bass_treble_keywords": {
+   "en": "932e4ae5eb95bcf0",
+   "value": [
+    "បាស",
+    "ត្រេប៊ល",
+    "ប្រេកង់ទាប",
+    "ប្រេកង់ខ្ពស់",
+    "កែសូរ"
+   ]
+  },
+  "fx_bitcrush": {
+   "en": "e86cadc3d87a66f4",
+   "value": "កម្ទេចប៊ីត"
+  },
+  "fx_bitcrush_about": {
+   "en": "8053b8f74a732517",
+   "value": "ប៊ីតតិច និងអត្រាគំរូទាប ដូចឧបករណ៍យកគំរូសំឡេង និងហ្គេមចាស់"
+  },
+  "fx_bitcrush_keywords": {
+   "en": "ce3a8847d8d67c15",
+   "value": [
+    "ហ្គេមចាស់",
+    "8 ប៊ីត",
+    "បន្ថយប៊ីត",
+    "ចម្រៀងហ្គេមចាស់",
+    "lo-fi",
+    "bitcrusher"
+   ]
+  },
+  "fx_chirp": {
+   "en": "975ba3def98f36a4",
+   "value": "សូររអិល"
+  },
+  "fx_chirp_about": {
+   "en": "1175f68d82a95888",
+   "value": "សូរដែលអូសពីកម្ពស់សំឡេងមួយទៅមួយទៀត"
+  },
+  "fx_chirp_keywords": {
+   "en": "3f2c0e4792b6b714",
+   "value": [
+    "អូសប្រេកង់",
+    "ស៊ីរ៉ែន",
+    "សូរឡើងចុះ",
+    "sweep",
+    "chirp"
+   ]
+  },
+  "fx_chorus": {
+   "en": "66295998f44907cb",
+   "value": "កូរ៉ឹស"
+  },
+  "fx_chorus_about": {
+   "en": "985039ebe2d6f963",
+   "value": "ធ្វើឱ្យសំឡេងពេញជាងមុន ដូចមានច្រើនប្រភពចាក់រួមគ្នា"
+  },
+  "fx_chorus_keywords": {
+   "en": "f15522881011309a",
+   "value": [
+    "សំឡេងជាក្រុម",
+    "ដាក់ស្រទាប់សំឡេង",
+    "ចម្លងសំឡេង",
+    "chorus"
+   ]
+  },
+  "fx_click_removal": {
+   "en": "aff93df581ba7fc1",
+   "value": "ដកសូរចុច"
+  },
+  "fx_click_removal_about": {
+   "en": "aed525786a01fddf",
+   "value": "ដកសូរចុច និងសូរផ្ទុះខ្លីៗ ដូចសូរពីថាសវីនីល ឬពីមាត់"
+  },
+  "fx_click_removal_keywords": {
+   "en": "6b38b1ec04673d8d",
+   "value": [
+    "សូរចុចពីមាត់",
+    "សូរប្រេះថាសវីនីល",
+    "សូរផ្ទុះខ្លី",
+    "declick"
+   ]
+  },
+  "fx_clip_fix": {
+   "en": "385465f326e7c335",
+   "value": "ជួសជុលកំពូលដែលបានកាត់"
+  },
+  "fx_clip_fix_about": {
+   "en": "f4cac02d587c9e4b",
+   "value": "ស្ដារកំពូលដែលត្រូវកាត់រាបដោយសារសំឡេងខ្លាំងពេក"
+  },
+  "fx_clip_fix_keywords": {
+   "en": "701ca8d93996e29e",
+   "value": [
+    "កំពូលរាប",
+    "សំឡេងលើសកម្រិត",
+    "កាត់កំពូល",
+    "declip"
+   ]
+  },
+  "fx_compressor": {
+   "en": "dc4da0617916895f",
+   "value": "ឧបករណ៍បង្ហាប់សំឡេង"
+  },
+  "fx_compressor_about": {
+   "en": "0985ae4d3f0606fd",
+   "value": "បន្ថយគម្លាតរវាងសំឡេងខ្លាំង និងខ្សោយ"
+  },
+  "fx_compressor_keywords": {
+   "en": "79abfe00eb1083d2",
+   "value": [
+    "បង្ហាប់សំឡេង",
+    "កម្រិតសំឡេងស្មើ",
+    "គម្លាតសំឡេង",
+    "compression"
+   ]
+  },
+  "fx_dc_offset": {
+   "en": "f1f8391bcbd047aa",
+   "value": "លុបភាពលម្អៀង DC"
+  },
+  "fx_dc_offset_about": {
+   "en": "a6a37d8d569b1811",
+   "value": "នាំទម្រង់រលកដែលលម្អៀងឱ្យត្រឡប់មកកណ្តាល"
+  },
+  "fx_dc_offset_keywords": {
+   "en": "c1386f66b676dab3",
+   "value": [
+    "លម្អៀងពីសូន្យ",
+    "កណ្តាលរលក",
+    "សមាសភាគថេរ",
+    "DC offset"
+   ]
+  },
+  "fx_distortion": {
+   "en": "fb766753dec5d221",
+   "value": "ការបង្ខូចសំឡេង"
+  },
+  "fx_distortion_about": {
+   "en": "590700bd3c8b82f8",
+   "value": "អូវើដ្រាយ ហ្វាស់ និងការកាត់កំពូល"
+  },
+  "fx_distortion_keywords": {
+   "en": "e46ef3a1bc21967e",
+   "value": [
+    "សំឡេងហ្គីតាបែក",
+    "សំឡេងឆ្អែត",
+    "អូវើដ្រាយ",
+    "fuzz",
+    "distortion",
+    "clipping"
+   ]
+  },
+  "fx_dtmf": {
+   "en": "07d91ce72fc197b7",
+   "value": "សូរគ្រាប់ចុចទូរសព្ទ"
+  },
+  "fx_dtmf_about": {
+   "en": "01f40f88e6e408bf",
+   "value": "សំឡេងគ្រាប់ចុចលើទូរសព្ទ (DTMF)"
+  },
+  "fx_dtmf_keywords": {
+   "en": "21d251c24ca0811c",
+   "value": [
+    "ចុចលេខទូរសព្ទ",
+    "សូរគ្រាប់ចុច",
+    "DTMF"
+   ]
+  },
+  "fx_echo": {
+   "en": "85811ed2aeaf4095",
+   "value": "សូរបន្ទរ"
+  },
+  "fx_echo_about": {
+   "en": "e6229c2de2462511",
+   "value": "សំឡេងបន្លឺឡើងវិញ ហើយខ្សោយទៅៗ"
+  },
+  "fx_echo_keywords": {
+   "en": "890eeeceeadcefa3",
+   "value": [
+    "អេកូ",
+    "សំឡេងដដែលៗ",
+    "ពន្យារ",
+    "delay",
+    "slapback"
+   ]
+  },
+  "fx_fade_in": {
+   "en": "baf93eb4a5f48a59",
+   "value": "បង្កើនសំឡេងបន្តិចម្តងៗ"
+  },
+  "fx_fade_in_about": {
+   "en": "63873977e2e46b2b",
+   "value": "សំឡេងកាន់តែឮខ្លាំងឡើងពីភាពស្ងាត់"
+  },
+  "fx_fade_in_keywords": {
+   "en": "8dd17e3a97e9e976",
+   "value": [
+    "បង្កើនសំឡេងដើម",
+    "សំឡេងឡើងបន្តិចម្តងៗ",
+    "fade in"
+   ]
+  },
+  "fx_fade_out": {
+   "en": "ccff6d79d669057f",
+   "value": "បន្ថយសំឡេងបន្តិចម្តងៗ"
+  },
+  "fx_fade_out_about": {
+   "en": "b479402adf103a85",
+   "value": "សំឡេងថយចុះរហូតដល់ស្ងាត់"
+  },
+  "fx_fade_out_keywords": {
+   "en": "6c505ee10ce77a38",
+   "value": [
+    "បន្ថយសំឡេងចុង",
+    "បញ្ចប់រលូន",
+    "fade out"
+   ]
+  },
+  "fx_find_speech": {
+   "en": "2b5909da3b17d105",
+   "value": "រកសំឡេងនិយាយ"
+  },
+  "fx_find_speech_about": {
+   "en": "6f79c4b4bdbfa925",
+   "value": "រកសំឡេងនិយាយ ហើយកាត់ចេញ ឬបន្ថយកម្រិតសំឡេងនៅចន្លោះការនិយាយ ឬសំឡេងនិយាយផ្ទាល់"
+  },
+  "fx_find_speech_keywords": {
+   "en": "bd58d488fc86d17e",
+   "value": [
+    "ស្គាល់សំឡេងនិយាយ",
+    "រកការនិយាយ",
+    "ដកការនិយាយ",
+    "កាត់ចន្លោះផ្អាក",
+    "ផតខាស្ត",
+    "VAD"
+   ]
+  },
+  "fx_flanger": {
+   "en": "baacd786ab40ef53",
+   "value": "ហ្វ្លេនជ័រ"
+  },
+  "fx_flanger_about": {
+   "en": "dfd3c8ac49f4a43a",
+   "value": "សំឡេងហ៊ូដូចយន្តហោះជេតហោះកាត់"
+  },
+  "fx_flanger_keywords": {
+   "en": "00bac7350d284601",
+   "value": [
+    "យន្តហោះជេត",
+    "សំឡេងហ៊ូ",
+    "តម្រងរាងសិតសក់",
+    "flanger"
+   ]
+  },
+  "fx_gate": {
+   "en": "e9d87178fc503297",
+   "value": "ច្រកទប់សំឡេងរំខាន"
+  },
+  "fx_gate_about": {
+   "en": "fff9900d2160ebe2",
+   "value": "បន្ថយកម្រិតផ្នែកស្ងាត់ៗនៅចន្លោះសំឡេង"
+  },
+  "fx_gate_keywords": {
+   "en": "ce0d7d0a4f872677",
+   "value": [
+    "ច្រកសំឡេង",
+    "សំឡេងរំខានផ្ទៃក្រោយ",
+    "សំឡេងដង្ហើម",
+    "noise gate"
+   ]
+  },
+  "fx_graphic_eq": {
+   "en": "bc66990657957599",
+   "value": "EQ ក្រាហ្វិក"
+  },
+  "fx_graphic_eq_about": {
+   "en": "9364be35b80b926e",
+   "value": "កែសូរតាមជួរប្រេកង់ដប់"
+  },
+  "fx_graphic_eq_keywords": {
+   "en": "a4b974fdc5a8fab9",
+   "value": [
+    "EQ",
+    "អេហ្គុយឡាយហ្ស័រ",
+    "តម្រឹមប្រេកង់",
+    "ជួរប្រេកង់ដប់"
+   ]
+  },
+  "fx_high_pass": {
+   "en": "5aeec6eb9c944b38",
+   "value": "តម្រងឱ្យប្រេកង់ខ្ពស់ឆ្លង"
+  },
+  "fx_high_pass_about": {
+   "en": "9836e394e4babf7c",
+   "value": "ដកសំឡេងក្រោមប្រេកង់កំណត់ ដូចជាសូរគ្រហឹម សំឡេងខ្យល់ និងសូរប៉ះមីក្រូហ្វូន"
+  },
+  "fx_high_pass_keywords": {
+   "en": "af722af105deb853",
+   "value": [
+    "កាត់ប្រេកង់ទាប",
+    "សំឡេងខ្យល់",
+    "សំឡេងគ្រហឹម",
+    "HPF",
+    "low cut"
+   ]
+  },
+  "fx_invert": {
+   "en": "57a101a63fcc1d52",
+   "value": "បញ្ច្រាសប៉ូល"
+  },
+  "fx_invert_about": {
+   "en": "b8c47dbbd8bdf316",
+   "value": "បញ្ច្រាសទម្រង់រលកពីលើទៅក្រោម"
+  },
+  "fx_invert_keywords": {
+   "en": "d22b73728b371ade",
+   "value": [
+    "បញ្ច្រាសរលក",
+    "បញ្ច្រាសផាស",
+    "ប្តូរប៉ូល",
+    "invert"
+   ]
+  },
+  "fx_limiter": {
+   "en": "07e904dfd81f9e97",
+   "value": "ឧបករណ៍កំណត់កំពូល"
+  },
+  "fx_limiter_about": {
+   "en": "e86a332dcb4e43ca",
+   "value": "រក្សាកំពូលឱ្យនៅក្រោមកម្រិតអតិបរមា ដើម្បីឱ្យសំឡេងទាំងមូលឮខ្លាំងជាងមុន"
+  },
+  "fx_limiter_keywords": {
+   "en": "ee1d19a953718da6",
+   "value": [
+    "កំណត់កំពូល",
+    "ការពារកាត់កំពូល",
+    "លីមីតធ័រ",
+    "limiter"
+   ]
+  },
+  "fx_loudness": {
+   "en": "28ec7ec0b2dd5de3",
+   "value": "សម្រួលភាពឮខ្លាំងតាមគោលដៅ"
+  },
+  "fx_loudness_about": {
+   "en": "723e5d30adf962b1",
+   "value": "កំណត់ថាឮខ្លាំងប៉ុណ្ណា ដោយវាស់ជា LUFS"
+  },
+  "fx_loudness_keywords": {
+   "en": "7d7ce02627e77f75",
+   "value": [
+    "កម្រិតផតខាស្ត",
+    "សម្រួលភាពឮ",
+    "កម្រិតផ្សាយ",
+    "LUFS",
+    "EBU R128"
+   ]
+  },
+  "fx_low_pass": {
+   "en": "86b4f032c2f4a1ab",
+   "value": "តម្រងឱ្យប្រេកង់ទាបឆ្លង"
+  },
+  "fx_low_pass_about": {
+   "en": "514f0aba4397c9fe",
+   "value": "ដកសំឡេងលើសប្រេកង់កំណត់ ដូចជាសូរស៊ូ និងសំឡេងស្រួចខ្លាំង"
+  },
+  "fx_low_pass_keywords": {
+   "en": "a7c6cfb947cdcbcf",
+   "value": [
+    "កាត់ប្រេកង់ខ្ពស់",
+    "សូរស៊ូ",
+    "សំឡេងអាប់",
+    "LPF",
+    "high cut"
+   ]
+  },
+  "fx_metronome": {
+   "en": "54344efa00cb4d33",
+   "value": "មេត្រូណូម"
+  },
+  "fx_metronome_about": {
+   "en": "abc42f05468a75a6",
+   "value": "សូរចុចរាល់ចង្វាក់"
+  },
+  "fx_metronome_keywords": {
+   "en": "0af2496621ce6b56",
+   "value": [
+    "រាប់ចង្វាក់",
+    "សូរចុចតាមចង្វាក់",
+    "BPM",
+    "click track"
+   ]
+  },
+  "fx_mid_side": {
+   "en": "9f09d1808a1ed98f",
+   "value": "កណ្តាល/ចំហៀង"
+  },
+  "fx_mid_side_about": {
+   "en": "58a945d0ca8d0cd9",
+   "value": "បង្កើន ឬបន្ថយសំឡេងកណ្តាល និងចំហៀងរបស់ស្តេរ៉េអូ ដើម្បីពង្រីក បង្រួម ឬដកកណ្តាលចេញ"
+  },
+  "fx_mid_side_keywords": {
+   "en": "b78dcf0a99b53558",
+   "value": [
+    "ទទឹងស្តេរ៉េអូ",
+    "កណ្តាលនិងចំហៀង",
+    "ខារ៉ាអូខេ",
+    "ដកសំឡេងច្រៀង",
+    "M/S"
+   ]
+  },
+  "fx_noise": {
+   "en": "39a3d782138bef7f",
+   "value": "សំឡេងរំខាន"
+  },
+  "fx_noise_about": {
+   "en": "30636704795e4d67",
+   "value": "សំឡេងរំខានពណ៌ស ផ្កាឈូក ឬត្នោត"
+  },
+  "fx_noise_keywords": {
+   "en": "958821ce69411685",
+   "value": [
+    "បង្កើតសំឡេងរំខាន",
+    "សំឡេងរំខានស",
+    "សំឡេងរំខានផ្កាឈូក",
+    "សំឡេងរំខានត្នោត"
+   ]
+  },
+  "fx_noise_reduction": {
+   "en": "be1f1749dc03768d",
+   "value": "បន្ថយសំឡេងរំខាន"
+  },
+  "fx_noise_reduction_about": {
+   "en": "593d79f4941c25a0",
+   "value": "រៀនស្គាល់សំឡេងរំខាន រួចដកវាចេញ"
+  },
+  "fx_noise_reduction_keywords": {
+   "en": "74d24769e021dcd7",
+   "value": [
+    "សម្អាតសំឡេង",
+    "សំឡេងរំខានផ្ទៃក្រោយ",
+    "សូរកង្ហារ",
+    "ដកសូរស៊ូ",
+    "denoise"
+   ]
+  },
+  "fx_normalize": {
+   "en": "ed2d6edfb1839577",
+   "value": "សម្រួលកម្រិតកំពូល"
+  },
+  "fx_normalize_about": {
+   "en": "c410fd0ccaa9c4ee",
+   "value": "កំណត់កំពូលខ្ពស់បំផុតឱ្យដល់កម្រិតដែលបានកំណត់"
+  },
+  "fx_normalize_keywords": {
+   "en": "3fa9728c91b6d913",
+   "value": [
+    "កំពូលសំឡេង",
+    "សម្រួលកម្រិត",
+    "ណ័រម៉ាល់",
+    "normalize"
+   ]
+  },
+  "fx_notch": {
+   "en": "9e76508c7871dd42",
+   "value": "តម្រងកាត់ជួរចង្អៀត"
+  },
+  "fx_notch_about": {
+   "en": "c8ee5c5e11cc18ed",
+   "value": "ដកប្រេកង់មួយ ដូចជាសូរហ៊ឹមពីចរន្តភ្លើង"
+  },
+  "fx_notch_keywords": {
+   "en": "58941da4c1c92443",
+   "value": [
+    "សំឡេងចរន្តភ្លើង",
+    "សូរហ៊ឹម",
+    "50 Hz",
+    "60 Hz",
+    "notch"
+   ]
+  },
+  "fx_pan": {
+   "en": "101b6a54c377049a",
+   "value": "ទីតាំងសំឡេង"
+  },
+  "fx_pan_about": {
+   "en": "59156715b0c45493",
+   "value": "ផ្លាស់ទីសំឡេងទៅឆ្វេង ឬស្តាំ"
+  },
+  "fx_pan_keywords": {
+   "en": "2e688e4f851df71c",
+   "value": [
+    "ទីតាំងឆ្វេងស្តាំ",
+    "ទីតាំងស្តេរ៉េអូ",
+    "កែតុល្យភាព",
+    "pan"
+   ]
+  },
+  "fx_paulstretch": {
+   "en": "90436526bdcb0509",
+   "value": "Paulstretch"
+  },
+  "fx_paulstretch_about": {
+   "en": "96dc94cfc997f981",
+   "value": "ពន្លារសំឡេងយ៉ាងខ្លាំង រហូតក្លាយជាផ្ទៃសំឡេងយឺតៗដូចភ្លឺផ្លេក"
+  },
+  "fx_paulstretch_keywords": {
+   "en": "bd24dfe824d1f6a0",
+   "value": [
+    "ពន្លារសំឡេងខ្លាំង",
+    "អាំប៊ីយ៉ង់",
+    "សូរអូសវែង",
+    "សំឡេងបរិយាកាស",
+    "paulstretch"
+   ]
+  },
+  "fx_phaser": {
+   "en": "b11e2e2d9ae0825e",
+   "value": "ហ្វេស័រ"
+  },
+  "fx_phaser_about": {
+   "en": "79d668b699f8d920",
+   "value": "សំឡេងអូសដែលវិល និងរំកិល"
+  },
+  "fx_phaser_keywords": {
+   "en": "252de27a9b5fcee5",
+   "value": [
+    "ប្តូរផាស",
+    "សំឡេងវិល",
+    "ម៉ូឌុលកម្ម",
+    "phaser"
+   ]
+  },
+  "fx_pitch": {
+   "en": "df18a2f4a3f57b1a",
+   "value": "ប្តូរកម្ពស់សំឡេង"
+  },
+  "fx_pitch_about": {
+   "en": "5bff27055d6723bb",
+   "value": "លើក ឬទម្លាក់កម្ពស់សំឡេង ដោយរក្សារយៈពេលដដែល"
+  },
+  "fx_pitch_keywords": {
+   "en": "08dbf392a89249b9",
+   "value": [
+    "ប្តូរកម្ពស់សំឡេង",
+    "ដំឡើងតុង",
+    "បន្ទាបតុង",
+    "កន្លះតុង",
+    "pitch shift"
+   ]
+  },
+  "fx_repair": {
+   "en": "b2d092f7055bcc9d",
+   "value": "ជួសជុល"
+  },
+  "fx_repair_about": {
+   "en": "41729ab36e313315",
+   "value": "បំពេញផ្នែកខូចខ្លីដោយយកសំឡេងនៅសងខាងមកប្រើ"
+  },
+  "fx_repair_keywords": {
+   "en": "f07c18a5c30370cc",
+   "value": [
+    "សំឡេងដាច់",
+    "បំពេញចន្លោះ",
+    "ស្ដារសំឡេង",
+    "glitch"
+   ]
+  },
+  "fx_repeat": {
+   "en": "da8cb6d87f3d83f1",
+   "value": "ចាក់ដដែលៗ"
+  },
+  "fx_repeat_about": {
+   "en": "989bdbbb7f952182",
+   "value": "ចាក់ផ្នែកដែលបានជ្រើសច្រើនដង"
+  },
+  "fx_repeat_keywords": {
+   "en": "d956061b55e7cedc",
+   "value": [
+    "ចាក់ច្រើនដង",
+    "ចាក់វិលជុំ",
+    "ចាក់ផ្នែកដដែល",
+    "loop"
+   ]
+  },
+  "fx_reverb": {
+   "en": "16c6a9d2f7b0a444",
+   "value": "សូររំពង"
+  },
+  "fx_reverb_about": {
+   "en": "db9d27ea2c837d7c",
+   "value": "ធ្វើឱ្យសំឡេងឮដូចនៅក្នុងបន្ទប់ ឬសាលធំ"
+  },
+  "fx_reverb_keywords": {
+   "en": "9d9692328a27f3dd",
+   "value": [
+    "រំពង",
+    "សូរក្នុងបន្ទប់",
+    "សូរក្នុងសាល",
+    "reverb"
+   ]
+  },
+  "fx_reverse": {
+   "en": "6acca1dd2338c730",
+   "value": "ចាក់បញ្ច្រាស"
+  },
+  "fx_reverse_about": {
+   "en": "2d60ff4697e8b91d",
+   "value": "ចាក់ពីចុងទៅដើម"
+  },
+  "fx_reverse_keywords": {
+   "en": "8fd6f3c5bd46c409",
+   "value": [
+    "សំឡេងបញ្ច្រាស",
+    "ចាក់ថយក្រោយ",
+    "reverse"
+   ]
+  },
+  "fx_ring_mod": {
+   "en": "7372813d09b4bbed",
+   "value": "ឧបករណ៍ម៉ូឌុលកម្មរង្វង់"
+  },
+  "fx_ring_mod_about": {
+   "en": "80344780fcb61f6d",
+   "value": "សូរដូចលោហៈ រ៉ូបូត ឬកណ្តឹង"
+  },
+  "fx_ring_mod_keywords": {
+   "en": "14d37e5138e35e60",
+   "value": [
+    "សូរលោហៈ",
+    "សូរបែបរឿងប្រឌិតវិទ្យាសាស្ត្រ",
+    "ដាឡិច",
+    "ring mod"
+   ]
+  },
+  "fx_robot": {
+   "en": "fbb26e469ed0c787",
+   "value": "សំឡេងរ៉ូបូត"
+  },
+  "fx_robot_about": {
+   "en": "025926d065c55d01",
+   "value": "បម្លែងសំឡេងនិយាយទៅជាសំឡេងរ៉ូបូត ឬសំឡេងខ្សឹប (វ៉ូកូឌ័រ)"
+  },
+  "fx_robot_keywords": {
+   "en": "84e8d8fd2f2ea570",
+   "value": [
+    "ប្តូរសំឡេងនិយាយ",
+    "វ៉ូកូឌ័រ",
+    "សំឡេងខ្សឹប",
+    "vocoder"
+   ]
+  },
+  "fx_sample_rate": {
+   "en": "89207b47e50a7535",
+   "value": "ប្តូរអត្រាគំរូ"
+  },
+  "fx_sample_rate_about": {
+   "en": "ad230c2010b766a4",
+   "value": "បម្លែងទៅអត្រាគំរូផ្សេង ដោយរក្សាសំឡេងដដែល"
+  },
+  "fx_sample_rate_keywords": {
+   "en": "68dcfe54130d3e00",
+   "value": [
+    "យកគំរូឡើងវិញ",
+    "ប្តូរប្រេកង់គំរូ",
+    "44.1 kHz",
+    "48 kHz",
+    "resample"
+   ]
+  },
+  "fx_silence": {
+   "en": "7f35f4119918d6bf",
+   "value": "ភាពស្ងាត់"
+  },
+  "fx_silence_about": {
+   "en": "ee8bd0e929e3b7ca",
+   "value": "ចន្លោះគ្មានសំឡេង"
+  },
+  "fx_silence_keywords": {
+   "en": "f7bcd926d2746dd8",
+   "value": [
+    "ចន្លោះទទេ",
+    "ចន្លោះស្ងាត់",
+    "បញ្ចូលភាពស្ងាត់"
+   ]
+  },
+  "fx_speed": {
+   "en": "3b006be0b1f0493f",
+   "value": "ល្បឿនចាក់"
+  },
+  "fx_speed_about": {
+   "en": "fa680cf96a7121a1",
+   "value": "ចាក់លឿន សំឡេងខ្ពស់ឡើង ឬចាក់យឺត សំឡេងទាបចុះ ដូចថាសចម្រៀង"
+  },
+  "fx_speed_keywords": {
+   "en": "dbe1cdbe71add68b",
+   "value": [
+    "ពន្លឿន",
+    "បន្ថយល្បឿន",
+    "ប្រែល្បឿននិងកម្ពស់",
+    "speed"
+   ]
+  },
+  "fx_studio_fade": {
+   "en": "0978834b85d21871",
+   "value": "បន្ថយសំឡេងចុងបែបស្ទូឌីយោ"
+  },
+  "fx_studio_fade_about": {
+   "en": "e2bc43b818ae52c0",
+   "value": "ថយបន្តិចម្តងៗដូចក្រុមតន្ត្រីបញ្ចប់បទ ដោយប្រេកង់ខ្ពស់ថយមុន"
+  },
+  "fx_studio_fade_keywords": {
+   "en": "57b788a91ec7a54a",
+   "value": [
+    "បញ្ចប់បទ",
+    "បន្ថយសំឡេងចុង",
+    "ចុងបទភ្លេង",
+    "fade out"
+   ]
+  },
+  "fx_subtract": {
+   "en": "f56255db88eab3b8",
+   "value": "ដកឆានែល"
+  },
+  "fx_subtract_about": {
+   "en": "78259dc896d01321",
+   "value": "យកឆានែលមួយដកឆានែលមួយទៀត ដើម្បីលុបសំឡេងរំខានដែលមានតែមីក្រូហ្វូនទីពីរចាប់បាន"
+  },
+  "fx_subtract_keywords": {
+   "en": "71db27edb8cdd9c0",
+   "value": [
+    "លុបសំឡេងរំខាន",
+    "មីក្រូហ្វូនយោង",
+    "ផលដកឆានែល",
+    "ផាសផ្ទុយ"
+   ]
+  },
+  "fx_tempo": {
+   "en": "3c5e9572363560b7",
+   "value": "ល្បឿនមិនប្តូរកម្ពស់សំឡេង"
+  },
+  "fx_tempo_about": {
+   "en": "bf7e78f6fdc15fb6",
+   "value": "ពន្លឿន ឬបន្ថយល្បឿន ដោយរក្សាកម្ពស់សំឡេងដដែល"
+  },
+  "fx_tempo_keywords": {
+   "en": "05e2ff70bf743f0b",
+   "value": [
+    "ប្តូរល្បឿន",
+    "រក្សាកម្ពស់សំឡេង",
+    "ពន្លារយៈពេល",
+    "time stretch"
+   ]
+  },
+  "fx_to_mono": {
+   "en": "bf07cf2c8fdcd6fa",
+   "value": "បម្លែងទៅម៉ូណូ"
+  },
+  "fx_to_mono_about": {
+   "en": "91039c66252476a4",
+   "value": "លាយឆានែលទាំងអស់ចូលជាឆានែលតែមួយ"
+  },
+  "fx_to_mono_keywords": {
+   "en": "3f515e8350a4e739",
+   "value": [
+    "ឆានែលតែមួយ",
+    "បញ្ចូលឆានែលគ្នា",
+    "mono",
+    "downmix"
+   ]
+  },
+  "fx_to_stereo": {
+   "en": "22b8dadce1b64a18",
+   "value": "បម្លែងទៅស្តេរ៉េអូ"
+  },
+  "fx_to_stereo_about": {
+   "en": "df6e5e62c726e06f",
+   "value": "សំឡេងដូចគ្នាក្នុងឆានែលឆ្វេង និងស្តាំ"
+  },
+  "fx_to_stereo_keywords": {
+   "en": "7799a8718bfe42a5",
+   "value": [
+    "ឆានែលពីរ",
+    "ចម្លងឆានែល",
+    "stereo"
+   ]
+  },
+  "fx_tone": {
+   "en": "984ede66dea3cc8e",
+   "value": "សូរសុទ្ធ"
+  },
+  "fx_tone_about": {
+   "en": "5246fefafbab1568",
+   "value": "សំឡេងថេររាងរលកស៊ីនុស ការេ ធ្មេញរណារ ឬត្រីកោណ"
+  },
+  "fx_tone_keywords": {
+   "en": "f108785a56c00cba",
+   "value": [
+    "សំឡេងសាកល្បង",
+    "បង្កើតសំឡេង",
+    "សំឡេងប៊ីប",
+    "រលកស៊ីនុស",
+    "oscillator"
+   ]
+  },
+  "fx_tremolo": {
+   "en": "8cb03f7a2788e5a2",
+   "value": "ត្រេម៉ូឡូ"
+  },
+  "fx_tremolo_about": {
+   "en": "b0122ae349131f80",
+   "value": "បង្កើន និងបន្ថយកម្រិតសំឡេងតាមចង្វាក់"
+  },
+  "fx_tremolo_keywords": {
+   "en": "69a0c1f6e701c32f",
+   "value": [
+    "សំឡេងញ័រ",
+    "កម្រិតសំឡេងឡើងចុះ",
+    "សំឡេងឧទ្ធម្ភាគចក្រ",
+    "tremolo"
+   ]
+  },
+  "fx_truncate_silence": {
+   "en": "323a922793fd164f",
+   "value": "កាត់ចន្លោះផ្អាកឱ្យខ្លី"
+  },
+  "fx_truncate_silence_about": {
+   "en": "7bee05d956aa9617",
+   "value": "កាត់បន្ថយចន្លោះស្ងាត់វែងៗ"
+  },
+  "fx_truncate_silence_keywords": {
+   "en": "1b4b95f21e8bb019",
+   "value": [
+    "កាត់ចន្លោះស្ងាត់",
+    "ចន្លោះផ្អាក",
+    "ភាពស្ងាត់",
+    "លុបចន្លោះទទេ"
+   ]
+  },
+  "fx_vibrato": {
+   "en": "98ea310c27724a5e",
+   "value": "វីប្រាតូ"
+  },
+  "fx_vibrato_about": {
+   "en": "8e4ff9e617905e63",
+   "value": "ធ្វើឱ្យកម្ពស់សំឡេងឡើងចុះ"
+  },
+  "fx_vibrato_keywords": {
+   "en": "92edd377345aad0a",
+   "value": [
+    "កម្ពស់សំឡេងញ័រ",
+    "ប្រែប្រួលកម្ពស់សំឡេង",
+    "vibrato"
+   ]
+  },
+  "fx_wah": {
+   "en": "76e746f4753da0a0",
+   "value": "វ៉ា-វ៉ា"
+  },
+  "fx_wah_about": {
+   "en": "4449cc91b4f51330",
+   "value": "តម្រងដែលអូសប្រេកង់ ធ្វើឱ្យសំឡេងដូចនិយាយ"
+  },
+  "fx_wah_keywords": {
+   "en": "ab0654a7b33a4fbc",
+   "value": [
+    "ឈ្នាន់ហ្គីតា",
+    "សំឡេងវ៉ា",
+    "ហ្វាំង",
+    "wah",
+    "auto wah"
+   ]
+  },
+  "go_to_start": {
+   "en": "3f4052b8a620eec2",
+   "value": "ទៅដើម"
+  },
+  "h_insert": {
+   "en": "db7cdc7573e1b6b9",
+   "value": "បញ្ចូលឯកសារ"
+  },
+  "h_new": {
+   "en": "e9f7cceb39860c56",
+   "value": "ថ្មី"
+  },
+  "h_open": {
+   "en": "3e52f04f92e08070",
+   "value": "បើក"
+  },
+  "h_recovered": {
+   "en": "97b5ada78afacad6",
+   "value": "សំឡេងថត (បានស្ដារឡើងវិញ)"
+  },
+  "h_silence": {
+   "en": "7f35f4119918d6bf",
+   "value": "ភាពស្ងាត់"
+  },
+  "history": {
+   "en": "4a420f71fffa9e49",
+   "value": "ប្រវត្តិ"
+  },
+  "info_dc": {
+   "en": "bfba91a8804f3a14",
+   "value": "លម្អៀង %1$.0f dB"
+  },
+  "info_estimated_noise": {
+   "en": "5ea7f246c746654e",
+   "value": "ប៉ាន់ស្មានសំឡេងរំខានពីកន្លែងដែលស្ងាត់បំផុត។ ដើម្បីឱ្យត្រូវជាងមុន ជ្រើសផ្នែកដែលមានតែសំឡេងរំខាន ហើយឱ្យកម្មវិធីរៀនស្គាល់។"
+  },
+  "info_learn_noise": {
+   "en": "7cc1a9e4fc901bab",
+   "value": "ជ្រើសផ្នែកដែលមានតែសំឡេងរំខាន ហើយឱ្យកម្មវិធីរៀនស្គាល់។ រួចជ្រើសផ្នែកដែលត្រូវសម្អាត។"
+  },
+  "info_learned_noise": {
+   "en": "1297f8e6b1bb4901",
+   "value": "បានរៀនពីសំឡេងរំខាន %1$.1f វិ."
+  },
+  "info_lufs": {
+   "en": "d98de0ff1fe6753b",
+   "value": "ឥឡូវ %1$.1f LUFS"
+  },
+  "info_needs_stereo": {
+   "en": "d2b9484d2c3fa96b",
+   "value": "ត្រូវការសំឡេងស្តេរ៉េអូ៖ គ្មានអ្វីត្រូវដកពីម៉ូណូទេ។"
+  },
+  "info_no_dc": {
+   "en": "8dfbdc9bda2d527d",
+   "value": "គ្មានភាពលម្អៀងត្រូវលុប"
+  },
+  "info_no_pauses": {
+   "en": "7b542f4a3daadb8c",
+   "value": "គ្មានចន្លោះផ្អាកវែងប៉ុណ្ណោះទេ"
+  },
+  "info_no_speech": {
+   "en": "e49d273b9426e6f8",
+   "value": "រកមិនឃើញសំឡេងនិយាយ"
+  },
+  "info_pauses": {
+   "en": "8ae932919f114053",
+   "value": "រកឃើញចន្លោះផ្អាក %1$d។ សន្សំបាន %2$.1f វិ."
+  },
+  "info_repair": {
+   "en": "a701716fe9e43887",
+   "value": "បានបំពេញដោយប្រើសំឡេងនៅសងខាង"
+  },
+  "info_repair_too_long": {
+   "en": "ed2f61de421b5568",
+   "value": "ជ្រើសកន្លែងខូចខ្លីជាងមួយភាគបួននៃវិនាទី។"
+  },
+  "info_silent": {
+   "en": "a6c3d4370403150a",
+   "value": "ស្ងាត់ គ្មានអ្វីត្រូវវាស់"
+  },
+  "info_speech": {
+   "en": "c2b3d10635efa537",
+   "value": "មានសំឡេងនិយាយក្នុង %1$.0f%%"
+  },
+  "info_subtract_match": {
+   "en": "4860e77d14fbcbe7",
+   "value": "ត្រូវគ្នាបំផុត៖ %1$.0f%% គម្លាតពេល %2$.2f ms លុបបាន %3$.1f dB"
+  },
+  "input_builtin": {
+   "en": "f278a4ae9d2589a5",
+   "value": "មីក្រូហ្វូនទូរសព្ទ"
+  },
+  "input_headset": {
+   "en": "5f72da64f060b3a5",
+   "value": "មីក្រូហ្វូនកាស"
+  },
+  "input_usb": {
+   "en": "ce7a0e7e5ac719ee",
+   "value": "USB៖ %1$s"
+  },
+  "insert_file": {
+   "en": "765b04550c97bdb2",
+   "value": "បញ្ចូលឯកសារ…"
+  },
+  "insert_silence": {
+   "en": "8d3268d0d1c41ded",
+   "value": "បញ្ចូលភាពស្ងាត់"
+  },
+  "insert_silence_menu": {
+   "en": "0f6c1ec3e8b7883b",
+   "value": "បញ្ចូលភាពស្ងាត់…"
+  },
+  "kbps": {
+   "en": "2f2b90b6b2f76255",
+   "value": "%1$d kbps"
+  },
+  "keep_screen_on": {
+   "en": "3bbc6a9cf04c274f",
+   "value": "ទុកអេក្រង់ឱ្យភ្លឺ"
+  },
+  "khz": {
+   "en": "527946b1aa0dcb68",
+   "value": "%1$s kHz"
+  },
+  "learn_from_selection": {
+   "en": "6299b16117a469f7",
+   "value": "រៀនស្គាល់សំឡេងរំខានពីផ្នែកដែលបានជ្រើស"
+  },
+  "length": {
+   "en": "643687bc3adaac76",
+   "value": "រយៈពេល"
+  },
+  "loop": {
+   "en": "06064e8c514b058c",
+   "value": "ចាក់វិលជុំ"
+  },
+  "measuring": {
+   "en": "894bf8cc1f8a881b",
+   "value": "កំពុងវាស់…"
+  },
+  "menu_analyse": {
+   "en": "b4a983b3c69cbcf8",
+   "value": "វិភាគ…"
+  },
+  "menu_export": {
+   "en": "e26befc88c232a9a",
+   "value": "នាំចេញ…"
+  },
+  "menu_history": {
+   "en": "5b34129805d9dd6d",
+   "value": "ប្រវត្តិ…"
+  },
+  "menu_new": {
+   "en": "e9f7cceb39860c56",
+   "value": "ថ្មី"
+  },
+  "menu_open": {
+   "en": "d464dd012d44dafc",
+   "value": "បើក…"
+  },
+  "menu_settings": {
+   "en": "83909f82446ee9c3",
+   "value": "ការកំណត់"
+  },
+  "mic_camcorder": {
+   "en": "584754868fb6f7db",
+   "value": "កាមេរ៉ាវីដេអូ"
+  },
+  "mic_camcorder_about": {
+   "en": "3526519aba926618",
+   "value": "កែសម្រួលសម្រាប់មីក្រូហ្វូនដែលបែរទៅទិសដូចកាមេរ៉ា។"
+  },
+  "mic_standard": {
+   "en": "d998c212030bc7c2",
+   "value": "ស្តង់ដារ"
+  },
+  "mic_standard_about": {
+   "en": "840028a91434a26b",
+   "value": "ការកែសម្រួលសំឡេងសម្រាប់ថតធម្មតារបស់ទូរសព្ទ។"
+  },
+  "mic_unprocessed": {
+   "en": "3fb29ee322c15c66",
+   "value": "មិនកែច្នៃ"
+  },
+  "mic_unprocessed_about": {
+   "en": "2951f30651b5d6f1",
+   "value": "សំឡេងដើមពីមីក្រូហ្វូនផ្ទាល់។ ស័ក្តិសមបំផុតសម្រាប់តន្ត្រី។"
+  },
+  "mic_voice": {
+   "en": "75d5a120334e208c",
+   "value": "សំឡេងនិយាយ"
+  },
+  "mic_voice_about": {
+   "en": "46ac59a2cd32e6b2",
+   "value": "កែសម្រួលសម្រាប់សំឡេងនិយាយ។"
+  },
+  "mono": {
+   "en": "a7014c705fdd2baf",
+   "value": "ម៉ូណូ"
+  },
+  "more": {
+   "en": "01c2cb66faeb38d5",
+   "value": "ច្រើនទៀត"
+  },
+  "ms_value": {
+   "en": "a2f230a93b6015b7",
+   "value": "%1$d ms"
+  },
+  "n_channels": {
+   "en": "a6e7f2b458f9cbaa",
+   "value": {
+    "other": "%1$d ឆានែល"
+   }
+  },
+  "no_effects_found": {
+   "en": "f1871d1dfe884ec6",
+   "value": "គ្មានបែបផែនដែលត្រូវគ្នាទេ។"
+  },
+  "no_settings_found": {
+   "en": "a5f2eda2927e188f",
+   "value": "គ្មានការកំណត់ដែលត្រូវគ្នាទេ។"
+  },
+  "note_converted": {
+   "en": "7c0c72004cdf475b",
+   "value": "បានបម្លែងទៅជា %1$s"
+  },
+  "note_copied": {
+   "en": "07e04484867c17d3",
+   "value": "បានចម្លង"
+  },
+  "note_learned": {
+   "en": "c3e17c387cf6fdea",
+   "value": "បានរៀនស្គាល់"
+  },
+  "note_recovered": {
+   "en": "3f00a5cc50ecfdee",
+   "value": "បានស្ដារសំឡេងដែលកំពុងថតឡើងវិញ"
+  },
+  "note_saved": {
+   "en": "1c4fc8c5ffba2b0b",
+   "value": "បានរក្សាទុក %1$s"
+  },
+  "o_12": {
+   "en": "f9cacf3cb91a12e0",
+   "value": "12"
+  },
+  "o_4": {
+   "en": "2bf175f9655e7bb7",
+   "value": "4"
+  },
+  "o_6": {
+   "en": "92e9e7e5922d26e1",
+   "value": "6"
+  },
+  "o_8": {
+   "en": "ade1a1c2a61af0f2",
+   "value": "8"
+  },
+  "o_beep": {
+   "en": "b845f0274108a86c",
+   "value": "សូរប៊ីប"
+  },
+  "o_both": {
+   "en": "69578b7dd7723fa1",
+   "value": "ទាំងពីរ"
+  },
+  "o_both_mixed": {
+   "en": "a491ca3e5a0d867e",
+   "value": "លាយទាំងពីរ"
+  },
+  "o_brown": {
+   "en": "df769e91953723fe",
+   "value": "ត្នោត"
+  },
+  "o_buzz": {
+   "en": "145cc2d6447709c2",
+   "value": "សូរហ៊ឹម"
+  },
+  "o_click": {
+   "en": "a18387bc0be54c32",
+   "value": "សូរចុច"
+  },
+  "o_cut_out": {
+   "en": "5af05fb6661e4d6a",
+   "value": "កាត់ចេញ"
+  },
+  "o_even_hertz": {
+   "en": "5b7a669a2fee0e30",
+   "value": "ជំហានស្មើគ្នាគិតជា Hz"
+  },
+  "o_even_loudness": {
+   "en": "bf8a927d0e44fe35",
+   "value": "ឮខ្លាំងស្មើគ្នា"
+  },
+  "o_even_pitch": {
+   "en": "bfa4ed9f7a5f6d92",
+   "value": "ជំហានកម្ពស់សំឡេងស្មើគ្នា"
+  },
+  "o_fast_start": {
+   "en": "d273dff2f9ed5253",
+   "value": "ចាប់ផ្តើមលឿន"
+  },
+  "o_fuzz": {
+   "en": "795db18c71f1e8c6",
+   "value": "ហ្វាស់"
+  },
+  "o_hard_clip": {
+   "en": "d15b234b20c53fc4",
+   "value": "កាត់កំពូលរឹង"
+  },
+  "o_left_minus_right": {
+   "en": "9502ab62cc465336",
+   "value": "យកឆ្វេងដកស្តាំ"
+  },
+  "o_left_only": {
+   "en": "2bc90a5d5b97faa0",
+   "value": "តែឆ្វេង"
+  },
+  "o_linear": {
+   "en": "d442a8d2da1d814b",
+   "value": "លីនេអ៊ែរ"
+  },
+  "o_mix_in": {
+   "en": "4ac84fc2e7502d85",
+   "value": "លាយចូល"
+  },
+  "o_not_speech": {
+   "en": "e1ce32a135039e6f",
+   "value": "ផ្នែកគ្មានការនិយាយ"
+  },
+  "o_overdrive": {
+   "en": "b593ed1491c58fbd",
+   "value": "អូវើដ្រាយ"
+  },
+  "o_pink": {
+   "en": "c22d32e96577651b",
+   "value": "ផ្កាឈូក"
+  },
+  "o_rate_16k": {
+   "en": "8c1f73942112be98",
+   "value": "16 kHz (សំឡេងនិយាយ)"
+  },
+  "o_rate_22k": {
+   "en": "999bfa3c30764a50",
+   "value": "22.05 kHz"
+  },
+  "o_rate_32k": {
+   "en": "bc1e869f60fa11e6",
+   "value": "32 kHz"
+  },
+  "o_rate_44k": {
+   "en": "bf7b658cf3f52cf6",
+   "value": "44.1 kHz (CD)"
+  },
+  "o_rate_48k": {
+   "en": "0921c485db72176b",
+   "value": "48 kHz (វីដេអូ)"
+  },
+  "o_rate_8k": {
+   "en": "60ec7af5fe37aa14",
+   "value": "8 kHz (ខ្សែទូរសព្ទ)"
+  },
+  "o_rate_96k": {
+   "en": "5c4f92ef875f99f5",
+   "value": "96 kHz"
+  },
+  "o_replace": {
+   "en": "b010c8a5dc2768ff",
+   "value": "ជំនួស"
+  },
+  "o_right_minus_left": {
+   "en": "ecf65f617478791a",
+   "value": "យកស្តាំដកឆ្វេង"
+  },
+  "o_right_only": {
+   "en": "d86ce3cb05bc7a68",
+   "value": "តែស្តាំ"
+  },
+  "o_saw": {
+   "en": "543f4d4b40fc6d46",
+   "value": "ធ្មេញរណារ"
+  },
+  "o_sine": {
+   "en": "2a2586beab08bd28",
+   "value": "ស៊ីនុស"
+  },
+  "o_slope_12": {
+   "en": "4adb6b26d5545bfa",
+   "value": "រាប (12 dB/អុកតាវ)"
+  },
+  "o_slope_24": {
+   "en": "71710a05a781be01",
+   "value": "មធ្យម (24 dB/អុកតាវ)"
+  },
+  "o_slope_48": {
+   "en": "e1b180ca1f5e70a0",
+   "value": "ចោត (48 dB/អុកតាវ)"
+  },
+  "o_slow_start": {
+   "en": "5670eaa7b1215872",
+   "value": "ចាប់ផ្តើមយឺត"
+  },
+  "o_smooth": {
+   "en": "354c8bc5c8da5a6e",
+   "value": "រលូន"
+  },
+  "o_square": {
+   "en": "39287346366fc206",
+   "value": "ការេ"
+  },
+  "o_the_speech": {
+   "en": "a094bf75afccb678",
+   "value": "សំឡេងនិយាយ"
+  },
+  "o_triangle": {
+   "en": "266246f09e1d9d73",
+   "value": "ត្រីកោណ"
+  },
+  "o_tube": {
+   "en": "7869ecd126c017fd",
+   "value": "បំពង់សុញ្ញាកាស"
+  },
+  "o_turn_down": {
+   "en": "6ce65f223e443265",
+   "value": "បន្ថយសំឡេង"
+  },
+  "o_whisper": {
+   "en": "6d013c3daaa98bde",
+   "value": "ខ្សឹប"
+  },
+  "o_white": {
+   "en": "44866e4d8a839726",
+   "value": "ស"
+  },
+  "o_wood": {
+   "en": "d47b561414043c5a",
+   "value": "ដុំឈើ"
+  },
+  "off": {
+   "en": "50accd740fa2e736",
+   "value": "បិទ"
+  },
+  "ok": {
+   "en": "98c4922bb641c65c",
+   "value": "យល់ព្រម"
+  },
+  "p_accent": {
+   "en": "6741427f8cdadb9a",
+   "value": "សង្កត់ចង្វាក់ទីមួយ"
+  },
+  "p_amount": {
+   "en": "0c734d6891788564",
+   "value": "បរិមាណ"
+  },
+  "p_attack": {
+   "en": "96540023dafdb96c",
+   "value": "ពេលចាប់ដំណើរការ"
+  },
+  "p_balance": {
+   "en": "619ef58e1d896d5b",
+   "value": "តុល្យភាព (ឆ្វេងទៅស្តាំ)"
+  },
+  "p_base_freq": {
+   "en": "ade683f4f821c7e7",
+   "value": "ប្រេកង់ទាបបំផុត"
+  },
+  "p_bass": {
+   "en": "d35775cbe73a6a25",
+   "value": "បាស"
+  },
+  "p_beats_per_bar": {
+   "en": "d0700ab06c53ad95",
+   "value": "ចង្វាក់ក្នុងមួយរង្វាស់"
+  },
+  "p_bits": {
+   "en": "b560dec775a82651",
+   "value": "ប៊ីត"
+  },
+  "p_bpm": {
+   "en": "8dc61aed6f9a5104",
+   "value": "ចង្វាក់ក្នុងមួយនាទី"
+  },
+  "p_carrier": {
+   "en": "75d5a120334e208c",
+   "value": "សំឡេងរ៉ូបូត"
+  },
+  "p_ceiling": {
+   "en": "4275c05172abd7fb",
+   "value": "កម្រិតអតិបរមា"
+  },
+  "p_centre": {
+   "en": "b1e72573148f9b0e",
+   "value": "ប្រេកង់កណ្តាល"
+  },
+  "p_channels_which": {
+   "en": "dd66de3ebcac10f1",
+   "value": "ឆានែល"
+  },
+  "p_clip_threshold": {
+   "en": "c39c32cee628092e",
+   "value": "កាត់កំពូលលើស"
+  },
+  "p_colour": {
+   "en": "6171f3a02c02dd0b",
+   "value": "ពណ៌"
+  },
+  "p_cutoff": {
+   "en": "dc3b100b8cdb3a36",
+   "value": "ប្រេកង់កាត់"
+  },
+  "p_damping": {
+   "en": "afc3e5d6a751f581",
+   "value": "ការស្រូបសូរ"
+  },
+  "p_delay": {
+   "en": "4a400818d5d271ad",
+   "value": "ពន្យារ"
+  },
+  "p_depth": {
+   "en": "99ac4d03c3061f3a",
+   "value": "ជម្រៅ"
+  },
+  "p_depth_ms": {
+   "en": "99ac4d03c3061f3a",
+   "value": "ជម្រៅ"
+  },
+  "p_depth_semitones": {
+   "en": "99ac4d03c3061f3a",
+   "value": "ជម្រៅ"
+  },
+  "p_digits": {
+   "en": "0e861fd3ad2071a4",
+   "value": "លេខខ្ទង់"
+  },
+  "p_downsample": {
+   "en": "a89404c814211cf2",
+   "value": "ចែកអត្រាគំរូនឹង"
+  },
+  "p_drive": {
+   "en": "5d8a71f71bc680c9",
+   "value": "កម្រិតដ្រាយ"
+  },
+  "p_dry": {
+   "en": "f57ad74be6b510fb",
+   "value": "កម្រិតសំឡេងដើម"
+  },
+  "p_duration": {
+   "en": "643687bc3adaac76",
+   "value": "រយៈពេល"
+  },
+  "p_echo_level": {
+   "en": "a559ae6ed4ad0ca9",
+   "value": "កម្រិតសូរបន្ទរ"
+  },
+  "p_end_freq": {
+   "en": "7f13a5171025012a",
+   "value": "ប្រេកង់ចុងក្រោយ"
+  },
+  "p_end_level": {
+   "en": "5c1fc39bd0a2ab53",
+   "value": "កម្រិតចុងក្រោយ"
+  },
+  "p_feedback": {
+   "en": "ce7780b9cd7ed16a",
+   "value": "សញ្ញាត្រឡប់"
+  },
+  "p_frequency": {
+   "en": "4f05115238cf73e9",
+   "value": "ប្រេកង់"
+  },
+  "p_gain": {
+   "en": "83889f2e8b7d42d7",
+   "value": "កម្រិតពង្រីក"
+  },
+  "p_gap": {
+   "en": "df708ece3529bcba",
+   "value": "ចន្លោះ"
+  },
+  "p_harmonics": {
+   "en": "aa6913813265c4c3",
+   "value": "រួមទាំងអាម៉ូនិក"
+  },
+  "p_hold": {
+   "en": "ab0032a1fb28d37a",
+   "value": "ពេលរក្សា"
+  },
+  "p_how": {
+   "en": "3762523ec9a7e4f1",
+   "value": "លើផ្នែកដែលបានជ្រើស"
+  },
+  "p_input_gain": {
+   "en": "99cbc34f2be441ff",
+   "value": "កម្រិតពង្រីកចូល"
+  },
+  "p_knee": {
+   "en": "a0712c8461bb0758",
+   "value": "ចំណុចបត់"
+  },
+  "p_level": {
+   "en": "0608743fc1736d86",
+   "value": "កម្រិត"
+  },
+  "p_limit_peaks": {
+   "en": "3a822bc096f427fa",
+   "value": "រក្សាកំពូលក្រោម −1 dB"
+  },
+  "p_make_room": {
+   "en": "9be1d1f797e4abed",
+   "value": "បន្ថយកម្រិតសំឡេងផ្ទៃក្រោយ"
+  },
+  "p_makeup": {
+   "en": "59acdb75b68b3cbb",
+   "value": "កម្រិតពង្រីកសងវិញ"
+  },
+  "p_match_automatically": {
+   "en": "f760cfe7bb29d727",
+   "value": "ផ្គូផ្គងដោយស្វ័យប្រវត្តិ"
+  },
+  "p_max_width": {
+   "en": "fb1056e00a4be8ba",
+   "value": "សូរចុចវែងបំផុត"
+  },
+  "p_middle": {
+   "en": "23f876845c5fdc93",
+   "value": "កណ្តាល"
+  },
+  "p_mix": {
+   "en": "8f9aac5d060d23c2",
+   "value": "កម្រិតលាយ"
+  },
+  "p_narrowness": {
+   "en": "f9cbd7e42906b043",
+   "value": "ភាពចង្អៀត"
+  },
+  "p_offset": {
+   "en": "0f0e13abf9b2bb67",
+   "value": "គម្លាតពេល"
+  },
+  "p_padding": {
+   "en": "7b55f4b79a8e5633",
+   "value": "រក្សាជុំវិញសំឡេងនិយាយ"
+  },
+  "p_pan": {
+   "en": "a541b5d06678a575",
+   "value": "ទីតាំងសំឡេង (ឆ្វេងទៅស្តាំ)"
+  },
+  "p_pauses_longer": {
+   "en": "63db4335e1721dd7",
+   "value": "ចន្លោះផ្អាកវែងជាង"
+  },
+  "p_peak": {
+   "en": "2d3d576dede9bf2d",
+   "value": "កម្រិតកំពូល"
+  },
+  "p_rate": {
+   "en": "abd6544c587c1bc4",
+   "value": "ប្រេកង់"
+  },
+  "p_ratio": {
+   "en": "a2564c658142815f",
+   "value": "សមាមាត្រ"
+  },
+  "p_reduction": {
+   "en": "cde1c92a97a787bb",
+   "value": "កម្រិតបន្ថយ"
+  },
+  "p_release": {
+   "en": "3c449ba17a333bf2",
+   "value": "ពេលបញ្ចេញ"
+  },
+  "p_resonance": {
+   "en": "687f952941f5addb",
+   "value": "រេសូណង់"
+  },
+  "p_ring_on": {
+   "en": "35a00084d89a042a",
+   "value": "ទុកឱ្យសូរចុងបន្ត"
+  },
+  "p_robot_pitch": {
+   "en": "a9224dbb7ef9dc53",
+   "value": "កម្ពស់សំឡេងរ៉ូបូត"
+  },
+  "p_room_size": {
+   "en": "5e5dd59429e19a1a",
+   "value": "ទំហំបន្ទប់"
+  },
+  "p_sample_rate": {
+   "en": "56d427a070ad46b2",
+   "value": "អត្រាគំរូ"
+  },
+  "p_semitones": {
+   "en": "844f349cdae66781",
+   "value": "កន្លះតុង"
+  },
+  "p_sensitivity": {
+   "en": "37eaa09132c0b648",
+   "value": "ភាពរសើប"
+  },
+  "p_separate_channels": {
+   "en": "46b1b4b352573767",
+   "value": "ឆានែលនីមួយៗដោយឡែក"
+  },
+  "p_shape": {
+   "en": "85ea1d3c8b749680",
+   "value": "រាង"
+  },
+  "p_shorten_to": {
+   "en": "59f76ab05aaa7fe2",
+   "value": "កាត់ឱ្យខ្លីមកត្រឹម"
+  },
+  "p_shortest_gap": {
+   "en": "c1f0a811c6dcb571",
+   "value": "ចន្លោះខ្លីបំផុត"
+  },
+  "p_sides": {
+   "en": "a3c72c286896ec04",
+   "value": "ចំហៀង"
+  },
+  "p_slope": {
+   "en": "e6d82e606b8c9301",
+   "value": "ជម្រាល"
+  },
+  "p_smoothing": {
+   "en": "51dfcf0d4c8ad5e1",
+   "value": "ភាពរលូន"
+  },
+  "p_sound": {
+   "en": "4e1288ba9755d7cd",
+   "value": "សំឡេង"
+  },
+  "p_speech_act": {
+   "en": "807acbb7307555ca",
+   "value": "សកម្មភាព"
+  },
+  "p_speech_which": {
+   "en": "b3214a20e45a7aed",
+   "value": "ផ្នែកដែលត្រូវកែ"
+  },
+  "p_speed": {
+   "en": "3b006be0b1f0493f",
+   "value": "ល្បឿន"
+  },
+  "p_stages": {
+   "en": "12207bddf83de35c",
+   "value": "ចំនួនដំណាក់កាល"
+  },
+  "p_start_freq": {
+   "en": "60be2e4455f977e5",
+   "value": "ប្រេកង់ដំបូង"
+  },
+  "p_start_level": {
+   "en": "44cbc2024ff57547",
+   "value": "កម្រិតដំបូង"
+  },
+  "p_stretch": {
+   "en": "0a5f867d58502797",
+   "value": "មេគុណពន្លារ"
+  },
+  "p_subtract_order": {
+   "en": "0ab775318887c560",
+   "value": "ដក"
+  },
+  "p_sweep": {
+   "en": "4e0f8b363503efff",
+   "value": "ការអូសប្រេកង់"
+  },
+  "p_take": {
+   "en": "380784056ec47a5e",
+   "value": "យក"
+  },
+  "p_target": {
+   "en": "4eabc67ba8776d2f",
+   "value": "គោលដៅ"
+  },
+  "p_tempo": {
+   "en": "3c5e9572363560b7",
+   "value": "ល្បឿនមិនប្តូរកម្ពស់សំឡេង"
+  },
+  "p_threshold": {
+   "en": "f165d6c05be2b651",
+   "value": "កម្រិតកំណត់"
+  },
+  "p_times": {
+   "en": "d60d1f8138a20711",
+   "value": "ចំនួនដងចាក់"
+  },
+  "p_tone": {
+   "en": "984ede66dea3cc8e",
+   "value": "សម្បុរសូរ"
+  },
+  "p_tone_length": {
+   "en": "fbb3ebb7709357d6",
+   "value": "ប្រវែងសូរ"
+  },
+  "p_treble": {
+   "en": "2b2f4a596d092b58",
+   "value": "ត្រេប៊ល"
+  },
+  "p_type": {
+   "en": "c44f7ab8bbd24858",
+   "value": "ប្រភេទ"
+  },
+  "p_waveform": {
+   "en": "2ff5d5014cea45bc",
+   "value": "ទម្រង់រលក"
+  },
+  "p_wet": {
+   "en": "91a108c2d9f728cc",
+   "value": "កម្រិតសូររំពង"
+  },
+  "p_width": {
+   "en": "3a0ccd6c46877a87",
+   "value": "ទទឹង"
+  },
+  "p_width_octaves": {
+   "en": "63c1c4388c86b783",
+   "value": "ទទឹង (អុកតាវ)"
+  },
+  "p_window": {
+   "en": "aa3c35ed33e181e5",
+   "value": "បង្អួច"
+  },
+  "paste": {
+   "en": "9f61e78a8d007103",
+   "value": "បិទភ្ជាប់"
+  },
+  "paste_over": {
+   "en": "4642ced8eeeafc6e",
+   "value": "បិទភ្ជាប់ជំនួសផ្នែកដែលបានជ្រើស"
+  },
+  "pause": {
+   "en": "1550d72740e66f77",
+   "value": "ផ្អាក"
+  },
+  "play": {
+   "en": "c7b10382e01914ad",
+   "value": "ចាក់"
+  },
+  "pr_ambient": {
+   "en": "0ed8ca0fd65435ea",
+   "value": "អាំប៊ីយ៉ង់"
+  },
+  "pr_bell": {
+   "en": "87cc64dbf5fb4ebd",
+   "value": "កណ្តឹង"
+  },
+  "pr_brighter": {
+   "en": "d566c5cd04eabfa2",
+   "value": "សំឡេងភ្លឺជាងមុន"
+  },
+  "pr_broadcast": {
+   "en": "08ca1fe568a242e8",
+   "value": "ការផ្សាយ, EBU R128 (−23 LUFS)"
+  },
+  "pr_canyon": {
+   "en": "87ade08d112e565b",
+   "value": "ជ្រលងជ្រៅ"
+  },
+  "pr_cathedral": {
+   "en": "7c13329022d5626c",
+   "value": "វិហារកាតេដ្រាល់"
+  },
+  "pr_chipmunk": {
+   "en": "4e316028adf8f747",
+   "value": "កំប្រុកឆ្នូត"
+  },
+  "pr_crunch": {
+   "en": "033148b07c3ab1fc",
+   "value": "សូរគ្រេច"
+  },
+  "pr_dalek": {
+   "en": "c2f224c517c19caf",
+   "value": "ដាឡិច"
+  },
+  "pr_deeper": {
+   "en": "d30c2947942ed44f",
+   "value": "សំឡេងមនុស្សទាបជាងមុន"
+  },
+  "pr_double_speed": {
+   "en": "818478840402e739",
+   "value": "ល្បឿនទ្វេដង"
+  },
+  "pr_duck": {
+   "en": "40e813a5e141b785",
+   "value": "បន្ថយសំឡេងពេលមានការនិយាយ"
+  },
+  "pr_duck_background": {
+   "en": "1f22c01f900d81b1",
+   "value": "បន្ថយសំឡេងចន្លោះពាក្យ"
+  },
+  "pr_eight_bit": {
+   "en": "0f1fc8b3301d4dc7",
+   "value": "ហ្គេម 8 ប៊ីត"
+  },
+  "pr_faster_speech": {
+   "en": "71634593949bbe8f",
+   "value": "និយាយលឿនជាងមុន"
+  },
+  "pr_fuzz_box": {
+   "en": "4bda84df660f5ddc",
+   "value": "ឈ្នាន់ហ្វាស់"
+  },
+  "pr_gentle": {
+   "en": "4bcd78036f113e8e",
+   "value": "ស្រាល"
+  },
+  "pr_half_speed": {
+   "en": "ce0b05ae5404f5cf",
+   "value": "ល្បឿនពាក់កណ្តាល"
+  },
+  "pr_hall": {
+   "en": "a990937d4574c28a",
+   "value": "សាលធំ"
+  },
+  "pr_heavy": {
+   "en": "fdebfac05413abcf",
+   "value": "ធ្ងន់"
+  },
+  "pr_helicopter": {
+   "en": "f345e9bd7721b67d",
+   "value": "ឧទ្ធម្ភាគចក្រ"
+  },
+  "pr_hiss": {
+   "en": "745113a8a2003df1",
+   "value": "បន្ថយសូរស៊ូ"
+  },
+  "pr_hum_50": {
+   "en": "2e8a5df8850c9b0b",
+   "value": "សូរហ៊ឹមពីចរន្តភ្លើង (50 Hz)"
+  },
+  "pr_hum_60": {
+   "en": "bfaf81649188976a",
+   "value": "សូរហ៊ឹមពីចរន្តភ្លើង (60 Hz)"
+  },
+  "pr_jet": {
+   "en": "ccf34faf84595a11",
+   "value": "យន្តហោះជេត"
+  },
+  "pr_louder": {
+   "en": "f673b45c3e88c30d",
+   "value": "ឮខ្លាំងជាងមុន"
+  },
+  "pr_loudness": {
+   "en": "9599dd0ae311defb",
+   "value": "ខ្សែកោងភាពឮខ្លាំង"
+  },
+  "pr_lush": {
+   "en": "d8b804cadef17458",
+   "value": "សូរពេញ"
+  },
+  "pr_megaphone": {
+   "en": "31606c7fd3a4a709",
+   "value": "មេក្រូបំពងសំឡេង"
+  },
+  "pr_more_bass": {
+   "en": "48afdc1bae1b1cea",
+   "value": "បន្ថែមបាស"
+  },
+  "pr_mouth_clicks": {
+   "en": "f37ca0919a799c67",
+   "value": "សូរចុចពីមាត់"
+  },
+  "pr_muffled": {
+   "en": "c2b751b9bfe41a0f",
+   "value": "សំឡេងអាប់"
+  },
+  "pr_narrower": {
+   "en": "60982781d56f9978",
+   "value": "ចង្អៀតជាង"
+  },
+  "pr_octave_down": {
+   "en": "13ff94f0330dc467",
+   "value": "ចុះមួយអុកតាវ"
+  },
+  "pr_octave_up": {
+   "en": "a0c571b76148caa7",
+   "value": "ឡើងមួយអុកតាវ"
+  },
+  "pr_podcast": {
+   "en": "e40b504dbbda1a65",
+   "value": "ផតខាស្ត (−16 LUFS)"
+  },
+  "pr_radio": {
+   "en": "f927fcc47232ce25",
+   "value": "វិទ្យុចាស់"
+  },
+  "pr_remove_centre": {
+   "en": "d827f6dcc5f2c10d",
+   "value": "ដកសំឡេងកណ្តាលចេញ"
+  },
+  "pr_remove_sides": {
+   "en": "905057a8d44bfda1",
+   "value": "ដកសំឡេងចំហៀងចេញ (ម៉ូណូ)"
+  },
+  "pr_remove_talking": {
+   "en": "8304472aad376f9e",
+   "value": "ដកសំឡេងនិយាយ"
+  },
+  "pr_robot_high": {
+   "en": "33449464f8994a33",
+   "value": "រ៉ូបូតតូច"
+  },
+  "pr_robot_low": {
+   "en": "a2f5d868a8efcc70",
+   "value": "រ៉ូបូតធំ"
+  },
+  "pr_rumble": {
+   "en": "4f8fd35539bd39f7",
+   "value": "ដកសូរគ្រហឹមទាប"
+  },
+  "pr_slapback": {
+   "en": "66107937887ac38c",
+   "value": "សូរបន្ទរខ្លីតែម្តង"
+  },
+  "pr_slower_speech": {
+   "en": "6059c27975c6e661",
+   "value": "និយាយយឺតជាងមុន"
+  },
+  "pr_small_room": {
+   "en": "803decdfa55a0a4c",
+   "value": "បន្ទប់តូច"
+  },
+  "pr_streaming": {
+   "en": "527bef1c895b0f00",
+   "value": "ស្ទ្រីមតន្ត្រី (−14 LUFS)"
+  },
+  "pr_strong": {
+   "en": "f82927a01d4c5e45",
+   "value": "ខ្លាំង"
+  },
+  "pr_subtle": {
+   "en": "284ddd673188daf0",
+   "value": "ស្រាលៗ"
+  },
+  "pr_sweep_test": {
+   "en": "180a6c9445fec950",
+   "value": "អូសគ្រប់ជួរប្រេកង់"
+  },
+  "pr_telephone": {
+   "en": "04ea324552de981b",
+   "value": "ទូរសព្ទ"
+  },
+  "pr_test_tone": {
+   "en": "24e6ff4a794e1f21",
+   "value": "សំឡេងសាកល្បង (1 kHz)"
+  },
+  "pr_tighten_talk": {
+   "en": "3e0b41f7354c25bf",
+   "value": "កាត់ចន្លោះផ្អាកក្នុងការនិយាយ"
+  },
+  "pr_unduck": {
+   "en": "8e0df03545b8a3b1",
+   "value": "ដំឡើងកម្រិតវិញ"
+  },
+  "pr_vinyl": {
+   "en": "4c15c69620db6cb3",
+   "value": "ថាសវីនីល"
+  },
+  "pr_voice": {
+   "en": "75d5a120334e208c",
+   "value": "សំឡេងមនុស្ស"
+  },
+  "pr_voice_clarity": {
+   "en": "e58a95cdd99466c6",
+   "value": "សំឡេងនិយាយច្បាស់"
+  },
+  "pr_voice_clean": {
+   "en": "ce9359cfec7d063b",
+   "value": "សម្អាតសំឡេងមនុស្ស"
+  },
+  "pr_warmer": {
+   "en": "42280d529306ddb1",
+   "value": "សំឡេងកក់ក្ដៅជាងមុន"
+  },
+  "pr_whisper": {
+   "en": "6d013c3daaa98bde",
+   "value": "ខ្សឹប"
+  },
+  "pr_wider": {
+   "en": "37fb593a5c0977e1",
+   "value": "ទូលាយជាង"
+  },
+  "preset_default": {
+   "en": "4ca0e0e73229540c",
+   "value": "លំនាំដើម"
+  },
+  "presets": {
+   "en": "c87892627e37b582",
+   "value": "ការកំណត់ស្រាប់"
+  },
+  "preview": {
+   "en": "20226b68d5467072",
+   "value": "ស្តាប់សាក"
+  },
+  "recent": {
+   "en": "40dffab858cb0dde",
+   "value": "ថ្មីៗ"
+  },
+  "record": {
+   "en": "0ec585eb691c9a5b",
+   "value": "ថត"
+  },
+  "record_over": {
+   "en": "346dbbc163b6cd6f",
+   "value": "ថតជំនួសផ្នែកដែលបានជ្រើស"
+  },
+  "recording": {
+   "en": "b35872b56f1995a5",
+   "value": "កំពុងថត"
+  },
+  "recording_paused": {
+   "en": "dcde8e1661d98586",
+   "value": "ការថតបានផ្អាក"
+  },
+  "redo": {
+   "en": "edbb8c17ae5dc86b",
+   "value": "ធ្វើឡើងវិញ"
+  },
+  "resume": {
+   "en": "77f38f38bc77e26f",
+   "value": "បន្ត"
+  },
+  "s_auto_gain": {
+   "en": "b15f559f5b46d714",
+   "value": "កម្រិតពង្រីកស្វ័យប្រវត្តិ"
+  },
+  "s_auto_gain_about": {
+   "en": "2cf0412b76bb8998",
+   "value": "សម្រួលសំឡេងខ្លាំងនិងខ្សោយឱ្យជិតគ្នា។ ពេលថតតន្ត្រី កម្រិតសំឡេងអាចឡើងចុះញឹកញាប់។"
+  },
+  "s_auto_gain_keywords": {
+   "en": "67b1add98aa84972",
+   "value": [
+    "AGC",
+    "កម្រិតថត",
+    "កែសំឡេងស្វ័យប្រវត្តិ",
+    "សំឡេងឡើងចុះ"
+   ]
+  },
+  "s_channels": {
+   "en": "dd66de3ebcac10f1",
+   "value": "ឆានែល"
+  },
+  "s_channels_about": {
+   "en": "a8eae46654f988c6",
+   "value": "ម៉ូណូ ឬស្តេរ៉េអូ។"
+  },
+  "s_channels_keywords": {
+   "en": "e567c9faebe93eb1",
+   "value": [
+    "ម៉ូណូ",
+    "ស្តេរ៉េអូ",
+    "ឆានែលឆ្វេង",
+    "ឆានែលស្តាំ",
+    "សំឡេងពីរឆានែល"
+   ]
+  },
+  "s_crossfade": {
+   "en": "a89097061fd9ae79",
+   "value": "លាយឆ្លងបន្តិចម្តងៗត្រង់កន្លែងត"
+  },
+  "s_crossfade_about": {
+   "en": "02e6d46c7283be7f",
+   "value": "លាយសំឡេងសងខាងត្រង់កន្លែងតដែលកើតពីការកាត់ បិទភ្ជាប់ ឬលុប ដើម្បីកុំឱ្យឮសូរចុច។"
+  },
+  "s_crossfade_keywords": {
+   "en": "b8d7e25250a03b98",
+   "value": [
+    "សូរចុចពេលត",
+    "តសំឡេងរលូន",
+    "លាយត្រង់កន្លែងត",
+    "crossfade"
+   ]
+  },
+  "s_editing": {
+   "en": "9bacee5dbd658209",
+   "value": "កែសម្រួល"
+  },
+  "s_hang_time": {
+   "en": "09720f3d73107ca0",
+   "value": "ពេលរង់ចាំមុនផ្អាក"
+  },
+  "s_hang_time_about": {
+   "en": "f296e21c213fa94a",
+   "value": "រយៈពេលស្ងាត់ មុនពេលរង់ចាំសំឡេងម្តងទៀត។"
+  },
+  "s_input": {
+   "en": "16f5bcbec8284809",
+   "value": "ធាតុចូល"
+  },
+  "s_input_about": {
+   "en": "f977aaf5cc004498",
+   "value": "មីក្រូហ្វូនដែលប្រើសម្រាប់ថត។"
+  },
+  "s_input_keywords": {
+   "en": "e04a25187926abc0",
+   "value": [
+    "មីក្រូ",
+    "មីក្រូហ្វូន",
+    "កាស",
+    "ប្រភពសំឡេង",
+    "កាតសំឡេង",
+    "USB"
+   ]
+  },
+  "s_keep_screen_on": {
+   "en": "3bbc6a9cf04c274f",
+   "value": "ទុកអេក្រង់ឱ្យភ្លឺ"
+  },
+  "s_keep_screen_on_about": {
+   "en": "25247cf55058a084",
+   "value": "នៅពេលថត។ ការថតបន្ត ទោះអេក្រង់រលត់ក៏ដោយ។"
+  },
+  "s_keep_screen_on_keywords": {
+   "en": "710b87131dd8fa35",
+   "value": [
+    "អេក្រង់ភ្លឺ",
+    "បិទអេក្រង់",
+    "ចាក់សោ",
+    "កុំឱ្យអេក្រង់រលត់"
+   ]
+  },
+  "s_mic_mode": {
+   "en": "fc949827207adcc9",
+   "value": "របៀបមីក្រូហ្វូន"
+  },
+  "s_mic_mode_about": {
+   "en": "54f0166feec1a078",
+   "value": "របៀបដែលទូរសព្ទកែសម្រួលសំឡេងមីក្រូហ្វូនមុនថត។"
+  },
+  "s_mic_mode_keywords": {
+   "en": "e2763be8aaca2bd7",
+   "value": [
+    "សំឡេងដើម",
+    "មិនកែច្នៃ",
+    "ថតការនិយាយ",
+    "ថតតន្ត្រី",
+    "ថតវីដេអូ",
+    "raw"
+   ]
+  },
+  "s_new_recordings": {
+   "en": "45e6dea5f672dc10",
+   "value": "ការថតថ្មី"
+  },
+  "s_new_recordings_about": {
+   "en": "bbb0465b076b09b7",
+   "value": "សម្រាប់ថតក្នុងឯកសារទទេ។ បើថតបន្ថែមលើសំឡេងដែលមានស្រាប់ នឹងប្រើទ្រង់ទ្រាយរបស់សំឡេងនោះ។"
+  },
+  "s_noise_suppression": {
+   "en": "d8ce80d839a5af73",
+   "value": "បន្ថយសំឡេងរំខានពេលថត"
+  },
+  "s_noise_suppression_about": {
+   "en": "7366669e0a913a38",
+   "value": "ប្រើការបន្ថយសំឡេងរំខានរបស់ទូរសព្ទផ្ទាល់ពេលថត។"
+  },
+  "s_noise_suppression_keywords": {
+   "en": "6ce945e596ba5e74",
+   "value": [
+    "សំឡេងរំខានផ្ទៃក្រោយ",
+    "សម្អាតសំឡេង",
+    "សំឡេងស៊ូ",
+    "កាត់សំឡេងរំខាន",
+    "denoise"
+   ]
+  },
+  "s_recording": {
+   "en": "b35872b56f1995a5",
+   "value": "ការថត"
+  },
+  "s_sample_rate": {
+   "en": "56d427a070ad46b2",
+   "value": "អត្រាគំរូ"
+  },
+  "s_sample_rate_about": {
+   "en": "ff987a5d086894ed",
+   "value": "ចំនួនដងនៃការវាស់សំឡេងក្នុងមួយវិនាទី។ 48 kHz សមស្របស្ទើរគ្រប់ករណី។"
+  },
+  "s_sample_rate_keywords": {
+   "en": "7d69ff3fa89dac64",
+   "value": [
+    "ប្រេកង់គំរូ",
+    "44.1 kHz",
+    "48 kHz",
+    "sample rate",
+    "ចំនួនគំរូក្នុងមួយវិនាទី"
+   ]
+  },
+  "s_sound_activated": {
+   "en": "c670d9ffc850df0c",
+   "value": "ការថតដែលចាប់ផ្តើមដោយសំឡេង"
+  },
+  "s_sound_activated_about": {
+   "en": "cb36b232ef05e69c",
+   "value": "ថតតែពេលមានសំឡេង និងផ្អាកពេលស្ងាត់។ រក្សាទុកមួយខណៈមុនសំឡេងនីមួយៗចាប់ផ្តើម។"
+  },
+  "s_sound_activated_keywords": {
+   "en": "5012c8688f55e279",
+   "value": [
+    "ថតស្វ័យប្រវត្តិ",
+    "ថតពេលមានសំឡេង",
+    "ផ្អាកពេលស្ងាត់",
+    "VOX"
+   ]
+  },
+  "s_storage": {
+   "en": "d1596647cd84ade3",
+   "value": "ទំហំផ្ទុក"
+  },
+  "s_storage_about": {
+   "en": "3980d8e4c0ad8c0e",
+   "value": "របៀបរក្សាទុកសំឡេងដែលបានថត។"
+  },
+  "s_storage_keywords": {
+   "en": "49eef5872232d802",
+   "value": [
+    "ជម្រៅប៊ីត",
+    "16 ប៊ីត",
+    "32 ប៊ីត",
+    "float",
+    "ទំហំឯកសារ"
+   ]
+  },
+  "s_trigger_level": {
+   "en": "2e99c7ba19c6744e",
+   "value": "កម្រិតចាប់ផ្តើម"
+  },
+  "s_trigger_level_about": {
+   "en": "6dc5708229c08c70",
+   "value": "កម្រិតសំឡេងដែលចាប់ផ្តើមការថត។ បង្ហាញជាបន្ទាត់ពណ៌សលើរង្វាស់កម្រិត។"
+  },
+  "same_as_file": {
+   "en": "c4bef99371863cb4",
+   "value": "ដូចបច្ចុប្បន្ន (%1$s)"
+  },
+  "save": {
+   "en": "c1db83d165ed908a",
+   "value": "រក្សាទុក"
+  },
+  "search_effects": {
+   "en": "66275049f228fb94",
+   "value": "ស្វែងរកបែបផែន"
+  },
+  "search_settings": {
+   "en": "1ed7c56c02650ee7",
+   "value": "ស្វែងរកការកំណត់"
+  },
+  "seconds_value": {
+   "en": "3fd14fcaacbc9973",
+   "value": "%1$.1f វិ."
+  },
+  "select_all": {
+   "en": "e909b897a838f9c0",
+   "value": "ជ្រើសទាំងអស់"
+  },
+  "selection_end": {
+   "en": "3051d5ae2b4f6654",
+   "value": "ចំណុចបញ្ចប់នៃផ្នែកដែលបានជ្រើស"
+  },
+  "selection_length": {
+   "en": "eec5a5f6814f6c12",
+   "value": "រយៈពេលនៃផ្នែកដែលបានជ្រើស"
+  },
+  "selection_start": {
+   "en": "e8aa1cb14e3150bc",
+   "value": "ចំណុចចាប់ផ្តើមនៃផ្នែកដែលបានជ្រើស"
+  },
+  "share": {
+   "en": "331e1584943b09b9",
+   "value": "ចែករំលែក"
+  },
+  "share_target": {
+   "en": "2e46582557d2e157",
+   "value": "កែសម្រួលក្នុង Resample"
+  },
+  "show_spectrogram": {
+   "en": "60b1bee8d8edfc08",
+   "value": "បង្ហាញក្រាហ្វប្រេកង់តាមពេល"
+  },
+  "show_waveform": {
+   "en": "2bccc61a834151d3",
+   "value": "បង្ហាញទម្រង់រលក"
+  },
+  "sound_activated": {
+   "en": "8202ba1c352ae871",
+   "value": "ចាប់ដំណើរការដោយសំឡេង"
+  },
+  "spectrum_bars": {
+   "en": "9be4b68bff8c5238",
+   "value": "បារមួយភាគបីអុកតាវ"
+  },
+  "spectrum_line": {
+   "en": "5fa1ba25fa03d6af",
+   "value": "វិសាលគម"
+  },
+  "star": {
+   "en": "88e833096e1e7bab",
+   "value": "ដាក់ជាទីពេញចិត្ត"
+  },
+  "start": {
+   "en": "0a26a1e61c825660",
+   "value": "ចាប់ផ្តើម"
+  },
+  "stat_clipped": {
+   "en": "6ecc9799baac07f2",
+   "value": "គំរូដែលបានកាត់កំពូល"
+  },
+  "stat_dc": {
+   "en": "15180c9dad9e6036",
+   "value": "ភាពលម្អៀង DC"
+  },
+  "stat_loudness": {
+   "en": "797d48433099a877",
+   "value": "ភាពឮខ្លាំង"
+  },
+  "stat_peak": {
+   "en": "450d6e41a21c9943",
+   "value": "កម្រិតកំពូល"
+  },
+  "stat_rms": {
+   "en": "b4ea47ead94c2f9e",
+   "value": "មធ្យម (RMS)"
+  },
+  "stereo": {
+   "en": "996b1c233c4b077b",
+   "value": "ស្តេរ៉េអូ"
+  },
+  "stop": {
+   "en": "4a784e3e95a08715",
+   "value": "បញ្ឈប់"
+  },
+  "stop_recording": {
+   "en": "7b21d5ed3498ebfe",
+   "value": "បញ្ឈប់ការថត"
+  },
+  "target_cursor": {
+   "en": "dff2f8dcf6204cc4",
+   "value": "ត្រង់ទស្សន៍ទ្រនិច"
+  },
+  "target_format": {
+   "en": "81a6b1c9f8fab08f",
+   "value": "ឯកសារទាំងមូល ឥឡូវជា %1$s"
+  },
+  "target_mix_selection": {
+   "en": "2fb9107d7eca313f",
+   "value": "លាយចូលក្នុងផ្នែកដែលបានជ្រើស"
+  },
+  "target_replace_selection": {
+   "en": "c9c3a1b3fd9da8ad",
+   "value": "ជំនួសផ្នែកដែលបានជ្រើស"
+  },
+  "target_selection": {
+   "en": "67b5b9e17fa16ff7",
+   "value": "ផ្នែកដែលបានជ្រើស (%1$.1f វិ.)"
+  },
+  "target_whole": {
+   "en": "77e2fd7fd5fd9d3d",
+   "value": "ឯកសារទាំងមូល"
+  },
+  "time_hint": {
+   "en": "711b70e89e64956b",
+   "value": "ឧទាហរណ៍ 1:02.5 ឬបញ្ចូលជាវិនាទី"
+  },
+  "time_left_hours": {
+   "en": "28447ceede311301",
+   "value": "នៅសល់ %1$d ម៉. %2$d ន."
+  },
+  "time_left_minutes": {
+   "en": "0e4c54c336c4e21a",
+   "value": "នៅសល់ %1$d ន."
+  },
+  "trim": {
+   "en": "297f4e727fa686ae",
+   "value": "ទុកតែផ្នែកដែលបានជ្រើស"
+  },
+  "undo": {
+   "en": "675036bd3758c1f7",
+   "value": "មិនធ្វើវិញ"
+  },
+  "unstar": {
+   "en": "b67901e8746b2363",
+   "value": "ដកពីទីពេញចិត្ត"
+  },
+  "untitled": {
+   "en": "6547a4c0c368042a",
+   "value": "គ្មានចំណងជើង"
+  },
+  "use_automatic": {
+   "en": "228d0a33b683da03",
+   "value": "ប្តូរទៅប៉ាន់ស្មានស្វ័យប្រវត្តិ"
+  },
+  "view": {
+   "en": "a5a22c78e84a093d",
+   "value": "បង្ហាញ"
+  },
+  "waiting_for_sound": {
+   "en": "ffacd413477170a3",
+   "value": "កំពុងរង់ចាំសំឡេង"
+  },
+  "zoom_fit": {
+   "en": "c5d56d9a11d70789",
+   "value": "បង្រួមឱ្យឃើញសំឡេងទាំងមូល"
+  },
+  "zoom_selection": {
+   "en": "8b1a17dd8e31bd9b",
+   "value": "ពង្រីកឱ្យផ្នែកដែលបានជ្រើសពេញអេក្រង់"
+  }
+ }
+}
