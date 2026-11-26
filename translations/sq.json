@@ -1,0 +1,2753 @@
+{
+ "code": "sq",
+ "strings": {
+  "ab_effect": {
+   "en": "8adc6d6b13bdcc68",
+   "value": "Po dëgjon: efektin"
+  },
+  "ab_original": {
+   "en": "def940054e920571",
+   "value": "Po dëgjon: origjinalin"
+  },
+  "analyse_selection": {
+   "en": "c7c30798be4c08b5",
+   "value": "Përzgjedhja"
+  },
+  "analyse_whole": {
+   "en": "77e2fd7fd5fd9d3d",
+   "value": "I gjithë skedari"
+  },
+  "apply": {
+   "en": "417cf9c08b0b8d6c",
+   "value": "Zbato"
+  },
+  "automatic": {
+   "en": "d18036b75b2c3e4f",
+   "value": "Automatik"
+  },
+  "automatic_value": {
+   "en": "1bf7f27e9eb615e9",
+   "value": "Automatik (%1$s)"
+  },
+  "back": {
+   "en": "7ceade8f25b58fe9",
+   "value": "Mbrapa"
+  },
+  "bits_16": {
+   "en": "0800e6e29cb624ab",
+   "value": "16 bit"
+  },
+  "bits_16_about": {
+   "en": "6b9d2b3f99d20e47",
+   "value": "Zë gjysmën e hapësirës dhe mjafton për mikrofonin e telefonit."
+  },
+  "bits_32f": {
+   "en": "d5c6efaa67598757",
+   "value": "32 bit float"
+  },
+  "bits_32f_about": {
+   "en": "d645d1aa3c289550",
+   "value": "Ka hapësirë mbi nivelin maksimal dhe për burime shumë të qeta. Zë dyfishin e hapësirës."
+  },
+  "bits_n": {
+   "en": "bc0d93d6936a8885",
+   "value": "%1$d bit"
+  },
+  "blank_hint": {
+   "en": "3421df91b261b385",
+   "value": "Shtyp ● për të regjistruar,\nose hap një skedar nga menuja ⋮."
+  },
+  "cancel": {
+   "en": "c0774c185060fc13",
+   "value": "Anulo"
+  },
+  "cat_channels": {
+   "en": "e02e0e33baa8bf30",
+   "value": "Kanalet dhe formati"
+  },
+  "cat_distortion": {
+   "en": "fb766753dec5d221",
+   "value": "Shtrembërimi"
+  },
+  "cat_filter": {
+   "en": "320f0bf9f139fe4f",
+   "value": "EQ dhe filtra"
+  },
+  "cat_generate": {
+   "en": "6de6232584a0e498",
+   "value": "Gjenerimi"
+  },
+  "cat_modulation": {
+   "en": "ae4acabc326ab26d",
+   "value": "Modulimi"
+  },
+  "cat_repair": {
+   "en": "b2d092f7055bcc9d",
+   "value": "Riparimi"
+  },
+  "cat_space": {
+   "en": "82dd231086d87f3b",
+   "value": "Hapësira"
+  },
+  "cat_time_pitch": {
+   "en": "78bd87503dd3477c",
+   "value": "Koha dhe lartësia e tonit"
+  },
+  "cat_volume": {
+   "en": "429bd43d726de417",
+   "value": "Volumi"
+  },
+  "channel_audio": {
+   "en": "e5672dc7caf5e929",
+   "value": "Regjistrimi dhe luajtja"
+  },
+  "clip": {
+   "en": "e9460c035b2c3ba9",
+   "value": "CLIP"
+  },
+  "close": {
+   "en": "d7cf5045c01b2eb9",
+   "value": "Mbyll"
+  },
+  "copy": {
+   "en": "4f60d1e142affa9c",
+   "value": "Kopjo"
+  },
+  "cursor": {
+   "en": "0bda315bcee009e9",
+   "value": "Kursori"
+  },
+  "cut": {
+   "en": "fa4b97d3aa600bcd",
+   "value": "Prit"
+  },
+  "db_value": {
+   "en": "bd06cba5b095ba36",
+   "value": "%1$d dB"
+  },
+  "delete": {
+   "en": "b26de372b4b0eaac",
+   "value": "Fshi"
+  },
+  "done": {
+   "en": "16552c2580bbe8b8",
+   "value": "U krye"
+  },
+  "edit": {
+   "en": "f7e6729d30cf78fb",
+   "value": "Redakto"
+  },
+  "ef_flac": {
+   "en": "e66e9606c3914bab",
+   "value": "FLAC (pa humbje, më i vogël)"
+  },
+  "ef_m4a": {
+   "en": "07a911ae75f92d1e",
+   "value": "M4A / AAC (i vogël, luhet kudo)"
+  },
+  "ef_opus": {
+   "en": "819004a03e8467a9",
+   "value": "Opus (më i vogli për këtë cilësi)"
+  },
+  "ef_wav": {
+   "en": "43bf62369a99fe72",
+   "value": "WAV (pa kompresim)"
+  },
+  "effects": {
+   "en": "a15abcea22e43bd9",
+   "value": "Efektet"
+  },
+  "end": {
+   "en": "135874d189176d13",
+   "value": "Fundi"
+  },
+  "eq_125": {
+   "en": "0fa03deff82af288",
+   "value": "125 Hz"
+  },
+  "eq_16k": {
+   "en": "7956f303daf1bac2",
+   "value": "16 kHz"
+  },
+  "eq_1k": {
+   "en": "d24b470cfcf5ada6",
+   "value": "1 kHz"
+  },
+  "eq_250": {
+   "en": "a51038db2046f4de",
+   "value": "250 Hz"
+  },
+  "eq_2k": {
+   "en": "251923dc6ff10fe2",
+   "value": "2 kHz"
+  },
+  "eq_31": {
+   "en": "8674da312c5a6240",
+   "value": "31 Hz"
+  },
+  "eq_4k": {
+   "en": "0d4b804d24773e1b",
+   "value": "4 kHz"
+  },
+  "eq_500": {
+   "en": "ebdcfaa65ad6d7cb",
+   "value": "500 Hz"
+  },
+  "eq_62": {
+   "en": "a80c85a690721ad1",
+   "value": "62 Hz"
+  },
+  "eq_8k": {
+   "en": "cb4312d716638d7d",
+   "value": "8 kHz"
+  },
+  "error_busy_open": {
+   "en": "dc7c2fd0aad4e4d6",
+   "value": "Përfundo regjistrimin ose prit derisa të mbarojë veprimi në vazhdim, pastaj hap një skedar tjetër."
+  },
+  "error_cant_decode": {
+   "en": "5ed478ce7730f8e2",
+   "value": "Ky telefon nuk mund ta dekodojë %1$s."
+  },
+  "error_export": {
+   "en": "54e3ecdcf14e831b",
+   "value": "Nuk u eksportua dot: %1$s"
+  },
+  "error_mic_busy": {
+   "en": "a9e7c331f13fb42a",
+   "value": "Mikrofoni është i zënë ose i padisponueshëm."
+  },
+  "error_mic_failed": {
+   "en": "d7e9c43c745e83ed",
+   "value": "Mikrofoni pushoi së punuari (gabimi %1$d)."
+  },
+  "error_mic_permission": {
+   "en": "402285be32b551ed",
+   "value": "Për të regjistruar, duhet leje për përdorimin e mikrofonit."
+  },
+  "error_no_audio": {
+   "en": "cb87603f1260037e",
+   "value": "Ky skedar nuk ka audio."
+  },
+  "error_open": {
+   "en": "5a68ac77423394d8",
+   "value": "Nuk u hap dot: %1$s"
+  },
+  "error_record_format": {
+   "en": "7a941ae209a98dfd",
+   "value": "Ky telefon nuk mund të regjistrojë në atë format."
+  },
+  "error_record_start": {
+   "en": "758db8b791b6e838",
+   "value": "Regjistrimi nuk nisi dot: %1$s"
+  },
+  "error_record_stopped": {
+   "en": "c63fca63943d234e",
+   "value": "Regjistrimi u ndal: %1$s"
+  },
+  "export_bits": {
+   "en": "051002756d722108",
+   "value": "Thellësia në bit"
+  },
+  "export_format": {
+   "en": "cf36dd0bba1ca6bb",
+   "value": "Formati"
+  },
+  "export_name": {
+   "en": "6cc5df35f0338e23",
+   "value": "Emri"
+  },
+  "export_quality": {
+   "en": "bfeb28708d3d10ce",
+   "value": "Cilësia"
+  },
+  "export_selection": {
+   "en": "221ca7dd94bc86ff",
+   "value": "Vetëm përzgjedhja"
+  },
+  "export_size": {
+   "en": "0e07d51856bef35a",
+   "value": "Rreth %1$s"
+  },
+  "export_title": {
+   "en": "99926cd22134f3db",
+   "value": "Eksporto"
+  },
+  "export_what": {
+   "en": "e64c3b72966fbce1",
+   "value": "Çfarë të eksportohet"
+  },
+  "format_line": {
+   "en": "d11453c26ce7492a",
+   "value": "%1$s kHz %2$s"
+  },
+  "fx_adjustable_fade": {
+   "en": "aebbea6fc90fbd88",
+   "value": "Kalim gradual i rregullueshëm"
+  },
+  "fx_adjustable_fade_about": {
+   "en": "557f6c59a4a157e2",
+   "value": "Kalon gradualisht mes dy niveleve çfarëdo, për kalime të pjesshme ose për ulje të përkohshme të nivelit"
+  },
+  "fx_adjustable_fade_keywords": {
+   "en": "89d4ed2ceb055dc0",
+   "value": [
+    "fade",
+    "ulje graduale",
+    "ngritje graduale",
+    "ducking",
+    "automatizim niveli"
+   ]
+  },
+  "fx_amplify": {
+   "en": "d08a199a500b6fed",
+   "value": "Përforco"
+  },
+  "fx_amplify_about": {
+   "en": "9674dc9e4c18c519",
+   "value": "E bën tingullin më të fortë ose më të dobët"
+  },
+  "fx_amplify_keywords": {
+   "en": "7713b3d31717605e",
+   "value": [
+    "volum",
+    "përforcim",
+    "ngre zërin",
+    "ul zërin",
+    "gain",
+    "amplifikim"
+   ]
+  },
+  "fx_band_pass": {
+   "en": "939c2c7821d2534f",
+   "value": "Filtër brezkalues"
+  },
+  "fx_band_pass_about": {
+   "en": "714a9ef5c8619e36",
+   "value": "Mban vetëm një brez frekuencash"
+  },
+  "fx_band_pass_keywords": {
+   "en": "a8e20e170ecd2f03",
+   "value": [
+    "bandpass",
+    "BPF",
+    "brez frekuencash",
+    "efekt telefoni",
+    "efekt radioje"
+   ]
+  },
+  "fx_bass_treble": {
+   "en": "59da158281cd24cf",
+   "value": "Baset dhe frekuencat e larta"
+  },
+  "fx_bass_treble_about": {
+   "en": "215dc397f07aecec",
+   "value": "Ngre ose ul frekuencat e ulëta dhe të larta"
+  },
+  "fx_bass_treble_keywords": {
+   "en": "932e4ae5eb95bcf0",
+   "value": [
+    "bas",
+    "treble",
+    "kontroll toni",
+    "EQ",
+    "frekuenca të larta"
+   ]
+  },
+  "fx_bitcrush": {
+   "en": "e86cadc3d87a66f4",
+   "value": "Bitcrush"
+  },
+  "fx_bitcrush_about": {
+   "en": "8053b8f74a732517",
+   "value": "Më pak bit, frekuencë më e ulët mostrimi: si në samplerët dhe lojërat e vjetra"
+  },
+  "fx_bitcrush_keywords": {
+   "en": "ce3a8847d8d67c15",
+   "value": [
+    "bitcrush",
+    "8 bit",
+    "retro",
+    "lo-fi",
+    "chiptune",
+    "lojëra të vjetra"
+   ]
+  },
+  "fx_chirp": {
+   "en": "975ba3def98f36a4",
+   "value": "Ton rrëshqitës"
+  },
+  "fx_chirp_about": {
+   "en": "1175f68d82a95888",
+   "value": "Një ton që kalon gradualisht nga një lartësi në tjetrën"
+  },
+  "fx_chirp_keywords": {
+   "en": "3f2c0e4792b6b714",
+   "value": [
+    "chirp",
+    "sweep",
+    "sirenë",
+    "ton prove",
+    "rrëshqitje frekuence"
+   ]
+  },
+  "fx_chorus": {
+   "en": "66295998f44907cb",
+   "value": "Chorus"
+  },
+  "fx_chorus_about": {
+   "en": "985039ebe2d6f963",
+   "value": "E trash tingullin, sikur të luanin disa njëherësh"
+  },
+  "fx_chorus_keywords": {
+   "en": "f15522881011309a",
+   "value": [
+    "chorus",
+    "dyfishim",
+    "ansambël",
+    "modulim",
+    "trash zërin"
+   ]
+  },
+  "fx_click_removal": {
+   "en": "aff93df581ba7fc1",
+   "value": "Hiq klikimet"
+  },
+  "fx_click_removal_about": {
+   "en": "aed525786a01fddf",
+   "value": "Heq klikimet dhe kërcitjet, si ato të vinilit ose të gojës"
+  },
+  "fx_click_removal_keywords": {
+   "en": "6b38b1ec04673d8d",
+   "value": [
+    "kërcitje",
+    "klikime të gojës",
+    "vinil",
+    "declick",
+    "pastrim disku"
+   ]
+  },
+  "fx_clip_fix": {
+   "en": "385465f326e7c335",
+   "value": "Riparo kulmet e prera"
+  },
+  "fx_clip_fix_about": {
+   "en": "f4cac02d587c9e4b",
+   "value": "Rindërton kulmet që u rrafshuan nga niveli shumë i lartë"
+  },
+  "fx_clip_fix_keywords": {
+   "en": "701ca8d93996e29e",
+   "value": [
+    "declip",
+    "mbingarkesë",
+    "clipping",
+    "kulme të prera"
+   ]
+  },
+  "fx_compressor": {
+   "en": "dc4da0617916895f",
+   "value": "Kompresor"
+  },
+  "fx_compressor_about": {
+   "en": "0985ae4d3f0606fd",
+   "value": "Zvogëlon dallimin mes tingujve të fortë dhe të dobët"
+  },
+  "fx_compressor_keywords": {
+   "en": "79abfe00eb1083d2",
+   "value": [
+    "kompresim",
+    "dinamikë",
+    "kompresor zëri",
+    "barazo nivelin"
+   ]
+  },
+  "fx_dc_offset": {
+   "en": "f1f8391bcbd047aa",
+   "value": "Hiq zhvendosjen DC"
+  },
+  "fx_dc_offset_about": {
+   "en": "a6a37d8d569b1811",
+   "value": "Qendërzon formën e valës kur është e zhvendosur"
+  },
+  "fx_dc_offset_keywords": {
+   "en": "c1386f66b676dab3",
+   "value": [
+    "DC offset",
+    "zhvendosje DC",
+    "qendërzim",
+    "komponent i vazhduar"
+   ]
+  },
+  "fx_distortion": {
+   "en": "fb766753dec5d221",
+   "value": "Shtrembërim"
+  },
+  "fx_distortion_about": {
+   "en": "590700bd3c8b82f8",
+   "value": "Overdrive, fuzz dhe prerje e kulmeve"
+  },
+  "fx_distortion_keywords": {
+   "en": "e46ef3a1bc21967e",
+   "value": [
+    "distortion",
+    "overdrive",
+    "fuzz",
+    "ngopje",
+    "clipping",
+    "kitarë"
+   ]
+  },
+  "fx_dtmf": {
+   "en": "07d91ce72fc197b7",
+   "value": "Tone telefoni"
+  },
+  "fx_dtmf_about": {
+   "en": "01f40f88e6e408bf",
+   "value": "Tonet e tastierës së telefonit (DTMF)"
+  },
+  "fx_dtmf_keywords": {
+   "en": "21d251c24ca0811c",
+   "value": [
+    "DTMF",
+    "tastierë telefoni",
+    "bip telefoni",
+    "formo numrin"
+   ]
+  },
+  "fx_echo": {
+   "en": "85811ed2aeaf4095",
+   "value": "Jehonë"
+  },
+  "fx_echo_about": {
+   "en": "e6229c2de2462511",
+   "value": "Përsëritje që shuhen gradualisht"
+  },
+  "fx_echo_keywords": {
+   "en": "890eeeceeadcefa3",
+   "value": [
+    "jehonë",
+    "delay",
+    "vonesë",
+    "përsëritje",
+    "slapback"
+   ]
+  },
+  "fx_fade_in": {
+   "en": "baf93eb4a5f48a59",
+   "value": "Ngritje graduale"
+  },
+  "fx_fade_in_about": {
+   "en": "63873977e2e46b2b",
+   "value": "E ngre tingullin gradualisht nga heshtja"
+  },
+  "fx_fade_in_keywords": {
+   "en": "8dd17e3a97e9e976",
+   "value": [
+    "fade in",
+    "hyrje graduale",
+    "fillim i butë",
+    "rritje volumi"
+   ]
+  },
+  "fx_fade_out": {
+   "en": "ccff6d79d669057f",
+   "value": "Ulje graduale"
+  },
+  "fx_fade_out_about": {
+   "en": "b479402adf103a85",
+   "value": "E ul tingullin gradualisht deri në heshtje"
+  },
+  "fx_fade_out_keywords": {
+   "en": "6c505ee10ce77a38",
+   "value": [
+    "fade out",
+    "mbyllje graduale",
+    "fund i butë",
+    "ulje volumi"
+   ]
+  },
+  "fx_find_speech": {
+   "en": "2b5909da3b17d105",
+   "value": "Gjej të folurin"
+  },
+  "fx_find_speech_about": {
+   "en": "6f79c4b4bdbfa925",
+   "value": "Gjen të folurin dhe heq ose ul nivelin e pjesëve pa të folur ose të vetë të folurit"
+  },
+  "fx_find_speech_keywords": {
+   "en": "bd58d488fc86d17e",
+   "value": [
+    "të folur",
+    "zë",
+    "VAD",
+    "podkast",
+    "hiq heshtjen",
+    "gjej dialogun"
+   ]
+  },
+  "fx_flanger": {
+   "en": "baacd786ab40ef53",
+   "value": "Flanger"
+  },
+  "fx_flanger_about": {
+   "en": "dfd3c8ac49f4a43a",
+   "value": "Një fërshëllimë që kalon si avion reaktiv"
+  },
+  "fx_flanger_keywords": {
+   "en": "00bac7350d284601",
+   "value": [
+    "flanger",
+    "avion reaktiv",
+    "filtër krehër",
+    "modulim"
+   ]
+  },
+  "fx_gate": {
+   "en": "e9d87178fc503297",
+   "value": "Portë zhurme"
+  },
+  "fx_gate_about": {
+   "en": "fff9900d2160ebe2",
+   "value": "Ul pjesët e qeta mes tingujve"
+  },
+  "fx_gate_keywords": {
+   "en": "ce0d7d0a4f872677",
+   "value": [
+    "noise gate",
+    "porta",
+    "zhurmë sfondi",
+    "pauza",
+    "frymëmarrje"
+   ]
+  },
+  "fx_graphic_eq": {
+   "en": "bc66990657957599",
+   "value": "EQ grafik"
+  },
+  "fx_graphic_eq_about": {
+   "en": "9364be35b80b926e",
+   "value": "Rregullon tonin në dhjetë breza"
+  },
+  "fx_graphic_eq_keywords": {
+   "en": "a4b974fdc5a8fab9",
+   "value": [
+    "barazues",
+    "equalizer",
+    "EQ",
+    "breza",
+    "ndreq tonin"
+   ]
+  },
+  "fx_high_pass": {
+   "en": "5aeec6eb9c944b38",
+   "value": "Filtër kalimlartë"
+  },
+  "fx_high_pass_about": {
+   "en": "9836e394e4babf7c",
+   "value": "Heq tingujt nën një frekuencë: gjëmimin, erën dhe zhurmën nga prekja e mikrofonit"
+  },
+  "fx_high_pass_keywords": {
+   "en": "af722af105deb853",
+   "value": [
+    "high pass",
+    "low cut",
+    "HPF",
+    "filtër basi",
+    "zhurmë ere",
+    "gjëmim"
+   ]
+  },
+  "fx_invert": {
+   "en": "57a101a63fcc1d52",
+   "value": "Përmbys polaritetin"
+  },
+  "fx_invert_about": {
+   "en": "b8c47dbbd8bdf316",
+   "value": "E kthen formën e valës kokëposhtë"
+  },
+  "fx_invert_keywords": {
+   "en": "d22b73728b371ade",
+   "value": [
+    "polaritet",
+    "fazë",
+    "invert",
+    "përmbys valën"
+   ]
+  },
+  "fx_limiter": {
+   "en": "07e904dfd81f9e97",
+   "value": "Kufizues"
+  },
+  "fx_limiter_about": {
+   "en": "e86a332dcb4e43ca",
+   "value": "Mban kulmet nën tavan dhe e bën tingullin në tërësi më të fortë"
+  },
+  "fx_limiter_keywords": {
+   "en": "ee1d19a953718da6",
+   "value": [
+    "limiter",
+    "kulme",
+    "clipping",
+    "tavan",
+    "brickwall"
+   ]
+  },
+  "fx_loudness": {
+   "en": "28ec7ec0b2dd5de3",
+   "value": "Normalizo fortësinë"
+  },
+  "fx_loudness_about": {
+   "en": "723e5d30adf962b1",
+   "value": "Cakton fortësinë e perceptuar të tingullit, në LUFS"
+  },
+  "fx_loudness_keywords": {
+   "en": "7d7ce02627e77f75",
+   "value": [
+    "LUFS",
+    "normalizim volumi",
+    "fortësi e perceptuar",
+    "EBU R128",
+    "podkast"
+   ]
+  },
+  "fx_low_pass": {
+   "en": "86b4f032c2f4a1ab",
+   "value": "Filtër kalimposhtë"
+  },
+  "fx_low_pass_about": {
+   "en": "514f0aba4397c9fe",
+   "value": "Heq tingujt mbi një frekuencë: fëshfërimën dhe tingujt e mprehtë"
+  },
+  "fx_low_pass_keywords": {
+   "en": "a7c6cfb947cdcbcf",
+   "value": [
+    "low pass",
+    "high cut",
+    "LPF",
+    "filtër i frekuencave të larta",
+    "fëshfërimë"
+   ]
+  },
+  "fx_metronome": {
+   "en": "54344efa00cb4d33",
+   "value": "Metronom"
+  },
+  "fx_metronome_about": {
+   "en": "abc42f05468a75a6",
+   "value": "Një klik në çdo rrahje"
+  },
+  "fx_metronome_keywords": {
+   "en": "0af2496621ce6b56",
+   "value": [
+    "metronom",
+    "ritëm",
+    "BPM",
+    "rrahje",
+    "click track"
+   ]
+  },
+  "fx_mid_side": {
+   "en": "9f09d1808a1ed98f",
+   "value": "Mid/side"
+  },
+  "fx_mid_side_about": {
+   "en": "58a945d0ca8d0cd9",
+   "value": "Ngre ose ul nivelin e qendrës dhe të anëve të stereos: zgjeroje, ngushtoje ose hiq qendrën"
+  },
+  "fx_mid_side_keywords": {
+   "en": "b78dcf0a99b53558",
+   "value": [
+    "mid/side",
+    "M/S",
+    "gjerësi stereo",
+    "hiq qendrën",
+    "karaoke",
+    "hiq vokalin"
+   ]
+  },
+  "fx_noise": {
+   "en": "39a3d782138bef7f",
+   "value": "Zhurmë"
+  },
+  "fx_noise_about": {
+   "en": "30636704795e4d67",
+   "value": "Zhurmë e bardhë, rozë ose kafe"
+  },
+  "fx_noise_keywords": {
+   "en": "958821ce69411685",
+   "value": [
+    "zhurmë e bardhë",
+    "zhurmë rozë",
+    "zhurmë kafe",
+    "gjenerues zhurme"
+   ]
+  },
+  "fx_noise_reduction": {
+   "en": "be1f1749dc03768d",
+   "value": "Reduktim i zhurmës"
+  },
+  "fx_noise_reduction_about": {
+   "en": "593d79f4941c25a0",
+   "value": "Mëson zhurmën dhe pastaj e heq"
+  },
+  "fx_noise_reduction_keywords": {
+   "en": "74d24769e021dcd7",
+   "value": [
+    "pastrim audioje",
+    "heq zhurmën",
+    "denoise",
+    "fëshfërimë",
+    "zhurmë ventilatori"
+   ]
+  },
+  "fx_normalize": {
+   "en": "ed2d6edfb1839577",
+   "value": "Normalizo"
+  },
+  "fx_normalize_about": {
+   "en": "c410fd0ccaa9c4ee",
+   "value": "E çon kulmin më të lartë në nivelin e caktuar"
+  },
+  "fx_normalize_keywords": {
+   "en": "3fa9728c91b6d913",
+   "value": [
+    "normalizim",
+    "kulm",
+    "nivel maksimal",
+    "volum",
+    "normalize"
+   ]
+  },
+  "fx_notch": {
+   "en": "9e76508c7871dd42",
+   "value": "Filtër notch"
+  },
+  "fx_notch_about": {
+   "en": "c8ee5c5e11cc18ed",
+   "value": "Heq një frekuencë, si gumëzhima nga rrjeti elektrik"
+  },
+  "fx_notch_keywords": {
+   "en": "58941da4c1c92443",
+   "value": [
+    "notch",
+    "filtër brezndalues",
+    "gumëzhimë elektrike",
+    "50 Hz",
+    "60 Hz"
+   ]
+  },
+  "fx_pan": {
+   "en": "101b6a54c377049a",
+   "value": "Pan"
+  },
+  "fx_pan_about": {
+   "en": "59156715b0c45493",
+   "value": "E zhvendos tingullin majtas ose djathtas"
+  },
+  "fx_pan_keywords": {
+   "en": "2e688e4f851df71c",
+   "value": [
+    "pan",
+    "panning",
+    "pozicion stereo",
+    "majtas",
+    "djathtas"
+   ]
+  },
+  "fx_paulstretch": {
+   "en": "90436526bdcb0509",
+   "value": "Paulstretch"
+  },
+  "fx_paulstretch_about": {
+   "en": "96dc94cfc997f981",
+   "value": "E zgjat jashtë mase tingullin dhe e kthen në një shtresë të ngadaltë vezulluese"
+  },
+  "fx_paulstretch_keywords": {
+   "en": "bd24dfe824d1f6a0",
+   "value": [
+    "paulstretch",
+    "zgjatje ekstreme",
+    "ambient",
+    "drone",
+    "time stretch"
+   ]
+  },
+  "fx_phaser": {
+   "en": "b11e2e2d9ae0825e",
+   "value": "Phaser"
+  },
+  "fx_phaser_about": {
+   "en": "79d668b699f8d920",
+   "value": "Një tingull që lëviz si vorbull"
+  },
+  "fx_phaser_keywords": {
+   "en": "252de27a9b5fcee5",
+   "value": [
+    "phaser",
+    "fazë",
+    "modulim",
+    "vorbull"
+   ]
+  },
+  "fx_pitch": {
+   "en": "df18a2f4a3f57b1a",
+   "value": "Ndrysho lartësinë e tonit"
+  },
+  "fx_pitch_about": {
+   "en": "5bff27055d6723bb",
+   "value": "Ton më i lartë ose më i ulët, me të njëjtën kohëzgjatje"
+  },
+  "fx_pitch_keywords": {
+   "en": "08dbf392a89249b9",
+   "value": [
+    "pitch shift",
+    "transpozim",
+    "gjysmëton",
+    "zë më i thellë",
+    "oktavë"
+   ]
+  },
+  "fx_repair": {
+   "en": "b2d092f7055bcc9d",
+   "value": "Riparo"
+  },
+  "fx_repair_about": {
+   "en": "41729ab36e313315",
+   "value": "Plotëson një defekt të shkurtër nga tingulli në të dyja anët"
+  },
+  "fx_repair_keywords": {
+   "en": "f07c18a5c30370cc",
+   "value": [
+    "riparim",
+    "ndërprerje",
+    "defekt audioje",
+    "interpolim"
+   ]
+  },
+  "fx_repeat": {
+   "en": "da8cb6d87f3d83f1",
+   "value": "Përsërit"
+  },
+  "fx_repeat_about": {
+   "en": "989bdbbb7f952182",
+   "value": "E luan përzgjedhjen disa herë radhazi"
+  },
+  "fx_repeat_keywords": {
+   "en": "d956061b55e7cedc",
+   "value": [
+    "përsërit",
+    "loop",
+    "cikël",
+    "dyfisho audion"
+   ]
+  },
+  "fx_reverb": {
+   "en": "16c6a9d2f7b0a444",
+   "value": "Reverberim"
+  },
+  "fx_reverb_about": {
+   "en": "db9d27ea2c837d7c",
+   "value": "Tingëllon sikur të ishe në një dhomë ose sallë"
+  },
+  "fx_reverb_keywords": {
+   "en": "9d9692328a27f3dd",
+   "value": [
+    "reverb",
+    "akustikë",
+    "sallë",
+    "hapësirë",
+    "kishë"
+   ]
+  },
+  "fx_reverse": {
+   "en": "6acca1dd2338c730",
+   "value": "Përmbyse"
+  },
+  "fx_reverse_about": {
+   "en": "2d60ff4697e8b91d",
+   "value": "E luan tingullin mbrapsht"
+  },
+  "fx_reverse_keywords": {
+   "en": "8fd6f3c5bd46c409",
+   "value": [
+    "mbrapsht",
+    "reverse",
+    "nga fundi",
+    "luajtje së prapthi"
+   ]
+  },
+  "fx_ring_mod": {
+   "en": "7372813d09b4bbed",
+   "value": "Modulator unazor"
+  },
+  "fx_ring_mod_about": {
+   "en": "80344780fcb61f6d",
+   "value": "Tone metalike, robotike, si kambana"
+  },
+  "fx_ring_mod_keywords": {
+   "en": "14d37e5138e35e60",
+   "value": [
+    "ring mod",
+    "robotik",
+    "kambanë",
+    "metalik",
+    "dalek"
+   ]
+  },
+  "fx_robot": {
+   "en": "fbb26e469ed0c787",
+   "value": "Zë roboti"
+  },
+  "fx_robot_about": {
+   "en": "025926d065c55d01",
+   "value": "E kthen të folurin në zë roboti ose pëshpërimë (vocoder)"
+  },
+  "fx_robot_keywords": {
+   "en": "84e8d8fd2f2ea570",
+   "value": [
+    "robot",
+    "vocoder",
+    "zë sintetik",
+    "pëshpërimë",
+    "ndrysho zërin"
+   ]
+  },
+  "fx_sample_rate": {
+   "en": "89207b47e50a7535",
+   "value": "Ndrysho frekuencën e mostrimit"
+  },
+  "fx_sample_rate_about": {
+   "en": "ad230c2010b766a4",
+   "value": "E konverton në një frekuencë tjetër mostrimi pa ndryshuar tingullin"
+  },
+  "fx_sample_rate_keywords": {
+   "en": "68dcfe54130d3e00",
+   "value": [
+    "mostrim",
+    "resampling",
+    "frekuencë",
+    "44,1 kHz",
+    "48 kHz"
+   ]
+  },
+  "fx_silence": {
+   "en": "7f35f4119918d6bf",
+   "value": "Heshtje"
+  },
+  "fx_silence_about": {
+   "en": "ee8bd0e929e3b7ca",
+   "value": "Një hapësirë pa asnjë tingull"
+  },
+  "fx_silence_keywords": {
+   "en": "f7bcd926d2746dd8",
+   "value": [
+    "heshtje",
+    "pauzë",
+    "boshllëk",
+    "pa zë"
+   ]
+  },
+  "fx_speed": {
+   "en": "3b006be0b1f0493f",
+   "value": "Shpejtësia"
+  },
+  "fx_speed_about": {
+   "en": "fa680cf96a7121a1",
+   "value": "Më shpejt e me ton më të lartë, ose më ngadalë e me ton më të ulët, si në një pllakë gramafoni"
+  },
+  "fx_speed_keywords": {
+   "en": "dbe1cdbe71add68b",
+   "value": [
+    "përshpejto",
+    "ngadalëso",
+    "shpejtësia e luajtjes",
+    "vinil",
+    "rpm"
+   ]
+  },
+  "fx_studio_fade": {
+   "en": "0978834b85d21871",
+   "value": "Ulje graduale studioje"
+  },
+  "fx_studio_fade_about": {
+   "en": "e2bc43b818ae52c0",
+   "value": "Një ulje graduale muzikore: frekuencat e larta shuhen të parat, si kur një grup mbyll këngën"
+  },
+  "fx_studio_fade_keywords": {
+   "en": "57b788a91ec7a54a",
+   "value": [
+    "fade out",
+    "mbyllje kënge",
+    "fund kënge",
+    "fade radioje"
+   ]
+  },
+  "fx_subtract": {
+   "en": "f56255db88eab3b8",
+   "value": "Zbrit kanalet"
+  },
+  "fx_subtract_about": {
+   "en": "78259dc896d01321",
+   "value": "Një kanal minus tjetri: anulon zhurmën që vetëm mikrofoni i dytë kapi"
+  },
+  "fx_subtract_keywords": {
+   "en": "71db27edb8cdd9c0",
+   "value": [
+    "zbritje kanalesh",
+    "mikrofon reference",
+    "diferencë",
+    "anulim zhurme",
+    "fazë"
+   ]
+  },
+  "fx_tempo": {
+   "en": "3c5e9572363560b7",
+   "value": "Tempo"
+  },
+  "fx_tempo_about": {
+   "en": "bf7e78f6fdc15fb6",
+   "value": "Më shpejt ose më ngadalë, me të njëjtën lartësi toni"
+  },
+  "fx_tempo_keywords": {
+   "en": "05e2ff70bf743f0b",
+   "value": [
+    "tempo",
+    "BPM",
+    "time stretch",
+    "ngadalëso pa ndryshuar tonin"
+   ]
+  },
+  "fx_to_mono": {
+   "en": "bf07cf2c8fdcd6fa",
+   "value": "Konverto në mono"
+  },
+  "fx_to_mono_about": {
+   "en": "91039c66252476a4",
+   "value": "I përzien kanalet në një kanal të vetëm"
+  },
+  "fx_to_mono_keywords": {
+   "en": "3f515e8350a4e739",
+   "value": [
+    "mono",
+    "bashko kanalet",
+    "një kanal",
+    "downmix"
+   ]
+  },
+  "fx_to_stereo": {
+   "en": "22b8dadce1b64a18",
+   "value": "Konverto në stereo"
+  },
+  "fx_to_stereo_about": {
+   "en": "df6e5e62c726e06f",
+   "value": "I njëjti tingull majtas dhe djathtas"
+  },
+  "fx_to_stereo_keywords": {
+   "en": "7799a8718bfe42a5",
+   "value": [
+    "stereo",
+    "dy kanale",
+    "dyfisho kanalin"
+   ]
+  },
+  "fx_tone": {
+   "en": "984ede66dea3cc8e",
+   "value": "Ton"
+  },
+  "fx_tone_about": {
+   "en": "5246fefafbab1568",
+   "value": "Një notë e qëndrueshme: sinusoidale, katrore, me dhëmbë sharre ose trekëndore"
+  },
+  "fx_tone_keywords": {
+   "en": "f108785a56c00cba",
+   "value": [
+    "ton prove",
+    "sinus",
+    "sinjal prove",
+    "oscilator",
+    "bip",
+    "sintetizator"
+   ]
+  },
+  "fx_tremolo": {
+   "en": "8cb03f7a2788e5a2",
+   "value": "Tremolo"
+  },
+  "fx_tremolo_about": {
+   "en": "b0122ae349131f80",
+   "value": "E ngre dhe e ul volumin me pulsime"
+  },
+  "fx_tremolo_keywords": {
+   "en": "69a0c1f6e701c32f",
+   "value": [
+    "tremolo",
+    "pulsim",
+    "modulim volumi",
+    "helikopter"
+   ]
+  },
+  "fx_truncate_silence": {
+   "en": "323a922793fd164f",
+   "value": "Shkurto pauzat"
+  },
+  "fx_truncate_silence_about": {
+   "en": "7bee05d956aa9617",
+   "value": "I shkurton heshtjet e gjata"
+  },
+  "fx_truncate_silence_keywords": {
+   "en": "1b4b95f21e8bb019",
+   "value": [
+    "pauza të gjata",
+    "heshtje",
+    "hiq pauzat",
+    "boshllëqe në të folur"
+   ]
+  },
+  "fx_vibrato": {
+   "en": "98ea310c27724a5e",
+   "value": "Vibrato"
+  },
+  "fx_vibrato_about": {
+   "en": "8e4ff9e617905e63",
+   "value": "E luhat lartësinë e tonit"
+  },
+  "fx_vibrato_keywords": {
+   "en": "92edd377345aad0a",
+   "value": [
+    "vibrato",
+    "luhatje toni",
+    "modulim",
+    "dridhje zëri"
+   ]
+  },
+  "fx_wah": {
+   "en": "76e746f4753da0a0",
+   "value": "Wah-wah"
+  },
+  "fx_wah_about": {
+   "en": "4449cc91b4f51330",
+   "value": "Një filtër që lëviz dhe tingëllon sikur flet"
+  },
+  "fx_wah_keywords": {
+   "en": "ab0654a7b33a4fbc",
+   "value": [
+    "wah",
+    "auto wah",
+    "pedal kitare",
+    "funk",
+    "filtër"
+   ]
+  },
+  "go_to_start": {
+   "en": "3f4052b8a620eec2",
+   "value": "Shko në fillim"
+  },
+  "h_insert": {
+   "en": "db7cdc7573e1b6b9",
+   "value": "Fut skedar"
+  },
+  "h_new": {
+   "en": "e9f7cceb39860c56",
+   "value": "I ri"
+  },
+  "h_open": {
+   "en": "3e52f04f92e08070",
+   "value": "Hap"
+  },
+  "h_recovered": {
+   "en": "97b5ada78afacad6",
+   "value": "Regjistrim (i rikuperuar)"
+  },
+  "h_silence": {
+   "en": "7f35f4119918d6bf",
+   "value": "Heshtje"
+  },
+  "history": {
+   "en": "4a420f71fffa9e49",
+   "value": "Historiku"
+  },
+  "info_dc": {
+   "en": "bfba91a8804f3a14",
+   "value": "Zhvendosje prej %1$.0f dB"
+  },
+  "info_estimated_noise": {
+   "en": "5ea7f246c746654e",
+   "value": "Zhurma u vlerësua nga çastet më të qeta. Për një përputhje më të saktë, përzgjidh një pjesë me vetëm zhurmë dhe mësoje."
+  },
+  "info_learn_noise": {
+   "en": "7cc1a9e4fc901bab",
+   "value": "Përzgjidh një pjesë ku ka vetëm zhurmë dhe mësoje. Pastaj përzgjidh pjesën që do të pastrosh."
+  },
+  "info_learned_noise": {
+   "en": "1297f8e6b1bb4901",
+   "value": "Zhurma u mësua nga %1$.1f s zhurmë"
+  },
+  "info_lufs": {
+   "en": "d98de0ff1fe6753b",
+   "value": "Tani %1$.1f LUFS"
+  },
+  "info_needs_stereo": {
+   "en": "d2b9484d2c3fa96b",
+   "value": "Duhet audio stereo: në mono s’ka çfarë të hiqet."
+  },
+  "info_no_dc": {
+   "en": "8dfbdc9bda2d527d",
+   "value": "Nuk ka zhvendosje për të hequr"
+  },
+  "info_no_pauses": {
+   "en": "7b542f4a3daadb8c",
+   "value": "Nuk ka pauza aq të gjata"
+  },
+  "info_no_speech": {
+   "en": "e49d273b9426e6f8",
+   "value": "Nuk u gjet të folur"
+  },
+  "info_pauses": {
+   "en": "8ae932919f114053",
+   "value": "Pauza të gjetura: %1$d. Kursehen %2$.1f s."
+  },
+  "info_repair": {
+   "en": "a701716fe9e43887",
+   "value": "U plotësua nga tingulli në të dyja anët"
+  },
+  "info_repair_too_long": {
+   "en": "ed2f61de421b5568",
+   "value": "Përzgjidh një defekt të shkurtër, më pak se një çerek sekonde."
+  },
+  "info_silent": {
+   "en": "a6c3d4370403150a",
+   "value": "Ka vetëm heshtje. S’ka çfarë të matet"
+  },
+  "info_speech": {
+   "en": "c2b3d10635efa537",
+   "value": "Ka të folur në %1$.0f%%"
+  },
+  "info_subtract_match": {
+   "en": "4860e77d14fbcbe7",
+   "value": "Përputhja më e mirë: %1$.0f%%, zhvendosja %2$.2f ms, anulon %3$.1f dB"
+  },
+  "input_builtin": {
+   "en": "f278a4ae9d2589a5",
+   "value": "Mikrofoni i telefonit"
+  },
+  "input_headset": {
+   "en": "5f72da64f060b3a5",
+   "value": "Mikrofoni i kufjeve"
+  },
+  "input_usb": {
+   "en": "ce7a0e7e5ac719ee",
+   "value": "USB: %1$s"
+  },
+  "insert_file": {
+   "en": "765b04550c97bdb2",
+   "value": "Fut skedar…"
+  },
+  "insert_silence": {
+   "en": "8d3268d0d1c41ded",
+   "value": "Fut heshtje"
+  },
+  "insert_silence_menu": {
+   "en": "0f6c1ec3e8b7883b",
+   "value": "Fut heshtje…"
+  },
+  "kbps": {
+   "en": "2f2b90b6b2f76255",
+   "value": "%1$d kbps"
+  },
+  "keep_screen_on": {
+   "en": "3bbc6a9cf04c274f",
+   "value": "Mbaje ekranin ndezur"
+  },
+  "khz": {
+   "en": "527946b1aa0dcb68",
+   "value": "%1$s kHz"
+  },
+  "learn_from_selection": {
+   "en": "6299b16117a469f7",
+   "value": "Mëso zhurmën nga përzgjedhja"
+  },
+  "length": {
+   "en": "643687bc3adaac76",
+   "value": "Kohëzgjatja"
+  },
+  "loop": {
+   "en": "06064e8c514b058c",
+   "value": "Përsërit vazhdimisht"
+  },
+  "measuring": {
+   "en": "894bf8cc1f8a881b",
+   "value": "Po matet…"
+  },
+  "menu_analyse": {
+   "en": "b4a983b3c69cbcf8",
+   "value": "Analizo…"
+  },
+  "menu_export": {
+   "en": "e26befc88c232a9a",
+   "value": "Eksporto…"
+  },
+  "menu_history": {
+   "en": "5b34129805d9dd6d",
+   "value": "Historiku…"
+  },
+  "menu_new": {
+   "en": "e9f7cceb39860c56",
+   "value": "I ri"
+  },
+  "menu_open": {
+   "en": "d464dd012d44dafc",
+   "value": "Hap…"
+  },
+  "menu_settings": {
+   "en": "83909f82446ee9c3",
+   "value": "Cilësimet"
+  },
+  "mic_camcorder": {
+   "en": "584754868fb6f7db",
+   "value": "Kamerë video"
+  },
+  "mic_camcorder_about": {
+   "en": "3526519aba926618",
+   "value": "I përshtatur për mikrofonin e drejtuar nga e njëjta anë si kamera."
+  },
+  "mic_standard": {
+   "en": "d998c212030bc7c2",
+   "value": "Standard"
+  },
+  "mic_standard_about": {
+   "en": "840028a91434a26b",
+   "value": "Rregullimi i zakonshëm i telefonit për regjistrim."
+  },
+  "mic_unprocessed": {
+   "en": "3fb29ee322c15c66",
+   "value": "Pa përpunim"
+  },
+  "mic_unprocessed_about": {
+   "en": "2951f30651b5d6f1",
+   "value": "Drejtpërdrejt nga mikrofoni. Më i përshtatshëm për muzikë."
+  },
+  "mic_voice": {
+   "en": "75d5a120334e208c",
+   "value": "Zë"
+  },
+  "mic_voice_about": {
+   "en": "46ac59a2cd32e6b2",
+   "value": "I përshtatur për të folur."
+  },
+  "mono": {
+   "en": "a7014c705fdd2baf",
+   "value": "mono"
+  },
+  "more": {
+   "en": "01c2cb66faeb38d5",
+   "value": "Më shumë"
+  },
+  "ms_value": {
+   "en": "a2f230a93b6015b7",
+   "value": "%1$d ms"
+  },
+  "n_channels": {
+   "en": "a6e7f2b458f9cbaa",
+   "value": {
+    "one": "%1$d kanal",
+    "other": "%1$d kanale"
+   }
+  },
+  "no_effects_found": {
+   "en": "f1871d1dfe884ec6",
+   "value": "Asnjë efekt nuk përputhet."
+  },
+  "no_settings_found": {
+   "en": "a5f2eda2927e188f",
+   "value": "Asnjë cilësim nuk përputhet."
+  },
+  "note_converted": {
+   "en": "7c0c72004cdf475b",
+   "value": "U konvertua në %1$s"
+  },
+  "note_copied": {
+   "en": "07e04484867c17d3",
+   "value": "U kopjua"
+  },
+  "note_learned": {
+   "en": "c3e17c387cf6fdea",
+   "value": "Zhurma u mësua"
+  },
+  "note_recovered": {
+   "en": "3f00a5cc50ecfdee",
+   "value": "U rikuperua regjistrimi që ishte në vazhdim"
+  },
+  "note_saved": {
+   "en": "1c4fc8c5ffba2b0b",
+   "value": "U ruajt %1$s"
+  },
+  "o_12": {
+   "en": "f9cacf3cb91a12e0",
+   "value": "12"
+  },
+  "o_4": {
+   "en": "2bf175f9655e7bb7",
+   "value": "4"
+  },
+  "o_6": {
+   "en": "92e9e7e5922d26e1",
+   "value": "6"
+  },
+  "o_8": {
+   "en": "ade1a1c2a61af0f2",
+   "value": "8"
+  },
+  "o_beep": {
+   "en": "b845f0274108a86c",
+   "value": "Bip"
+  },
+  "o_both": {
+   "en": "69578b7dd7723fa1",
+   "value": "Të dy"
+  },
+  "o_both_mixed": {
+   "en": "a491ca3e5a0d867e",
+   "value": "Të dy, të përzier"
+  },
+  "o_brown": {
+   "en": "df769e91953723fe",
+   "value": "Kafe"
+  },
+  "o_buzz": {
+   "en": "145cc2d6447709c2",
+   "value": "Gumëzhimë"
+  },
+  "o_click": {
+   "en": "a18387bc0be54c32",
+   "value": "Klik"
+  },
+  "o_cut_out": {
+   "en": "5af05fb6661e4d6a",
+   "value": "Hiqe"
+  },
+  "o_even_hertz": {
+   "en": "5b7a669a2fee0e30",
+   "value": "Baras në herc"
+  },
+  "o_even_loudness": {
+   "en": "bf8a927d0e44fe35",
+   "value": "Hapa të barabartë në fortësinë e perceptuar"
+  },
+  "o_even_pitch": {
+   "en": "bfa4ed9f7a5f6d92",
+   "value": "Baras në lartësi toni"
+  },
+  "o_fast_start": {
+   "en": "d273dff2f9ed5253",
+   "value": "Fillim i shpejtë"
+  },
+  "o_fuzz": {
+   "en": "795db18c71f1e8c6",
+   "value": "Fuzz"
+  },
+  "o_hard_clip": {
+   "en": "d15b234b20c53fc4",
+   "value": "Prerje e fortë"
+  },
+  "o_left_minus_right": {
+   "en": "9502ab62cc465336",
+   "value": "Djathtas nga majtas"
+  },
+  "o_left_only": {
+   "en": "2bc90a5d5b97faa0",
+   "value": "Vetëm majtas"
+  },
+  "o_linear": {
+   "en": "d442a8d2da1d814b",
+   "value": "Lineare"
+  },
+  "o_mix_in": {
+   "en": "4ac84fc2e7502d85",
+   "value": "Përzieje"
+  },
+  "o_not_speech": {
+   "en": "e1ce32a135039e6f",
+   "value": "Pjesët pa të folur"
+  },
+  "o_overdrive": {
+   "en": "b593ed1491c58fbd",
+   "value": "Overdrive"
+  },
+  "o_pink": {
+   "en": "c22d32e96577651b",
+   "value": "Rozë"
+  },
+  "o_rate_16k": {
+   "en": "8c1f73942112be98",
+   "value": "16 kHz (të folur)"
+  },
+  "o_rate_22k": {
+   "en": "999bfa3c30764a50",
+   "value": "22,05 kHz"
+  },
+  "o_rate_32k": {
+   "en": "bc1e869f60fa11e6",
+   "value": "32 kHz"
+  },
+  "o_rate_44k": {
+   "en": "bf7b658cf3f52cf6",
+   "value": "44,1 kHz (CD)"
+  },
+  "o_rate_48k": {
+   "en": "0921c485db72176b",
+   "value": "48 kHz (video)"
+  },
+  "o_rate_8k": {
+   "en": "60ec7af5fe37aa14",
+   "value": "8 kHz (linjë telefonike)"
+  },
+  "o_rate_96k": {
+   "en": "5c4f92ef875f99f5",
+   "value": "96 kHz"
+  },
+  "o_replace": {
+   "en": "b010c8a5dc2768ff",
+   "value": "Zëvendësoje"
+  },
+  "o_right_minus_left": {
+   "en": "ecf65f617478791a",
+   "value": "Majtas nga djathtas"
+  },
+  "o_right_only": {
+   "en": "d86ce3cb05bc7a68",
+   "value": "Vetëm djathtas"
+  },
+  "o_saw": {
+   "en": "543f4d4b40fc6d46",
+   "value": "Dhëmbë sharre"
+  },
+  "o_sine": {
+   "en": "2a2586beab08bd28",
+   "value": "Sinusoidale"
+  },
+  "o_slope_12": {
+   "en": "4adb6b26d5545bfa",
+   "value": "E butë (12 dB/oktavë)"
+  },
+  "o_slope_24": {
+   "en": "71710a05a781be01",
+   "value": "E fortë (24 dB/oktavë)"
+  },
+  "o_slope_48": {
+   "en": "e1b180ca1f5e70a0",
+   "value": "E pjerrët (48 dB/oktavë)"
+  },
+  "o_slow_start": {
+   "en": "5670eaa7b1215872",
+   "value": "Fillim i ngadaltë"
+  },
+  "o_smooth": {
+   "en": "354c8bc5c8da5a6e",
+   "value": "E butë"
+  },
+  "o_square": {
+   "en": "39287346366fc206",
+   "value": "Katrore"
+  },
+  "o_the_speech": {
+   "en": "a094bf75afccb678",
+   "value": "Të folurit"
+  },
+  "o_triangle": {
+   "en": "266246f09e1d9d73",
+   "value": "Trekëndore"
+  },
+  "o_tube": {
+   "en": "7869ecd126c017fd",
+   "value": "Llambë elektronike"
+  },
+  "o_turn_down": {
+   "en": "6ce65f223e443265",
+   "value": "Ule nivelin"
+  },
+  "o_whisper": {
+   "en": "6d013c3daaa98bde",
+   "value": "Pëshpërimë"
+  },
+  "o_white": {
+   "en": "44866e4d8a839726",
+   "value": "E bardhë"
+  },
+  "o_wood": {
+   "en": "d47b561414043c5a",
+   "value": "Bllok druri"
+  },
+  "off": {
+   "en": "50accd740fa2e736",
+   "value": "Joaktiv"
+  },
+  "ok": {
+   "en": "98c4922bb641c65c",
+   "value": "Në rregull"
+  },
+  "p_accent": {
+   "en": "6741427f8cdadb9a",
+   "value": "Thekso rrahjen e parë"
+  },
+  "p_amount": {
+   "en": "0c734d6891788564",
+   "value": "Sasia"
+  },
+  "p_attack": {
+   "en": "96540023dafdb96c",
+   "value": "Koha e reagimit"
+  },
+  "p_balance": {
+   "en": "619ef58e1d896d5b",
+   "value": "Balanca (majtas–djathtas)"
+  },
+  "p_base_freq": {
+   "en": "ade683f4f821c7e7",
+   "value": "Frekuenca më e ulët"
+  },
+  "p_bass": {
+   "en": "d35775cbe73a6a25",
+   "value": "Baset"
+  },
+  "p_beats_per_bar": {
+   "en": "d0700ab06c53ad95",
+   "value": "Rrahje për masë"
+  },
+  "p_bits": {
+   "en": "b560dec775a82651",
+   "value": "Bit"
+  },
+  "p_bpm": {
+   "en": "8dc61aed6f9a5104",
+   "value": "Rrahje në minutë"
+  },
+  "p_carrier": {
+   "en": "75d5a120334e208c",
+   "value": "Zëri"
+  },
+  "p_ceiling": {
+   "en": "4275c05172abd7fb",
+   "value": "Tavani"
+  },
+  "p_centre": {
+   "en": "b1e72573148f9b0e",
+   "value": "Qendra"
+  },
+  "p_channels_which": {
+   "en": "dd66de3ebcac10f1",
+   "value": "Kanalet"
+  },
+  "p_clip_threshold": {
+   "en": "c39c32cee628092e",
+   "value": "Prerje mbi"
+  },
+  "p_colour": {
+   "en": "6171f3a02c02dd0b",
+   "value": "Ngjyra"
+  },
+  "p_cutoff": {
+   "en": "dc3b100b8cdb3a36",
+   "value": "Frekuenca e prerjes"
+  },
+  "p_damping": {
+   "en": "afc3e5d6a751f581",
+   "value": "Amortizimi"
+  },
+  "p_delay": {
+   "en": "4a400818d5d271ad",
+   "value": "Vonesa"
+  },
+  "p_depth": {
+   "en": "99ac4d03c3061f3a",
+   "value": "Thellësia"
+  },
+  "p_depth_ms": {
+   "en": "99ac4d03c3061f3a",
+   "value": "Thellësia"
+  },
+  "p_depth_semitones": {
+   "en": "99ac4d03c3061f3a",
+   "value": "Thellësia"
+  },
+  "p_digits": {
+   "en": "0e861fd3ad2071a4",
+   "value": "Shifrat"
+  },
+  "p_downsample": {
+   "en": "a89404c814211cf2",
+   "value": "Pjesëto frekuencën e mostrimit me"
+  },
+  "p_drive": {
+   "en": "5d8a71f71bc680c9",
+   "value": "Ngopja"
+  },
+  "p_dry": {
+   "en": "f57ad74be6b510fb",
+   "value": "Niveli i origjinalit"
+  },
+  "p_duration": {
+   "en": "643687bc3adaac76",
+   "value": "Kohëzgjatja"
+  },
+  "p_echo_level": {
+   "en": "a559ae6ed4ad0ca9",
+   "value": "Niveli i jehonës"
+  },
+  "p_end_freq": {
+   "en": "7f13a5171025012a",
+   "value": "Frekuenca përfundimtare"
+  },
+  "p_end_level": {
+   "en": "5c1fc39bd0a2ab53",
+   "value": "Niveli përfundimtar"
+  },
+  "p_feedback": {
+   "en": "ce7780b9cd7ed16a",
+   "value": "Rikthimi"
+  },
+  "p_frequency": {
+   "en": "4f05115238cf73e9",
+   "value": "Frekuenca"
+  },
+  "p_gain": {
+   "en": "83889f2e8b7d42d7",
+   "value": "Përforcimi"
+  },
+  "p_gap": {
+   "en": "df708ece3529bcba",
+   "value": "Boshllëku"
+  },
+  "p_harmonics": {
+   "en": "aa6913813265c4c3",
+   "value": "Edhe harmonikat e saj"
+  },
+  "p_hold": {
+   "en": "ab0032a1fb28d37a",
+   "value": "Koha e mbajtjes"
+  },
+  "p_how": {
+   "en": "3762523ec9a7e4f1",
+   "value": "Mbi përzgjedhjen"
+  },
+  "p_input_gain": {
+   "en": "99cbc34f2be441ff",
+   "value": "Përforcimi në hyrje"
+  },
+  "p_knee": {
+   "en": "a0712c8461bb0758",
+   "value": "Gjuri"
+  },
+  "p_level": {
+   "en": "0608743fc1736d86",
+   "value": "Niveli"
+  },
+  "p_limit_peaks": {
+   "en": "3a822bc096f427fa",
+   "value": "Mbaji kulmet nën −1 dB"
+  },
+  "p_make_room": {
+   "en": "9be1d1f797e4abed",
+   "value": "Ul nivelin për t’i bërë vend"
+  },
+  "p_makeup": {
+   "en": "59acdb75b68b3cbb",
+   "value": "Përforcimi kompensues"
+  },
+  "p_match_automatically": {
+   "en": "f760cfe7bb29d727",
+   "value": "Përputhi automatikisht"
+  },
+  "p_max_width": {
+   "en": "fb1056e00a4be8ba",
+   "value": "Kliku më i gjatë"
+  },
+  "p_middle": {
+   "en": "23f876845c5fdc93",
+   "value": "Qendra"
+  },
+  "p_mix": {
+   "en": "8f9aac5d060d23c2",
+   "value": "Përzierja"
+  },
+  "p_narrowness": {
+   "en": "f9cbd7e42906b043",
+   "value": "Ngushtësia"
+  },
+  "p_offset": {
+   "en": "0f0e13abf9b2bb67",
+   "value": "Zhvendosja"
+  },
+  "p_padding": {
+   "en": "7b55f4b79a8e5633",
+   "value": "Mbaj rreth të folurit"
+  },
+  "p_pan": {
+   "en": "a541b5d06678a575",
+   "value": "Pan (majtas–djathtas)"
+  },
+  "p_pauses_longer": {
+   "en": "63db4335e1721dd7",
+   "value": "Pauza më të gjata se"
+  },
+  "p_peak": {
+   "en": "2d3d576dede9bf2d",
+   "value": "Niveli kulmor"
+  },
+  "p_rate": {
+   "en": "abd6544c587c1bc4",
+   "value": "Shpejtësia"
+  },
+  "p_ratio": {
+   "en": "a2564c658142815f",
+   "value": "Raporti"
+  },
+  "p_reduction": {
+   "en": "cde1c92a97a787bb",
+   "value": "Ul me"
+  },
+  "p_release": {
+   "en": "3c449ba17a333bf2",
+   "value": "Koha e çlirimit"
+  },
+  "p_resonance": {
+   "en": "687f952941f5addb",
+   "value": "Rezonanca"
+  },
+  "p_ring_on": {
+   "en": "35a00084d89a042a",
+   "value": "Lëre jehonën të vazhdojë"
+  },
+  "p_robot_pitch": {
+   "en": "a9224dbb7ef9dc53",
+   "value": "Lartësia e tonit të robotit"
+  },
+  "p_room_size": {
+   "en": "5e5dd59429e19a1a",
+   "value": "Madhësia e dhomës"
+  },
+  "p_sample_rate": {
+   "en": "56d427a070ad46b2",
+   "value": "Frekuenca e mostrimit"
+  },
+  "p_semitones": {
+   "en": "844f349cdae66781",
+   "value": "Gjysmëtone"
+  },
+  "p_sensitivity": {
+   "en": "37eaa09132c0b648",
+   "value": "Ndjeshmëria"
+  },
+  "p_separate_channels": {
+   "en": "46b1b4b352573767",
+   "value": "Çdo kanal veçmas"
+  },
+  "p_shape": {
+   "en": "85ea1d3c8b749680",
+   "value": "Forma"
+  },
+  "p_shorten_to": {
+   "en": "59f76ab05aaa7fe2",
+   "value": "Shkurtoji në"
+  },
+  "p_shortest_gap": {
+   "en": "c1f0a811c6dcb571",
+   "value": "Pauza më e shkurtër"
+  },
+  "p_sides": {
+   "en": "a3c72c286896ec04",
+   "value": "Anët"
+  },
+  "p_slope": {
+   "en": "e6d82e606b8c9301",
+   "value": "Pjerrësia"
+  },
+  "p_smoothing": {
+   "en": "51dfcf0d4c8ad5e1",
+   "value": "Zbutja"
+  },
+  "p_sound": {
+   "en": "4e1288ba9755d7cd",
+   "value": "Tingulli"
+  },
+  "p_speech_act": {
+   "en": "807acbb7307555ca",
+   "value": "Veprimi"
+  },
+  "p_speech_which": {
+   "en": "b3214a20e45a7aed",
+   "value": "Pjesët"
+  },
+  "p_speed": {
+   "en": "3b006be0b1f0493f",
+   "value": "Shpejtësia"
+  },
+  "p_stages": {
+   "en": "12207bddf83de35c",
+   "value": "Fazat"
+  },
+  "p_start_freq": {
+   "en": "60be2e4455f977e5",
+   "value": "Frekuenca fillestare"
+  },
+  "p_start_level": {
+   "en": "44cbc2024ff57547",
+   "value": "Niveli fillestar"
+  },
+  "p_stretch": {
+   "en": "0a5f867d58502797",
+   "value": "Zgjate me"
+  },
+  "p_subtract_order": {
+   "en": "0ab775318887c560",
+   "value": "Zbrit"
+  },
+  "p_sweep": {
+   "en": "4e0f8b363503efff",
+   "value": "Lëvizja e frekuencës"
+  },
+  "p_take": {
+   "en": "380784056ec47a5e",
+   "value": "Merr"
+  },
+  "p_target": {
+   "en": "4eabc67ba8776d2f",
+   "value": "Objektivi"
+  },
+  "p_tempo": {
+   "en": "3c5e9572363560b7",
+   "value": "Tempo"
+  },
+  "p_threshold": {
+   "en": "f165d6c05be2b651",
+   "value": "Pragu"
+  },
+  "p_times": {
+   "en": "d60d1f8138a20711",
+   "value": "Numri i përsëritjeve"
+  },
+  "p_tone": {
+   "en": "984ede66dea3cc8e",
+   "value": "Toni"
+  },
+  "p_tone_length": {
+   "en": "fbb3ebb7709357d6",
+   "value": "Kohëzgjatja e tonit"
+  },
+  "p_treble": {
+   "en": "2b2f4a596d092b58",
+   "value": "Frekuencat e larta"
+  },
+  "p_type": {
+   "en": "c44f7ab8bbd24858",
+   "value": "Lloji"
+  },
+  "p_waveform": {
+   "en": "2ff5d5014cea45bc",
+   "value": "Forma e valës"
+  },
+  "p_wet": {
+   "en": "91a108c2d9f728cc",
+   "value": "Niveli i reverberimit"
+  },
+  "p_width": {
+   "en": "3a0ccd6c46877a87",
+   "value": "Gjerësia"
+  },
+  "p_width_octaves": {
+   "en": "63c1c4388c86b783",
+   "value": "Gjerësia (oktava)"
+  },
+  "p_window": {
+   "en": "aa3c35ed33e181e5",
+   "value": "Dritarja"
+  },
+  "paste": {
+   "en": "9f61e78a8d007103",
+   "value": "Ngjit"
+  },
+  "paste_over": {
+   "en": "4642ced8eeeafc6e",
+   "value": "Ngjit duke zëvendësuar përzgjedhjen"
+  },
+  "pause": {
+   "en": "1550d72740e66f77",
+   "value": "Pauzo"
+  },
+  "play": {
+   "en": "c7b10382e01914ad",
+   "value": "Luaj"
+  },
+  "pr_ambient": {
+   "en": "0ed8ca0fd65435ea",
+   "value": "Atmosferik"
+  },
+  "pr_bell": {
+   "en": "87cc64dbf5fb4ebd",
+   "value": "Kambanë"
+  },
+  "pr_brighter": {
+   "en": "d566c5cd04eabfa2",
+   "value": "Më i ndritshëm"
+  },
+  "pr_broadcast": {
+   "en": "08ca1fe568a242e8",
+   "value": "Transmetim, EBU R128 (−23 LUFS)"
+  },
+  "pr_canyon": {
+   "en": "87ade08d112e565b",
+   "value": "Kanion"
+  },
+  "pr_cathedral": {
+   "en": "7c13329022d5626c",
+   "value": "Katedrale"
+  },
+  "pr_chipmunk": {
+   "en": "4e316028adf8f747",
+   "value": "Zë ketri"
+  },
+  "pr_crunch": {
+   "en": "033148b07c3ab1fc",
+   "value": "Crunch"
+  },
+  "pr_dalek": {
+   "en": "c2f224c517c19caf",
+   "value": "Dalek"
+  },
+  "pr_deeper": {
+   "en": "d30c2947942ed44f",
+   "value": "Zë më i thellë"
+  },
+  "pr_double_speed": {
+   "en": "818478840402e739",
+   "value": "Dyfishi i shpejtësisë"
+  },
+  "pr_duck": {
+   "en": "40e813a5e141b785",
+   "value": "Ul nivelin nën zë"
+  },
+  "pr_duck_background": {
+   "en": "1f22c01f900d81b1",
+   "value": "Ul nivelin mes fjalëve"
+  },
+  "pr_eight_bit": {
+   "en": "0f1fc8b3301d4dc7",
+   "value": "Lojë 8-bitëshe"
+  },
+  "pr_faster_speech": {
+   "en": "71634593949bbe8f",
+   "value": "Të folur më i shpejtë"
+  },
+  "pr_fuzz_box": {
+   "en": "4bda84df660f5ddc",
+   "value": "Pedal fuzz"
+  },
+  "pr_gentle": {
+   "en": "4bcd78036f113e8e",
+   "value": "I butë"
+  },
+  "pr_half_speed": {
+   "en": "ce0b05ae5404f5cf",
+   "value": "Gjysma e shpejtësisë"
+  },
+  "pr_hall": {
+   "en": "a990937d4574c28a",
+   "value": "Sallë"
+  },
+  "pr_heavy": {
+   "en": "fdebfac05413abcf",
+   "value": "I rëndë"
+  },
+  "pr_helicopter": {
+   "en": "f345e9bd7721b67d",
+   "value": "Helikopter"
+  },
+  "pr_hiss": {
+   "en": "745113a8a2003df1",
+   "value": "Zbut fëshfërimën"
+  },
+  "pr_hum_50": {
+   "en": "2e8a5df8850c9b0b",
+   "value": "Gumëzhimë e rrjetit (50 Hz)"
+  },
+  "pr_hum_60": {
+   "en": "bfaf81649188976a",
+   "value": "Gumëzhimë e rrjetit (60 Hz)"
+  },
+  "pr_jet": {
+   "en": "ccf34faf84595a11",
+   "value": "Avion reaktiv"
+  },
+  "pr_louder": {
+   "en": "f673b45c3e88c30d",
+   "value": "Më i fortë"
+  },
+  "pr_loudness": {
+   "en": "9599dd0ae311defb",
+   "value": "Kurba e fortësisë së perceptuar"
+  },
+  "pr_lush": {
+   "en": "d8b804cadef17458",
+   "value": "I plotë"
+  },
+  "pr_megaphone": {
+   "en": "31606c7fd3a4a709",
+   "value": "Megafon"
+  },
+  "pr_more_bass": {
+   "en": "48afdc1bae1b1cea",
+   "value": "Më shumë bas"
+  },
+  "pr_mouth_clicks": {
+   "en": "f37ca0919a799c67",
+   "value": "Klikime të gojës"
+  },
+  "pr_muffled": {
+   "en": "c2b751b9bfe41a0f",
+   "value": "Tingull i mbytur"
+  },
+  "pr_narrower": {
+   "en": "60982781d56f9978",
+   "value": "Më i ngushtë"
+  },
+  "pr_octave_down": {
+   "en": "13ff94f0330dc467",
+   "value": "Një oktavë poshtë"
+  },
+  "pr_octave_up": {
+   "en": "a0c571b76148caa7",
+   "value": "Një oktavë lart"
+  },
+  "pr_podcast": {
+   "en": "e40b504dbbda1a65",
+   "value": "Podkast (−16 LUFS)"
+  },
+  "pr_radio": {
+   "en": "f927fcc47232ce25",
+   "value": "Radio e vjetër"
+  },
+  "pr_remove_centre": {
+   "en": "d827f6dcc5f2c10d",
+   "value": "Hiq qendrën"
+  },
+  "pr_remove_sides": {
+   "en": "905057a8d44bfda1",
+   "value": "Hiq anët (mono)"
+  },
+  "pr_remove_talking": {
+   "en": "8304472aad376f9e",
+   "value": "Hiq të folurin"
+  },
+  "pr_robot_high": {
+   "en": "33449464f8994a33",
+   "value": "Robot i vogël"
+  },
+  "pr_robot_low": {
+   "en": "a2f5d868a8efcc70",
+   "value": "Robot i madh"
+  },
+  "pr_rumble": {
+   "en": "4f8fd35539bd39f7",
+   "value": "Hiq gjëmimin"
+  },
+  "pr_slapback": {
+   "en": "66107937887ac38c",
+   "value": "Slapback"
+  },
+  "pr_slower_speech": {
+   "en": "6059c27975c6e661",
+   "value": "Të folur më i ngadaltë"
+  },
+  "pr_small_room": {
+   "en": "803decdfa55a0a4c",
+   "value": "Dhomë e vogël"
+  },
+  "pr_streaming": {
+   "en": "527bef1c895b0f00",
+   "value": "Transmetim muzike (−14 LUFS)"
+  },
+  "pr_strong": {
+   "en": "f82927a01d4c5e45",
+   "value": "I fortë"
+  },
+  "pr_subtle": {
+   "en": "284ddd673188daf0",
+   "value": "I lehtë"
+  },
+  "pr_sweep_test": {
+   "en": "180a6c9445fec950",
+   "value": "Nga frekuenca më e ulët te më e larta"
+  },
+  "pr_telephone": {
+   "en": "04ea324552de981b",
+   "value": "Telefon"
+  },
+  "pr_test_tone": {
+   "en": "24e6ff4a794e1f21",
+   "value": "Ton prove (1 kHz)"
+  },
+  "pr_tighten_talk": {
+   "en": "3e0b41f7354c25bf",
+   "value": "Shkurto pauzat në të folur"
+  },
+  "pr_unduck": {
+   "en": "8e0df03545b8a3b1",
+   "value": "Ngrije sërish"
+  },
+  "pr_vinyl": {
+   "en": "4c15c69620db6cb3",
+   "value": "Vinil"
+  },
+  "pr_voice": {
+   "en": "75d5a120334e208c",
+   "value": "Zë"
+  },
+  "pr_voice_clarity": {
+   "en": "e58a95cdd99466c6",
+   "value": "Qartësia e zërit"
+  },
+  "pr_voice_clean": {
+   "en": "ce9359cfec7d063b",
+   "value": "Pastro zërin"
+  },
+  "pr_warmer": {
+   "en": "42280d529306ddb1",
+   "value": "Më i ngrohtë"
+  },
+  "pr_whisper": {
+   "en": "6d013c3daaa98bde",
+   "value": "Pëshpërimë"
+  },
+  "pr_wider": {
+   "en": "37fb593a5c0977e1",
+   "value": "Më i gjerë"
+  },
+  "preset_default": {
+   "en": "4ca0e0e73229540c",
+   "value": "Parazgjedhja"
+  },
+  "presets": {
+   "en": "c87892627e37b582",
+   "value": "Paracaktimet"
+  },
+  "preview": {
+   "en": "20226b68d5467072",
+   "value": "Paradëgjo"
+  },
+  "recent": {
+   "en": "40dffab858cb0dde",
+   "value": "Të fundit"
+  },
+  "record": {
+   "en": "0ec585eb691c9a5b",
+   "value": "Regjistro"
+  },
+  "record_over": {
+   "en": "346dbbc163b6cd6f",
+   "value": "Regjistro duke zëvendësuar përzgjedhjen"
+  },
+  "recording": {
+   "en": "b35872b56f1995a5",
+   "value": "Regjistrim"
+  },
+  "recording_paused": {
+   "en": "dcde8e1661d98586",
+   "value": "Regjistrim në pauzë"
+  },
+  "redo": {
+   "en": "edbb8c17ae5dc86b",
+   "value": "Ribëj"
+  },
+  "resume": {
+   "en": "77f38f38bc77e26f",
+   "value": "Vazhdo"
+  },
+  "s_auto_gain": {
+   "en": "b15f559f5b46d714",
+   "value": "Përforcim automatik"
+  },
+  "s_auto_gain_about": {
+   "en": "2cf0412b76bb8998",
+   "value": "Barazon tingujt e fortë dhe të dobët. Te muzika shkakton luhatje të nivelit."
+  },
+  "s_auto_gain_keywords": {
+   "en": "67b1add98aa84972",
+   "value": [
+    "AGC",
+    "nivel automatik",
+    "volum",
+    "rregullim mikrofoni"
+   ]
+  },
+  "s_channels": {
+   "en": "dd66de3ebcac10f1",
+   "value": "Kanalet"
+  },
+  "s_channels_about": {
+   "en": "a8eae46654f988c6",
+   "value": "Mono ose stereo."
+  },
+  "s_channels_keywords": {
+   "en": "e567c9faebe93eb1",
+   "value": [
+    "mono",
+    "stereo",
+    "kanal",
+    "një kanal",
+    "dy kanale"
+   ]
+  },
+  "s_crossfade": {
+   "en": "a89097061fd9ae79",
+   "value": "Kalim i ndërthurur në redaktime"
+  },
+  "s_crossfade_about": {
+   "en": "02e6d46c7283be7f",
+   "value": "I ndërthur pjesët e audios ku bashkohen pas një prerjeje, ngjitjeje ose fshirjeje, që të mos dëgjohen kërcitje."
+  },
+  "s_crossfade_keywords": {
+   "en": "b8d7e25250a03b98",
+   "value": [
+    "crossfade",
+    "bashkim i butë",
+    "kërcitje",
+    "kalim gradual",
+    "prerje pa klik"
+   ]
+  },
+  "s_editing": {
+   "en": "9bacee5dbd658209",
+   "value": "Redaktimi"
+  },
+  "s_hang_time": {
+   "en": "09720f3d73107ca0",
+   "value": "Pauzon pas"
+  },
+  "s_hang_time_about": {
+   "en": "f296e21c213fa94a",
+   "value": "Sa duhet të zgjasë heshtja para se të kalojë përsëri në pritje."
+  },
+  "s_input": {
+   "en": "16f5bcbec8284809",
+   "value": "Hyrja"
+  },
+  "s_input_about": {
+   "en": "f977aaf5cc004498",
+   "value": "Mikrofoni nga i cili regjistrohet."
+  },
+  "s_input_keywords": {
+   "en": "e04a25187926abc0",
+   "value": [
+    "mikrofon",
+    "hyrje audio",
+    "mikrofoni i telefonit",
+    "kartë zëri",
+    "kufje",
+    "USB"
+   ]
+  },
+  "s_keep_screen_on": {
+   "en": "3bbc6a9cf04c274f",
+   "value": "Mbaje ekranin ndezur"
+  },
+  "s_keep_screen_on_about": {
+   "en": "25247cf55058a084",
+   "value": "Gjatë regjistrimit. Regjistrimi vazhdon edhe kur ekrani është i fikur."
+  },
+  "s_keep_screen_on_keywords": {
+   "en": "710b87131dd8fa35",
+   "value": [
+    "ekran",
+    "fikje e ekranit",
+    "kyçje e ekranit",
+    "mbaj ekranin ndezur"
+   ]
+  },
+  "s_mic_mode": {
+   "en": "fc949827207adcc9",
+   "value": "Modaliteti i mikrofonit"
+  },
+  "s_mic_mode_about": {
+   "en": "54f0166feec1a078",
+   "value": "Si e përshtat telefoni mikrofonin para regjistrimit."
+  },
+  "s_mic_mode_keywords": {
+   "en": "e2763be8aaca2bd7",
+   "value": [
+    "mikrofon",
+    "zë i papërpunuar",
+    "regjistrim muzike",
+    "përpunim",
+    "të folur"
+   ]
+  },
+  "s_new_recordings": {
+   "en": "45e6dea5f672dc10",
+   "value": "Regjistrime të reja"
+  },
+  "s_new_recordings_about": {
+   "en": "bbb0465b076b09b7",
+   "value": "Për regjistrim në një dokument bosh. Kur regjistron mbi audio ekzistuese, regjistrimi merr formatin e saj."
+  },
+  "s_noise_suppression": {
+   "en": "d8ce80d839a5af73",
+   "value": "Shtypja e zhurmës"
+  },
+  "s_noise_suppression_about": {
+   "en": "7366669e0a913a38",
+   "value": "Telefoni e zbaton vetë gjatë regjistrimit."
+  },
+  "s_noise_suppression_keywords": {
+   "en": "6ce945e596ba5e74",
+   "value": [
+    "zhurmë sfondi",
+    "fëshfërimë",
+    "pastrim zëri",
+    "denoise"
+   ]
+  },
+  "s_recording": {
+   "en": "b35872b56f1995a5",
+   "value": "Regjistrimi"
+  },
+  "s_sample_rate": {
+   "en": "56d427a070ad46b2",
+   "value": "Frekuenca e mostrimit"
+  },
+  "s_sample_rate_about": {
+   "en": "ff987a5d086894ed",
+   "value": "Sa shpesh matet tingulli. 48 kHz mjaftojnë për pothuajse çdo përdorim."
+  },
+  "s_sample_rate_keywords": {
+   "en": "7d69ff3fa89dac64",
+   "value": [
+    "mostrim",
+    "frekuencë",
+    "44,1 kHz",
+    "48 kHz",
+    "44100",
+    "48000"
+   ]
+  },
+  "s_sound_activated": {
+   "en": "c670d9ffc850df0c",
+   "value": "Regjistrim me aktivizim nga tingulli"
+  },
+  "s_sound_activated_about": {
+   "en": "cb36b232ef05e69c",
+   "value": "Regjistron vetëm kur ka tingull dhe ndalet përkohësisht gjatë heshtjes. Ruan edhe çastin para se të nisë çdo tingull."
+  },
+  "s_sound_activated_keywords": {
+   "en": "5012c8688f55e279",
+   "value": [
+    "regjistrim automatik",
+    "aktivizim me zë",
+    "VOX",
+    "prag zëri",
+    "pauzë në heshtje"
+   ]
+  },
+  "s_storage": {
+   "en": "d1596647cd84ade3",
+   "value": "Ruajtja"
+  },
+  "s_storage_about": {
+   "en": "3980d8e4c0ad8c0e",
+   "value": "Si ruhen regjistrimet."
+  },
+  "s_storage_keywords": {
+   "en": "49eef5872232d802",
+   "value": [
+    "thellësia në bit",
+    "16 bit",
+    "32 bit",
+    "float",
+    "hapësirë",
+    "cilësi regjistrimi"
+   ]
+  },
+  "s_trigger_level": {
+   "en": "2e99c7ba19c6744e",
+   "value": "Nis në"
+  },
+  "s_trigger_level_about": {
+   "en": "6dc5708229c08c70",
+   "value": "Niveli i tingullit që nis regjistrimin. Shfaqet si vijë e bardhë në matës."
+  },
+  "same_as_file": {
+   "en": "c4bef99371863cb4",
+   "value": "Si tani (%1$s)"
+  },
+  "save": {
+   "en": "c1db83d165ed908a",
+   "value": "Ruaj"
+  },
+  "search_effects": {
+   "en": "66275049f228fb94",
+   "value": "Kërko efekte"
+  },
+  "search_settings": {
+   "en": "1ed7c56c02650ee7",
+   "value": "Kërko te cilësimet"
+  },
+  "seconds_value": {
+   "en": "3fd14fcaacbc9973",
+   "value": "%1$.1f s"
+  },
+  "select_all": {
+   "en": "e909b897a838f9c0",
+   "value": "Përzgjidh të gjitha"
+  },
+  "selection_end": {
+   "en": "3051d5ae2b4f6654",
+   "value": "Fundi i përzgjedhjes"
+  },
+  "selection_length": {
+   "en": "eec5a5f6814f6c12",
+   "value": "Kohëzgjatja e përzgjedhjes"
+  },
+  "selection_start": {
+   "en": "e8aa1cb14e3150bc",
+   "value": "Fillimi i përzgjedhjes"
+  },
+  "share": {
+   "en": "331e1584943b09b9",
+   "value": "Ndaj"
+  },
+  "share_target": {
+   "en": "2e46582557d2e157",
+   "value": "Redakto në Resample"
+  },
+  "show_spectrogram": {
+   "en": "60b1bee8d8edfc08",
+   "value": "Shfaq spektrogramin"
+  },
+  "show_waveform": {
+   "en": "2bccc61a834151d3",
+   "value": "Shfaq formën e valës"
+  },
+  "sound_activated": {
+   "en": "8202ba1c352ae871",
+   "value": "Aktivizohet nga tingulli"
+  },
+  "spectrum_bars": {
+   "en": "9be4b68bff8c5238",
+   "value": "Shtylla ⅓ oktave"
+  },
+  "spectrum_line": {
+   "en": "5fa1ba25fa03d6af",
+   "value": "Spektri"
+  },
+  "star": {
+   "en": "88e833096e1e7bab",
+   "value": "Shto te të preferuarat"
+  },
+  "start": {
+   "en": "0a26a1e61c825660",
+   "value": "Fillimi"
+  },
+  "stat_clipped": {
+   "en": "6ecc9799baac07f2",
+   "value": "Mostra me prerje"
+  },
+  "stat_dc": {
+   "en": "15180c9dad9e6036",
+   "value": "Zhvendosja DC"
+  },
+  "stat_loudness": {
+   "en": "797d48433099a877",
+   "value": "Fortësia e perceptuar"
+  },
+  "stat_peak": {
+   "en": "450d6e41a21c9943",
+   "value": "Kulmi"
+  },
+  "stat_rms": {
+   "en": "b4ea47ead94c2f9e",
+   "value": "Mesatarja (RMS)"
+  },
+  "stereo": {
+   "en": "996b1c233c4b077b",
+   "value": "stereo"
+  },
+  "stop": {
+   "en": "4a784e3e95a08715",
+   "value": "Ndalo"
+  },
+  "stop_recording": {
+   "en": "7b21d5ed3498ebfe",
+   "value": "Ndalo regjistrimin"
+  },
+  "target_cursor": {
+   "en": "dff2f8dcf6204cc4",
+   "value": "Te kursori"
+  },
+  "target_format": {
+   "en": "81a6b1c9f8fab08f",
+   "value": "I gjithë skedari, tani %1$s"
+  },
+  "target_mix_selection": {
+   "en": "2fb9107d7eca313f",
+   "value": "I përzier me përzgjedhjen"
+  },
+  "target_replace_selection": {
+   "en": "c9c3a1b3fd9da8ad",
+   "value": "Në vend të përzgjedhjes"
+  },
+  "target_selection": {
+   "en": "67b5b9e17fa16ff7",
+   "value": "Përzgjedhja (%1$.1f s)"
+  },
+  "target_whole": {
+   "en": "77e2fd7fd5fd9d3d",
+   "value": "I gjithë skedari"
+  },
+  "time_hint": {
+   "en": "711b70e89e64956b",
+   "value": "P.sh. 1:02,5 ose në sekonda"
+  },
+  "time_left_hours": {
+   "en": "28447ceede311301",
+   "value": "Mbeten %1$d orë %2$d min"
+  },
+  "time_left_minutes": {
+   "en": "0e4c54c336c4e21a",
+   "value": "Mbeten %1$d min"
+  },
+  "trim": {
+   "en": "297f4e727fa686ae",
+   "value": "Mbaj vetëm përzgjedhjen"
+  },
+  "undo": {
+   "en": "675036bd3758c1f7",
+   "value": "Zhbëj"
+  },
+  "unstar": {
+   "en": "b67901e8746b2363",
+   "value": "Hiq nga të preferuarat"
+  },
+  "untitled": {
+   "en": "6547a4c0c368042a",
+   "value": "Pa titull"
+  },
+  "use_automatic": {
+   "en": "228d0a33b683da03",
+   "value": "Vlerësoje nga audioja"
+  },
+  "view": {
+   "en": "a5a22c78e84a093d",
+   "value": "Pamja"
+  },
+  "waiting_for_sound": {
+   "en": "ffacd413477170a3",
+   "value": "Në pritje të tingullit"
+  },
+  "zoom_fit": {
+   "en": "c5d56d9a11d70789",
+   "value": "Shfaq gjithë regjistrimin"
+  },
+  "zoom_selection": {
+   "en": "8b1a17dd8e31bd9b",
+   "value": "Shfaq përzgjedhjen në ekran të plotë"
+  }
+ }
+}
