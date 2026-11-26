@@ -94,3 +94,8 @@ dependencies {
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.junit)
 }
+
+// -Ppromo runs the promo soundtrack renderer (src/test/.../promo/Soundtrack.kt), skipped otherwise.
+tasks.withType<Test>().configureEach {
+    providers.gradleProperty("promo").orNull?.let { systemProperty("promo", it) }
+}

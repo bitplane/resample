@@ -14,7 +14,7 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 
 rsync -a --delete \
     --exclude=/.git/ --exclude=/build-env/ --exclude=/scratchpad/ --exclude=/local.properties \
-    --exclude=build/ --exclude=.gradle/ --exclude=.kotlin/ \
+    --exclude=build/ --exclude=.gradle/ --exclude=.kotlin/ --exclude=target/ --exclude=/promo/out/ \
     "$root/" "$host:$dir/"
 
 status=0
