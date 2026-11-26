@@ -16,6 +16,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.withContext
+import kotlin.math.roundToInt
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -176,13 +186,33 @@ fun Waveform(editor: Editor, doc: Document, modifier: Modifier = Modifier) {
     val renderer = remember { WaveRenderer() }
     val taps = remember { Taps() }
     var loupe by remember { mutableStateOf<Loupe?>(null) }
+    var height by remember { mutableIntStateOf(0) }
+    var image by remember { mutableStateOf<SpectroImage?>(null) }
+    val measurer = rememberTextMeasurer()
+    val spectrogram = editor.spectrogramView
 
     LaunchedEffect(editor.viewport, editor.effect) {
         if (editor.effect != null) editor.updateGhost()
     }
+    // The spectrogram for whatever's in view, made in the background: the latest view each time
+    // one's done, so it keeps up while recording or scrolling without falling behind.
+    LaunchedEffect(spectrogram, height) {
+        if (!spectrogram) {
+            image = null
+            return@LaunchedEffect
+        }
+        val lanes = (height - handleStrip).toInt()
+        snapshotFlow { editor.document to editor.viewport }.conflate().collect { (d, vp) ->
+            if (image?.let { it.doc === d && it.viewport == vp } == true) return@collect
+            image = withContext(Dispatchers.Default) { Spectrogram.make(d, vp, lanes) } ?: image
+        }
+    }
     Canvas(
         modifier
-            .onSizeChanged { editor.viewport = editor.viewport.resized(it.width, doc.frames) }
+            .onSizeChanged {
+                height = it.height
+                editor.viewport = editor.viewport.resized(it.width, doc.frames)
+            }
             .pointerInput(doc) { gestures(editor, doc, handleStrip, taps) { loupe = it } },
     ) {
         val vp = editor.viewport
@@ -191,13 +221,27 @@ fun Waveform(editor: Editor, doc: Document, modifier: Modifier = Modifier) {
         val waveHeight = size.height - handleStrip
         val d = density.density
 
-        // Lanes and centre lines.
+        // Lanes and centre lines, or the spectrogram.
         drawRect(Studio.lane, size = size.copy(height = waveHeight))
-        for (c in 0 until doc.channels) {
-            val lane = waveHeight / doc.channels
-            val mid = lane * (c + 0.5f)
-            drawLine(Studio.grid, Offset(0f, mid), Offset(size.width, mid))
-            if (c > 0) drawLine(Studio.background, Offset(0f, lane * c), Offset(size.width, lane * c), 2 * d)
+        val img = image
+        if (spectrogram && img != null) {
+            // Last made for a slightly different view, perhaps: stretched and shifted to fit this one.
+            val x0 = vp.xOf(img.viewport.start)
+            val x1 = vp.xOf(img.viewport.end)
+            drawImage(
+                img.bitmap.asImageBitmap(),
+                dstOffset = IntOffset(x0.roundToInt(), 0),
+                dstSize = IntSize(maxOf(1, (x1 - x0).roundToInt()), waveHeight.roundToInt()),
+                filterQuality = FilterQuality.Low,
+            )
+            frequencyMarks(doc, waveHeight, measurer, d)
+        } else if (!spectrogram) {
+            for (c in 0 until doc.channels) {
+                val lane = waveHeight / doc.channels
+                val mid = lane * (c + 0.5f)
+                drawLine(Studio.grid, Offset(0f, mid), Offset(size.width, mid))
+                if (c > 0) drawLine(Studio.background, Offset(0f, lane * c), Offset(size.width, lane * c), 2 * d)
+            }
         }
         if (sel != null) {
             val a = vp.xOf(sel.start).coerceIn(-1f, size.width + 1)
@@ -209,7 +253,7 @@ fun Waveform(editor: Editor, doc: Document, modifier: Modifier = Modifier) {
             val b = vp.xOf(t.end).coerceIn(-1f, size.width + 1)
             drawRect(Studio.record.copy(alpha = 0.16f), Offset(a, 0f), size.copy(width = b - a, height = waveHeight))
         }
-        drawIntoCanvas {
+        if (!spectrogram) drawIntoCanvas {
             renderer.draw(it.nativeCanvas, doc, vp, 0f, 0f, waveHeight, Studio.wave, Studio.waveSelected, sel, d)
         }
         // What the open effect will do, over the top, when it's been worked out for this view.
@@ -258,6 +302,24 @@ fun Waveform(editor: Editor, doc: Document, modifier: Modifier = Modifier) {
                 style = androidx.compose.ui.graphics.drawscope.Stroke(1 * d),
             )
         }
+    }
+}
+
+/** Faint lines and labels at 100 Hz, 1 kHz and 10 kHz on each spectrogram lane. */
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.frequencyMarks(
+    doc: Document, height: Float, measurer: androidx.compose.ui.text.TextMeasurer, d: Float,
+) {
+    val lanes = if (doc.channels <= 2) doc.channels else 1
+    val lane = height / lanes
+    val style = TextStyle(color = Color.White.copy(alpha = 0.6f), fontSize = 10.sp)
+    for (l in 0 until lanes) {
+        for ((hz, label) in listOf(100.0 to "100", 1000.0 to "1k", 10000.0 to "10k")) {
+            if (hz >= doc.sampleRate / 2.0) continue
+            val y = l * lane + Spectrogram.heightOf(hz, lane, doc.sampleRate)
+            drawLine(Color.White.copy(alpha = 0.15f), Offset(0f, y), Offset(size.width, y), 1f)
+            drawText(measurer, label, Offset(4 * d, y - 13 * d), style)
+        }
+        if (l > 0) drawLine(Studio.background, Offset(0f, lane * l), Offset(size.width, lane * l), 2 * d)
     }
 }
 

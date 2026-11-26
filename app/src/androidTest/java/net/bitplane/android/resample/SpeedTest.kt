@@ -63,4 +63,23 @@ class SpeedTest {
         }
         assertTrue("Too slow for live preview: $slow", slow.isEmpty())
     }
+
+    @Test fun spectrogramDrawsQuickly() = kotlinx.coroutines.runBlocking {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val dir = File(context.cacheDir, "spectro-test").apply { deleteRecursively(); mkdirs() }
+        val rate = 48000
+        val r = Random(2)
+        val data = FloatArray(60 * rate * 2) { (r.nextFloat() * 2 - 1) * 0.3f }
+        val doc = Document.of(Store(dir).writer(2, rate, Encoding.F32).apply { write(data, 60 * rate) }.finish())
+        // A phone screen's worth: zoomed out to the minute, then in to a second.
+        for ((label, perPixel) in listOf("minute" to 60.0 * rate / 1080, "second" to rate / 1080.0)) {
+            val vp = net.bitplane.android.resample.ui.Viewport(0.0, perPixel, 1080, doc.frames)
+            net.bitplane.android.resample.ui.Spectrogram.make(doc, vp, 1200)
+            val t0 = System.nanoTime()
+            repeat(3) { net.bitplane.android.resample.ui.Spectrogram.make(doc, vp, 1200) }
+            val ms = (System.nanoTime() - t0) / 3e6
+            Log.i("SpeedTest", "spectrogram $label: %.0f ms".format(ms))
+            assertTrue("spectrogram $label took $ms ms", ms < 400)
+        }
+    }
 }

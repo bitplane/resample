@@ -1134,6 +1134,56 @@ class Editor(
         viewport = viewport.showing(sel.start, sel.end)
     }
 
+    /** Whether the editor shows a spectrogram rather than the waveform. Remembered. */
+    var spectrogramView: Boolean
+        get() = settings.spectrogram
+        set(v) {
+            settings.spectrogram = v
+        }
+
+    // Analysing
+
+    /** What the Analyse sheet shows, once measured; null while measuring or before. */
+    var stats by mutableStateOf<net.bitplane.android.resample.audio.Stats?>(null)
+        private set
+    /** 0 to 1 while measuring for the Analyse sheet. */
+    var statsProgress by mutableStateOf<Float?>(null)
+        private set
+    private var statsJob: Job? = null
+
+    /** Measures the selection, or the whole file, for the Analyse sheet. */
+    fun analyse() {
+        statsJob?.cancel()
+        val doc = document
+        val sel = selection
+        val (a, b) = if (sel != null) sel.start to sel.end else 0L to doc.frames
+        stats = null
+        statsProgress = 0f
+        statsJob = scope.launch {
+            val me = coroutineContext[Job]!!
+            var shown = 0f
+            val result = withContext(Dispatchers.Default) {
+                net.bitplane.android.resample.audio.Stats.measure(Range(doc, a, b), doc.sampleRate, { p ->
+                    if (p - shown >= 0.02f) {
+                        shown = p
+                        scope.launch { if (statsJob === me) statsProgress = p }
+                    }
+                }, { !me.isActive })
+            }
+            if (statsJob === me) {
+                stats = result
+                statsProgress = null
+            }
+        }
+    }
+
+    fun closeAnalysis() {
+        statsJob?.cancel()
+        statsJob = null
+        stats = null
+        statsProgress = null
+    }
+
     fun zoomToFit() {
         viewport = viewport.fit()
     }

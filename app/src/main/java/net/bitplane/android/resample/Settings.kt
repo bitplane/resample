@@ -64,6 +64,8 @@ class Settings(private val context: Context) {
     var autoGain by boolPref("autoGain", false)
     var keepScreenOn by boolPref("keepScreenOn", false)
     var soundActivated by boolPref("soundActivated", false)
+    /** The editor shows a spectrogram instead of the waveform. */
+    var spectrogram by boolPref("spectrogram", false)
     /** The level that starts sound-activated recording, in dBFS. */
     var triggerDb by intPref("triggerDb", -40)
     /** Quiet before sound-activated recording waits again, in tenths of a second. */

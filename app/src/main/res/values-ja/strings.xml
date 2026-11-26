@@ -684,4 +684,16 @@
     <string name="s_hang_time_about">どのくらい無音が続いたら待機に戻るか。</string>
     <string name="db_value">%1$d dB</string>
     <string name="seconds_value">%1$.1f 秒</string>
+    <string name="show_spectrogram">スペクトログラムを表示</string>
+    <string name="show_waveform">波形を表示</string>
+    <string name="menu_analyse">分析…</string>
+    <string name="analyse_selection">選択範囲</string>
+    <string name="analyse_whole">ファイル全体</string>
+    <string name="spectrum_line">スペクトル</string>
+    <string name="spectrum_bars">⅓オクターブバンド</string>
+    <string name="stat_peak">ピーク</string>
+    <string name="stat_rms">平均（RMS）</string>
+    <string name="stat_loudness">ラウドネス</string>
+    <string name="stat_dc">DCオフセット</string>
+    <string name="stat_clipped">クリップしたサンプル数</string>
 </resources>

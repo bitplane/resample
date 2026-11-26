@@ -119,6 +119,7 @@ fun EditorScreen(
 
     when (dialog) {
         Dialog.History -> HistoryDialog(editor) { dialog = null }
+        Dialog.Analyse -> AnalyseSheet(editor) { dialog = null }
         Dialog.Silence -> TimeDialog(stringResource(R.string.insert_silence), "0:01.000", { dialog = null }) { seconds ->
             editor.insertSilence(editor.frames(seconds))
             dialog = null
@@ -134,7 +135,7 @@ fun EditorScreen(
     }
 }
 
-private enum class Dialog { History, Silence }
+private enum class Dialog { History, Silence, Analyse }
 
 @Composable
 private fun Blank(modifier: Modifier) {
@@ -436,6 +437,10 @@ private fun BottomBar(editor: Editor, onInsert: () -> Unit, show: (Dialog) -> Un
                 val close = { view = false }
                 MenuItem(stringResource(R.string.zoom_selection), sel, close, editor::zoomToSelection)
                 MenuItem(stringResource(R.string.zoom_fit), any, close, editor::zoomToFit)
+                MenuItem(stringResource(if (editor.spectrogramView) R.string.show_waveform else R.string.show_spectrogram), true, close) {
+                    editor.spectrogramView = !editor.spectrogramView
+                }
+                MenuItem(stringResource(R.string.menu_analyse), any, close) { show(Dialog.Analyse) }
                 MenuItem(stringResource(R.string.menu_history), true, close) { show(Dialog.History) }
             }
         }
