@@ -492,10 +492,19 @@ class Editor(
         valuesVersion++
         val e = effect ?: return
         val v = values ?: return
-        // Things that change the output's length need the preview started again.
-        if (previewing && (e.kind != Kind.Process || (e.hasTail && tailOf(e, v) != previewTail))) preview()
+        // Things that change the output's length need the preview started again: once the slider
+        // settles, not on every step of a drag.
+        if (previewing && (e.kind != Kind.Process || (e.hasTail && tailOf(e, v) != previewTail))) {
+            restartJob?.cancel()
+            restartJob = scope.launch {
+                delay(250)
+                if (previewing) preview()
+            }
+        }
         updateGhost()
     }
+
+    private var restartJob: Job? = null
 
     private fun tailOf(e: Effect, v: Values) = if (e.hasTail && v.toggle("ring")) e.tail(v, document.sampleRate) else 0L
 

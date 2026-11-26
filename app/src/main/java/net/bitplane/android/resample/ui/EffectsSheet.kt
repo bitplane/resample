@@ -68,7 +68,6 @@ import net.bitplane.android.resample.fx.Kind
 import net.bitplane.android.resample.fx.NumberParam
 import net.bitplane.android.resample.fx.Param
 import net.bitplane.android.resample.fx.ToggleParam
-import net.bitplane.android.resample.fx.Values
 import net.bitplane.android.resample.search.Search
 import net.bitplane.android.resample.search.Searchable
 import net.bitplane.android.resample.search.Terms
@@ -203,7 +202,9 @@ private fun EffectList(effects: List<Effect>, onPick: (Effect) -> Unit) {
 @Composable
 private fun ColumnScope.Panel(editor: Editor, settings: Settings, e: Effect) {
     val values = editor.values ?: return
-    @Suppress("UNUSED_VARIABLE") val version = editor.valuesVersion // Redraw when values change.
+    // Read so the panel redraws when values change; each row is then given its own value, as a
+    // number, so it redraws too. (Given the shared Values object, rows were skipped as unchanged.)
+    editor.valuesVersion
     BackHandler { editor.browse() }
     var presets by remember { mutableStateOf(false) }
 
@@ -232,7 +233,7 @@ private fun ColumnScope.Panel(editor: Editor, settings: Settings, e: Effect) {
         if (e.params.isEmpty()) {
             Text(stringResource(e.about), color = Studio.dim, modifier = Modifier.padding(vertical = 12.dp))
         }
-        for (p in e.params) ParamRow(p, values) { editor.setValue(p.id, it) }
+        for (p in e.params) ParamRow(p, values.number(p.id)) { editor.setValue(p.id, it) }
     }
 
     val busy = editor.busy
@@ -263,15 +264,15 @@ private fun ColumnScope.Panel(editor: Editor, settings: Settings, e: Effect) {
 }
 
 @Composable
-private fun ParamRow(p: Param, values: Values, onChange: (Double) -> Unit) {
+private fun ParamRow(p: Param, value: Double, onChange: (Double) -> Unit) {
     when (p) {
-        is NumberParam -> NumberRow(p, values.number(p.id), onChange)
+        is NumberParam -> NumberRow(p, value, onChange)
         is ChoiceParam -> {
             var open by remember { mutableStateOf(false) }
             Box {
                 Row(Modifier.fillMaxWidth().clickable { open = true }.padding(vertical = 12.dp)) {
                     Text(stringResource(p.label), Modifier.weight(1f), color = Studio.text)
-                    Text(stringResource(p.options[values.choice(p.id)]), color = Studio.accent)
+                    Text(stringResource(p.options[value.toInt()]), color = Studio.accent)
                 }
                 DropdownMenu(open, { open = false }) {
                     p.options.forEachIndexed { i, o ->
@@ -281,11 +282,11 @@ private fun ParamRow(p: Param, values: Values, onChange: (Double) -> Unit) {
             }
         }
         is ToggleParam -> Row(
-            Modifier.fillMaxWidth().clickable { onChange(if (values.toggle(p.id)) 0.0 else 1.0) }.padding(vertical = 6.dp),
+            Modifier.fillMaxWidth().clickable { onChange(if (value != 0.0) 0.0 else 1.0) }.padding(vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(stringResource(p.label), Modifier.weight(1f), color = Studio.text)
-            Switch(values.toggle(p.id), { onChange(if (it) 1.0 else 0.0) })
+            Switch(value != 0.0, { onChange(if (it) 1.0 else 0.0) })
         }
     }
 }
