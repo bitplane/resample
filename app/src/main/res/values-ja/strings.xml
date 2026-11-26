@@ -696,4 +696,23 @@
     <string name="stat_loudness">ラウドネス</string>
     <string name="stat_dc">DCオフセット</string>
     <string name="stat_clipped">クリップしたサンプル数</string>
+    <string name="fx_find_speech">話し声を検出</string>
+    <string name="fx_find_speech_about">話し声を見つけ、その間の音、または話し声そのものをカットしたり下げたりします</string>
+    <string-array name="fx_find_speech_keywords">
+        <item>話し声</item><item>音声</item><item>声</item><item>音声検出</item><item>VAD</item><item>無音</item>
+        <item>無音削除</item><item>間を詰める</item><item>ポッドキャスト</item><item>背景音</item><item>AI</item>
+    </string-array>
+    <string name="p_speech_act">処理</string>
+    <string name="p_speech_which">対象</string>
+    <string name="o_cut_out">カット</string>
+    <string name="o_turn_down">音量を下げる</string>
+    <string name="o_not_speech">話し声以外</string>
+    <string name="o_the_speech">話し声</string>
+    <string name="p_padding">話し声の前後に残す長さ</string>
+    <string name="p_shortest_gap">最短の間</string>
+    <string name="pr_tighten_talk">会話を詰める</string>
+    <string name="pr_duck_background">言葉の間を下げる</string>
+    <string name="pr_remove_talking">話し声を除去</string>
+    <string name="info_no_speech">話し声は見つかりませんでした</string>
+    <string name="info_speech">%1$.0f%%に話し声があります</string>
 </resources>

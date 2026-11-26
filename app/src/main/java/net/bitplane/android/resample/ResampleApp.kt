@@ -6,6 +6,11 @@ import net.bitplane.android.resample.io.Importer
 import java.io.File
 
 class ResampleApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        net.bitplane.android.resample.ml.Models.open = { path -> assets.open(path) }
+    }
+
     val settings by lazy { Settings(this) }
 
     val editor by lazy {

@@ -715,4 +715,23 @@
     <string name="stat_loudness">Loudness</string>
     <string name="stat_dc">DC offset</string>
     <string name="stat_clipped">Clipped samples</string>
+    <string name="fx_find_speech">Find speech</string>
+    <string name="fx_find_speech_about">Finds the talking: cuts or turns down what’s between it, or the talking itself</string>
+    <string-array name="fx_find_speech_keywords">
+        <item>speech</item><item>voice</item><item>talking</item><item>vad</item><item>voice activity</item><item>silence</item>
+        <item>remove silence</item><item>dead air</item><item>tighten</item><item>podcast</item><item>background</item><item>ai</item>
+    </string-array>
+    <string name="p_speech_act">Do</string>
+    <string name="p_speech_which">To</string>
+    <string name="o_cut_out">Cut out</string>
+    <string name="o_turn_down">Turn down</string>
+    <string name="o_not_speech">What isn’t speech</string>
+    <string name="o_the_speech">The speech</string>
+    <string name="p_padding">Keep around speech</string>
+    <string name="p_shortest_gap">Shortest gap</string>
+    <string name="pr_tighten_talk">Tighten up talk</string>
+    <string name="pr_duck_background">Turn down between words</string>
+    <string name="pr_remove_talking">Remove the talking</string>
+    <string name="info_no_speech">No speech found</string>
+    <string name="info_speech">Speech in %1$.0f%% of it</string>
 </resources>

@@ -127,6 +127,21 @@ every install has every language.
 
 Languages: British English, and a Japanese first draft that needs checking by a fluent speaker.
 
+## Built-in models
+
+Small models live in the repo and run in plain Kotlin, with no ML runtime: nothing extra in the app,
+no Google dependency, and tested on the JVM against the official model's own output.
+
+- **Silero VAD v6.3** (MIT, 1.2 MB in `assets/models`), from `tools/silero_weights.py`. Matches
+  onnxruntime to 1e-4 on every 32 ms step (`tools/silero_reference.py` makes the reference). Its
+  STFT layer is exactly a Hann-windowed DFT, so it's done with an FFT. Long audio is split across
+  cores, each piece warmed up on the second before. 32x real time on a Pixel 8a; an hour in two
+  minutes. Used by Find speech; later by markers and sound-activated recording.
+
+Larger models (speech enhancement, transcription, separation) would need a real runtime for
+NEON/threads/accelerators; see the open questions. Several of them (separation, subtitles, notes)
+also need more than one track, so the app's future shape comes first.
+
 ## Recording
 
 The same screen. The waveform grows live, with a large level meter, a clip warning, the elapsed
