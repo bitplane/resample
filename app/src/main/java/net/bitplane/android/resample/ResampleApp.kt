@@ -9,7 +9,8 @@ class ResampleApp : Application() {
     val settings by lazy { Settings(this) }
 
     val editor by lazy {
-        val store = Store(File(filesDir, "sources"))
+        // The work in progress is kept; audio only the undo history needs is cache.
+        val store = Store(File(filesDir, "sources"), File(cacheDir, "history"))
         Editor(this, store, Importer(this, store), settings)
     }
 }

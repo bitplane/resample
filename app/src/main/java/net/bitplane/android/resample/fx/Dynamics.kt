@@ -289,7 +289,7 @@ object LoudnessNormalize : Effect(
     override fun analyse(input: Samples, rate: Int, values: Values, progress: (Float) -> Unit, cancelled: () -> Boolean) =
         loudness(input, rate, progress, cancelled)
 
-    override fun info(analysis: Any?, rate: Int): Info? {
+    override fun info(analysis: Any?, rate: Int, channels: Int): Info? {
         val l = analysis as? Double ?: return null
         return if (l.isInfinite()) Info(R.string.info_silent) else Info(R.string.info_lufs, l)
     }

@@ -118,3 +118,68 @@ class HistoryTest {
         assertEquals(130L, back.history.current.document.frames)
     }
 }
+
+class HistoryStorageTest {
+    @get:Rule val tmp = TemporaryFolder()
+
+    private fun Store.make(frames: Int) = writer(1, 8000, Encoding.S16).apply { write(FloatArray(frames) { 0.1f }, frames) }.finish().also { unpin(it.id) }
+    private fun where(store: Store, s: Source) = when {
+        File(store.data, "${s.id}.pcm").exists() -> "data"
+        File(store.cache, "${s.id}.pcm").exists() -> "cache"
+        else -> "gone"
+    }
+
+    @Test fun historyOnlyAudioLivesInCacheAndComesBackWhenCurrent() {
+        val store = Store(File(tmp.root, "data"), File(tmp.root, "cache"))
+        val a = store.make(100)
+        val b = store.make(200)
+        var h = History.start(State("open", Document.of(a), null, 0, null)).push(State("open", Document.of(b), null, 0, null))
+        store.arrange(Session(h, null).current, Session(h, null).sources)
+        assertEquals("cache", where(store, a))
+        assertEquals("data", where(store, b))
+        // Undo: a is current again, so it's kept; b only the redo needs.
+        h = h.jump(0)
+        store.arrange(Session(h, null).current, Session(h, null).sources)
+        assertEquals("data", where(store, a))
+        assertEquals("cache", where(store, b))
+        // Still readable after the moves.
+        val out = FloatArray(1)
+        b.read(150, 1, out)
+        assertEquals(0.1f, out[0], 1e-3f)
+    }
+
+    @Test fun anAbandonedRedoBranchIsDeleted() {
+        val store = Store(File(tmp.root, "data"), File(tmp.root, "cache"))
+        val a = store.make(100)
+        val b = store.make(100)
+        val c = store.make(100)
+        var h = History.start(State("open", Document.of(a), null, 0, null)).push(State("x", Document.of(b), null, 0, null))
+        h = h.jump(0).push(State("y", Document.of(c), null, 0, null))
+        store.arrange(Session(h, null).current, Session(h, null).sources)
+        assertEquals("gone", where(store, b))
+        assertEquals("cache", where(store, a))
+        assertEquals("data", where(store, c))
+    }
+
+    @Test fun stepsWhoseCachedAudioWasClearedAreDropped() {
+        val data = File(tmp.root, "data")
+        val cache = File(tmp.root, "cache")
+        val store = Store(data, cache)
+        val a = store.make(100)
+        val b = store.make(100)
+        val c = store.make(100)
+        val h = History.start(State("one", Document.of(a), null, 0, null))
+            .push(State("two", Document.of(b), null, 0, null))
+            .push(State("three", Document.of(c), null, 0, null))
+        val session = Session(h, null)
+        store.arrange(session.current, session.sources)
+        val file = File(data, "session")
+        session.save(file)
+        // The system clears b from the cache.
+        cache.listFiles()!!.filter { it.name.startsWith(b.id) }.forEach { it.delete() }
+        val back = Session.load(file, Store(data, cache))!!
+        // "one" sits behind the gap, so it goes too; "three" is current and whole.
+        assertEquals(listOf("three"), back.history.states.map { it.label })
+        assertEquals(100L, back.history.current.document.frames)
+    }
+}

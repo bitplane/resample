@@ -96,7 +96,7 @@ class Editor(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     /** Saves in order, one at a time, off the main thread. */
     private val saver = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
-    private val sessionFile = File(store.dir, "session")
+    private val sessionFile = File(store.data, "session")
     private val player = Player()
     private val audio = context.getSystemService(AudioManager::class.java)
 
@@ -623,7 +623,7 @@ class Editor(
     /** A line about the open effect's input, from what it measured or learned. */
     fun effectInfo(): Info? {
         val e = effect ?: return null
-        return e.info(analysisFor(e), document.sampleRate)
+        return e.info(analysisFor(e), document.sampleRate, document.channels)
     }
 
     /**
@@ -683,6 +683,12 @@ class Editor(
     fun setValue(id: String, value: Double) {
         val v = values ?: return
         v[id] = value
+        changed()
+    }
+
+    fun setText(id: String, value: String) {
+        val v = values ?: return
+        v.setText(id, value)
         changed()
     }
 
@@ -759,8 +765,8 @@ class Editor(
             }
             Kind.Resize -> e.output(Range(doc, a, b), rate, v, 0, analysisFor(e))
             Kind.Generate -> {
-                // As long as the selection, or else the Length setting.
-                val frames = if (b > a) b - a else (v.number("duration") * rate).toLong()
+                // Its own length if it has one, else as long as the selection, or the Length setting.
+                val frames = e.fixedLength(v, rate) ?: if (b > a) b - a else (v.number("duration") * rate).toLong()
                 val made = e.output(Padded(Empty(doc.channels), frames), rate, v, 0)
                 if (b > a && mixing(e, v)) Mixed(Range(doc, a, b), made) else made
             }
@@ -810,7 +816,7 @@ class Editor(
             return
         }
         // Freeze the values: the sliders can move while it renders.
-        val frozen = Values(e).also { f -> v.snapshot().forEach { (k, x) -> f[k] = x } }
+        val frozen = v.copy()
         val built = build(e, frozen)
         render(built.output, built.rate) { source ->
             val piece = listOf(Piece(source, 0, source.frames))
@@ -913,8 +919,8 @@ class Editor(
         spaceChecked = now
         val s = l.source
         val storage = context.getSystemService(StorageManager::class.java)
-        val free = runCatching { storage.getAllocatableBytes(storage.getUuidForPath(store.dir)) }
-            .getOrDefault(store.dir.usableSpace)
+        val free = runCatching { storage.getAllocatableBytes(storage.getUuidForPath(store.data)) }
+            .getOrDefault(store.data.usableSpace)
         secondsLeft = free / (s.channels * s.encoding.bytes * s.sampleRate.toLong())
     }
 
@@ -1115,7 +1121,7 @@ class Editor(
         scope.launch(saver) {
             try {
                 session.save(sessionFile)
-                store.keepOnly(session.sources)
+                store.arrange(session.current, session.sources)
             } catch (e: Exception) {
                 Log.w(TAG, "Saving the session", e)
             }

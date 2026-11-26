@@ -28,12 +28,16 @@ enum class Encoding(val bytes: Int) {
  * shows as it happens. Once finished, it's memory-mapped.
  */
 class Source private constructor(
-    val dir: File,
+    dir: File,
     val id: String,
     override val channels: Int,
     val sampleRate: Int,
     val encoding: Encoding,
 ) : Samples {
+    /** Where the files are: moved between kept and cache storage as the history changes. */
+    @Volatile var dir = dir
+        private set
+
     private val frameBytes = channels * encoding.bytes
     private val chunkFrames = CHUNK_BYTES / frameBytes
 
@@ -101,6 +105,18 @@ class Source private constructor(
 
     /** All the files this source uses. */
     fun files() = listOf(pcm(dir, id), info(dir, id), peaksFile(dir, id))
+
+    /**
+     * Moves the files to [target]. A rename, so it's instant, and mappings already made carry on
+     * working. The info file goes last: whichever directory has it is where the source is.
+     */
+    internal fun moveTo(target: File) {
+        if (target == dir) return
+        for (f in listOf(pcm(dir, id), peaksFile(dir, id), info(dir, id))) {
+            if (f.exists()) f.renameTo(File(target, f.name))
+        }
+        dir = target
+    }
 
     override fun toString() = "Source($id, $channels ch, $sampleRate Hz, $encoding, $frames frames)"
 
@@ -219,21 +235,26 @@ class Source private constructor(
 }
 
 /**
- * The sources in a directory. Opens each at most once, and deletes the ones nothing uses.
+ * The sources, in two places. [data] holds what the current document and the clipboard use: the
+ * user's work, which the system must never delete. [cache] holds what only the undo history uses,
+ * which the system may clear when storage runs low; steps that lose their audio are dropped when
+ * the session loads. Sources move between the two (a rename) as edits and undos change what's
+ * current. Opens each source at most once, and deletes the ones nothing uses.
  *
  * New sources are pinned until [unpin]ned, so a save that started before a source was put in the
  * history can't delete it.
  */
-class Store(val dir: File) {
+class Store(val data: File, val cache: File = File(data, "history")) {
     private val open = HashMap<String, Source>()
     private val pinned = HashSet<String>()
 
     init {
-        dir.mkdirs()
+        data.mkdirs()
+        cache.mkdirs()
     }
 
     fun writer(channels: Int, sampleRate: Int, encoding: Encoding) = synchronized(open) {
-        Source.Writer(dir, channels, sampleRate, encoding).also {
+        Source.Writer(data, channels, sampleRate, encoding).also {
             open[it.source.id] = it.source
             pinned += it.source.id
         }
@@ -244,15 +265,36 @@ class Store(val dir: File) {
 
     /** Source [id], or null if it's gone or broken. */
     fun get(id: String): Source? = synchronized(open) {
-        open[id] ?: runCatching { Source.open(dir, id) }.getOrNull()?.also { open[id] = it }
-    }
-
-    /** Deletes every source not in [keep] or pinned, and stray files. Not the session. */
-    fun keepOnly(keep: Set<String>) = synchronized(open) {
-        val all = keep + pinned
-        open.keys.retainAll(all)
-        dir.listFiles()?.forEach { f ->
-            if (f.name.contains('.') && Source.idOf(f) !in all && !f.name.startsWith("session")) f.delete()
+        open[id] ?: run {
+            val dir = listOf(data, cache).firstOrNull { File(it, "$id.info").exists() } ?: return null
+            // A move cut off by a crash leaves files on both sides: bring them together.
+            val other = if (dir == data) cache else data
+            for (ext in listOf("pcm", "peaks")) {
+                val stray = File(other, "$id.$ext")
+                if (stray.exists() && !File(dir, "$id.$ext").exists()) stray.renameTo(File(dir, stray.name))
+            }
+            runCatching { Source.open(dir, id) }.getOrNull()?.also { open[id] = it }
         }
     }
+
+    /**
+     * Puts [current] sources in kept storage and the rest of [history] in the cache, and deletes
+     * everything else that isn't pinned: including whatever an abandoned redo branch used.
+     */
+    fun arrange(current: Set<String>, history: Set<String>) = synchronized(open) {
+        val keep = current + history + pinned
+        open.keys.retainAll(keep)
+        for ((id, source) in open) {
+            when {
+                id in current || id in pinned -> source.moveTo(data)
+                else -> source.moveTo(cache)
+            }
+        }
+        for (dir in listOf(data, cache)) dir.listFiles()?.forEach { f ->
+            if (f.isFile && f.name.contains('.') && Source.idOf(f) !in keep && !f.name.startsWith("session")) f.delete()
+        }
+    }
+
+    /** Deletes every source not in [keep] or pinned. Everything kept goes in kept storage. */
+    fun keepOnly(keep: Set<String>) = arrange(keep, emptySet())
 }

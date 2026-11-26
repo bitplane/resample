@@ -50,6 +50,9 @@ class ChoiceParam(id: String, label: Int, val options: List<Int>, val default: I
 
 class ToggleParam(id: String, label: Int, val default: Boolean) : Param(id, label)
 
+/** Some text, like the digits for DTMF. Only [allowed] characters are kept. */
+class TextParam(id: String, label: Int, val default: String, val allowed: String) : Param(id, label)
+
 /** A named set of values. */
 class Preset(@StringRes val name: Int, val values: Map<String, Double>)
 
@@ -59,6 +62,7 @@ class Preset(@StringRes val name: Int, val values: Map<String, Double>)
  */
 class Values(val effect: Effect) {
     private val map = ConcurrentHashMap<String, Double>()
+    private val texts = ConcurrentHashMap<String, String>()
 
     /** Bumped on every change, for things that redraw when values change. */
     @Volatile var version = 0
@@ -69,15 +73,22 @@ class Values(val effect: Effect) {
     }
 
     fun reset() {
-        for (p in effect.params) map[p.id] = when (p) {
-            is NumberParam -> p.default
-            is ChoiceParam -> p.default.toDouble()
-            is ToggleParam -> if (p.default) 1.0 else 0.0
+        for (p in effect.params) when (p) {
+            is NumberParam -> map[p.id] = p.default
+            is ChoiceParam -> map[p.id] = p.default.toDouble()
+            is ToggleParam -> map[p.id] = if (p.default) 1.0 else 0.0
+            is TextParam -> texts[p.id] = p.default
         }
         version++
     }
 
     fun number(id: String) = map[id] ?: error("No $id in ${effect.id}")
+    fun text(id: String) = texts[id] ?: error("No $id in ${effect.id}")
+
+    fun setText(id: String, value: String) {
+        texts[id] = value
+        version++
+    }
     fun choice(id: String) = number(id).toInt()
     fun toggle(id: String) = number(id) != 0.0
 
@@ -92,6 +103,12 @@ class Values(val effect: Effect) {
     }
 
     fun snapshot(): Map<String, Double> = HashMap(map)
+
+    /** An independent copy, for rendering while the sliders keep moving. */
+    fun copy() = Values(effect).also { c ->
+        c.map.putAll(map)
+        c.texts.putAll(texts)
+    }
 }
 
 /**
@@ -146,7 +163,10 @@ abstract class Effect(
     open fun learn(input: Samples, rate: Int, cancelled: () -> Boolean): Any? = null
 
     /** A line about the input, from what was measured or learned: "Now −23.1 LUFS". */
-    open fun info(analysis: Any?, rate: Int): Info? = null
+    open fun info(analysis: Any?, rate: Int, channels: Int): Info? = null
+
+    /** For generators whose length comes from their settings (DTMF digits): that length. */
+    open fun fixedLength(values: Values, rate: Int): Long? = null
 }
 
 /** A line of text: a string resource and its arguments. */

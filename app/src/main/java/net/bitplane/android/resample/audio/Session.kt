@@ -17,9 +17,12 @@ class Session(
     val clipboard: Document?,
     val recording: PendingRecording? = null,
 ) {
-    /** Sources the session needs. */
-    val sources get() = history.sources.map { it.id }.toSet() +
+    /** Sources the current document, the clipboard and a recording under way need: the user's work. */
+    val current get() = history.current.document.sources.map { it.id }.toSet() +
         (clipboard?.sources?.map { it.id } ?: emptySet()) + listOfNotNull(recording?.id)
+
+    /** Every source the session needs, the undo history's included. */
+    val sources get() = current + history.sources.map { it.id }
 
     fun save(file: File) {
         val text = buildString {
@@ -76,6 +79,8 @@ class Session(
             val states = ArrayList<State>()
             var clipboard: Document? = null
             var recording: PendingRecording? = null
+            /** Indexes of states with audio missing. A state's pieces come after its line. */
+            val broken = HashSet<Int>()
 
             // The thing pieces are being collected for.
             var pieces = ArrayList<Piece>()
@@ -112,14 +117,23 @@ class Session(
                         val frames = f[3].toLong()
                         val source = if (f[1] == "-") null else store.get(f[1])
                         pieces += if (source != null && start + frames <= source.frames) Piece(source, start, frames)
-                        else Piece.silence(frames)
+                        else {
+                            if (f[1] != "-") broken += states.size
+                            Piece.silence(frames)
+                        }
                     }
                     "recording" -> recording = PendingRecording(f[1], f[2].toLong(), f[3].toLong())
                 }
             }
             close()
             if (states.isEmpty()) return null
-            var history = History(states, index.coerceIn(states.indices))
+            // Steps whose audio the system cleared from the cache are dropped, and with them every
+            // step before (undoing past a gap would jump). The current step stays: its audio is kept.
+            val at = index.coerceIn(states.indices)
+            val lost = broken.filter { it != at }
+            val from = (lost.filter { it < at }.maxOrNull() ?: -1) + 1
+            val to = lost.filter { it > at }.minOrNull() ?: states.size
+            var history = History(states.subList(from, to).toList(), at - from)
             recording?.let { r ->
                 val source = store.get(r.id)
                 val cur = history.current

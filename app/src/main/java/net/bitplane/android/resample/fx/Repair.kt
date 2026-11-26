@@ -205,7 +205,7 @@ object NoiseReduction : Effect(
 
     override fun learn(input: Samples, rate: Int, cancelled: () -> Boolean) = NoiseBlock.learn(input, cancelled)
 
-    override fun info(analysis: Any?, rate: Int): Info {
+    override fun info(analysis: Any?, rate: Int, channels: Int): Info {
         val p = analysis as? NoiseProfile ?: return Info(R.string.info_learn_noise)
         return Info(R.string.info_learned_noise, p.frames.toDouble() / rate)
     }
@@ -239,7 +239,7 @@ object DcOffset : Effect(
         return DoubleArray(ch) { if (input.frames > 0) sums[it] / input.frames else 0.0 }
     }
 
-    override fun info(analysis: Any?, rate: Int): Info? {
+    override fun info(analysis: Any?, rate: Int, channels: Int): Info? {
         val means = analysis as? DoubleArray ?: return null
         val worst = means.maxOfOrNull { abs(it) } ?: 0.0
         return if (worst < 1e-5) Info(R.string.info_no_dc) else Info(R.string.info_dc, 20 * log10(worst))
@@ -341,7 +341,7 @@ object TruncateSilence : Effect(
         return Splices(kept.toLongArray(), pauses, saved)
     }
 
-    override fun info(analysis: Any?, rate: Int): Info? {
+    override fun info(analysis: Any?, rate: Int, channels: Int): Info? {
         val s = analysis as? Splices ?: return null
         return if (s.pauses == 0) Info(R.string.info_no_pauses) else Info(R.string.info_pauses, s.pauses, s.saved.toDouble() / rate)
     }

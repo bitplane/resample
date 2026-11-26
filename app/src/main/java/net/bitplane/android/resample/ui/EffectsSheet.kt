@@ -67,6 +67,7 @@ import net.bitplane.android.resample.fx.Effects
 import net.bitplane.android.resample.fx.Kind
 import net.bitplane.android.resample.fx.NumberParam
 import net.bitplane.android.resample.fx.Param
+import net.bitplane.android.resample.fx.TextParam
 import net.bitplane.android.resample.fx.ToggleParam
 import net.bitplane.android.resample.search.Search
 import net.bitplane.android.resample.search.Searchable
@@ -252,7 +253,10 @@ private fun ColumnScope.Panel(editor: Editor, settings: Settings, e: Effect) {
             Text(stringResource(e.about), color = Studio.dim, modifier = Modifier.padding(vertical = 12.dp))
         }
         val selected = editor.selection != null
-        for (p in e.params) if (e.shows(p, selected)) ParamRow(p, values.number(p.id)) { editor.setValue(p.id, it) }
+        for (p in e.params) if (e.shows(p, selected)) {
+            if (p is TextParam) TextRow(p, values.text(p.id)) { editor.setText(p.id, it) }
+            else ParamRow(p, values.number(p.id)) { editor.setValue(p.id, it) }
+        }
     }
 
     val busy = editor.busy
@@ -300,6 +304,7 @@ private fun ParamRow(p: Param, value: Double, onChange: (Double) -> Unit) {
                 }
             }
         }
+        is TextParam -> {}
         is ToggleParam -> Row(
             Modifier.fillMaxWidth().clickable { onChange(if (value != 0.0) 0.0 else 1.0) }.padding(vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -308,6 +313,15 @@ private fun ParamRow(p: Param, value: Double, onChange: (Double) -> Unit) {
             Switch(value != 0.0, { onChange(if (it) 1.0 else 0.0) })
         }
     }
+}
+
+@Composable
+private fun TextRow(p: TextParam, value: String, onChange: (String) -> Unit) {
+    OutlinedTextField(
+        value, { typed -> onChange(typed.filter { it.uppercaseChar() in p.allowed || it in p.allowed }) },
+        Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        label = { Text(stringResource(p.label)) }, singleLine = true,
+    )
 }
 
 /** A slider, with the value beside it to tap and type. Log-scaled where the parameter says. */
