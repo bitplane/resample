@@ -10,9 +10,11 @@ import kotlin.math.sin
 object Effects {
     val all: List<Effect> by lazy {
         listOf(
-            Amplify, Normalize, FadeIn, FadeOut,
-            Reverse, Speed,
+            Amplify, Normalize, LoudnessNormalize, Compressor, Limiter, Gate, FadeIn, FadeOut,
+            Reverse, Speed, Tempo, PitchShift, TruncateSilence,
+            BassTreble, GraphicEq, HighPass, LowPass, BandPass, Notch,
             Echo, Reverb,
+            NoiseReduction, DcOffset,
             ToMono, ToStereo, ChangeRate,
             Tone, Noise, Silence,
         )
@@ -27,7 +29,7 @@ object Amplify : Effect(
     "amplify", R.string.fx_amplify, R.string.fx_amplify_about, R.array.fx_amplify_keywords, Category.Volume,
     listOf(NumberParam("gain", R.string.p_gain, -24.0, 24.0, 3.0, Units.Decibels)),
 ) {
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long) =
+    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?) =
         Mapped(input) { buf, o, _, n ->
             val g = gain(values.number("gain"))
             for (i in o until o + n * input.channels) buf[i] *= g
@@ -41,7 +43,7 @@ object Normalize : Effect(
         ToggleParam("separate", R.string.p_separate_channels, false),
     ),
 ) {
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long): Samples {
+    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?): Samples {
         val range = input as Range
         val channels = input.channels
         // The peaks are known already, so this costs nothing up front.
@@ -73,7 +75,7 @@ object FadeIn : Effect(
     "fade_in", R.string.fx_fade_in, R.string.fx_fade_in_about, R.array.fx_fade_in_keywords, Category.Volume,
     listOf(ChoiceParam("shape", R.string.p_shape, SHAPES, 1)),
 ) {
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long) =
+    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?) =
         Mapped(input) { buf, o, start, n ->
             val shape = values.choice("shape")
             val len = maxOf(1L, input.frames - 1).toDouble()
@@ -88,7 +90,7 @@ object FadeOut : Effect(
     "fade_out", R.string.fx_fade_out, R.string.fx_fade_out_about, R.array.fx_fade_out_keywords, Category.Volume,
     listOf(ChoiceParam("shape", R.string.p_shape, SHAPES, 1)),
 ) {
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long) =
+    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?) =
         Mapped(input) { buf, o, start, n ->
             val shape = values.choice("shape")
             val len = maxOf(1L, input.frames - 1).toDouble()
@@ -102,7 +104,7 @@ object FadeOut : Effect(
 object Reverse : Effect(
     "reverse", R.string.fx_reverse, R.string.fx_reverse_about, R.array.fx_reverse_keywords, Category.TimePitch,
 ) {
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long) = Reversed(input)
+    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?) = Reversed(input)
 }
 
 object Speed : Effect(
@@ -115,7 +117,7 @@ object Speed : Effect(
     ),
 ) {
     override val kind = Kind.Resize
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long) =
+    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?) =
         Resampled(input, values.number("speed") / 100)
 }
 
@@ -134,7 +136,7 @@ object Echo : Effect(
 ) {
     override val hasTail = true
     override fun tail(values: Values, rate: Int) = Delay.tail(values, rate)
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long) =
+    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?) =
         Streamed(input, input.frames + tail) { Delay(input.channels, rate, values, 2.0) }
 }
 
@@ -156,7 +158,7 @@ object Reverb : Effect(
 ) {
     override val hasTail = true
     override fun tail(values: Values, rate: Int) = Freeverb.tail(values, rate)
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long) =
+    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?) =
         Streamed(input, input.frames + tail) { Freeverb(input.channels, rate, values) }
 }
 
@@ -164,7 +166,7 @@ object ToMono : Effect(
     "to_mono", R.string.fx_to_mono, R.string.fx_to_mono_about, R.array.fx_to_mono_keywords, Category.Channels,
 ) {
     override val kind = Kind.Format
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long): Samples {
+    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?): Samples {
         val ch = input.channels
         return object : Samples, RandomAccess {
             override val channels = 1
@@ -187,7 +189,7 @@ object ToStereo : Effect(
     "to_stereo", R.string.fx_to_stereo, R.string.fx_to_stereo_about, R.array.fx_to_stereo_keywords, Category.Channels,
 ) {
     override val kind = Kind.Format
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long): Samples {
+    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?): Samples {
         val ch = input.channels
         return object : Samples, RandomAccess {
             override val channels = 2
@@ -212,7 +214,7 @@ object ChangeRate : Effect(
 ) {
     override val kind = Kind.Format
     override fun outRate(inRate: Int, values: Values) = RATES[values.choice("rate")].first
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long) =
+    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?) =
         Resampled(input, rate.toDouble() / outRate(rate, values))
 }
 
@@ -253,7 +255,7 @@ object Tone : Generator(
     ),
     listOf(Preset(R.string.pr_test_tone, mapOf("wave" to 0.0, "freq" to 1000.0, "level" to -18.0))),
 ) {
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long): Samples {
+    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?): Samples {
         return Mapped(input) { buf, o, start, n ->
             val dt = values.number("freq") / rate
             val g = gain(values.number("level"))
@@ -282,7 +284,7 @@ object Noise : Generator(
         how(1),
     ),
 ) {
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long): Samples {
+    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?): Samples {
         val frames = input.frames
         val ch = input.channels
         // Each block remembers its filter state, so this streams; white noise doesn't need it but
@@ -330,7 +332,7 @@ object Silence : Generator(
     "silence", R.string.fx_silence, R.string.fx_silence_about, R.array.fx_silence_keywords,
     listOf(DURATION),
 ) {
-    override fun output(input: Samples, rate: Int, values: Values, tail: Long): Samples = input
+    override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?): Samples = input
 }
 
 /** [input] made [frames] long with silence. */

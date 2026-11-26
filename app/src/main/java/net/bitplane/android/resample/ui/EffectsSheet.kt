@@ -230,6 +230,24 @@ private fun ColumnScope.Panel(editor: Editor, settings: Settings, e: Effect) {
     }
 
     Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
+        // What it measured or learned, or that it's measuring.
+        val measuring = editor.measuring
+        if (measuring != null) {
+            Row(Modifier.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.measuring), color = Studio.dim, fontSize = 13.sp)
+                Spacer(Modifier.width(12.dp))
+                LinearProgressIndicator(progress = { measuring }, Modifier.weight(1f))
+            }
+        } else {
+            editor.effectInfo()?.let { info ->
+                Text(stringResource(info.format, *info.args), Modifier.padding(vertical = 6.dp), color = Studio.accent, fontSize = 14.sp)
+            }
+        }
+        if (e.learns) {
+            OutlinedButton(editor::learn, enabled = editor.selection != null && !editor.learning) {
+                Text(stringResource(R.string.learn_from_selection))
+            }
+        }
         if (e.params.isEmpty()) {
             Text(stringResource(e.about), color = Studio.dim, modifier = Modifier.padding(vertical = 12.dp))
         }
@@ -248,7 +266,7 @@ private fun ColumnScope.Panel(editor: Editor, settings: Settings, e: Effect) {
             Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
         ) {
-            OutlinedButton(editor::togglePreview) {
+            OutlinedButton(editor::togglePreview, enabled = editor.effectReady) {
                 Icon(painterResource(if (editor.previewing) R.drawable.ic_stop else R.drawable.ic_play), null, Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(R.string.preview))
@@ -259,7 +277,7 @@ private fun ColumnScope.Panel(editor: Editor, settings: Settings, e: Effect) {
                 }
             }
             Spacer(Modifier.weight(1f))
-            Button(editor::applyEffect) { Text(stringResource(R.string.apply)) }
+            Button(editor::applyEffect, enabled = editor.effectReady) { Text(stringResource(R.string.apply)) }
         }
     }
 }

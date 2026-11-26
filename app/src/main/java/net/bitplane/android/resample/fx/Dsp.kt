@@ -22,6 +22,7 @@ class Resampled(private val input: Samples, private val ratio: Double) : Samples
     /** Input frames either side of each output frame. */
     private val half = ceil(ZEROS / cutoff).toInt()
     private var window = FloatArray(0)
+    private var weights = FloatArray(0)
 
     override fun read(start: Long, count: Int, out: FloatArray, offset: Int) =
         readClipped(start, count, out, offset) { from, n, at ->
@@ -32,20 +33,27 @@ class Resampled(private val input: Samples, private val ratio: Double) : Samples
                 if (window.size < span * channels) window = FloatArray(span * channels)
                 input.read(first, span, window)
                 val step = cutoff * TABLE_STEPS
+                val taps = 2 * half
+                if (weights.size < taps) weights = FloatArray(taps)
                 for (j in 0 until n) {
                     val pos = (from + j) * ratio
                     val centre = floor(pos).toLong()
                     val frac = pos - centre
+                    // The weights depend only on where between input frames this lands: work them
+                    // out once, then use them for every channel.
+                    for (k in 0 until taps) {
+                        // Distance from this input frame to the wanted position, in input frames.
+                        val t = kotlin.math.abs(k - half + 1 - frac) * step
+                        val i = t.toInt()
+                        weights[k] = if (i >= TABLE_SIZE - 1) 0f else (KERNEL[i] + (KERNEL[i + 1] - KERNEL[i]) * (t - i)).toFloat()
+                    }
+                    val base = ((centre - half + 1 - first) * channels).toInt()
                     for (c in 0 until channels) {
-                        var sum = 0.0
-                        for (k in -half + 1..half) {
-                            // Distance from this input frame to the wanted position, in input frames.
-                            val d = kotlin.math.abs(k - frac)
-                            val t = d * step
-                            val i = t.toInt()
-                            if (i >= TABLE_SIZE - 1) continue
-                            val w = KERNEL[i] + (KERNEL[i + 1] - KERNEL[i]) * (t - i)
-                            sum += w * window[((centre + k - first) * channels + c).toInt()]
+                        var sum = 0f
+                        var w = base + c
+                        for (k in 0 until taps) {
+                            sum += weights[k] * window[w]
+                            w += channels
                         }
                         out[at + j * channels + c] = (sum * cutoff).toFloat()
                     }

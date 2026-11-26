@@ -350,4 +350,157 @@
     <string name="ef_flac">FLAC (lossless, smaller)</string>
     <string name="ef_m4a">M4A / AAC (small, plays anywhere)</string>
     <string name="ef_opus">Opus (smallest for its quality)</string>
+
+    <!-- Effects, second batch -->
+    <string name="measuring">Measuring…</string>
+    <string name="learn_from_selection">Learn the noise from the selection</string>
+    <string name="note_learned">Learned</string>
+    <string name="p_cutoff">Cut-off</string>
+    <string name="p_slope">Slope</string>
+    <string name="p_centre">Centre</string>
+    <string name="p_width_octaves">Width (octaves)</string>
+    <string name="p_narrowness">Narrowness</string>
+    <string name="p_harmonics">Its overtones too</string>
+    <string name="p_bass">Bass</string>
+    <string name="p_treble">Treble</string>
+    <string name="p_threshold">Threshold</string>
+    <string name="p_ratio">Ratio</string>
+    <string name="p_attack">Attack</string>
+    <string name="p_release">Release</string>
+    <string name="p_knee">Knee</string>
+    <string name="p_makeup">Make-up gain</string>
+    <string name="p_ceiling">Ceiling</string>
+    <string name="p_input_gain">Input gain</string>
+    <string name="p_reduction">Reduce by</string>
+    <string name="p_hold">Hold</string>
+    <string name="p_target">Target</string>
+    <string name="p_limit_peaks">Keep peaks under −1 dB</string>
+    <string name="p_tempo">Tempo</string>
+    <string name="p_semitones">Semitones</string>
+    <string name="p_sensitivity">Sensitivity</string>
+    <string name="p_smoothing">Smoothing</string>
+    <string name="p_pauses_longer">Pauses longer than</string>
+    <string name="p_shorten_to">Shorten them to</string>
+    <string name="o_slope_12">Gentle (12 dB/octave)</string>
+    <string name="o_slope_24">Firm (24 dB/octave)</string>
+    <string name="o_slope_48">Steep (48 dB/octave)</string>
+    <string name="eq_31">31 Hz</string>
+    <string name="eq_62">62 Hz</string>
+    <string name="eq_125">125 Hz</string>
+    <string name="eq_250">250 Hz</string>
+    <string name="eq_500">500 Hz</string>
+    <string name="eq_1k">1 kHz</string>
+    <string name="eq_2k">2 kHz</string>
+    <string name="eq_4k">4 kHz</string>
+    <string name="eq_8k">8 kHz</string>
+    <string name="eq_16k">16 kHz</string>
+    <string name="pr_rumble">Remove rumble</string>
+    <string name="pr_voice_clean">Clean up voice</string>
+    <string name="pr_muffled">Muffled</string>
+    <string name="pr_hiss">Tame hiss</string>
+    <string name="pr_telephone">Telephone</string>
+    <string name="pr_hum_50">Mains hum (50 Hz)</string>
+    <string name="pr_hum_60">Mains hum (60 Hz)</string>
+    <string name="pr_more_bass">More bass</string>
+    <string name="pr_brighter">Brighter</string>
+    <string name="pr_warmer">Warmer</string>
+    <string name="pr_voice_clarity">Voice clarity</string>
+    <string name="pr_radio">Old radio</string>
+    <string name="pr_loudness">Loudness curve</string>
+    <string name="pr_voice">Voice</string>
+    <string name="pr_gentle">Gentle</string>
+    <string name="pr_heavy">Heavy</string>
+    <string name="pr_louder">Louder</string>
+    <string name="pr_podcast">Podcast (−16 LUFS)</string>
+    <string name="pr_broadcast">Broadcast, EBU R128 (−23 LUFS)</string>
+    <string name="pr_streaming">Music streaming (−14 LUFS)</string>
+    <string name="pr_slower_speech">Slower speech</string>
+    <string name="pr_faster_speech">Faster speech</string>
+    <string name="pr_octave_up">Octave up</string>
+    <string name="pr_octave_down">Octave down</string>
+    <string name="pr_deeper">Deeper voice</string>
+    <string name="pr_strong">Strong</string>
+    <string name="info_lufs">Now %1$.1f LUFS</string>
+    <string name="info_silent">It’s silent: nothing to measure</string>
+    <string name="info_learn_noise">Select a stretch of just the noise, and learn it. Then select what to clean.</string>
+    <string name="info_learned_noise">Learned from %1$.1f s of noise</string>
+    <string name="info_no_dc">No offset to remove</string>
+    <string name="info_dc">Offset of %1$.0f dB</string>
+    <string name="info_no_pauses">No pauses that long</string>
+    <string name="info_pauses">Pauses found: %1$d. Saves %2$.1f s.</string>
+    <string name="fx_high_pass">High-pass</string>
+    <string name="fx_high_pass_about">Takes out what’s below a frequency: rumble, wind, handling</string>
+    <string-array name="fx_high_pass_keywords">
+        <item>rumble</item><item>low cut</item><item>wind</item><item>handling noise</item><item>bass cut</item><item>hpf</item><item>filter</item>
+    </string-array>
+    <string name="fx_low_pass">Low-pass</string>
+    <string name="fx_low_pass_about">Takes out what’s above a frequency: hiss, harshness</string>
+    <string-array name="fx_low_pass_keywords">
+        <item>high cut</item><item>hiss</item><item>muffle</item><item>treble cut</item><item>lpf</item><item>filter</item><item>dull</item>
+    </string-array>
+    <string name="fx_band_pass">Band-pass</string>
+    <string name="fx_band_pass_about">Keeps only a band of frequencies</string>
+    <string-array name="fx_band_pass_keywords">
+        <item>telephone</item><item>radio</item><item>walkie talkie</item><item>filter</item><item>band</item><item>bpf</item>
+    </string-array>
+    <string name="fx_notch">Notch</string>
+    <string name="fx_notch_about">Removes one frequency, like mains hum</string>
+    <string-array name="fx_notch_keywords">
+        <item>hum</item><item>buzz</item><item>mains</item><item>50 hz</item><item>60 hz</item><item>whine</item><item>filter</item><item>tone</item>
+    </string-array>
+    <string name="fx_bass_treble">Bass and treble</string>
+    <string name="fx_bass_treble_about">Turns the lows and highs up or down</string>
+    <string-array name="fx_bass_treble_keywords">
+        <item>bass</item><item>treble</item><item>tone</item><item>eq</item><item>low</item><item>high</item><item>warmth</item><item>bright</item>
+    </string-array>
+    <string name="fx_graphic_eq">Graphic EQ</string>
+    <string name="fx_graphic_eq_about">Ten bands of tone control</string>
+    <string-array name="fx_graphic_eq_keywords">
+        <item>equaliser</item><item>equalizer</item><item>eq</item><item>tone</item><item>frequency</item><item>bands</item><item>bass</item><item>treble</item>
+    </string-array>
+    <string name="fx_compressor">Compressor</string>
+    <string name="fx_compressor_about">Brings loud and quiet closer together</string>
+    <string-array name="fx_compressor_keywords">
+        <item>dynamics</item><item>compression</item><item>even out</item><item>level</item><item>squash</item><item>consistent</item><item>volume</item>
+    </string-array>
+    <string name="fx_limiter">Limiter</string>
+    <string name="fx_limiter_about">Stops peaks going over a ceiling, louder overall</string>
+    <string-array name="fx_limiter_keywords">
+        <item>peaks</item><item>clipping</item><item>brickwall</item><item>loudness</item><item>maximiser</item><item>ceiling</item>
+    </string-array>
+    <string name="fx_gate">Noise gate</string>
+    <string name="fx_gate_about">Turns down the quiet bits between sounds</string>
+    <string-array name="fx_gate_keywords">
+        <item>gate</item><item>background</item><item>silence</item><item>breaths</item><item>hiss</item><item>expander</item>
+    </string-array>
+    <string name="fx_loudness">Loudness normalise</string>
+    <string name="fx_loudness_about">Sets how loud it sounds, in LUFS</string>
+    <string-array name="fx_loudness_keywords">
+        <item>lufs</item><item>loudness</item><item>ebu</item><item>r128</item><item>podcast</item><item>normalize</item><item>volume</item><item>level</item><item>broadcast</item>
+    </string-array>
+    <string name="fx_tempo">Tempo</string>
+    <string name="fx_tempo_about">Faster or slower, same pitch</string>
+    <string-array name="fx_tempo_keywords">
+        <item>speed</item><item>time stretch</item><item>faster</item><item>slower</item><item>stretch</item><item>bpm</item><item>playback</item>
+    </string-array>
+    <string name="fx_pitch">Pitch shift</string>
+    <string name="fx_pitch_about">Higher or lower, same length</string>
+    <string-array name="fx_pitch_keywords">
+        <item>pitch</item><item>key</item><item>transpose</item><item>semitone</item><item>voice</item><item>chipmunk</item><item>deep</item><item>autotune</item>
+    </string-array>
+    <string name="fx_noise_reduction">Noise reduction</string>
+    <string name="fx_noise_reduction_about">Learns a noise, then takes it out</string>
+    <string-array name="fx_noise_reduction_keywords">
+        <item>denoise</item><item>hiss</item><item>hum</item><item>background</item><item>noise</item><item>clean</item><item>cleanup</item><item>fan</item><item>air conditioning</item>
+    </string-array>
+    <string name="fx_dc_offset">Remove DC offset</string>
+    <string name="fx_dc_offset_about">Centres a waveform that sits off the middle</string>
+    <string-array name="fx_dc_offset_keywords">
+        <item>dc</item><item>offset</item><item>centre</item><item>center</item><item>bias</item>
+    </string-array>
+    <string name="fx_truncate_silence">Shorten pauses</string>
+    <string name="fx_truncate_silence_about">Cuts long silences down to size</string>
+    <string-array name="fx_truncate_silence_keywords">
+        <item>silence</item><item>pauses</item><item>gaps</item><item>dead air</item><item>trim</item><item>remove silence</item><item>truncate</item><item>tighten</item>
+    </string-array>
 </resources>

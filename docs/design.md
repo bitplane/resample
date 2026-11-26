@@ -77,6 +77,7 @@ The browser is a sheet: a search box, then Recent and Favourites, then categorie
 | Channels | To mono, Swap, Pan, Invert |
 | Generate | Silence, Tone, Noise |
 | *(first batch done)* | Amplify, Normalise, Fades, Reverse, Speed, Echo, Reverb, Mono, Stereo, Sample rate, Tone, Noise, Silence |
+| *(second batch done)* | Loudness normalise, Compressor, Limiter, Noise gate, Tempo, Pitch shift, Shorten pauses, Bass and treble, Graphic EQ, High/Low/Band-pass, Notch, Noise reduction, DC offset |
 | Smart | Later: small on-device models for splitting, voice cleaning and so on |
 
 Each effect is declared once: name, description, keywords, category, parameters with ranges and
@@ -90,6 +91,13 @@ switches between it and the original without stopping. Apply reads the same view
 source, so it matches what was previewed. The ghost waveform reads it for the part on screen (up to
 about 40 seconds' worth) and draws it faintly over the original.
 
+- Effects that look ahead (limiter, gate, noise reduction) declare their latency; the output is
+  run that far ahead and lines up with the input.
+- Effects that need to measure first (loudness, DC offset, pauses) do it in the background when
+  chosen or when the selection moves, with progress in the panel; preview and Apply wait for it.
+  Noise reduction learns a noise sample on request instead.
+- Every effect must run at least 3x real time on a Pixel 8a, checked by an instrumented
+  benchmark; pitch shift, the slowest, is about 5x.
 - No selection means the whole file, and the panel says so.
 - Tails (echo, reverb) ring on over what follows the selection unless switched off.
 - Speed and the like change the selection's length; what follows moves along.
@@ -196,7 +204,9 @@ noise suppression and automatic gain on/off, default export format, theme.
    translations.~~
 5. ~~Import and export: share target, open with, insert file, progressive opening; WAV, FLAC,
    M4A and Opus export.~~
-6. More effects, in batches by category. Then translations.
+6. ~~Effects batch 2: dynamics, loudness, EQ and filters, tempo and pitch, noise reduction.~~
+7. Translation checks and handoff, then effects batch 3: modulation, distortion, channel tools,
+   de-click, de-hum, envelope.
 8. Later: spectrogram, MP3 and Vorbis export, the Smart category, user presets, effect chains.
 
 ## Large files
@@ -208,6 +218,6 @@ What's done: 16-bit sources, peaks in files, recording straight to disk. Still t
 
 ## Open questions
 
-- Pitch shift and time stretch quality. A phase vocoder in Kotlin is the start. SoundTouch (LGPL)
-  is the obvious upgrade if it isn't good enough; Rubber Band is better but GPL or paid.
+- Pitch shift and tempo are WSOLA: good on speech, can double attacks on very percussive music.
+  A phase vocoder, SoundTouch (LGPL) or Rubber Band (GPL or paid) if it isn't good enough.
 - Stereo editing: select both channels always, or allow one channel at a time?

@@ -331,4 +331,157 @@
     <string name="ef_flac">FLAC（可逆圧縮、小さめ）</string>
     <string name="ef_m4a">M4A / AAC（小さく、どこでも再生可能）</string>
     <string name="ef_opus">Opus（音質の割に最も小さい）</string>
+
+    <!-- Effects, second batch -->
+    <string name="measuring">測定中…</string>
+    <string name="learn_from_selection">選択範囲からノイズを学習</string>
+    <string name="note_learned">学習しました</string>
+    <string name="p_cutoff">カットオフ</string>
+    <string name="p_slope">傾き</string>
+    <string name="p_centre">中心</string>
+    <string name="p_width_octaves">幅（オクターブ）</string>
+    <string name="p_narrowness">鋭さ</string>
+    <string name="p_harmonics">倍音も除去</string>
+    <string name="p_bass">低音</string>
+    <string name="p_treble">高音</string>
+    <string name="p_threshold">スレッショルド</string>
+    <string name="p_ratio">レシオ</string>
+    <string name="p_attack">アタック</string>
+    <string name="p_release">リリース</string>
+    <string name="p_knee">ニー</string>
+    <string name="p_makeup">メイクアップゲイン</string>
+    <string name="p_ceiling">上限</string>
+    <string name="p_input_gain">入力ゲイン</string>
+    <string name="p_reduction">下げる量</string>
+    <string name="p_hold">ホールド</string>
+    <string name="p_target">目標</string>
+    <string name="p_limit_peaks">ピークを−1 dB以下に抑える</string>
+    <string name="p_tempo">テンポ</string>
+    <string name="p_semitones">半音</string>
+    <string name="p_sensitivity">感度</string>
+    <string name="p_smoothing">なめらかさ</string>
+    <string name="p_pauses_longer">この長さを超える間</string>
+    <string name="p_shorten_to">短縮後の長さ</string>
+    <string name="o_slope_12">ゆるやか（12 dB/オクターブ）</string>
+    <string name="o_slope_24">標準（24 dB/オクターブ）</string>
+    <string name="o_slope_48">急峻（48 dB/オクターブ）</string>
+    <string name="eq_31">31 Hz</string>
+    <string name="eq_62">62 Hz</string>
+    <string name="eq_125">125 Hz</string>
+    <string name="eq_250">250 Hz</string>
+    <string name="eq_500">500 Hz</string>
+    <string name="eq_1k">1 kHz</string>
+    <string name="eq_2k">2 kHz</string>
+    <string name="eq_4k">4 kHz</string>
+    <string name="eq_8k">8 kHz</string>
+    <string name="eq_16k">16 kHz</string>
+    <string name="pr_rumble">ゴロゴロ音を除去</string>
+    <string name="pr_voice_clean">声をすっきり</string>
+    <string name="pr_muffled">こもった音</string>
+    <string name="pr_hiss">ヒスノイズを抑える</string>
+    <string name="pr_telephone">電話</string>
+    <string name="pr_hum_50">電源ハム（50 Hz）</string>
+    <string name="pr_hum_60">電源ハム（60 Hz）</string>
+    <string name="pr_more_bass">低音を強調</string>
+    <string name="pr_brighter">明るく</string>
+    <string name="pr_warmer">温かく</string>
+    <string name="pr_voice_clarity">声をくっきり</string>
+    <string name="pr_radio">古いラジオ</string>
+    <string name="pr_loudness">ラウドネスカーブ</string>
+    <string name="pr_voice">声</string>
+    <string name="pr_gentle">控えめ</string>
+    <string name="pr_heavy">強め</string>
+    <string name="pr_louder">大きく</string>
+    <string name="pr_podcast">ポッドキャスト（−16 LUFS）</string>
+    <string name="pr_broadcast">放送、EBU R128（−23 LUFS）</string>
+    <string name="pr_streaming">音楽配信（−14 LUFS）</string>
+    <string name="pr_slower_speech">ゆっくり話す</string>
+    <string name="pr_faster_speech">早口</string>
+    <string name="pr_octave_up">1オクターブ上</string>
+    <string name="pr_octave_down">1オクターブ下</string>
+    <string name="pr_deeper">低い声</string>
+    <string name="pr_strong">強め</string>
+    <string name="info_lufs">現在 %1$.1f LUFS</string>
+    <string name="info_silent">無音のため測定できません</string>
+    <string name="info_learn_noise">ノイズだけの部分を選択して学習し、きれいにしたい範囲を選択してください。</string>
+    <string name="info_learned_noise">%1$.1f秒のノイズから学習済み</string>
+    <string name="info_no_dc">除去するオフセットはありません</string>
+    <string name="info_dc">オフセット %1$.0f dB</string>
+    <string name="info_no_pauses">その長さの間はありません</string>
+    <string name="info_pauses">見つかった間：%1$d。%2$.1f秒短縮。</string>
+    <string name="fx_high_pass">ハイパス</string>
+    <string name="fx_high_pass_about">指定より低い音を除去：ゴロゴロ音、風、振動</string>
+    <string-array name="fx_high_pass_keywords">
+        <item>ローカット</item><item>風切り音</item><item>ゴロゴロ</item><item>低音カット</item><item>フィルター</item><item>HPF</item>
+    </string-array>
+    <string name="fx_low_pass">ローパス</string>
+    <string name="fx_low_pass_about">指定より高い音を除去：ヒスノイズ、耳障りな音</string>
+    <string-array name="fx_low_pass_keywords">
+        <item>ハイカット</item><item>ヒスノイズ</item><item>こもらせる</item><item>高音カット</item><item>フィルター</item><item>LPF</item>
+    </string-array>
+    <string name="fx_band_pass">バンドパス</string>
+    <string name="fx_band_pass_about">一定の帯域だけを残します</string>
+    <string-array name="fx_band_pass_keywords">
+        <item>電話</item><item>ラジオ</item><item>トランシーバー</item><item>フィルター</item><item>帯域</item>
+    </string-array>
+    <string name="fx_notch">ノッチ</string>
+    <string name="fx_notch_about">電源ハムなど、特定の周波数を除去</string>
+    <string-array name="fx_notch_keywords">
+        <item>ハム</item><item>ブーン</item><item>電源</item><item>50Hz</item><item>60Hz</item><item>フィルター</item>
+    </string-array>
+    <string name="fx_bass_treble">低音と高音</string>
+    <string name="fx_bass_treble_about">低音と高音を上げ下げします</string>
+    <string-array name="fx_bass_treble_keywords">
+        <item>低音</item><item>高音</item><item>トーン</item><item>イコライザー</item><item>EQ</item><item>ベース</item><item>トレブル</item>
+    </string-array>
+    <string name="fx_graphic_eq">グラフィックEQ</string>
+    <string name="fx_graphic_eq_about">10バンドの音質調整</string>
+    <string-array name="fx_graphic_eq_keywords">
+        <item>イコライザー</item><item>EQ</item><item>音質</item><item>周波数</item><item>バンド</item>
+    </string-array>
+    <string name="fx_compressor">コンプレッサー</string>
+    <string name="fx_compressor_about">大きな音と小さな音の差を縮めます</string>
+    <string-array name="fx_compressor_keywords">
+        <item>ダイナミクス</item><item>圧縮</item><item>音量を揃える</item><item>コンプ</item><item>レベル</item>
+    </string-array>
+    <string name="fx_limiter">リミッター</string>
+    <string name="fx_limiter_about">ピークを上限で止め、全体を大きく</string>
+    <string-array name="fx_limiter_keywords">
+        <item>ピーク</item><item>音割れ</item><item>クリップ</item><item>マキシマイザー</item><item>音圧</item>
+    </string-array>
+    <string name="fx_gate">ノイズゲート</string>
+    <string name="fx_gate_about">音と音の間の小さな音を下げます</string>
+    <string-array name="fx_gate_keywords">
+        <item>ゲート</item><item>背景音</item><item>無音</item><item>息</item><item>ヒスノイズ</item>
+    </string-array>
+    <string name="fx_loudness">ラウドネス正規化</string>
+    <string name="fx_loudness_about">聞こえる音量をLUFSで揃えます</string>
+    <string-array name="fx_loudness_keywords">
+        <item>LUFS</item><item>ラウドネス</item><item>EBU</item><item>R128</item><item>ポッドキャスト</item><item>音量</item><item>ノーマライズ</item>
+    </string-array>
+    <string name="fx_tempo">テンポ</string>
+    <string name="fx_tempo_about">音程はそのまま、速く・遅く</string>
+    <string-array name="fx_tempo_keywords">
+        <item>速度</item><item>スピード</item><item>タイムストレッチ</item><item>速く</item><item>遅く</item><item>BPM</item>
+    </string-array>
+    <string name="fx_pitch">ピッチシフト</string>
+    <string name="fx_pitch_about">長さはそのまま、高く・低く</string>
+    <string-array name="fx_pitch_keywords">
+        <item>ピッチ</item><item>キー</item><item>移調</item><item>半音</item><item>声</item><item>ボイスチェンジャー</item>
+    </string-array>
+    <string name="fx_noise_reduction">ノイズ除去</string>
+    <string name="fx_noise_reduction_about">ノイズを学習して取り除きます</string>
+    <string-array name="fx_noise_reduction_keywords">
+        <item>ノイズ</item><item>雑音</item><item>ヒスノイズ</item><item>ハム</item><item>背景音</item><item>ノイズリダクション</item><item>換気扇</item><item>エアコン</item>
+    </string-array>
+    <string name="fx_dc_offset">DCオフセット除去</string>
+    <string name="fx_dc_offset_about">中心からずれた波形を中央に戻します</string>
+    <string-array name="fx_dc_offset_keywords">
+        <item>DC</item><item>オフセット</item><item>中心</item><item>直流</item>
+    </string-array>
+    <string name="fx_truncate_silence">間を詰める</string>
+    <string name="fx_truncate_silence_about">長い無音を短くします</string>
+    <string-array name="fx_truncate_silence_keywords">
+        <item>無音</item><item>間</item><item>空白</item><item>無音削除</item><item>詰める</item><item>カット</item>
+    </string-array>
 </resources>

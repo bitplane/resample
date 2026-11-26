@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.CoroutineScope
@@ -36,6 +37,7 @@ import net.bitplane.android.resample.audio.State
 import net.bitplane.android.resample.audio.Store
 import net.bitplane.android.resample.fx.Effect
 import net.bitplane.android.resample.fx.Empty
+import net.bitplane.android.resample.fx.Info
 import net.bitplane.android.resample.fx.Kind
 import net.bitplane.android.resample.fx.Mixed
 import net.bitplane.android.resample.fx.Padded
@@ -559,11 +561,8 @@ class Editor(
     }
 
     fun closeEffects() {
-        stop()
+        browse()
         effectsOpen = false
-        effect = null
-        values = null
-        ghost = null
     }
 
     fun choose(e: Effect) {
@@ -573,6 +572,8 @@ class Editor(
         valuesVersion++
         bypass = false
         settings.used(e.id)
+        forgetAnalysis()
+        measure()
         updateGhost()
     }
 
@@ -582,6 +583,101 @@ class Editor(
         effect = null
         values = null
         ghost = null
+        forgetAnalysis()
+    }
+
+    /** What the open effect measured over its target, if it measures; null until done. */
+    var analysis by mutableStateOf<Any?>(null)
+        private set
+    /** 0 to 1 while the open effect measures its target. */
+    var measuring by mutableStateOf<Float?>(null)
+        private set
+    /** What effects that learn have learned, by effect id: kept while the app runs. */
+    private val learned = mutableStateMapOf<String, Any>()
+    var learning by mutableStateOf(false)
+        private set
+    private var analysisKey: Any? = null
+    private var analysisJob: Job? = null
+
+    private fun forgetAnalysis() {
+        analysisJob?.cancel()
+        analysisJob = null
+        analysisKey = null
+        analysis = null
+        measuring = null
+    }
+
+    /** Whether the open effect has what it needs: its measurement, or what it learns. */
+    val effectReady: Boolean
+        get() {
+            val e = effect ?: return false
+            return when {
+                e.learns -> learned[e.id] != null
+                e.analyses -> analysis != null && measuring == null
+                else -> true
+            }
+        }
+
+    private fun analysisFor(e: Effect): Any? = if (e.learns) learned[e.id] else analysis
+
+    /** A line about the open effect's input, from what it measured or learned. */
+    fun effectInfo(): Info? {
+        val e = effect ?: return null
+        return e.info(analysisFor(e), document.sampleRate)
+    }
+
+    /**
+     * Measures the open effect's target in the background, if it measures and anything it depends
+     * on has changed. Waits a moment first, so dragging a slider doesn't start it over and over.
+     */
+    private fun measure() {
+        val e = effect ?: return
+        val v = values ?: return
+        if (!e.analyses) return
+        val doc = document
+        val (a, b) = target(e)
+        val key = listOf(doc, a, b, e.id, e.analysisKey(v))
+        if (key == analysisKey) return
+        analysisJob?.cancel()
+        analysisKey = key
+        analysis = null
+        measuring = 0f
+        ghost = null
+        if (previewing) stop()
+        analysisJob = scope.launch {
+            val me = coroutineContext[Job]!!
+            delay(150)
+            var shown = 0f
+            val result = withContext(Dispatchers.Default) {
+                e.analyse(Range(doc, a, b), doc.sampleRate, v, { p ->
+                    if (p - shown >= 0.02f) {
+                        shown = p
+                        scope.launch { if (analysisJob === me) measuring = p }
+                    }
+                }, { !me.isActive })
+            }
+            if (analysisJob === me && result != null) {
+                analysis = result
+                measuring = null
+                updateGhost()
+            }
+        }
+    }
+
+    /** Learns from the selection, for effects that need a sample: noise reduction's noise. */
+    fun learn() {
+        val e = effect ?: return
+        val sel = selection ?: return
+        if (!e.learns || learning) return
+        val doc = document
+        learning = true
+        scope.launch {
+            val result = withContext(Dispatchers.Default) { e.learn(Range(doc, sel.start, sel.end), doc.sampleRate) { false } }
+            if (result != null) learned[e.id] = result
+            learning = false
+            note = text(R.string.note_learned)
+            updateGhost()
+        }
     }
 
     fun setValue(id: String, value: Double) {
@@ -600,6 +696,7 @@ class Editor(
         valuesVersion++
         val e = effect ?: return
         val v = values ?: return
+        measure()
         // Things that change the output's length need the preview started again: once the slider
         // settles, not on every step of a drag.
         if (previewing && (e.kind != Kind.Process || (e.hasTail && tailOf(e, v) != previewTail))) {
@@ -657,10 +754,10 @@ class Editor(
         val out = when (e.kind) {
             Kind.Process -> {
                 val tail = tailOf(e, v)
-                val wet = e.output(Range(doc, a, b), rate, v, tail)
+                val wet = e.output(Range(doc, a, b), rate, v, tail, analysisFor(e))
                 if (tail > 0) TailMix(wet, doc, a, b - a) else wet
             }
-            Kind.Resize -> e.output(Range(doc, a, b), rate, v, 0)
+            Kind.Resize -> e.output(Range(doc, a, b), rate, v, 0, analysisFor(e))
             Kind.Generate -> {
                 // As long as the selection, or else the Length setting.
                 val frames = if (b > a) b - a else (v.number("duration") * rate).toLong()
@@ -678,6 +775,7 @@ class Editor(
     fun preview() {
         val e = effect ?: return
         val v = values ?: return
+        if (!effectReady) return
         if (playing) {
             player.stop()
             playing = false
@@ -701,6 +799,7 @@ class Editor(
     fun applyEffect() {
         val e = effect ?: return
         val v = values ?: return
+        if (!effectReady) return
         stop()
         val doc = document
         val label = Labels.EFFECT + e.id
@@ -732,7 +831,7 @@ class Editor(
         ghostJob?.cancel()
         val e = effect
         val v = values
-        if (e == null || v == null || e.kind == Kind.Format) {
+        if (e == null || v == null || e.kind == Kind.Format || !effectReady) {
             ghost = null
             return
         }
@@ -967,7 +1066,10 @@ class Editor(
     }
 
     private fun selectionMoved() {
-        if (effect != null) updateGhost()
+        if (effect != null) {
+            measure()
+            updateGhost()
+        }
     }
 
     /** Selects the stretch of sound, or silence, around [frame]. */

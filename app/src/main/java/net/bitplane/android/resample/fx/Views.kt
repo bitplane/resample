@@ -57,17 +57,38 @@ fun interface Block {
  * Output from a [Block] with state: echo, reverb, filters, coloured noise. Processes from the
  * start; reading on from where the last read ended is cheap, jumping back starts again from the
  * beginning. Input past its end reads as silence, which is what lets tails ring on.
+ *
+ * A block that looks ahead (a limiter, noise reduction) delays its output by [latency] frames;
+ * that much is run through first and thrown away, so output lines up with input.
  */
 class Streamed(
     private val input: Samples,
     override val frames: Long,
+    private val latency: Int = 0,
+    override val channels: Int = input.channels,
     private val start: () -> Block,
 ) : Samples {
-    override val channels = input.channels
+    private val inChannels = input.channels
     private var block = start()
+    /** Next output frame, and the input frame it needs. */
     private var at = 0L
-    private var inBuf = FloatArray(0)
-    private var outBuf = FloatArray(0)
+    private var inAt = 0L
+    private var inBuf = FloatArray(CHUNK * inChannels)
+    private var outBuf = FloatArray(CHUNK * channels)
+
+    init {
+        prime()
+    }
+
+    private fun prime() {
+        var left = latency
+        while (left > 0) {
+            val m = minOf(left, CHUNK)
+            step(m)
+            left -= m
+        }
+        at = 0
+    }
 
     override fun read(start: Long, count: Int, out: FloatArray, offset: Int) =
         readClipped(start, count, out, offset) { from, n, o ->
@@ -75,12 +96,11 @@ class Streamed(
                 if (from < at) {
                     block = this.start()
                     at = 0
+                    inAt = 0
+                    prime()
                 }
                 // Run through anything skipped.
-                while (at < from) {
-                    val m = minOf(from - at, CHUNK.toLong()).toInt()
-                    step(m)
-                }
+                while (at < from) step(minOf(from - at, CHUNK.toLong()).toInt())
                 var done = 0
                 while (done < n) {
                     val m = minOf(n - done, CHUNK)
@@ -92,12 +112,9 @@ class Streamed(
         }
 
     private fun step(n: Int) {
-        if (inBuf.size < n * channels) {
-            inBuf = FloatArray(CHUNK * channels)
-            outBuf = FloatArray(CHUNK * channels)
-        }
-        input.read(at, n, inBuf)
+        input.read(inAt, n, inBuf)
         block.process(inBuf, outBuf, n)
+        inAt += n
         at += n
     }
 

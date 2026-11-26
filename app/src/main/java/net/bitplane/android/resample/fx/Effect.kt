@@ -33,7 +33,7 @@ enum class Kind {
 
 /** Units for number parameters. Symbols that read the same in every language. */
 enum class Units(val symbol: String) {
-    None(""), Percent("%"), Decibels("dB"), Seconds("s"), Milliseconds("ms"), Hertz("Hz"), Semitones("st"),
+    None(""), Percent("%"), Decibels("dB"), Seconds("s"), Milliseconds("ms"), Hertz("Hz"), Semitones("st"), Lufs("LUFS"),
 }
 
 sealed class Param(val id: String, @StringRes val label: Int)
@@ -124,8 +124,30 @@ abstract class Effect(
 
     /**
      * The processed audio: [input] (the selection) changed, plus [tail] frames of ring-on, read
-     * mostly from start to end. Generators get empty input of the document's format.
-     * Each call makes an independent output, so preview and rendering don't share state.
+     * mostly from start to end. Generators get silence as long as they should make. [analysis] is
+     * what [analyse] or [learn] found. Each call makes an independent output, so preview and
+     * rendering don't share state.
      */
-    abstract fun output(input: Samples, rate: Int, values: Values, tail: Long): Samples
+    abstract fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any? = null): Samples
+
+    /** Whether [analyse] must run over the input before there's any output, like measuring loudness. */
+    open val analyses = false
+
+    /** What [analyse]'s result depends on besides the input; it runs again when this changes. */
+    open fun analysisKey(values: Values): Any = Unit
+
+    /** Measures [input], in the background, calling [progress] with 0 to 1. Null if cancelled. */
+    open fun analyse(input: Samples, rate: Int, values: Values, progress: (Float) -> Unit, cancelled: () -> Boolean): Any? = null
+
+    /** Whether the effect needs something learned first, from a selection the user picks: a noise sample. */
+    open val learns = false
+
+    /** Learns from [input]. */
+    open fun learn(input: Samples, rate: Int, cancelled: () -> Boolean): Any? = null
+
+    /** A line about the input, from what was measured or learned: "Now −23.1 LUFS". */
+    open fun info(analysis: Any?, rate: Int): Info? = null
 }
+
+/** A line of text: a string resource and its arguments. */
+class Info(@StringRes val format: Int, vararg val args: Any)
