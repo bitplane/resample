@@ -21,6 +21,9 @@ data class RecordConfig(
     val device: AudioDeviceInfo?,
     val noiseSuppression: Boolean,
     val autoGain: Boolean,
+    val soundActivated: Boolean = false,
+    val triggerDb: Double = -40.0,
+    val hangSeconds: Double = 2.0,
 )
 
 /**
@@ -44,6 +47,14 @@ class Recorder(context: Context, private val writer: Source.Writer, config: Reco
         private set
 
     private val thread: Thread
+
+    /** Sound activation: half a second kept from before each sound starts. */
+    val trigger = SoundTrigger(channels, writer.source.sampleRate / 2).apply {
+        enabled = config.soundActivated
+        threshold = Math.pow(10.0, config.triggerDb / 20).toFloat()
+        hang = (config.hangSeconds * writer.source.sampleRate).toLong()
+        start()
+    }
     private val failed = context.getString(R.string.error_mic_failed)
 
     init {
@@ -92,7 +103,7 @@ class Recorder(context: Context, private val writer: Source.Writer, config: Reco
                 if (peak > level) level = peak
                 if (peak >= CLIP) clipped = true
                 if (paused) continue
-                writer.write(buffer, n / channels)
+                trigger.take(buffer, n / channels) { data, frames -> writer.write(data, frames) }
                 if (System.nanoTime() - lastSync > 3_000_000_000L) {
                     writer.sync()
                     lastSync = System.nanoTime()

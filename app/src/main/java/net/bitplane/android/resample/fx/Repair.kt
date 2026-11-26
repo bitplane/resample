@@ -58,8 +58,11 @@ class Fft(val n: Int) {
     }
 }
 
-/** What noise reduction learned: the noise's average magnitude per frequency bin, and how much it heard. */
-class NoiseProfile(val magnitudes: DoubleArray, val frames: Long)
+/**
+ * What noise reduction knows of the noise: its average magnitude per frequency bin, and how much it
+ * heard. [estimated] if it was worked out from the audio rather than learned from a selection.
+ */
+class NoiseProfile(val magnitudes: DoubleArray, val frames: Long, val estimated: Boolean = false)
 
 private const val NR_SIZE = 2048
 private const val NR_HOP = NR_SIZE / 4
@@ -186,6 +189,43 @@ class NoiseBlock(private val channels: Int, private val profile: NoiseProfile, p
             } while (at + NR_SIZE <= input.frames)
             return NoiseProfile(DoubleArray(bins) { sum[it] / frames }, input.frames)
         }
+
+        /**
+         * Estimates the noise from [input] itself, by minimum statistics: in each frequency bin, the
+         * level it falls to in its quietest tenth of moments, which in speech or music is the gaps,
+         * where only noise is left. Scaled up by how far noise's own quiet moments fall below its
+         * average. Looks at up to 1500 frames spread through the audio, so it's quick on long files.
+         */
+        fun estimate(input: Samples, progress: (Float) -> Unit, cancelled: () -> Boolean): NoiseProfile? {
+            val fft = Fft(NR_SIZE)
+            val bins = NR_SIZE / 2 + 1
+            val ch = input.channels
+            val count = ((input.frames - NR_SIZE) / NR_HOP + 1).coerceIn(1, 1500).toInt()
+            val step = maxOf(1L, (input.frames - NR_SIZE) / count)
+            val mags = Array(bins) { DoubleArray(count) }
+            val buf = FloatArray(NR_SIZE * ch)
+            val re = DoubleArray(NR_SIZE)
+            val im = DoubleArray(NR_SIZE)
+            for (k in 0 until count) {
+                if (cancelled()) return null
+                input.read(k * step, NR_SIZE, buf)
+                for (i in 0 until NR_SIZE) {
+                    var v = 0.0
+                    for (c in 0 until ch) v += buf[i * ch + c]
+                    re[i] = v / ch * NR_WINDOW[i]
+                    im[i] = 0.0
+                }
+                fft.transform(re, im)
+                for (b in 0 until bins) mags[b][k] = hypot(re[b], im[b])
+                if (k % 50 == 0) progress(k.toFloat() / count)
+            }
+            // Noise's magnitudes are Rayleigh distributed: its 10th percentile is 0.37 of its mean.
+            val profile = DoubleArray(bins) { b ->
+                val sorted = mags[b].sortedArray()
+                sorted[(count - 1) / 10] / 0.37
+            }
+            return NoiseProfile(profile, input.frames, estimated = true)
+        }
     }
 }
 
@@ -203,11 +243,17 @@ object NoiseReduction : Effect(
 ) {
     override val learns = true
 
+    /** Until something's learned, the noise is estimated from the audio itself. */
+    override val analyses = true
+
     override fun learn(input: Samples, rate: Int, cancelled: () -> Boolean) = NoiseBlock.learn(input, cancelled)
+
+    override fun analyse(input: Samples, rate: Int, values: Values, progress: (Float) -> Unit, cancelled: () -> Boolean) =
+        NoiseBlock.estimate(input, progress, cancelled)
 
     override fun info(analysis: Any?, rate: Int, channels: Int): Info {
         val p = analysis as? NoiseProfile ?: return Info(R.string.info_learn_noise)
-        return Info(R.string.info_learned_noise, p.frames.toDouble() / rate)
+        return if (p.estimated) Info(R.string.info_estimated_noise) else Info(R.string.info_learned_noise, p.frames.toDouble() / rate)
     }
 
     override fun output(input: Samples, rate: Int, values: Values, tail: Long, analysis: Any?): Samples {

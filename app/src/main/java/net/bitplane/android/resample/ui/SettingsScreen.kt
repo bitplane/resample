@@ -62,6 +62,9 @@ private enum class Item(@StringRes val title: Int, @StringRes val about: Int, @A
     NoiseSuppression(R.string.s_noise_suppression, R.string.s_noise_suppression_about, R.array.s_noise_suppression_keywords, R.string.s_recording),
     AutoGain(R.string.s_auto_gain, R.string.s_auto_gain_about, R.array.s_auto_gain_keywords, R.string.s_recording),
     KeepScreenOn(R.string.s_keep_screen_on, R.string.s_keep_screen_on_about, R.array.s_keep_screen_on_keywords, R.string.s_recording),
+    SoundActivated(R.string.s_sound_activated, R.string.s_sound_activated_about, R.array.s_sound_activated_keywords, R.string.s_recording),
+    TriggerLevel(R.string.s_trigger_level, R.string.s_trigger_level_about, R.array.s_sound_activated_keywords, R.string.s_recording),
+    HangTime(R.string.s_hang_time, R.string.s_hang_time_about, R.array.s_sound_activated_keywords, R.string.s_recording),
     SampleRate(R.string.s_sample_rate, R.string.s_sample_rate_about, R.array.s_sample_rate_keywords, R.string.s_new_recordings),
     Channels(R.string.s_channels, R.string.s_channels_about, R.array.s_channels_keywords, R.string.s_new_recordings),
 }
@@ -148,6 +151,15 @@ private fun Setting(item: Item, settings: Settings) {
         Item.NoiseSuppression -> Toggle(title, stringResource(item.about), settings.noiseSuppression) { settings.noiseSuppression = it }
         Item.AutoGain -> Toggle(title, stringResource(item.about), settings.autoGain) { settings.autoGain = it }
         Item.KeepScreenOn -> Toggle(title, stringResource(item.about), settings.keepScreenOn) { settings.keepScreenOn = it }
+        Item.SoundActivated -> Toggle(title, stringResource(item.about), settings.soundActivated) { settings.soundActivated = it }
+        Item.TriggerLevel -> Choice(
+            title, Settings.TRIGGER_LEVELS.map { it to stringResource(R.string.db_value, it) }, settings.triggerDb,
+            about = stringResource(item.about),
+        ) { settings.triggerDb = it }
+        Item.HangTime -> Choice(
+            title, Settings.HANG_TENTHS.map { it to stringResource(R.string.seconds_value, it / 10.0) }, settings.hangTenths,
+            about = stringResource(item.about),
+        ) { settings.hangTenths = it }
         Item.SampleRate -> {
             val (auto, _) = remember(settings.input) { settings.autoFormat() }
             Choice(

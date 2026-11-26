@@ -669,4 +669,19 @@
     <string-array name="fx_metronome_keywords">
         <item>クリック</item><item>拍</item><item>テンポ</item><item>BPM</item><item>リズム</item>
     </string-array>
+    <string name="info_estimated_noise">最も静かな部分からノイズを推定しました。より正確にするには、ノイズだけの部分を選択して学習してください。</string>
+    <string name="use_automatic">自動で推定する</string>
+    <string name="waiting_for_sound">音を待っています</string>
+    <string name="sound_activated">音声起動</string>
+    <string name="s_sound_activated">音声起動録音</string>
+    <string name="s_sound_activated_about">音がある間だけ録音し、無音の間は一時停止します。音が始まる直前も残します。</string>
+    <string-array name="s_sound_activated_keywords">
+        <item>音声起動</item><item>VOX</item><item>無音</item><item>一時停止</item><item>トリガー</item><item>自動</item><item>ディクテーション</item>
+    </string-array>
+    <string name="s_trigger_level">開始レベル</string>
+    <string name="s_trigger_level_about">どのくらいの音で録音を始めるか。メーターに白い線で表示されます。</string>
+    <string name="s_hang_time">一時停止までの時間</string>
+    <string name="s_hang_time_about">どのくらい無音が続いたら待機に戻るか。</string>
+    <string name="db_value">%1$d dB</string>
+    <string name="seconds_value">%1$.1f 秒</string>
 </resources>

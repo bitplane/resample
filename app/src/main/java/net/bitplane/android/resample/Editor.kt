@@ -612,13 +612,25 @@ class Editor(
         get() {
             val e = effect ?: return false
             return when {
-                e.learns -> learned[e.id] != null
+                // Something learned is used as soon as it's there; else a measurement, if it measures.
+                e.learns && learned[e.id] != null -> true
                 e.analyses -> analysis != null && measuring == null
+                e.learns -> false
                 else -> true
             }
         }
 
-    private fun analysisFor(e: Effect): Any? = if (e.learns) learned[e.id] else analysis
+    private fun analysisFor(e: Effect): Any? = (if (e.learns) learned[e.id] else null) ?: analysis
+
+    /** Whether the open effect is using something learned rather than measured. */
+    val usingLearned get() = effect?.let { it.learns && learned[it.id] != null } == true
+
+    /** Goes back to measuring, for effects that can learn instead. */
+    fun forgetLearned() {
+        val e = effect ?: return
+        learned.remove(e.id)
+        updateGhost()
+    }
 
     /** A line about the open effect's input, from what it measured or learned. */
     fun effectInfo(): Info? {
@@ -941,7 +953,10 @@ class Editor(
         val a = selection?.start ?: cursor.coerceIn(0, base.frames)
         val b = selection?.end ?: a
         val writer = store.writer(base.channels, base.sampleRate, settings.encoding)
-        val config = RecordConfig(settings.micMode.source, settings.inputDevice(), settings.noiseSuppression, settings.autoGain)
+        val config = RecordConfig(
+            settings.micMode.source, settings.inputDevice(), settings.noiseSuppression, settings.autoGain,
+            settings.soundActivated, settings.triggerDb.toDouble(), settings.hangTenths / 10.0,
+        )
         val recorder = try {
             Recorder.start(context, writer, config) { message -> scope.launch { recordingFailed(message) } }
         } catch (e: Exception) {
@@ -974,6 +989,19 @@ class Editor(
         clipped = false
     }
 
+    /** Sound-activated recording waiting for sound. */
+    var recordingWaiting by mutableStateOf(false)
+        private set
+
+    /** Switches sound activation on or off, during a recording too. */
+    fun toggleSoundActivated() {
+        settings.soundActivated = !settings.soundActivated
+        live?.recorder?.trigger?.enabled = settings.soundActivated
+    }
+
+    /** The trigger level as a fraction of full scale, for the meter. */
+    val triggerLevel get() = Math.pow(10.0, settings.triggerDb / 20.0).toFloat()
+
     /** Stops recording and keeps the take as a step in the history, selected. */
     fun stopRecording() {
         val l = live ?: return
@@ -981,6 +1009,7 @@ class Editor(
         val source = l.writer.finish()
         live = null
         recordingPaused = false
+        recordingWaiting = false
         level = 0f
         if (source.frames > 0) {
             val doc = l.base.replace(l.a, l.b, listOf(Piece(source, 0, source.frames)))
@@ -1026,6 +1055,11 @@ class Editor(
         cursor = head
         level = maxOf(l.recorder.takeLevel(), level * 0.9f)
         clipped = l.recorder.clipped
+        val waiting = l.recorder.trigger.waiting
+        if (waiting != recordingWaiting) {
+            recordingWaiting = waiting
+            updateService()
+        }
         checkSpace(l)
         viewport = recordingView(viewport, l.a, head)
     }

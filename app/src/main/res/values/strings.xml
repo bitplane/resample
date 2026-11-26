@@ -688,4 +688,19 @@
     <string-array name="fx_metronome_keywords">
         <item>click track</item><item>beat</item><item>tempo</item><item>bpm</item><item>tick</item><item>rhythm</item><item>count in</item>
     </string-array>
+    <string name="info_estimated_noise">Noise worked out from the quietest moments. For a closer match, select some noise alone and learn it.</string>
+    <string name="use_automatic">Work it out instead</string>
+    <string name="waiting_for_sound">Waiting for sound</string>
+    <string name="sound_activated">Sound-activated</string>
+    <string name="s_sound_activated">Sound-activated recording</string>
+    <string name="s_sound_activated_about">Records only while there’s sound, pausing through silences. Keeps the moment before each sound starts.</string>
+    <string-array name="s_sound_activated_keywords">
+        <item>voice activated</item><item>vox</item><item>silence</item><item>pause</item><item>trigger</item><item>auto</item><item>dictation</item>
+    </string-array>
+    <string name="s_trigger_level">Starts at</string>
+    <string name="s_trigger_level_about">How loud a sound starts it. Shown as a white line on the meter.</string>
+    <string name="s_hang_time">Pauses after</string>
+    <string name="s_hang_time_about">How long a silence before it waits again.</string>
+    <string name="db_value">%1$d dB</string>
+    <string name="seconds_value">%1$.1f s</string>
 </resources>

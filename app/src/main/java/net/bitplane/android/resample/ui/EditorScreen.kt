@@ -326,21 +326,32 @@ private fun Transport(editor: Editor, onRecord: () -> Unit) {
 @Composable
 private fun RecordingBar(editor: Editor, settings: Settings) {
     Column(Modifier.fillMaxWidth().background(Studio.surface).padding(12.dp)) {
-        Meter(editor.level, editor.clipped, editor::clearClip)
+        Meter(editor.level, editor.clipped, editor::clearClip, if (settings.soundActivated) editor.triggerLevel else null)
         Spacer(Modifier.height(10.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(10.dp).clip(CircleShape).background(if (editor.recordingPaused) Studio.dim else Studio.record))
+            val idle = editor.recordingPaused || editor.recordingWaiting
+            Box(Modifier.size(10.dp).clip(CircleShape).background(if (idle) Studio.dim else Studio.record))
             Spacer(Modifier.width(8.dp))
             Text(
                 Times.format(editor.seconds(editor.recorded), 1),
                 fontFamily = FontFamily.Monospace, fontSize = 22.sp, color = Studio.text,
             )
+            if (editor.recordingWaiting && !editor.recordingPaused) {
+                Spacer(Modifier.width(10.dp))
+                Text(stringResource(R.string.waiting_for_sound), color = Studio.dim, fontSize = 13.sp)
+            }
             Spacer(Modifier.weight(1f))
             Text(left(editor.secondsLeft), color = Studio.dim, fontSize = 13.sp)
         }
-        Row(Modifier.fillMaxWidth().clickable { settings.keepScreenOn = !settings.keepScreenOn }, verticalAlignment = Alignment.CenterVertically) {
-            Checkbox(settings.keepScreenOn, { settings.keepScreenOn = it })
-            Text(stringResource(R.string.keep_screen_on), color = Studio.text)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.weight(1f).clickable { settings.keepScreenOn = !settings.keepScreenOn }, verticalAlignment = Alignment.CenterVertically) {
+                Checkbox(settings.keepScreenOn, { settings.keepScreenOn = it })
+                Text(stringResource(R.string.keep_screen_on), color = Studio.text, fontSize = 14.sp)
+            }
+            Row(Modifier.weight(1f).clickable { editor.toggleSoundActivated() }, verticalAlignment = Alignment.CenterVertically) {
+                Checkbox(settings.soundActivated, { editor.toggleSoundActivated() })
+                Text(stringResource(R.string.sound_activated), color = Studio.text, fontSize = 14.sp)
+            }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
             Tool(
@@ -362,7 +373,7 @@ private fun left(seconds: Long): String {
 
 /** A level meter from -60 to 0 dBFS, with a clip light that stays on until tapped. */
 @Composable
-private fun Meter(level: Float, clipped: Boolean, onClear: () -> Unit) {
+private fun Meter(level: Float, clipped: Boolean, onClear: () -> Unit, trigger: Float? = null) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Canvas(Modifier.weight(1f).height(14.dp).clip(RoundedCornerShape(3.dp))) {
             drawRect(Studio.lane)
@@ -376,6 +387,11 @@ private fun Meter(level: Float, clipped: Boolean, onClear: () -> Unit) {
             for (mark in listOf(-48, -36, -24, -12)) {
                 val x = size.width * (mark + 60) / 60f
                 drawLine(Studio.background, Offset(x, 0f), Offset(x, size.height), 1.dp.toPx())
+            }
+            // Where sound-activated recording starts.
+            trigger?.let { t ->
+                val x = size.width * ((20 * log10(t) + 60) / 60).coerceIn(0f, 1f)
+                drawLine(Color.White, Offset(x, 0f), Offset(x, size.height), 2.dp.toPx())
             }
         }
         Spacer(Modifier.width(8.dp))

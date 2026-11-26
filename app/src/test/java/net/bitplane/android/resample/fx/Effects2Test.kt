@@ -240,3 +240,32 @@ class Effects2Test {
         for (i in 0 until 64) assertEquals(orig[i], re[i] / 64, 1e-9)
     }
 }
+
+class NoiseEstimateTest {
+    @get:org.junit.Rule val tmp = org.junit.rules.TemporaryFolder()
+
+    @org.junit.Test fun estimatedNoiseWorksWithoutLearning() {
+        val rate = 48000
+        val r = kotlin.random.Random(8)
+        // Speech-like: a tone that comes and goes, over steady noise.
+        val input = FloatArray(6 * rate) { i ->
+            val on = (i / (rate / 2)) % 3 != 2
+            ((r.nextFloat() * 2 - 1) * 0.02 + if (on) 0.3 * kotlin.math.sin(2 * kotlin.math.PI * 800 * i / rate) else 0.0).toFloat()
+        }
+        val s = net.bitplane.android.resample.audio.Store(tmp.root).writer(1, rate, net.bitplane.android.resample.audio.Encoding.F32)
+            .apply { write(input, input.size) }.finish()
+        val d = net.bitplane.android.resample.audio.Document.of(s)
+        val all = Range(d, 0, d.frames)
+        val v = Values(NoiseReduction).also { it["reduction"] = 18.0 }
+        val profile = NoiseReduction.analyse(all, rate, v, {}, { false }) as NoiseProfile
+        org.junit.Assert.assertTrue(profile.estimated)
+        val out = FloatArray(input.size).also { NoiseReduction.output(all, rate, v, 0, profile).read(0, input.size, it) }
+        fun rms(x: FloatArray, a: Int, b: Int) = kotlin.math.sqrt((a until b).sumOf { x[it].toDouble() * x[it] } / (b - a))
+        // A gap (no tone): from 1.0 to 1.5 s, the noise should be well down.
+        val gap = 20 * kotlin.math.log10(rms(out, rate + 2400, rate * 3 / 2 - 2400) / rms(input, rate + 2400, rate * 3 / 2 - 2400))
+        org.junit.Assert.assertTrue("gap down $gap dB", gap < -10)
+        // The tone, where it's on, is kept.
+        val tone = 20 * kotlin.math.log10(rms(out, 2 * rate, 2 * rate + rate / 4) / rms(input, 2 * rate, 2 * rate + rate / 4))
+        org.junit.Assert.assertTrue("tone $tone dB", tone > -1.5)
+    }
+}

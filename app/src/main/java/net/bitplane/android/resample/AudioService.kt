@@ -121,7 +121,15 @@ class AudioService : Service() {
 
     private fun recordingNotification(e: Editor) = base()
         .setSmallIcon(R.drawable.ic_record)
-        .setContentTitle(getString(if (e.recordingPaused) R.string.recording_paused else R.string.recording))
+        .setContentTitle(
+            getString(
+                when {
+                    e.recordingPaused -> R.string.recording_paused
+                    e.recordingWaiting -> R.string.waiting_for_sound
+                    else -> R.string.recording
+                },
+            ),
+        )
         .setContentText(e.title)
         .setUsesChronometer(!e.recordingPaused)
         .setWhen(System.currentTimeMillis() - e.recordedMillis())

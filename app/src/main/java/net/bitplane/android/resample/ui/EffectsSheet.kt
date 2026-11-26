@@ -245,8 +245,13 @@ private fun ColumnScope.Panel(editor: Editor, settings: Settings, e: Effect) {
             }
         }
         if (e.learns) {
-            OutlinedButton(editor::learn, enabled = editor.selection != null && !editor.learning) {
-                Text(stringResource(R.string.learn_from_selection))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(editor::learn, enabled = editor.selection != null && !editor.learning) {
+                    Text(stringResource(R.string.learn_from_selection))
+                }
+                if (editor.usingLearned && e.analyses) {
+                    TextButton(editor::forgetLearned) { Text(stringResource(R.string.use_automatic)) }
+                }
             }
         }
         if (e.params.isEmpty()) {
