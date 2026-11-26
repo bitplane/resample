@@ -68,11 +68,14 @@ class FilterBlock(private val channels: Int, private val design: () -> List<Biqu
         val next = design()
         if (next.size != sections.size) state = Array(channels) { DoubleArray(4 * next.size) }
         sections = next
+        // Indexed loops, not withIndex(): that allocates per section per sample, and this is hot.
+        val n = sections.size
         for (c in 0 until channels) {
             val st = state[c]
             for (f in 0 until count) {
                 var x = input[f * channels + c].toDouble()
-                for ((i, s) in sections.withIndex()) {
+                for (i in 0 until n) {
+                    val s = sections[i]
                     val j = i * 4
                     val y = s.b0 * x + s.b1 * st[j] + s.b2 * st[j + 1] - s.a1 * st[j + 2] - s.a2 * st[j + 3]
                     st[j + 1] = st[j]

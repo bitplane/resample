@@ -77,6 +77,7 @@ The browser is a sheet: a search box, then Recent and Favourites, then categorie
 | Channels | To mono, Swap, Pan, Invert |
 | Generate | Silence, Tone, Noise |
 | *(first batch done)* | Amplify, Normalise, Fades, Reverse, Speed, Echo, Reverb, Mono, Stereo, Sample rate, Tone, Noise, Silence |
+| *(third batch done)* | Chorus, Flanger, Phaser, Tremolo, Vibrato, Wah-wah, Ring modulator, Robot voice, Distortion, Bitcrush, Clip fix, Click removal, Repair, Remove vocals, Repeat, Invert, Adjustable fade, Studio fade out, Paulstretch, Chirp, Phone tones, Metronome |
 | *(second batch done)* | Loudness normalise, Compressor, Limiter, Noise gate, Tempo, Pitch shift, Shorten pauses, Bass and treble, Graphic EQ, High/Low/Band-pass, Notch, Noise reduction, DC offset |
 | Smart | Later: small on-device models for splitting, voice cleaning and so on |
 
@@ -96,8 +97,11 @@ about 40 seconds' worth) and draws it faintly over the original.
 - Effects that need to measure first (loudness, DC offset, pauses) do it in the background when
   chosen or when the selection moves, with progress in the panel; preview and Apply wait for it.
   Noise reduction learns a noise sample on request instead.
-- Every effect must run at least 3x real time on a Pixel 8a, checked by an instrumented
-  benchmark; pitch shift, the slowest, is about 5x.
+- Every effect must make output at least 3x real time on a Pixel 8a, checked by an instrumented
+  benchmark; the slowest (robot voice, pitch shift) are about 5x.
+- Clip fix, click removal and repair fill damaged samples by least-squares AR interpolation
+  (Janssen): a predictor learned from both sides, then the gap that best fits it. Prototyped in
+  Python first; extrapolating from each side and cross-fading lost a third of the peak height.
 - No selection means the whole file, and the panel says so.
 - Tails (echo, reverb) ring on over what follows the selection unless switched off.
 - Speed and the like change the selection's length; what follows moves along.
@@ -205,8 +209,10 @@ noise suppression and automatic gain on/off, default export format, theme.
 5. ~~Import and export: share target, open with, insert file, progressive opening; WAV, FLAC,
    M4A and Opus export.~~
 6. ~~Effects batch 2: dynamics, loudness, EQ and filters, tempo and pitch, noise reduction.~~
-7. Translation checks and handoff, then effects batch 3: modulation, distortion, channel tools,
-   de-click, de-hum, envelope.
+7. ~~Effects batch 3 (pass A of the Audacity survey).~~
+8. Features (pass B): markers and export each part, play-at-speed, snap to zero crossings, crossfades
+   at edits, clip marks, an Analyse sheet, apply again, sound-activated and timer recording, tags.
+9. Release pipeline and a first draft on Play. Translation checks and handoff.
 8. Later: spectrogram, MP3 and Vorbis export, the Smart category, user presets, effect chains.
 
 ## Large files

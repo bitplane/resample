@@ -503,4 +503,189 @@
     <string-array name="fx_truncate_silence_keywords">
         <item>silence</item><item>pauses</item><item>gaps</item><item>dead air</item><item>trim</item><item>remove silence</item><item>truncate</item><item>tighten</item>
     </string-array>
+
+    <!-- Effects, third batch -->
+    <string name="info_needs_stereo">Needs stereo audio: there’s nothing to take out of mono.</string>
+    <string name="info_repair">Filled in from the sound either side</string>
+    <string name="info_repair_too_long">Select a short glitch: under a quarter of a second.</string>
+    <string name="o_4">4</string>
+    <string name="o_6">6</string>
+    <string name="o_8">8</string>
+    <string name="o_12">12</string>
+    <string name="o_beep">Beep</string>
+    <string name="o_buzz">Buzz</string>
+    <string name="o_click">Click</string>
+    <string name="o_wood">Wood block</string>
+    <string name="o_even_hertz">Even in hertz</string>
+    <string name="o_even_loudness">Even in loudness</string>
+    <string name="o_even_pitch">Even in pitch</string>
+    <string name="o_fuzz">Fuzz</string>
+    <string name="o_hard_clip">Hard clip</string>
+    <string name="o_overdrive">Overdrive</string>
+    <string name="o_tube">Tube</string>
+    <string name="o_whisper">Whisper</string>
+    <string name="p_accent">Accent the first beat</string>
+    <string name="p_base_freq">Lowest frequency</string>
+    <string name="p_beats_per_bar">Beats per bar</string>
+    <string name="p_bits">Bits</string>
+    <string name="p_bpm">Beats per minute</string>
+    <string name="p_carrier">Voice</string>
+    <string name="p_clip_threshold">Clipped above</string>
+    <string name="p_depth">Depth</string>
+    <string name="p_depth_ms">Depth</string>
+    <string name="p_depth_semitones">Depth</string>
+    <string name="p_digits">Digits</string>
+    <string name="p_downsample">Sample rate divided by</string>
+    <string name="p_drive">Drive</string>
+    <string name="p_end_freq">End frequency</string>
+    <string name="p_end_level">End level</string>
+    <string name="p_gap">Gap</string>
+    <string name="p_keep_bass">Keep bass below</string>
+    <string name="p_make_room">Turn down to make room</string>
+    <string name="p_max_width">Longest click</string>
+    <string name="p_mix">Mix</string>
+    <string name="p_rate">Rate</string>
+    <string name="p_resonance">Resonance</string>
+    <string name="p_robot_pitch">Robot’s pitch</string>
+    <string name="p_sound">Sound</string>
+    <string name="p_stages">Stages</string>
+    <string name="p_start_freq">Start frequency</string>
+    <string name="p_start_level">Start level</string>
+    <string name="p_strength">Strength</string>
+    <string name="p_stretch">Stretch by</string>
+    <string name="p_sweep">Sweep</string>
+    <string name="p_times">Times through</string>
+    <string name="p_tone">Tone</string>
+    <string name="p_tone_length">Tone length</string>
+    <string name="p_type">Type</string>
+    <string name="p_window">Window</string>
+    <string name="pr_ambient">Ambient</string>
+    <string name="pr_bell">Bell</string>
+    <string name="pr_crunch">Crunch</string>
+    <string name="pr_dalek">Dalek</string>
+    <string name="pr_duck">Duck under a voice</string>
+    <string name="pr_eight_bit">8-bit game</string>
+    <string name="pr_fuzz_box">Fuzz box</string>
+    <string name="pr_helicopter">Helicopter</string>
+    <string name="pr_jet">Jet</string>
+    <string name="pr_lush">Lush</string>
+    <string name="pr_megaphone">Megaphone</string>
+    <string name="pr_mouth_clicks">Mouth clicks</string>
+    <string name="pr_robot_high">Small robot</string>
+    <string name="pr_robot_low">Big robot</string>
+    <string name="pr_subtle">Subtle</string>
+    <string name="pr_sweep_test">Full-range sweep</string>
+    <string name="pr_unduck">Back up again</string>
+    <string name="pr_vinyl">Vinyl</string>
+    <string name="pr_whisper">Whisper</string>
+    <string name="fx_adjustable_fade">Adjustable fade</string>
+    <string name="fx_adjustable_fade_about">Fades between any two levels: partial fades, ducking</string>
+    <string-array name="fx_adjustable_fade_keywords">
+        <item>fade</item><item>duck</item><item>partial fade</item><item>ramp</item><item>volume</item><item>level</item><item>swell</item>
+    </string-array>
+    <string name="fx_studio_fade">Studio fade out</string>
+    <string name="fx_studio_fade_about">A musical fade: the top goes first, like a band playing out</string>
+    <string-array name="fx_studio_fade_keywords">
+        <item>fade out</item><item>ending</item><item>outro</item><item>radio fade</item><item>song end</item>
+    </string-array>
+    <string name="fx_paulstretch">Paulstretch</string>
+    <string name="fx_paulstretch_about">Stretches sound enormously into a slow, shimmering wash</string>
+    <string-array name="fx_paulstretch_keywords">
+        <item>stretch</item><item>ambient</item><item>drone</item><item>slow</item><item>extreme</item><item>time stretch</item><item>pad</item><item>dreamy</item>
+    </string-array>
+    <string name="fx_repeat">Repeat</string>
+    <string name="fx_repeat_about">Plays the selection several times over</string>
+    <string-array name="fx_repeat_keywords">
+        <item>loop</item><item>copy</item><item>duplicate</item><item>again</item><item>times</item><item>ringtone</item>
+    </string-array>
+    <string name="fx_chorus">Chorus</string>
+    <string name="fx_chorus_about">Thickens a sound, as if several were playing</string>
+    <string-array name="fx_chorus_keywords">
+        <item>thicken</item><item>double</item><item>ensemble</item><item>width</item><item>shimmer</item><item>modulation</item>
+    </string-array>
+    <string name="fx_flanger">Flanger</string>
+    <string name="fx_flanger_about">The sweeping jet-plane swoosh</string>
+    <string-array name="fx_flanger_keywords">
+        <item>jet</item><item>swoosh</item><item>sweep</item><item>whoosh</item><item>comb</item><item>modulation</item>
+    </string-array>
+    <string name="fx_phaser">Phaser</string>
+    <string name="fx_phaser_about">A swirling, moving sweep</string>
+    <string-array name="fx_phaser_keywords">
+        <item>swirl</item><item>sweep</item><item>phase</item><item>70s</item><item>modulation</item><item>space</item>
+    </string-array>
+    <string name="fx_tremolo">Tremolo</string>
+    <string name="fx_tremolo_about">Pulses the volume up and down</string>
+    <string-array name="fx_tremolo_keywords">
+        <item>wobble</item><item>pulse</item><item>volume</item><item>throb</item><item>helicopter</item><item>chop</item><item>modulation</item>
+    </string-array>
+    <string name="fx_vibrato">Vibrato</string>
+    <string name="fx_vibrato_about">Wavers the pitch</string>
+    <string-array name="fx_vibrato_keywords">
+        <item>wobble</item><item>waver</item><item>pitch</item><item>warble</item><item>tape</item><item>modulation</item>
+    </string-array>
+    <string name="fx_wah">Wah-wah</string>
+    <string name="fx_wah_about">A sweeping, talking filter</string>
+    <string-array name="fx_wah_keywords">
+        <item>wah</item><item>funk</item><item>guitar</item><item>filter</item><item>sweep</item><item>auto wah</item>
+    </string-array>
+    <string name="fx_ring_mod">Ring modulator</string>
+    <string name="fx_ring_mod_about">Metallic, robotic, bell-like tones</string>
+    <string-array name="fx_ring_mod_keywords">
+        <item>dalek</item><item>metallic</item><item>robot</item><item>bell</item><item>sci-fi</item><item>alien</item><item>modulation</item>
+    </string-array>
+    <string name="fx_robot">Robot voice</string>
+    <string name="fx_robot_about">Turns speech into a robot or a whisper (a vocoder)</string>
+    <string-array name="fx_robot_keywords">
+        <item>robot</item><item>vocoder</item><item>dalek</item><item>cylon</item><item>synth voice</item><item>whisper</item><item>daft punk</item><item>voice changer</item>
+    </string-array>
+    <string name="fx_distortion">Distortion</string>
+    <string name="fx_distortion_about">Overdrive, fuzz and clipping</string>
+    <string-array name="fx_distortion_keywords">
+        <item>overdrive</item><item>fuzz</item><item>crunch</item><item>dirty</item><item>gritty</item><item>saturation</item><item>guitar</item><item>megaphone</item><item>grunge</item>
+    </string-array>
+    <string name="fx_bitcrush">Bitcrush</string>
+    <string name="fx_bitcrush_about">Fewer bits, lower rate: old samplers and games</string>
+    <string-array name="fx_bitcrush_keywords">
+        <item>8-bit</item><item>8 bit</item><item>lo-fi</item><item>lofi</item><item>chiptune</item><item>retro</item><item>crunchy</item><item>game</item><item>decimate</item>
+    </string-array>
+    <string name="fx_click_removal">Click removal</string>
+    <string name="fx_click_removal_about">Takes out clicks and pops: vinyl, mouth clicks</string>
+    <string-array name="fx_click_removal_keywords">
+        <item>click</item><item>pop</item><item>crackle</item><item>vinyl</item><item>record</item><item>mouth</item><item>declick</item><item>tick</item>
+    </string-array>
+    <string name="fx_clip_fix">Clip fix</string>
+    <string name="fx_clip_fix_about">Rebuilds peaks that were too loud and got flattened</string>
+    <string-array name="fx_clip_fix_keywords">
+        <item>clipping</item><item>distorted</item><item>too loud</item><item>declip</item><item>flattened</item><item>overload</item><item>peak</item>
+    </string-array>
+    <string name="fx_repair">Repair</string>
+    <string name="fx_repair_about">Fills in a short glitch from the sound either side</string>
+    <string-array name="fx_repair_keywords">
+        <item>glitch</item><item>dropout</item><item>click</item><item>pop</item><item>gap</item><item>fix</item><item>patch</item><item>interpolate</item>
+    </string-array>
+    <string name="fx_remove_vocals">Remove vocals</string>
+    <string name="fx_remove_vocals_about">Karaoke: takes out what’s in the middle of a stereo mix</string>
+    <string-array name="fx_remove_vocals_keywords">
+        <item>karaoke</item><item>vocals</item><item>voice</item><item>singer</item><item>instrumental</item><item>backing track</item><item>center</item><item>centre</item>
+    </string-array>
+    <string name="fx_invert">Invert</string>
+    <string name="fx_invert_about">Flips the waveform upside down</string>
+    <string-array name="fx_invert_keywords">
+        <item>polarity</item><item>phase</item><item>flip</item><item>upside down</item><item>negate</item>
+    </string-array>
+    <string name="fx_chirp">Chirp</string>
+    <string name="fx_chirp_about">A tone sweeping from one pitch to another</string>
+    <string-array name="fx_chirp_keywords">
+        <item>sweep</item><item>siren</item><item>rise</item><item>fall</item><item>frequency sweep</item><item>test</item><item>glide</item>
+    </string-array>
+    <string name="fx_dtmf">Phone tones</string>
+    <string name="fx_dtmf_about">The tones of a phone’s keypad (DTMF)</string>
+    <string-array name="fx_dtmf_keywords">
+        <item>dtmf</item><item>dial</item><item>touch tone</item><item>keypad</item><item>telephone</item><item>phone</item><item>beep</item>
+    </string-array>
+    <string name="fx_metronome">Metronome</string>
+    <string name="fx_metronome_about">A click on every beat</string>
+    <string-array name="fx_metronome_keywords">
+        <item>click track</item><item>beat</item><item>tempo</item><item>bpm</item><item>tick</item><item>rhythm</item><item>count in</item>
+    </string-array>
 </resources>

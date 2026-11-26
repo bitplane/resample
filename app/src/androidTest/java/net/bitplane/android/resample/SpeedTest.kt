@@ -56,7 +56,8 @@ class SpeedTest {
                 at += n
             }
             val took = (System.nanoTime() - t0) / 1e9
-            val factor = seconds / took
+            // Preview plays the output in real time: what matters is output made per second.
+            val factor = out.frames.toDouble() / rate / took
             Log.i("SpeedTest", "%-18s %6.1fx real time".format(e.id, factor))
             if (factor < 3) slow += "${e.id} ${"%.1f".format(factor)}x"
         }

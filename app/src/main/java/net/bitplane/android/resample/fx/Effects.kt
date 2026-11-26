@@ -10,13 +10,15 @@ import kotlin.math.sin
 object Effects {
     val all: List<Effect> by lazy {
         listOf(
-            Amplify, Normalize, LoudnessNormalize, Compressor, Limiter, Gate, FadeIn, FadeOut,
-            Reverse, Speed, Tempo, PitchShift, TruncateSilence,
+            Amplify, Normalize, LoudnessNormalize, Compressor, Limiter, Gate, FadeIn, FadeOut, AdjustableFade, StudioFadeOut,
+            Reverse, Speed, Tempo, PitchShift, Paulstretch, TruncateSilence, Repeat,
             BassTreble, GraphicEq, HighPass, LowPass, BandPass, Notch,
             Echo, Reverb,
-            NoiseReduction, DcOffset,
-            ToMono, ToStereo, ChangeRate,
-            Tone, Noise, Silence,
+            Chorus, Flanger, Phaser, Tremolo, Vibrato, WahWah, RingModulator, RobotVoice,
+            Distortion, Bitcrush,
+            NoiseReduction, ClickRemoval, ClipFix, Repair, DcOffset,
+            RemoveVocals, Invert, ToMono, ToStereo, ChangeRate,
+            Tone, Chirp, Noise, Dtmf, Metronome, Silence,
         )
     }
 

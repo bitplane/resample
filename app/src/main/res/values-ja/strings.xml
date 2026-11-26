@@ -484,4 +484,189 @@
     <string-array name="fx_truncate_silence_keywords">
         <item>無音</item><item>間</item><item>空白</item><item>無音削除</item><item>詰める</item><item>カット</item>
     </string-array>
+
+    <!-- Effects, third batch -->
+    <string name="info_needs_stereo">ステレオ音声が必要です（モノラルには取り除くものがありません）。</string>
+    <string name="info_repair">前後の音から補いました</string>
+    <string name="info_repair_too_long">短いノイズ部分（0.25秒未満）を選択してください。</string>
+    <string name="o_4">4</string>
+    <string name="o_6">6</string>
+    <string name="o_8">8</string>
+    <string name="o_12">12</string>
+    <string name="o_beep">ビープ</string>
+    <string name="o_buzz">ブザー</string>
+    <string name="o_click">クリック</string>
+    <string name="o_wood">ウッドブロック</string>
+    <string name="o_even_hertz">周波数で均等</string>
+    <string name="o_even_loudness">音の大きさで均等</string>
+    <string name="o_even_pitch">音程で均等</string>
+    <string name="o_fuzz">ファズ</string>
+    <string name="o_hard_clip">ハードクリップ</string>
+    <string name="o_overdrive">オーバードライブ</string>
+    <string name="o_tube">真空管</string>
+    <string name="o_whisper">ささやき</string>
+    <string name="p_accent">1拍目を強調</string>
+    <string name="p_base_freq">最低周波数</string>
+    <string name="p_beats_per_bar">1小節の拍数</string>
+    <string name="p_bits">ビット数</string>
+    <string name="p_bpm">テンポ（BPM）</string>
+    <string name="p_carrier">声の種類</string>
+    <string name="p_clip_threshold">クリップとみなすレベル</string>
+    <string name="p_depth">深さ</string>
+    <string name="p_depth_ms">深さ</string>
+    <string name="p_depth_semitones">深さ</string>
+    <string name="p_digits">数字</string>
+    <string name="p_downsample">サンプリングレートを割る数</string>
+    <string name="p_drive">ドライブ</string>
+    <string name="p_end_freq">終了周波数</string>
+    <string name="p_end_level">終了レベル</string>
+    <string name="p_gap">間隔</string>
+    <string name="p_keep_bass">この周波数以下の低音を残す</string>
+    <string name="p_make_room">余裕を作るため下げる量</string>
+    <string name="p_max_width">最長のクリック</string>
+    <string name="p_mix">ミックス</string>
+    <string name="p_rate">速さ</string>
+    <string name="p_resonance">レゾナンス</string>
+    <string name="p_robot_pitch">ロボットの音程</string>
+    <string name="p_sound">音</string>
+    <string name="p_stages">段数</string>
+    <string name="p_start_freq">開始周波数</string>
+    <string name="p_start_level">開始レベル</string>
+    <string name="p_strength">強さ</string>
+    <string name="p_stretch">引き伸ばし倍率</string>
+    <string name="p_sweep">スイープ</string>
+    <string name="p_times">繰り返し回数</string>
+    <string name="p_tone">トーン</string>
+    <string name="p_tone_length">トーンの長さ</string>
+    <string name="p_type">種類</string>
+    <string name="p_window">窓の長さ</string>
+    <string name="pr_ambient">アンビエント</string>
+    <string name="pr_bell">ベル</string>
+    <string name="pr_crunch">クランチ</string>
+    <string name="pr_dalek">ダーレク</string>
+    <string name="pr_duck">声の下に下げる</string>
+    <string name="pr_eight_bit">8ビットゲーム</string>
+    <string name="pr_fuzz_box">ファズボックス</string>
+    <string name="pr_helicopter">ヘリコプター</string>
+    <string name="pr_jet">ジェット</string>
+    <string name="pr_lush">豊か</string>
+    <string name="pr_megaphone">メガホン</string>
+    <string name="pr_mouth_clicks">口のクリック音</string>
+    <string name="pr_robot_high">小さなロボット</string>
+    <string name="pr_robot_low">大きなロボット</string>
+    <string name="pr_subtle">控えめ</string>
+    <string name="pr_sweep_test">全帯域スイープ</string>
+    <string name="pr_unduck">元の音量へ</string>
+    <string name="pr_vinyl">レコード</string>
+    <string name="pr_whisper">ささやき</string>
+    <string name="fx_adjustable_fade">調整可能なフェード</string>
+    <string name="fx_adjustable_fade_about">任意の2つのレベル間でフェード：部分的なフェード、ダッキング</string>
+    <string-array name="fx_adjustable_fade_keywords">
+        <item>フェード</item><item>ダッキング</item><item>音量</item><item>レベル</item><item>徐々に</item>
+    </string-array>
+    <string name="fx_studio_fade">スタジオ風フェードアウト</string>
+    <string name="fx_studio_fade_about">高音から消えていく、曲の終わりのような自然なフェード</string>
+    <string-array name="fx_studio_fade_keywords">
+        <item>フェードアウト</item><item>エンディング</item><item>曲の終わり</item><item>アウトロ</item>
+    </string-array>
+    <string name="fx_paulstretch">Paulstretch</string>
+    <string name="fx_paulstretch_about">音を極端に引き伸ばし、ゆっくりきらめく響きに</string>
+    <string-array name="fx_paulstretch_keywords">
+        <item>引き伸ばし</item><item>アンビエント</item><item>ドローン</item><item>超スロー</item><item>タイムストレッチ</item>
+    </string-array>
+    <string name="fx_repeat">繰り返し</string>
+    <string name="fx_repeat_about">選択範囲を何回か繰り返します</string>
+    <string-array name="fx_repeat_keywords">
+        <item>ループ</item><item>リピート</item><item>複製</item><item>着信音</item>
+    </string-array>
+    <string name="fx_chorus">コーラス</string>
+    <string name="fx_chorus_about">複数で鳴っているような厚みを加えます</string>
+    <string-array name="fx_chorus_keywords">
+        <item>厚み</item><item>ダブリング</item><item>広がり</item><item>モジュレーション</item>
+    </string-array>
+    <string name="fx_flanger">フランジャー</string>
+    <string name="fx_flanger_about">ジェット機のような「シュワー」という効果</string>
+    <string-array name="fx_flanger_keywords">
+        <item>ジェット</item><item>シュワー</item><item>スイープ</item><item>モジュレーション</item>
+    </string-array>
+    <string name="fx_phaser">フェイザー</string>
+    <string name="fx_phaser_about">うねるように動く効果</string>
+    <string-array name="fx_phaser_keywords">
+        <item>うねり</item><item>スイープ</item><item>フェイズ</item><item>モジュレーション</item>
+    </string-array>
+    <string name="fx_tremolo">トレモロ</string>
+    <string name="fx_tremolo_about">音量を周期的に上下させます</string>
+    <string-array name="fx_tremolo_keywords">
+        <item>音量</item><item>揺れ</item><item>ヘリコプター</item><item>モジュレーション</item>
+    </string-array>
+    <string name="fx_vibrato">ビブラート</string>
+    <string name="fx_vibrato_about">音程を揺らします</string>
+    <string-array name="fx_vibrato_keywords">
+        <item>揺れ</item><item>音程</item><item>ワウフラッター</item><item>モジュレーション</item>
+    </string-array>
+    <string name="fx_wah">ワウ</string>
+    <string name="fx_wah_about">しゃべるように動くフィルター</string>
+    <string-array name="fx_wah_keywords">
+        <item>ワウワウ</item><item>ギター</item><item>フィルター</item><item>オートワウ</item><item>ファンク</item>
+    </string-array>
+    <string name="fx_ring_mod">リングモジュレーター</string>
+    <string name="fx_ring_mod_about">金属的、ロボット的、ベルのような音</string>
+    <string-array name="fx_ring_mod_keywords">
+        <item>ダーレク</item><item>金属</item><item>ロボット</item><item>ベル</item><item>SF</item><item>宇宙人</item>
+    </string-array>
+    <string name="fx_robot">ロボットボイス</string>
+    <string name="fx_robot_about">声をロボットやささやきに変えます（ボコーダー）</string>
+    <string-array name="fx_robot_keywords">
+        <item>ロボット</item><item>ボコーダー</item><item>ボイスチェンジャー</item><item>機械音声</item><item>ささやき</item>
+    </string-array>
+    <string name="fx_distortion">ディストーション</string>
+    <string name="fx_distortion_about">オーバードライブ、ファズ、クリップ</string>
+    <string-array name="fx_distortion_keywords">
+        <item>歪み</item><item>オーバードライブ</item><item>ファズ</item><item>ギター</item><item>メガホン</item><item>サチュレーション</item>
+    </string-array>
+    <string name="fx_bitcrush">ビットクラッシュ</string>
+    <string name="fx_bitcrush_about">ビット数とレートを下げ、古いサンプラーやゲームの音に</string>
+    <string-array name="fx_bitcrush_keywords">
+        <item>8ビット</item><item>ローファイ</item><item>チップチューン</item><item>レトロ</item><item>ゲーム</item>
+    </string-array>
+    <string name="fx_click_removal">クリック除去</string>
+    <string name="fx_click_removal_about">レコードや口のプチプチ音を取り除きます</string>
+    <string-array name="fx_click_removal_keywords">
+        <item>クリック</item><item>プチプチ</item><item>パチパチ</item><item>レコード</item><item>ノイズ</item>
+    </string-array>
+    <string name="fx_clip_fix">クリップ修復</string>
+    <string name="fx_clip_fix_about">音が大きすぎて潰れたピークを復元します</string>
+    <string-array name="fx_clip_fix_keywords">
+        <item>クリッピング</item><item>音割れ</item><item>歪み</item><item>ピーク</item><item>デクリップ</item>
+    </string-array>
+    <string name="fx_repair">修復</string>
+    <string name="fx_repair_about">短いノイズを前後の音から補います</string>
+    <string-array name="fx_repair_keywords">
+        <item>グリッチ</item><item>音飛び</item><item>プチ</item><item>修正</item><item>補間</item>
+    </string-array>
+    <string name="fx_remove_vocals">ボーカル除去</string>
+    <string name="fx_remove_vocals_about">カラオケ：ステレオの中央にある音を取り除きます</string>
+    <string-array name="fx_remove_vocals_keywords">
+        <item>カラオケ</item><item>ボーカル</item><item>歌</item><item>声</item><item>伴奏</item><item>インスト</item>
+    </string-array>
+    <string name="fx_invert">反転</string>
+    <string name="fx_invert_about">波形を上下反転します</string>
+    <string-array name="fx_invert_keywords">
+        <item>位相</item><item>極性</item><item>反転</item>
+    </string-array>
+    <string name="fx_chirp">チャープ</string>
+    <string name="fx_chirp_about">ある音程から別の音程へ変化するトーン</string>
+    <string-array name="fx_chirp_keywords">
+        <item>スイープ</item><item>サイレン</item><item>上昇</item><item>下降</item><item>テスト</item>
+    </string-array>
+    <string name="fx_dtmf">電話のプッシュ音</string>
+    <string name="fx_dtmf_about">電話のキーパッドの音（DTMF）</string>
+    <string-array name="fx_dtmf_keywords">
+        <item>DTMF</item><item>プッシュ音</item><item>電話</item><item>ダイヤル</item><item>トーン</item>
+    </string-array>
+    <string name="fx_metronome">メトロノーム</string>
+    <string name="fx_metronome_about">拍ごとにクリック音</string>
+    <string-array name="fx_metronome_keywords">
+        <item>クリック</item><item>拍</item><item>テンポ</item><item>BPM</item><item>リズム</item>
+    </string-array>
 </resources>
