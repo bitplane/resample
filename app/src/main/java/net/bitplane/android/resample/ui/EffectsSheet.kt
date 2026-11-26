@@ -272,7 +272,9 @@ private fun ColumnScope.Panel(editor: Editor, settings: Settings, e: Effect) {
         val selected = editor.selection != null
         val shown = e.params.filter { e.shows(it, selected, values) }
         if (e.bands) {
-            Bands(e, shown.filterIsInstance<NumberParam>(), values, editor.document.sampleRate) { id, v -> editor.setValue(id, v) }
+            val bands = shown.filterIsInstance<NumberParam>()
+            // The numbers themselves, not the shared Values: Compose would see the same object and skip.
+            Bands(e, bands, bands.map { values.number(it.id) }, values, editor.document.sampleRate) { id, v -> editor.setValue(id, v) }
         }
         for (p in shown) if (!e.bands || p !is NumberParam) {
             if (p is TextParam) TextRow(p, values.text(p.id)) { editor.setText(p.id, it) }
@@ -342,12 +344,12 @@ private fun ParamRow(p: Param, value: Double, onChange: (Double) -> Unit) {
  * put it back to its default.
  */
 @Composable
-private fun Bands(e: Effect, params: List<NumberParam>, values: Values, rate: Int, onChange: (String, Double) -> Unit) {
+private fun Bands(e: Effect, params: List<NumberParam>, current: List<Double>, values: Values, rate: Int, onChange: (String, Double) -> Unit) {
     var typing by remember { mutableStateOf<NumberParam?>(null) }
-    val current = params.map { values.number(it.id) }
     val locale = LocalConfiguration.current.locales[0]
     Box(Modifier.fillMaxWidth().height(230.dp).padding(vertical = 6.dp)) {
         // The response behind: the bands are an octave apart, so each slider's column is its frequency.
+        // Redrawn whenever this recomposes with new band values: the drawing lambda is new each time.
         Canvas(Modifier.fillMaxSize().padding(top = 22.dp, bottom = 22.dp)) {
             val n = params.size
             val col = size.width / n
@@ -386,7 +388,7 @@ private fun Bands(e: Effect, params: List<NumberParam>, values: Values, rate: In
         }
     }
     typing?.let { p ->
-        NumberDialog(p, values.number(p.id), { typing = null }) {
+        NumberDialog(p, current[params.indexOf(p)], { typing = null }) {
             onChange(p.id, it.coerceIn(p.min, p.max))
             typing = null
         }
