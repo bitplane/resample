@@ -2,7 +2,6 @@ package net.bitplane.android.resample.promo
 
 import net.bitplane.android.resample.audio.Document
 import net.bitplane.android.resample.audio.Encoding
-import net.bitplane.android.resample.audio.Piece
 import net.bitplane.android.resample.audio.Samples
 import net.bitplane.android.resample.audio.Store
 import net.bitplane.android.resample.audio.WavReader
@@ -10,17 +9,13 @@ import net.bitplane.android.resample.fx.Amplify
 import net.bitplane.android.resample.fx.BandPass
 import net.bitplane.android.resample.fx.Bitcrush
 import net.bitplane.android.resample.fx.ChangeRate
-import net.bitplane.android.resample.fx.Chirp
 import net.bitplane.android.resample.fx.Distortion
 import net.bitplane.android.resample.fx.Echo
 import net.bitplane.android.resample.fx.Effect
-import net.bitplane.android.resample.fx.FadeOut
 import net.bitplane.android.resample.fx.Flanger
-import net.bitplane.android.resample.fx.HighPass
 import net.bitplane.android.resample.fx.Limiter
 import net.bitplane.android.resample.fx.LoudnessNormalize
 import net.bitplane.android.resample.fx.LowPass
-import net.bitplane.android.resample.fx.Noise
 import net.bitplane.android.resample.fx.Paulstretch
 import net.bitplane.android.resample.fx.Phaser
 import net.bitplane.android.resample.fx.PitchShift
@@ -29,7 +24,6 @@ import net.bitplane.android.resample.fx.Reverb
 import net.bitplane.android.resample.fx.Reverse
 import net.bitplane.android.resample.fx.RingModulator
 import net.bitplane.android.resample.fx.RobotVoice
-import net.bitplane.android.resample.fx.Tone
 import net.bitplane.android.resample.fx.Values
 import net.bitplane.android.resample.fx.WahWah
 import net.bitplane.android.resample.io.WavWriter
@@ -47,9 +41,9 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
- * Not a test: renders the promo video's soundtrack, a beat made from the word "Resample", with the
- * app's own effects and generators, so every sound in the video is one the app makes. Mixing, the
- * placing of sounds on the beat, is the only thing done here rather than by the app.
+ * Not a test: renders the promo video's soundtrack, made from nothing but the word "Resample" and
+ * the app's own effects, so every sound in the video is one the app makes. Mixing, the placing of
+ * sounds on the beat, is the only thing done here rather than by the app.
  *
  * Run with `./gradlew testDebugUnitTest --tests '*Soundtrack*' -Ppromo`. Reads promo/voices/,
  * writes promo/out/soundtrack.wav and promo/out/cues.tsv (what happens when, for the video).
@@ -80,7 +74,7 @@ class Soundtrack {
         place(george, at = 0.2)
         cue(1.4, bar, "select", "sample ${secs(re.frames)} ${secs(george.frames)}")
 
-        // Bars 2-9: "sample" on every beat, a new effect each bar; the beat builds underneath.
+        // Bars 2-9: "sample" on every beat, a new effect each bar.
         val loopFx: List<Pair<String, (Samples) -> Samples>> = listOf(
             "loop" to { x -> x },
             "echo" to { x -> fx(x, Echo, "delay" to beat * 500, "feedback" to 45.0, "level" to -4.0) },
@@ -97,8 +91,6 @@ class Soundtrack {
             val chop = f(sample)
             cue(b * bar, bar, "effect", name)
             for (k in 0 until 4) place(chop, at = b * bar + k * beat, maxSeconds = beat, gainDb = -1.0)
-            drums(b, kick = true, hats = i >= 2, snare = i >= 4)
-            if (i >= 4) bass(b)
         }
 
         // Bars 10-13: "re" stutters in sixteenths, voice to voice, a low-pass opening up.
@@ -115,8 +107,6 @@ class Soundtrack {
                 place(fx(up, LowPass, "freq" to open), at = b * bar + k * beat / 4, maxSeconds = beat / 4, gainDb = -2.0,
                     pan = if (k % 2 == 0) -0.4 else 0.4)
             }
-            drums(b, kick = true, hats = true, snare = b == 12, roll = b == 12)
-            bass(b)
         }
 
         // Bars 14-17: the drop. "Resample!" every half bar, each voice its own effect.
@@ -135,15 +125,12 @@ class Soundtrack {
             place(v, at = b * bar, maxSeconds = 2 * beat)
             place(fx(v, Reverse), at = b * bar + 2 * beat, maxSeconds = beat, gainDb = -4.0)
             place(fx(sample, PitchShift, "semitones" to 12.0), at = b * bar + 3.5 * beat, maxSeconds = beat / 2, gainDb = -3.0)
-            drums(b, kick = true, hats = true, snare = true, fourFloor = true)
-            bass(b, eighths = true)
         }
 
         // Bars 18-19: the whole word stretched into a wash.
         val wash = fx(fx(george, Paulstretch, "stretch" to 6.0, "window" to 0.25), Reverb, "room" to 95.0, "wet" to 0.0, "dry" to -12.0)
         cue(17 * bar, 2 * bar, "effect", "paulstretch")
         place(wash, at = 17 * bar, maxSeconds = 2 * bar + beat, gainDb = -3.0)
-        place(kick(), at = 17 * bar)
 
         // Bar 20: the word again, as it was.
         cue(19 * bar, bar, "effect", "original")
@@ -151,41 +138,6 @@ class Soundtrack {
 
         master()
     }
-
-    // --- Sounds ---------------------------------------------------------------------------------
-
-    private fun kick() = fx(gen(Chirp, 0.22, "wave" to 0.0, "from" to 150.0, "to" to 42.0, "level" to -2.0), FadeOut, "shape" to 0.0)
-    private fun snare(): Samples {
-        val body = fx(gen(Noise, 0.16, "colour" to 0.0, "level" to -6.0), HighPass, "freq" to 1200.0)
-        val tone = gen(Tone, 0.16, "wave" to 3.0, "freq" to 185.0, "level" to -10.0)
-        return fx(sum(body, tone), FadeOut, "shape" to 0.0)
-    }
-    private fun hat() = fx(fx(gen(Noise, 0.05, "colour" to 0.0, "level" to -14.0), HighPass, "freq" to 7000.0), FadeOut, "shape" to 0.0)
-
-    private val kickSound by lazy { kick() }
-    private val snareSound by lazy { snare() }
-    private val hatSound by lazy { hat() }
-
-    private fun drums(b: Int, kick: Boolean, hats: Boolean, snare: Boolean, fourFloor: Boolean = false, roll: Boolean = false) {
-        val t = b * bar
-        if (kick) for (k in if (fourFloor) listOf(0, 1, 2, 3) else listOf(0, 2)) place(kickSound, at = t + k * beat)
-        if (hats) for (k in 0 until 8) place(hatSound, at = t + k * beat / 2, gainDb = if (k % 2 == 0) -2.0 else -6.0, pan = 0.3)
-        if (roll) for (k in 0 until 16) place(snareSound, at = t + k * beat / 4, gainDb = -22.0 + k * 0.8)
-        else if (snare) for (k in listOf(1, 3)) place(snareSound, at = t + k * beat, pan = -0.1)
-    }
-
-    /** A saw bass, through the low-pass: A, A, F, G, one root a bar. */
-    private fun bass(b: Int, eighths: Boolean = false) {
-        val root = listOf(55.0, 55.0, 43.65, 49.0)[b % 4]
-        val len = if (eighths) beat / 2 else beat
-        val note = notes.getOrPut(root to eighths) {
-            fx(fx(gen(Tone, len * 0.9, "wave" to 2.0, "freq" to root, "level" to -8.0), LowPass, "freq" to 500.0), FadeOut, "shape" to 1.0)
-        }
-        val steps = if (eighths) 8 else 4
-        for (k in 0 until steps) place(note, at = b * bar + k * len, gainDb = -2.0)
-    }
-
-    private val notes = HashMap<Pair<Double, Boolean>, Samples>()
 
     // --- The app's effects, made concrete -------------------------------------------------------
 
@@ -199,12 +151,6 @@ class Soundtrack {
         return concrete(e.output(input, rate, v, tail, analysis))
     }
 
-    /** [seconds] of a generator's sound. */
-    private fun gen(e: Effect, seconds: Double, vararg set: Pair<String, Double>): Samples {
-        val silence = Document(rate, 1, listOf(Piece.silence((seconds * rate).toLong())))
-        return fx(silence, e, *set)
-    }
-
     private fun concrete(x: Samples): Samples {
         val w = store.writer(x.channels, rate, Encoding.F32)
         val block = FloatArray(4096 * x.channels)
@@ -215,18 +161,6 @@ class Soundtrack {
             w.write(block, n)
             at += n
         }
-        return Document.of(w.finish())
-    }
-
-    private fun sum(a: Samples, b: Samples): Samples {
-        val n = maxOf(a.frames, b.frames).toInt()
-        val x = FloatArray(n)
-        val y = FloatArray(n)
-        a.read(0, n, x)
-        b.read(0, n, y)
-        for (i in 0 until n) x[i] += y[i]
-        val w = store.writer(1, rate, Encoding.F32)
-        w.write(x, n)
         return Document.of(w.finish())
     }
 

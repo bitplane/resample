@@ -1,7 +1,7 @@
 # Promo
 
-The store video's soundtrack: a beat made from the word "Resample", every sound rendered by the
-app's own effects and generators.
+The store video's soundtrack: nothing but the word "Resample", chopped and looped, every sound
+rendered by the app's own effects.
 
 - `voices/`: the word in several text-to-speech voices.
   - `flite/`: Flite's kal16 (BSD-style licence), from `flite/`:
