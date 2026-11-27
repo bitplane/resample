@@ -27,3 +27,11 @@ rendered by the app's own effects.
    being where "re" ends in the lead voice (cues.tsv's `select` line). `-e scenes a,b` films only those.
 3. Pull `/sdcard/Movies/promo-*.mp4` into `promo/out/scenes/`, then `python3 promo/edit.py` cuts
    them to the soundtrack: `promo/out/promo.mp4`.
+
+## Store screenshots
+
+`PromoStills` (a device task, like `PromoVideo`, after `promo/phone.sh setup` with the phone
+unlocked) takes each screen in the real app: `-e class net.bitplane.android.resample.PromoStills
+-e split SECONDS`, `-e stills a,b` for only some. It needs `record_demo.wav` and `soundtrack.wav` in
+`promo-voices/` too. Pull `promo-stills/` from the app's external files into `promo/out/stills/`,
+then `python3 promo/screenshots.py` frames them with their headlines into `promo/out/screenshots/`.
