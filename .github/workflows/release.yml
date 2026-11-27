@@ -3,8 +3,8 @@ name: Release
 # Push a tag like v1.2.3 to:
 #   1. build an APK and an App Bundle signed with the release key,
 #   2. publish the APK as a GitHub Release,
-#   3. send the bundle to Play's internal testing track as a draft (once
-#      PLAY_SERVICE_ACCOUNT_JSON is set), to be rolled out from the Play Console.
+#   3. publish the bundle to Play's production track (once PLAY_SERVICE_ACCOUNT_JSON is set),
+#      live once Google's review passes.
 # Both outputs share one signing key, so web and Play installs can upgrade each other.
 # See RELEASING.md.
 on:
@@ -124,8 +124,8 @@ jobs:
           for attempt in 1 2 3; do
             fastlane supply \
               --package_name net.bitplane.android.resample \
-              --track internal \
-              --release_status draft \
+              --track production \
+              --release_status completed \
               --aab dist/app-release.aab \
               --mapping dist/mapping.txt \
               --skip_upload_apk true \
