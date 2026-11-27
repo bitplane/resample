@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Alkalmazás"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Ismételt alkalmazás: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automatikus"
@@ -2528,6 +2532,26 @@
     "44100",
     "48000",
     "sample rate"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Illesztés a nullátmenetekhez"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "A kijelölés szélei és a kurzor oda ugranak, ahol a hullámforma keresztezi a nullaszintet, legfeljebb 25 ms-ra attól, ahová helyezted őket."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "nullátmenet",
+    "nullaátmenet",
+    "illesztés",
+    "hullámforma",
+    "kattanás vágásnál",
+    "kijelölés széle",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

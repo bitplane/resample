@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Aplicar"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Aplicar de novo: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automático"
@@ -2542,6 +2546,25 @@
     "kHz",
     "44100",
     "48000"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Axustar aos pasos por cero"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Os límites da selección e o cursor desprázanse aos puntos onde a forma de onda pasa por cero, a non máis de 25 ms de onde os colocas."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "paso por cero",
+    "axuste",
+    "forma de onda",
+    "clic no corte",
+    "límite da selección",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

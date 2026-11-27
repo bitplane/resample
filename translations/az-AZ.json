@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Tətbiq et"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Yenidən tətbiq et: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Avtomatik"
@@ -2485,6 +2489,24 @@
     "sample rate",
     "44,1",
     "48 kHz"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Sıfır keçidlərinə hizala"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Seçimin sərhədləri və kursor qoyduğunuz yerdən 25 ms daxilində dalğa formasının sıfırdan keçdiyi nöqtələrə keçir."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "sıfır keçidi",
+    "dalğa forması",
+    "kəsim çıqqıltısı",
+    "seçim sərhədi",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Terapkan"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Terapkan lagi: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Otomatis"
@@ -2550,6 +2554,25 @@
     "kHz",
     "44100",
     "48000"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Jepret ke titik lintas nol"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Batas bagian terpilih dan kursor bergeser ke titik tempat bentuk gelombang melintasi nol, dalam jarak 25 ms dari posisi yang Anda tentukan."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "lintas nol",
+    "zero crossing",
+    "snap",
+    "bentuk gelombang",
+    "klik saat memotong",
+    "batas pilihan"
    ]
   },
   "s_sound_activated": {

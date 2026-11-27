@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "적용"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "다시 적용: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "자동"
@@ -2509,6 +2513,26 @@
     "44.1",
     "48000",
     "sample rate"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "제로 크로싱에 맞추기"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "선택 영역의 양쪽 끝과 커서는 파형이 0을 가로지르는 지점으로 이동합니다. 이 지점은 지정한 위치에서 25 ms 이내에 있습니다."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "제로 크로싱",
+    "영점 교차",
+    "스냅",
+    "파형",
+    "편집 클릭음",
+    "선택 영역 경계",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

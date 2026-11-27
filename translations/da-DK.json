@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Anvend"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Anvend igen: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automatisk"
@@ -2532,6 +2536,25 @@
     "48 kHz",
     "44100",
     "48000"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Fastgør til nulgennemgange"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Markeringens kanter og markøren flyttes til punkter, hvor bølgeformen krydser nul, højst 25 ms fra de steder, hvor du placerer dem."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "nulgennemgang",
+    "bølgeform",
+    "klikfri klipning",
+    "markeringskant",
+    "zero crossing",
+    "snapping"
    ]
   },
   "s_sound_activated": {

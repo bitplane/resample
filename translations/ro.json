@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Aplică"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Aplică din nou: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automat"
@@ -2499,6 +2503,25 @@
     "44100",
     "48000",
     "sample rate"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Aliniază la trecerile prin zero"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Marginile selecției și cursorul se mută în punctele în care forma de undă trece prin zero, la cel mult 25 ms de locurile unde le poziționezi."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "trecere prin zero",
+    "aliniere",
+    "formă de undă",
+    "pocnet la tăiere",
+    "marginea selecției",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

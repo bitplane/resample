@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Nota"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Nota aftur: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Sjálfvirkt"
@@ -2549,6 +2553,25 @@
     "44100",
     "48000",
     "sample rate"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Smella að núllskurðpunktum"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Jaðrar valsins og bendillinn færast á staði þar sem bylgjuformið sker núllínuna, í mesta lagi 25 ms frá þeim stöðum sem þú velur."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "núllskurðpunktur",
+    "núllína",
+    "bylgjuform",
+    "smellur við klippingu",
+    "jaðar vals",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

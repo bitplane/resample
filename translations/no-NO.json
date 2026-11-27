@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Bruk"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Bruk på nytt: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automatisk"
@@ -2549,6 +2553,25 @@
     "kHz",
     "44100",
     "48000"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Fest til nullgjennomganger"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Kantene i markeringen og markøren flyttes til punkter der bølgeformen krysser null, maksimalt 25 ms fra der du plasserer dem."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "nullgjennomgang",
+    "festing",
+    "bølgeform",
+    "klikk ved klipp",
+    "markeringskant",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

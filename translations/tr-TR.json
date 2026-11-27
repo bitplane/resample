@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Uygula"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Yeniden uygula: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Otomatik"
@@ -2530,6 +2534,25 @@
     "48 kHz",
     "44100",
     "örnekleme frekansı"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Sıfır geçişlerine hizala"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Seçimin kenarları ve imleç, yerleştirdiğin konumlardan en fazla 25 ms uzakta, dalga biçiminin sıfırdan geçtiği noktalara kayar."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "sıfır geçişi",
+    "hizalama",
+    "dalga biçimi",
+    "kesim tıkı",
+    "seçim kenarı",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

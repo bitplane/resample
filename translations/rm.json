@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Applitgar"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Applitgar danovamain: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automatic"
@@ -2526,6 +2530,25 @@
     "44100",
     "48000",
     "sample rate"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Alignar als passadis tras nulla"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Ils urs da la selecziun ed il cursur sa spostan als puncts nua che la furma d’unda traversa nulla, maximalmain 25 ms davent dals lieus nua che ti als posiziunas."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "passadi tras nulla",
+    "lingia da nulla",
+    "furma d’unda",
+    "clic al tagl",
+    "ur da la selecziun",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

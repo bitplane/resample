@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Pas toe"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Pas weer toe: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Outomaties"
@@ -2559,6 +2563,24 @@
     "44,1 kHz",
     "48 kHz",
     "monsterneming"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Belyn op nulkruisings"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Die seleksierande en die wyser spring na waar die golfvorm deur nul gaan, binne 25 ms van waar jy hulle plaas."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "nulkruising",
+    "golfvorm",
+    "klik by sny",
+    "presiese seleksie",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

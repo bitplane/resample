@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Aplica"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Torna a aplicar: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automàtic"
@@ -2591,6 +2595,25 @@
     "44,1",
     "48000",
     "sample rate"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Ajusta als punts de pas per zero"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Els límits de la selecció i el cursor es mouen fins als punts on la forma d’ona passa per zero, com a màxim a 25 ms d’on els poses."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "pas per zero",
+    "ajust",
+    "forma d’ona",
+    "espetec",
+    "límit de selecció",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

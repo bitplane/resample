@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Zastosuj"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Zastosuj ponownie: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automatycznie"
@@ -2532,6 +2536,25 @@
     "48 kHz",
     "44100",
     "częstotliwość zapisu"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Przyciągaj do przejść przez zero"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Krawędzie zaznaczenia i kursor przesuwają się do punktów, w których przebieg fali przechodzi przez zero, najwyżej 25 ms od miejsc, w których je ustawisz."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "przejście przez zero",
+    "przyciąganie",
+    "przebieg fali",
+    "trzask przy cięciu",
+    "krawędź zaznaczenia",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

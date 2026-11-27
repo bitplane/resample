@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Ilapat"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Ilapat ulit: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Awtomatiko"
@@ -2503,6 +2507,24 @@
     "44100",
     "48000",
     "sampling rate"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Idikit sa mga zero crossing"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Lilipat ang mga gilid ng napiling bahagi at ang cursor sa mga puntong tumatawid sa zero ang waveform, sa loob ng 25 ms mula sa pinaglagyan mo sa mga ito."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "zero crossing",
+    "snap to zero",
+    "waveform",
+    "klik sa hiwa",
+    "gilid ng napiling bahagi"
    ]
   },
   "s_sound_activated": {

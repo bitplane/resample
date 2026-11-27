@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Aplicar"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Volver a aplicar: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automático"
@@ -2514,6 +2518,25 @@
     "44,1 kHz",
     "48000",
     "muestreo de audio"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Ajustar a los cruces por cero"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Los bordes de la selección y el cursor se desplazan a los puntos donde la forma de onda cruza el cero, a no más de 25 ms de donde los colocas."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "cruce por cero",
+    "ajuste",
+    "forma de onda",
+    "chasquido en corte",
+    "límite de la selección",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Lietot"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Lietot vēlreiz: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automātiski"
@@ -2540,6 +2544,25 @@
     "kHz",
     "44100",
     "48000"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Piesaistīt nulles šķērsojumiem"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Atlases malas un kursors pārvietojas uz punktiem, kuros viļņforma šķērso nulli. Šie punkti atrodas ne tālāk kā 25 ms no jūsu norādītajām vietām."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "nulles šķērsojums",
+    "piesaiste",
+    "viļņforma",
+    "klikšķis griezumā",
+    "atlases mala",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

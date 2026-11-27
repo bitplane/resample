@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Tillämpa"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Tillämpa igen: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automatiskt"
@@ -2527,6 +2531,26 @@
     "44100",
     "48000",
     "sample rate"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Fäst vid nollgenomgångar"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Markeringens kanter och markören flyttas till punkter där vågformen korsar nollinjen, högst 25 ms från de ställen där du placerar dem."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "nollgenomgång",
+    "nollkorsning",
+    "fästning",
+    "vågform",
+    "klick vid klipp",
+    "markeringskant",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Appliquer"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Appliquer à nouveau : %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automatique"
@@ -2553,6 +2557,25 @@
     "44100",
     "48000",
     "sample rate"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Aligner sur les passages par zéro"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Les bords de la sélection et le curseur se placent aux points où la forme d’onde traverse le zéro, à 25 ms au plus de l’endroit où vous les placez."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "passage par zéro",
+    "alignement",
+    "forme d’onde",
+    "clic de montage",
+    "limite de sélection",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Sebenzisa"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Sebenzisa futhi: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Okuzenzakalelayo"
@@ -2525,6 +2529,25 @@
     "48000",
     "sample rate",
     "sampling"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Qondanisa namaphuzu okudlula kuziro"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Imiphetho yengxenye ekhethiwe nekhesa iya emaphuzwini lapho isimo segagasi sidlula kuziro, ebangeni elingadluli ku-25 ms ukusuka ezindaweni ozibeke kuzo."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "ukudlula kuziro",
+    "ukuqondanisa",
+    "isimo segagasi",
+    "ukuchofoza lapho usika",
+    "umphetho wengxenye ekhethiwe",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

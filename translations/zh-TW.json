@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "套用"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "再次套用：%1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "自動"
@@ -2512,6 +2516,25 @@
     "44.1",
     "48000",
     "sample rate"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "貼齊過零點"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "選取範圍的邊界和游標會貼齊波形穿越零線的位置，與放置位置相距不超過 25 ms。"
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "過零點",
+    "零交越",
+    "貼齊",
+    "接點爆音",
+    "選取範圍邊界",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

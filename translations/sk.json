@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Použiť"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Použiť znova: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automaticky"
@@ -2530,6 +2534,25 @@
     "48 kHz",
     "44100",
     "frekvencia záznamu"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Prichytiť k priechodom nulou"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Okraje výberu a kurzor sa prichytia k bodom, v ktorých priebeh signálu prechádza nulou, najviac 25 ms od miest, kam ich umiestnite."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "priechod nulou",
+    "prichytenie",
+    "priebeh signálu",
+    "kliknutie pri strihu",
+    "okraj výberu",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

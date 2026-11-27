@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Aplikatu"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Aplikatu berriro: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automatikoa"
@@ -2544,6 +2548,24 @@
     "44100",
     "48000",
     "sample rate"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Doitu zero-pasaguneetara"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Hautapenaren ertzak eta kurtsorea uhin-formak zero zeharkatzen duen puntuetara mugitzen dira, zuk jarritako tokitik 25 ms-ko tartean."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "zero-pasagunea",
+    "uhin-forma",
+    "klik",
+    "hautapenaren ertza",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

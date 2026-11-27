@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Aplicar"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Aplicar novamente: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automático"
@@ -2593,6 +2597,25 @@
     "44100",
     "48000",
     "sample rate"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Ajustar às passagens por zero"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Os limites da seleção e o cursor movem-se para os pontos em que a forma de onda passa por zero, a uma distância máxima de 25 ms de onde os colocas."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "passagem por zero",
+    "ajuste",
+    "forma de onda",
+    "estalido no corte",
+    "limite da seleção",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "应用"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "再次应用：%1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "自动"
@@ -2537,6 +2541,24 @@
     "44.1 kHz",
     "48 kHz",
     "重采样"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "吸附到过零点"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "选区边缘和光标会吸附到波形穿过零线的位置，与放置位置相差不超过 25 ms。"
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "过零点",
+    "零交叉",
+    "吸附",
+    "剪辑爆音",
+    "选区边界"
    ]
   },
   "s_sound_activated": {

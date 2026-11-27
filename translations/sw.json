@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Tumia"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Tumia tena: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Otomatiki"
@@ -2497,6 +2501,25 @@
     "44100",
     "48000",
     "sample rate"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Pangilia kwenye nukta za kuvuka sifuri"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Kingo za sehemu iliyochaguliwa na kishale husogea hadi kwenye nukta ambako umbo la wimbi huvuka sifuri. Nukta hizo haziko zaidi ya 25 ms kutoka mahali ulipoviweka."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "kuvuka sifuri",
+    "pangilia",
+    "umbo la wimbi",
+    "mbofyo unapokata",
+    "ukingo wa sehemu iliyochaguliwa",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

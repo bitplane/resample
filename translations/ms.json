@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Gunakan"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Gunakan semula: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automatik"
@@ -2588,6 +2592,26 @@
     "44100",
     "48000",
     "sample rate"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Jajarkan ke titik lintasan sifar"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Tepi pilihan dan kursor beralih ke titik di mana bentuk gelombang melintasi sifar, dalam jarak 25 ms dari tempat anda meletakkannya."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "lintasan sifar",
+    "penjajaran",
+    "bentuk gelombang",
+    "bunyi klik semasa memotong",
+    "tepi pilihan",
+    "zero crossing",
+    "snap"
    ]
   },
   "s_sound_activated": {

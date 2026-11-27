@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Applica"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Applica di nuovo: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automatico"
@@ -2532,6 +2536,25 @@
     "48 kHz",
     "44100",
     "48000"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Aggancia ai passaggi per lo zero"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "I bordi della selezione e il cursore si spostano nei punti in cui la forma d’onda attraversa lo zero, entro 25 ms da dove li posizioni."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "passaggio per lo zero",
+    "aggancio",
+    "forma d’onda",
+    "clic al taglio",
+    "bordo della selezione",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

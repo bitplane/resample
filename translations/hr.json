@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Primijeni"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Primijeni ponovno: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automatski"
@@ -2542,6 +2546,25 @@
     "44100",
     "48000",
     "sample rate"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "Prilijepi na prijelaze kroz nulu"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Rubovi odabira i pokazivač pomiču se na točke u kojima valni oblik prolazi kroz nulu, najviše 25 ms od mjesta na koja ih postavite."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "prijelaz kroz nulu",
+    "prianjanje",
+    "valni oblik",
+    "klik pri rezu",
+    "rub odabira",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

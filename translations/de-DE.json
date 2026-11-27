@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "Anwenden"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "Erneut anwenden: %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "Automatisch"
@@ -2513,6 +2517,25 @@
     "Abtastfrequenz",
     "44,1 kHz",
     "48000"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "An Nulldurchgängen einrasten"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "Die Grenzen der Auswahl und der Cursor rasten an Stellen ein, an denen die Wellenform die Nulllinie kreuzt. Diese Stellen liegen höchstens 25 ms von den gesetzten Positionen entfernt."
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "Nulldurchgang",
+    "Einrasten",
+    "Wellenform",
+    "Schnittknackser",
+    "Auswahlgrenze",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {

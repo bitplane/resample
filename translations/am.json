@@ -21,6 +21,10 @@
    "en": "417cf9c08b0b8d6c",
    "value": "ተግብር"
   },
+  "apply_again": {
+   "en": "0f60bc1e68f85387",
+   "value": "እንደገና ተግብር፦ %1$s"
+  },
   "automatic": {
    "en": "d18036b75b2c3e4f",
    "value": "ራስሰር"
@@ -2503,6 +2507,24 @@
     "kHz",
     "48000",
     "sample rate"
+   ]
+  },
+  "s_snap_zero": {
+   "en": "c821e36884b30175",
+   "value": "ከዜሮ መሻገሪያ ነጥቦች ጋር አስተካክል"
+  },
+  "s_snap_zero_about": {
+   "en": "5d248ce1528dd3a3",
+   "value": "የምርጫው ጠርዞችና ጠቋሚው ካስቀመጥካቸው ቦታ በ25 ms ውስጥ የሞገድ ቅርጹ ዜሮን ወደሚያቋርጥባቸው ነጥቦች ይዛወራሉ።"
+  },
+  "s_snap_zero_keywords": {
+   "en": "a91f03f82125dd04",
+   "value": [
+    "ዜሮ መሻገሪያ",
+    "የሞገድ ቅርጽ",
+    "ጠቅታ",
+    "የምርጫ ጠርዝ",
+    "zero crossing"
    ]
   },
   "s_sound_activated": {
