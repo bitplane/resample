@@ -66,13 +66,20 @@ class AudioService : Service() {
             e.playing -> {
                 hold(false)
                 session.isActive = true
-                session.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, e.title).build())
-                session.setPlaybackState(state(PlaybackState.STATE_PLAYING))
+                // Without an artist, the system's media controls show "null" under the title.
+                session.setMetadata(
+                    MediaMetadata.Builder()
+                        .putString(MediaMetadata.METADATA_KEY_TITLE, e.title)
+                        .putString(MediaMetadata.METADATA_KEY_ARTIST, getString(R.string.app_name))
+                        .putLong(MediaMetadata.METADATA_KEY_DURATION, millis(e, e.document.frames))
+                        .build(),
+                )
+                session.setPlaybackState(state(PlaybackState.STATE_PLAYING, millis(e, e.playhead)))
                 start(playingNotification(e, playing = true), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
             }
             else -> {
                 hold(false)
-                session.setPlaybackState(state(PlaybackState.STATE_PAUSED))
+                session.setPlaybackState(state(PlaybackState.STATE_PAUSED, millis(e, e.cursor)))
                 if (!e.visible && e.document.frames > 0) {
                     // Paused from the background: leave the notification, so it can be resumed.
                     getSystemService(NotificationManager::class.java).notify(ID, playingNotification(e, playing = false))
@@ -99,8 +106,11 @@ class AudioService : Service() {
         }
     }
 
-    private fun state(s: Int) = PlaybackState.Builder()
-        .setState(s, PlaybackState.PLAYBACK_POSITION_UNKNOWN, 1f)
+    private fun millis(e: Editor, frames: Long) = maxOf(0L, frames) * 1000 / e.document.sampleRate
+
+    /** Playing or paused at [position] ms; the system's controls run the progress bar on from there. */
+    private fun state(s: Int, position: Long) = PlaybackState.Builder()
+        .setState(s, position, if (s == PlaybackState.STATE_PLAYING) 1f else 0f)
         .setActions(PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or PlaybackState.ACTION_STOP)
         .build()
 
