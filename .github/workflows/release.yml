@@ -18,8 +18,8 @@ jobs:
   release:
     runs-on: ubuntu-latest
     environment: release
-    env:
-      HAS_PLAY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
+    outputs:
+      name: ${{ steps.version.outputs.name }}
     steps:
       - uses: actions/checkout@v7
 
@@ -94,28 +94,49 @@ jobs:
               --title "Resample ${{ steps.version.outputs.name }}" --generate-notes --verify-tag
           fi
 
+  # A job of its own, so "Re-run failed jobs" repeats only the upload, not the build.
+  play:
+    needs: release
+    runs-on: ubuntu-latest
+    environment: release
+    env:
+      HAS_PLAY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
+    steps:
+      - uses: actions/download-artifact@v8
+        if: env.HAS_PLAY == 'true'
+        with:
+          name: release-${{ needs.release.outputs.name }}
+          path: dist
+
       - uses: ruby/setup-ruby@v1
         if: env.HAS_PLAY == 'true'
         with:
           ruby-version: '3.4'
 
+      # Play refuses an upload if anything about the app was saved in the Console meanwhile
+      # ("A change was made to the application outside of this Edit"), so try a few times.
       - name: Upload to Google Play
         if: env.HAS_PLAY == 'true'
         env:
           SUPPLY_JSON_KEY_DATA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
         run: |
           gem install fastlane --version 2.242.0 --no-document
-          fastlane supply \
-            --package_name net.bitplane.android.resample \
-            --track internal \
-            --release_status draft \
-            --aab dist/app-release.aab \
-            --mapping dist/mapping.txt \
-            --skip_upload_apk true \
-            --skip_upload_metadata true \
-            --skip_upload_changelogs true \
-            --skip_upload_images true \
-            --skip_upload_screenshots true
+          for attempt in 1 2 3; do
+            fastlane supply \
+              --package_name net.bitplane.android.resample \
+              --track internal \
+              --release_status draft \
+              --aab dist/app-release.aab \
+              --mapping dist/mapping.txt \
+              --skip_upload_apk true \
+              --skip_upload_metadata true \
+              --skip_upload_changelogs true \
+              --skip_upload_images true \
+              --skip_upload_screenshots true && exit 0
+            echo "::warning::Play upload attempt $attempt failed"
+            sleep 60
+          done
+          exit 1
 
       - name: Note skipped Play upload
         if: env.HAS_PLAY != 'true'
