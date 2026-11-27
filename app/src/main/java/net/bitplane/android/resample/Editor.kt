@@ -35,6 +35,7 @@ import net.bitplane.android.resample.audio.Session
 import net.bitplane.android.resample.audio.Source
 import net.bitplane.android.resample.audio.State
 import net.bitplane.android.resample.audio.Store
+import net.bitplane.android.resample.audio.zeroCrossingNear
 import net.bitplane.android.resample.fx.Effect
 import net.bitplane.android.resample.fx.Empty
 import net.bitplane.android.resample.fx.Info
@@ -765,17 +766,17 @@ class Editor(
     private class Built(val output: Samples, val rate: Int, val a: Long, val b: Long)
 
     /** The open effect's output with its current [v]alues. */
-    private fun build(e: Effect, v: Values): Built {
+    private fun build(e: Effect, v: Values, analysis: Any? = analysisFor(e)): Built {
         val doc = document
         val rate = doc.sampleRate
         val (a, b) = target(e)
         val out = when (e.kind) {
             Kind.Process -> {
                 val tail = tailOf(e, v)
-                val wet = e.output(Range(doc, a, b), rate, v, tail, analysisFor(e))
+                val wet = e.output(Range(doc, a, b), rate, v, tail, analysis)
                 if (tail > 0) TailMix(wet, doc, a, b - a) else wet
             }
-            Kind.Resize -> e.output(Range(doc, a, b), rate, v, 0, analysisFor(e))
+            Kind.Resize -> e.output(Range(doc, a, b), rate, v, 0, analysis)
             Kind.Generate -> {
                 // Its own length if it has one, else as long as the selection, or the Length setting.
                 val frames = e.fixedLength(v, rate) ?: if (b > a) b - a else (v.number("duration") * rate).toLong()
@@ -818,6 +819,60 @@ class Editor(
         val e = effect ?: return
         val v = values ?: return
         if (!effectReady) return
+        // Freeze the values: the sliders can move while it renders.
+        val frozen = v.copy()
+        lastApplied = frozen
+        apply(e, frozen, analysisFor(e))
+    }
+
+    /** The last effect applied and its settings, for Apply again; kept while the app runs. */
+    var lastApplied by mutableStateOf<Values?>(null)
+        private set
+
+    /** Whether Apply again can run on the document as it is. */
+    val canApplyAgain: Boolean
+        get() {
+            val e = lastApplied?.effect ?: return false
+            if (recording || busy != null || !ready) return false
+            // Noise reduction and the like need what they learned; it's kept, but check.
+            if (e.learns && !e.analyses && learned[e.id] == null) return false
+            return e.kind == Kind.Generate || document.frames > 0
+        }
+
+    /**
+     * Applies the last effect again, with the same settings, to the selection (or whatever it
+     * works on). Effects that measure their input measure the new one first.
+     */
+    fun applyAgain() {
+        val v = lastApplied ?: return
+        val e = v.effect
+        if (!canApplyAgain) return
+        stop()
+        val frozen = v.copy()
+        val known = if (e.learns) learned[e.id] else null
+        if (known != null || !e.analyses) {
+            apply(e, frozen, known)
+            return
+        }
+        val doc = document
+        val (a, b) = target(e)
+        busy = 0f
+        job = scope.launch {
+            val me = coroutineContext[Job]!!
+            val progress = progress(me)
+            val result = try {
+                withContext(Dispatchers.Default) {
+                    e.analyse(Range(doc, a, b), doc.sampleRate, frozen, progress) { !me.isActive }
+                }
+            } finally {
+                if (job === me) busy = null
+            }
+            if (job === me && result != null && document === doc) apply(e, frozen, result)
+        }
+    }
+
+    /** Applies [e] with [v]alues, measured or learned [analysis], to its target. */
+    private fun apply(e: Effect, v: Values, analysis: Any?) {
         stop()
         val doc = document
         val label = Labels.EFFECT + e.id
@@ -827,9 +882,7 @@ class Editor(
             edit(label, doc.replace(a, b, listOf(Piece.silence(frames))), a, Selection.between(a, a + frames))
             return
         }
-        // Freeze the values: the sliders can move while it renders.
-        val frozen = v.copy()
-        val built = build(e, frozen)
+        val built = build(e, v, analysis)
         // Generators make new audio rather than replace what's there, so their joins can blend.
         render(built.output, built.rate, effect = e.kind != Kind.Generate) { source ->
             val piece = listOf(Piece(source, 0, source.frames))
@@ -1142,6 +1195,19 @@ class Editor(
             settings.spectrogram = v
         }
 
+    /** Selection edges and the cursor, set by hand, land on the nearest zero crossing. */
+    var snapToZero: Boolean
+        get() = settings.snapToZero
+        set(v) {
+            settings.snapToZero = v
+        }
+
+    /** [frame], moved to the nearest zero crossing within 25 ms if snapping is on. */
+    fun snapped(frame: Long): Long {
+        if (!snapToZero) return frame
+        return document.zeroCrossingNear(frame, (document.sampleRate * SNAP_SECONDS).toInt())
+    }
+
     // Analysing
 
     /** What the Analyse sheet shows, once measured; null while measuring or before. */
@@ -1225,5 +1291,7 @@ class Editor(
         const val TAG = "Editor"
         /** Frames the ghost will read: about 40 seconds at 48 kHz. */
         const val GHOST_LIMIT = 2_000_000L
+        /** How far snapping looks for a zero crossing: half a cycle at 20 Hz. */
+        const val SNAP_SECONDS = 0.025
     }
 }

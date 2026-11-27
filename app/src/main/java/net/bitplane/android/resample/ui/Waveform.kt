@@ -49,6 +49,7 @@ import net.bitplane.android.resample.Ghost
 import net.bitplane.android.resample.audio.Selection
 import net.bitplane.android.resample.audio.Document
 import net.bitplane.android.resample.audio.MinMax
+import net.bitplane.android.resample.audio.clipped
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -68,6 +69,13 @@ private class WaveRenderer {
         isAntiAlias = true
     }
     private val dot = Paint().apply { isAntiAlias = true }
+    /** Clip marks: where the audio is at full scale. */
+    private val clipPaint = Paint().apply {
+        strokeWidth = 1f
+        isAntiAlias = true
+        color = Studio.record.toArgb()
+    }
+    private var clipLines = FloatArray(0)
 
     /**
      * Draws [doc] as seen through [vp] into the rectangle at ([left], [top]), [vp].width wide and
@@ -121,21 +129,29 @@ private class WaveRenderer {
         if (vp.perPixel >= 1) {
             if (columns.size < width * 2) columns = FloatArray(width * 2)
             if (lines.size < width * 4) lines = FloatArray(width * 4)
+            if (clipLines.size < width * 4) clipLines = FloatArray(width * 4)
             paint.color = argb
             for (c in 0 until doc.channels) {
                 val mid = top + lane * (c + 0.5f)
                 val amp = lane * 0.46f
                 doc.columns(c, vp.start, vp.perPixel, width, columns, minMax)
                 var k = 0
+                var m = 0
                 for (x in 0 until width) {
                     val lo = columns[2 * x]
                     if (lo.isNaN()) continue
-                    val y1 = mid - columns[2 * x + 1].coerceIn(-1f, 1f) * amp
+                    val hi = columns[2 * x + 1]
+                    val y1 = mid - hi.coerceIn(-1f, 1f) * amp
                     val y2 = max(mid - lo.coerceIn(-1f, 1f) * amp, y1 + 1)
                     val px = left + x + 0.5f
                     lines[k++] = px; lines[k++] = y1; lines[k++] = px; lines[k++] = y2
+                    // A clipped column is red, all the way.
+                    if (clipped(hi) || clipped(lo)) {
+                        clipLines[m++] = px; clipLines[m++] = y1; clipLines[m++] = px; clipLines[m++] = y2
+                    }
                 }
                 canvas.drawLines(lines, 0, k, paint)
+                if (m > 0) canvas.drawLines(clipLines, 0, m, clipPaint)
             }
         } else {
             // Close enough to see samples: join them up, and dot them when they're far apart.
@@ -160,6 +176,11 @@ private class WaveRenderer {
                     if (dots) canvas.drawCircle(x, y, 2.5f * density, dot)
                 }
                 canvas.drawPath(path, stroke)
+                // Clipped samples get a red dot.
+                for (i in 0 until n) {
+                    val v = samples[i * doc.channels + c]
+                    if (clipped(v)) canvas.drawCircle(left + vp.xOf(first + i), mid - v.coerceIn(-1f, 1f) * amp, 2.5f * density, clipPaint)
+                }
             }
         }
     }
@@ -292,6 +313,14 @@ fun Waveform(editor: Editor, doc: Document, modifier: Modifier = Modifier) {
                         val b = left + lvp.xOf(sel.end).coerceIn(-1f, w + 1f)
                         nc.drawRect(a, top, b, top + h, Paint().apply { color = Studio.selection.toArgb() })
                     }
+                    // Snapping: the zero lines the edge lands on.
+                    if (editor.snapToZero) {
+                        val zero = Paint().apply { color = Studio.accent.copy(alpha = 0.5f).toArgb(); strokeWidth = 1 * d }
+                        for (c in 0 until doc.channels) {
+                            val y = top + h / doc.channels * (c + 0.5f)
+                            nc.drawLine(left, y, left + w, y, zero)
+                        }
+                    }
                     renderer.draw(nc, doc, lvp, left, top, h, Studio.wave, Studio.waveSelected, sel, d)
                 }
             }
@@ -363,7 +392,7 @@ private suspend fun PointerInputScope.gestures(
                         editor.selectStretch(frame)
                         taps.time = 0
                     } else {
-                        editor.placeCursor(frame)
+                        editor.placeCursor(editor.snapped(frame))
                         taps.time = down.uptimeMillis
                         taps.x = down.position.x
                     }
@@ -381,14 +410,18 @@ private suspend fun PointerInputScope.gestures(
                 }
                 Mode.Pending -> {
                     val change = event.changes.firstOrNull { it.id == down.id }
-                    if (change != null && (change.position - down.position).getDistance() > slop) mode = Mode.Select
+                    if (change != null && (change.position - down.position).getDistance() > slop) {
+                        mode = Mode.Select
+                        // A new selection: where the finger went down is one edge.
+                        anchor = editor.snapped(anchor)
+                    }
                 }
                 Mode.Select -> {}
             }
             if (mode == Mode.Select) {
                 val change = event.changes.firstOrNull { it.id == down.id && it.pressed } ?: pressed.first()
                 val x = change.position.x.coerceIn(0f, size.width.toFloat())
-                val frame = editor.viewport.frameAt(x).toLong().coerceIn(0, doc.frames)
+                val frame = editor.snapped(editor.viewport.frameAt(x).toLong().coerceIn(0, doc.frames))
                 editor.select(Selection.between(anchor, frame))
                 setLoupe(Loupe(frame, x))
                 change.consume()

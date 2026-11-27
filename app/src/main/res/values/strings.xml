@@ -773,4 +773,10 @@
     </string-array>
     <string name="off">Off</string>
     <string name="ms_value">%1$d ms</string>
+    <string name="s_snap_zero">Snap to zero crossings</string>
+    <string name="s_snap_zero_about">Selection edges and the cursor land where the waveform crosses zero, within 25 ms of where you put them.</string>
+    <string-array name="s_snap_zero_keywords">
+        <item>zero crossing</item><item>snap</item><item>click</item><item>pop</item><item>precise</item><item>edge</item>
+    </string-array>
+    <string name="apply_again">Apply again: %1$s</string>
 </resources>

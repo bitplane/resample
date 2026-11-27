@@ -61,7 +61,7 @@ class Stats(
                     if (a > peak) peak = a
                     squares += v * v
                     sums[i % ch] += v
-                    if (a >= 0.9999) clipped++
+                    if (a >= CLIP_LEVEL) clipped++
                 }
                 at += n
                 progress(at.toFloat() / input.frames / 3)

@@ -66,6 +66,7 @@ private enum class Item(@StringRes val title: Int, @StringRes val about: Int, @A
     TriggerLevel(R.string.s_trigger_level, R.string.s_trigger_level_about, R.array.s_sound_activated_keywords, R.string.s_recording),
     HangTime(R.string.s_hang_time, R.string.s_hang_time_about, R.array.s_sound_activated_keywords, R.string.s_recording),
     Crossfade(R.string.s_crossfade, R.string.s_crossfade_about, R.array.s_crossfade_keywords, R.string.s_editing),
+    SnapZero(R.string.s_snap_zero, R.string.s_snap_zero_about, R.array.s_snap_zero_keywords, R.string.s_editing),
     SampleRate(R.string.s_sample_rate, R.string.s_sample_rate_about, R.array.s_sample_rate_keywords, R.string.s_new_recordings),
     Channels(R.string.s_channels, R.string.s_channels_about, R.array.s_channels_keywords, R.string.s_new_recordings),
 }
@@ -166,6 +167,7 @@ private fun Setting(item: Item, settings: Settings) {
             Settings.CROSSFADES.map { it to if (it == 0) stringResource(R.string.off) else stringResource(R.string.ms_value, it) },
             settings.crossfadeMs, about = stringResource(item.about),
         ) { settings.crossfadeMs = it }
+        Item.SnapZero -> Toggle(title, stringResource(item.about), settings.snapToZero) { settings.snapToZero = it }
         Item.SampleRate -> {
             val (auto, _) = remember(settings.input) { settings.autoFormat() }
             Choice(

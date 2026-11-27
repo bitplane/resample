@@ -423,6 +423,9 @@ private fun BottomBar(editor: Editor, onInsert: () -> Unit, show: (Dialog) -> Un
                 MenuItem(stringResource(if (sel) R.string.paste_over else R.string.paste), editor.clipboard != null, close, editor::paste)
                 MenuItem(stringResource(R.string.delete), sel, close, editor::delete)
                 MenuItem(stringResource(R.string.trim), sel, close, editor::trim)
+                editor.lastApplied?.let { last ->
+                    MenuItem(stringResource(R.string.apply_again, stringResource(last.effect.name)), editor.canApplyAgain, close, editor::applyAgain)
+                }
                 MenuItem(stringResource(R.string.insert_file), true, close, onInsert)
                 MenuItem(stringResource(R.string.insert_silence_menu), true, close) { show(Dialog.Silence) }
                 MenuItem(stringResource(R.string.select_all), any, close, editor::selectAll)
@@ -440,6 +443,11 @@ private fun BottomBar(editor: Editor, onInsert: () -> Unit, show: (Dialog) -> Un
                 MenuItem(stringResource(if (editor.spectrogramView) R.string.show_waveform else R.string.show_spectrogram), true, close) {
                     editor.spectrogramView = !editor.spectrogramView
                 }
+                DropdownMenuItem(
+                    { Text(stringResource(R.string.s_snap_zero)) },
+                    { editor.snapToZero = !editor.snapToZero },
+                    trailingIcon = { if (editor.snapToZero) Icon(painterResource(R.drawable.ic_check), null) },
+                )
                 MenuItem(stringResource(R.string.menu_analyse), any, close) { show(Dialog.Analyse) }
                 MenuItem(stringResource(R.string.menu_history), true, close) { show(Dialog.History) }
             }

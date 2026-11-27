@@ -74,6 +74,8 @@ class Settings(private val context: Context) {
             net.bitplane.android.resample.audio.Document.crossfadeSeconds = v / 1000.0
         }
 
+    /** Selection edges and the cursor, set by hand, snap to the nearest zero crossing. */
+    var snapToZero by boolPref("snapToZero", false)
     /** The editor shows a spectrogram instead of the waveform. */
     var spectrogram by boolPref("spectrogram", false)
     /** The level that starts sound-activated recording, in dBFS. */
