@@ -12,15 +12,17 @@ import androidx.test.platform.app.InstrumentationRegistry
 import net.bitplane.android.resample.audio.Selection
 import net.bitplane.android.resample.fx.Bitcrush
 import net.bitplane.android.resample.fx.Distortion
+import net.bitplane.android.resample.fx.EQ_BANDS
 import net.bitplane.android.resample.fx.Echo
 import net.bitplane.android.resample.fx.Effect
 import net.bitplane.android.resample.fx.Flanger
+import net.bitplane.android.resample.fx.GraphicEq
+import net.bitplane.android.resample.fx.Normalize
 import net.bitplane.android.resample.fx.Paulstretch
 import net.bitplane.android.resample.fx.Phaser
 import net.bitplane.android.resample.fx.PitchShift
 import net.bitplane.android.resample.fx.Repeat
 import net.bitplane.android.resample.fx.Reverb
-import net.bitplane.android.resample.fx.Reverse
 import net.bitplane.android.resample.fx.RingModulator
 import net.bitplane.android.resample.fx.RobotVoice
 import net.bitplane.android.resample.fx.WahWah
@@ -113,7 +115,8 @@ class PromoVideo {
         val all = { frames: Long, _: Int -> Selection(0, frames) }
         effect("echo", lead, Echo, sample, Triple("delay", 80.0, 300.0), Triple("feedback", 0.0, 45.0))
         effect("pitch", lead, PitchShift, sample, Triple("semitones", 0.0, 7.0))
-        effect("reverse", lead, Reverse, sample)
+        val radio = EQ_BANDS.zip(listOf(-12.0, -12.0, -6.0, 0.0, 2.0, 4.0, 2.0, 0.0, -8.0, -12.0)) { f, db -> Triple("b$f", 0.0, db) }
+        effect("graphic_eq", lead, GraphicEq, sample, *radio.toTypedArray())
         effect("robot", lead, RobotVoice, sample, Triple("pitch", 300.0, 110.0))
         effect("flanger", lead, Flanger, sample, Triple("depth", 20.0, 90.0), Triple("feedback", 0.0, 70.0))
         effect("bitcrush", lead, Bitcrush, sample, Triple("bits", 16.0, 4.0), Triple("downsample", 1.0, 6.0))
@@ -136,7 +139,6 @@ class PromoVideo {
             }
             Thread.sleep(700)
             val field = editable() ?: error("No search field")
-            field.performAction(AccessibilityNodeInfo.ACTION_FOCUS)
             Thread.sleep(200)
             val word = "repeat"
             for (i in 1..word.length) {
@@ -160,11 +162,12 @@ class PromoVideo {
         }
         effect("rise", lead, PitchShift, re, Triple("semitones", 0.0, 12.0))
 
-        // The drop: each voice's whole word, through its effect.
+        // Flite's quiet take normalized, then the drop: each voice's whole word, through its effect.
+        effect("normalize", "flite_resample.wav", Normalize, all, Triple("peak", -24.0, -1.0))
+        effect("ring_mod", "flite_resample_loud.wav", RingModulator, all, Triple("freq", 30.0, 220.0))
         effect("distortion", "fable_resample_excited.wav", Distortion, all, Triple("drive", 0.0, 24.0))
         effect("wah", "en-gb-x-gba-local_resample_excited.wav", WahWah, all, Triple("depth", 0.0, 90.0))
         effect("phaser", "emma_resample_excited.wav", Phaser, all, Triple("depth", 0.0, 90.0), Triple("feedback", 0.0, 60.0))
-        effect("ring_mod", "flite_resample.wav", RingModulator, all, Triple("freq", 30.0, 220.0))
 
         // The wash, and the word as it was.
         effect("paulstretch", lead, Paulstretch, all, Triple("stretch", 1.5, 3.0))

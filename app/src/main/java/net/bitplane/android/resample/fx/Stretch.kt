@@ -62,8 +62,9 @@ class Stretched(private val input: Samples, private val tempo: Double, rate: Int
     /** Places the next slice and finishes another [hop] frames of output. */
     private fun step() {
         // Slice k covers output [(k - 1) * hop, (k + 1) * hop), so the first finished hop is k = 1.
+        // Its middle, output k * hop, comes from input k * hop * tempo: centred there.
         val outStart = (slice - 1) * hop
-        val ideal = (outStart * tempo).roundToLong()
+        val ideal = (slice * hop * tempo).roundToLong() - hop
         val from = if (slice == 0L) ideal else best(ideal)
         input.read(from, size, segment)
         for (i in 0 until size) for (c in 0 until channels) ola[i * channels + c] += segment[i * channels + c] * window[i]

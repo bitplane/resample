@@ -12,15 +12,18 @@ import net.bitplane.android.resample.fx.ChangeRate
 import net.bitplane.android.resample.fx.Distortion
 import net.bitplane.android.resample.fx.Echo
 import net.bitplane.android.resample.fx.Effect
+import net.bitplane.android.resample.fx.EQ_BANDS
 import net.bitplane.android.resample.fx.Flanger
+import net.bitplane.android.resample.fx.GraphicEq
 import net.bitplane.android.resample.fx.Limiter
 import net.bitplane.android.resample.fx.LoudnessNormalize
+import net.bitplane.android.resample.fx.Normalize
 import net.bitplane.android.resample.fx.Paulstretch
 import net.bitplane.android.resample.fx.Phaser
 import net.bitplane.android.resample.fx.PitchShift
 import net.bitplane.android.resample.fx.RATES
+import net.bitplane.android.resample.fx.Range
 import net.bitplane.android.resample.fx.Reverb
-import net.bitplane.android.resample.fx.Reverse
 import net.bitplane.android.resample.fx.RingModulator
 import net.bitplane.android.resample.fx.RobotVoice
 import net.bitplane.android.resample.fx.Values
@@ -58,6 +61,9 @@ class Soundtrack {
     private lateinit var store: Store
 
     private val bars = 13
+
+    /** The graphic EQ's Radio shape: lows and highs cut, the middle lifted. */
+    private val RADIO = EQ_BANDS.zip(listOf(-12.0, -12.0, -6.0, 0.0, 2.0, 4.0, 2.0, 0.0, -8.0, -12.0)) { f, db -> "b$f" to db }.toTypedArray()
     private val mix = FloatArray(((bars * bar + 0.2) * rate).toInt() * 2)
     private val cues = StringBuilder("time\tend\tevent\tdetail\n")
 
@@ -78,7 +84,7 @@ class Soundtrack {
             "loop" to { x -> x },
             "echo" to { x -> fx(x, Echo, "delay" to beat * 500, "feedback" to 45.0, "level" to -4.0) },
             "pitch" to { x -> fx(x, PitchShift, "semitones" to 7.0) },
-            "reverse" to { x -> fx(x, Reverse) },
+            "graphic_eq" to { x -> fx(x, GraphicEq, *RADIO) },
             "robot" to { x -> fx(x, RobotVoice, "pitch" to 110.0) },
             "flanger" to { x -> fx(x, Flanger, "depth" to 90.0, "feedback" to 70.0) },
             "bitcrush" to { x -> fx(x, Bitcrush, "bits" to 4.0, "downsample" to 6.0) },
@@ -109,12 +115,14 @@ class Soundtrack {
         cue(8 * bar, 3 * beat, "pitch", "rising")
         for (k in 0 until 24) re(8 * bar + k * beat / 8, beat / 8, semitones = k / 2.0, pan = if (k % 2 == 0) -0.5 else 0.5)
 
+        cue(8 * bar + 3 * beat, beat, "effect", "normalize")
+
         // Bars 10-11: the drop. Each voice: "re-re-Resample!", through its own effect.
         val drop: List<Triple<String, String, (Samples) -> Samples>> = listOf(
+            Triple("flite/resample", "ring_mod") { x -> fx(x, RingModulator, "freq" to 220.0) },
             Triple("kokoro/fable_resample_excited", "distortion") { x -> fx(x, Distortion, "drive" to 24.0) },
             Triple("google/en-gb-x-gba-local_resample_excited", "wah") { x -> fx(x, WahWah, "depth" to 90.0) },
             Triple("kokoro/emma_resample_excited", "phaser") { x -> fx(x, Phaser, "depth" to 90.0, "feedback" to 60.0) },
-            Triple("flite/resample", "ring_mod") { x -> fx(x, RingModulator, "freq" to 220.0) },
         )
         for ((i, d) in drop.withIndex()) {
             val at = 9 * bar + i * 2 * beat
@@ -146,7 +154,9 @@ class Soundtrack {
     private fun values(e: Effect, set: Array<out Pair<String, Double>>) = Values(e).also { v -> set.forEach { (k, x) -> v[k] = x } }
 
     /** [input] through [e], with its tail if it rings on, written out so chains don't recompute. */
-    private fun fx(input: Samples, e: Effect, vararg set: Pair<String, Double>): Samples {
+    private fun fx(source: Samples, e: Effect, vararg set: Pair<String, Double>): Samples {
+        // As the editor gives effects their input: a range of a document, which some read peaks from.
+        val input = if (source is Document) Range(source, 0, source.frames) else source
         val v = values(e, set)
         val tail = if (e.hasTail) e.tail(v, rate) else 0L
         val analysis = if (e.analyses) e.analyse(input, rate, v, {}, { false }) else null
@@ -166,8 +176,21 @@ class Soundtrack {
         return Document.of(w.finish())
     }
 
-    /** A voice file, mono at the mix's rate (resampled by the app's own sample rate change). */
+    /**
+     * A voice file, mono at the mix's rate (resampled by the app's own sample rate change). Flite's
+     * is much quieter than the others and starts with a gap: that's trimmed, and normalized by the
+     * app, as the video shows.
+     */
     private fun voice(name: String): Samples {
+        val raw = load(name)
+        if (!name.startsWith("flite/")) return raw
+        val doc = raw as Document
+        val x = FloatArray(doc.frames.toInt()).also { doc.read(0, it.size, it) }
+        val start = maxOf(0, x.indexOfFirst { abs(it) > 0.005f } - rate / 200).toLong()
+        return fx(Document(rate, 1, doc.slice(start, doc.frames)), Normalize, "peak" to -1.0)
+    }
+
+    private fun load(name: String): Samples {
         val r = WavReader(File(promo, "voices/$name.wav").inputStream().buffered())
         val all = ArrayList<Float>()
         val buf = FloatArray(4096 * r.channels)

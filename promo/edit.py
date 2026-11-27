@@ -29,7 +29,7 @@ def fx(id):
 
 
 # (scene, seconds after its action to start from, length, caption); None for black.
-LOOP = ["echo", "pitch", "reverse", "robot", "flanger", "bitcrush", "reverb"]
+LOOP = ["echo", "pitch", "graphic_eq", "robot", "flanger", "bitcrush", "reverb"]
 CUTS = [
     ("record", 0.0, 1.4, "Record"),
     ("select", -0.1, 1.0, "Select"),
@@ -39,8 +39,8 @@ CUTS = [
     ("search", 0.6, 2 * BEAT, "Search"),
     ("repeat", 0.3, 2 * BAR, fx("repeat")),
     ("rise", 0.3, 3 * BEAT, fx("pitch")),
-    (None, 0, BEAT, ""),
-    *[(n, 0.3, 2 * BEAT, fx(n)) for n in ["distortion", "wah", "phaser", "ring_mod"]],
+    ("normalize", 0.5, BEAT, fx("normalize")),
+    *[(n, 0.3, 2 * BEAT, fx(n)) for n in ["ring_mod", "distortion", "wah", "phaser"]],
     ("paulstretch", 0.2, BAR, fx("paulstretch")),
     ("original", -0.1, BAR + 0.2, ""),
 ]
