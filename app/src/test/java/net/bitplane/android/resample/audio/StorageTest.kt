@@ -62,7 +62,7 @@ class HistoryTest {
     @get:Rule val tmp = TemporaryFolder()
 
     private fun state(label: String, frames: Long = 0) =
-        State(label, Document(48000, 1, listOf(Piece.silence(frames))), null, 0, null)
+        State(label, Project.of(Document(48000, 1, listOf(Piece.silence(frames)))), null, 0, null)
 
     @Test fun undoRedoAndBranching() {
         var h = History.start(state("New"))
@@ -88,8 +88,8 @@ class HistoryTest {
         val s = store.writer(2, 44100, Encoding.F32).apply { write(FloatArray(2000) { 0.1f }, 1000) }.finish()
         val a = Document.of(s)
         val b = a.delete(100, 200).insert(50, listOf(Piece.silence(25)))
-        val h = History.start(State("Open", a, "take 1 & 2.wav", 10, null))
-            .push(State("Edit", b, "take 1 & 2.wav", 50, Selection(50, 75)))
+        val h = History.start(State("Open", Project.of(a), "take 1 & 2.wav", 10, null))
+            .push(State("Edit", Project.of(b), "take 1 & 2.wav", 50, Selection(50, 75)))
             .jump(0)
         val file = File(tmp.root, "session")
         Session(h, a.crop(0, 10)).save(file)
@@ -100,8 +100,8 @@ class HistoryTest {
         assertEquals("take 1 & 2.wav", back.history.current.name)
         val e = back.history.states[1]
         assertEquals(Selection(50, 75), e.selection)
-        assertEquals(b.frames, e.document.frames)
-        assertEquals(b.pieces.map { it.start to it.frames }, e.document.pieces.map { it.start to it.frames })
+        assertEquals(b.frames, e.project.tracks[0].document.frames)
+        assertEquals(b.pieces.map { it.start to it.frames }, e.project.tracks[0].document.pieces.map { it.start to it.frames })
         assertEquals(10L, back.clipboard!!.frames)
     }
 
@@ -111,11 +111,11 @@ class HistoryTest {
         val take = store.writer(1, 48000, Encoding.S16)
         take.write(FloatArray(40) { 0.5f }, 40)
         val file = File(tmp.root, "session")
-        Session(History.start(State("Open", base, null, 0, null)), null, PendingRecording(take.source.id, 10, 20)).save(file)
+        Session(History.start(State("Open", Project.of(base), null, 0, null)), null, PendingRecording(take.source.id, 10, 20)).save(file)
 
         val back = Session.load(file, Store(tmp.root))!!
         assertEquals(Session.RECOVERED, back.history.current.label)
-        assertEquals(130L, back.history.current.document.frames)
+        assertEquals(130L, back.history.current.project.frames)
     }
 }
 
@@ -133,7 +133,7 @@ class HistoryStorageTest {
         val store = Store(File(tmp.root, "data"), File(tmp.root, "cache"))
         val a = store.make(100)
         val b = store.make(200)
-        var h = History.start(State("open", Document.of(a), null, 0, null)).push(State("open", Document.of(b), null, 0, null))
+        var h = History.start(State("open", Project.of(Document.of(a)), null, 0, null)).push(State("open", Project.of(Document.of(b)), null, 0, null))
         store.arrange(Session(h, null).current, Session(h, null).sources)
         assertEquals("cache", where(store, a))
         assertEquals("data", where(store, b))
@@ -153,8 +153,8 @@ class HistoryStorageTest {
         val a = store.make(100)
         val b = store.make(100)
         val c = store.make(100)
-        var h = History.start(State("open", Document.of(a), null, 0, null)).push(State("x", Document.of(b), null, 0, null))
-        h = h.jump(0).push(State("y", Document.of(c), null, 0, null))
+        var h = History.start(State("open", Project.of(Document.of(a)), null, 0, null)).push(State("x", Project.of(Document.of(b)), null, 0, null))
+        h = h.jump(0).push(State("y", Project.of(Document.of(c)), null, 0, null))
         store.arrange(Session(h, null).current, Session(h, null).sources)
         assertEquals("gone", where(store, b))
         assertEquals("cache", where(store, a))
@@ -168,9 +168,9 @@ class HistoryStorageTest {
         val a = store.make(100)
         val b = store.make(100)
         val c = store.make(100)
-        val h = History.start(State("one", Document.of(a), null, 0, null))
-            .push(State("two", Document.of(b), null, 0, null))
-            .push(State("three", Document.of(c), null, 0, null))
+        val h = History.start(State("one", Project.of(Document.of(a)), null, 0, null))
+            .push(State("two", Project.of(Document.of(b)), null, 0, null))
+            .push(State("three", Project.of(Document.of(c)), null, 0, null))
         val session = Session(h, null)
         store.arrange(session.current, session.sources)
         val file = File(data, "session")
@@ -180,6 +180,6 @@ class HistoryStorageTest {
         val back = Session.load(file, Store(data, cache))!!
         // "one" sits behind the gap, so it goes too; "three" is current and whole.
         assertEquals(listOf("three"), back.history.states.map { it.label })
-        assertEquals(100L, back.history.current.document.frames)
+        assertEquals(100L, back.history.current.project.frames)
     }
 }

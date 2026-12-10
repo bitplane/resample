@@ -27,8 +27,10 @@ import kotlinx.coroutines.withContext
 import net.bitplane.android.resample.audio.Document
 import net.bitplane.android.resample.audio.Encoding
 import net.bitplane.android.resample.audio.History
+import net.bitplane.android.resample.audio.Listening
 import net.bitplane.android.resample.audio.PendingRecording
 import net.bitplane.android.resample.audio.Piece
+import net.bitplane.android.resample.audio.Project
 import net.bitplane.android.resample.audio.Samples
 import net.bitplane.android.resample.audio.Selection
 import net.bitplane.android.resample.audio.Session
@@ -36,6 +38,7 @@ import net.bitplane.android.resample.audio.Source
 import net.bitplane.android.resample.audio.State
 import net.bitplane.android.resample.audio.Store
 import net.bitplane.android.resample.audio.zeroCrossingNear
+import net.bitplane.android.resample.fx.Cropped
 import net.bitplane.android.resample.fx.Effect
 import net.bitplane.android.resample.fx.Empty
 import net.bitplane.android.resample.fx.Info
@@ -106,8 +109,22 @@ class Editor(
     var history by mutableStateOf(blank())
         private set
 
-    /** The document as shown: the current step, or while recording, that with the take so far. */
-    val document: Document get() = live?.document ?: opening?.document ?: history.current.document
+    /** The tracks as the current step left them. */
+    val project: Project get() = history.current.project
+
+    /** The track the cursor is on: where edits, effects and recording go. */
+    private var lane = 0
+    private val laneIndex get() = lane.coerceIn(project.tracks.indices)
+
+    /**
+     * The cursor's track's document as shown: the current step's, or while recording, that with
+     * the take so far.
+     */
+    val document: Document get() = live?.document ?: opening?.document ?: project.tracks[laneIndex].document
+
+    /** What's muted and soloed: not edits, so not in the history, but saved. */
+    var listening by mutableStateOf(Listening.ALL)
+        private set
     val title: String get() = history.current.name ?: text(R.string.untitled)
 
     var clipboard by mutableStateOf<Document?>(null)
@@ -151,6 +168,7 @@ class Editor(
             if (session != null) {
                 history = session.history
                 clipboard = session.clipboard
+                listening = session.listening
                 restore(history.current)
                 if (session.history.current.label == Labels.RECOVERED) note = text(R.string.note_recovered)
             }
@@ -161,25 +179,29 @@ class Editor(
 
     private fun blank(): History {
         val (rate, channels) = settings.newFormat()
-        return History.start(State(Labels.NEW, Document.empty(rate, channels), null, 0, null))
+        return History.start(State(Labels.NEW, Project.of(Document.empty(rate, channels)), null, 0, null))
     }
 
     // Editing
 
-    /** Records an edit: [doc] becomes current, with the cursor and selection as given. */
-    private fun edit(label: String, doc: Document, cursor: Long, selection: Selection?, name: String? = history.current.name) {
+    /** Records an edit to the cursor's track: [doc] becomes its document, with the cursor and selection as given. */
+    private fun edit(label: String, doc: Document, cursor: Long, selection: Selection?, name: String? = history.current.name) =
+        edit(label, project.replace(laneIndex, doc), cursor, selection, name)
+
+    /** Records an edit: [project] becomes current, with the cursor and selection as given. */
+    private fun edit(label: String, project: Project, cursor: Long, selection: Selection?, name: String? = history.current.name) {
         stop()
         history = history.amend(history.current.copy(cursor = this.cursor, selection = this.selection))
-            .push(State(label, doc, name, cursor, selection))
+            .push(State(label, project, name, cursor, selection))
         restore(history.current)
         save()
     }
 
-    /** Shows [state]: its document, cursor and selection. */
+    /** Shows [state]: its tracks, cursor and selection. */
     private fun restore(state: State) {
         selection = state.selection
         cursor = state.cursor
-        viewport = viewport.resized(viewport.width, state.document.frames)
+        viewport = viewport.resized(viewport.width, state.project.frames)
     }
 
     val canUndo get() = history.canUndo && !recording && busy == null
@@ -240,19 +262,19 @@ class Editor(
             edit(label, doc.replace(a, b, clip.pieces), a, Selection.between(a, a + clip.frames))
             return
         }
-        render(convert(clip, doc.sampleRate, doc.channels), doc.sampleRate) { source ->
+        render(convert(Range(clip, 0, clip.frames), clip.sampleRate, doc.sampleRate, doc.channels), doc.sampleRate) { source ->
             note = text(R.string.note_converted, format(doc))
             edit(label, doc.replace(a, b, listOf(Piece(source, 0, source.frames))), a, Selection.between(a, a + source.frames))
         }
     }
 
-    /** [doc] as samples in another format. */
-    private fun convert(doc: Document, rate: Int, channels: Int): Samples {
-        var s: Samples = Range(doc, 0, doc.frames)
+    /** [input], at [from] Hz, as samples in another format. */
+    private fun convert(input: Samples, from: Int, rate: Int, channels: Int): Samples {
+        var s = input
         val none = Values(ToMono)
-        if (channels == 1 && doc.channels != 1) s = ToMono.output(s, doc.sampleRate, none, 0)
-        if (channels == 2 && doc.channels != 2) s = ToStereo.output(s, doc.sampleRate, none, 0)
-        if (rate != doc.sampleRate) s = Resampled(s, doc.sampleRate.toDouble() / rate)
+        if (channels == 1 && input.channels != 1) s = ToMono.output(s, from, none, 0)
+        if (channels == 2 && input.channels != 2) s = ToStereo.output(s, from, none, 0)
+        if (rate != from) s = Resampled(s, from.toDouble() / rate)
         return s
     }
 
@@ -273,7 +295,7 @@ class Editor(
     fun newDocument() {
         if (recording || busy != null) return
         val (rate, channels) = settings.newFormat()
-        edit(Labels.NEW, Document.empty(rate, channels), 0, null, name = null)
+        edit(Labels.NEW, Project.of(Document.empty(rate, channels)), 0, null, name = null)
     }
 
     fun format(d: Document) = text(R.string.format_line, net.bitplane.android.resample.ui.kiloHertz(d.sampleRate), channelsName(d.channels))
@@ -301,7 +323,7 @@ class Editor(
                     } to importer.name(uri)
                 }
                 opening = null
-                edit(Labels.OPEN, Document.of(source), 0, null, name = title)
+                edit(Labels.OPEN, Project.of(Document.of(source)), 0, null, name = title)
                 store.unpin(source.id)
                 zoomToFit()
             } catch (e: CancellationException) {
@@ -366,18 +388,19 @@ class Editor(
     var shareFile by mutableStateOf<File?>(null)
 
     /**
-     * Exports the selection, or the whole file, as [options] say, named [name]. Then copies it
-     * to [destination] if given, or offers it to share.
+     * Exports the mix of the selection, or of everything, as [options] say, named [name]. Then
+     * copies it to [destination] if given, or offers it to share.
      */
     fun export(options: ExportOptions, name: String, selectionOnly: Boolean, destination: Uri?) {
         if (recording || busy != null) return
         stop()
-        val doc = document
+        val p = project
+        val mix = p.mix(listening)
         val sel = selection
-        val (a, b) = if (selectionOnly && sel != null) sel.start to sel.end else 0L to doc.frames
+        val (a, b) = if (selectionOnly && sel != null) sel.start to sel.end else 0L to p.frames
         if (b <= a) return
-        val rate = options.rateFor(doc.sampleRate)
-        val samples = convert(doc.crop(a, b), rate, options.channelsFor(doc.channels))
+        val rate = options.rateFor(p.sampleRate)
+        val samples = convert(Cropped(mix, a, b), p.sampleRate, rate, options.channelsFor(mix.channels))
         val file = File(File(context.cacheDir, "exports").apply { mkdirs() }, name)
         error = null
         busy = 0f
@@ -471,15 +494,17 @@ class Editor(
 
     fun togglePlay() = if (playing) stop() else play()
 
+    /** Plays the mix: the selection, or from the cursor to the end. */
     fun play() {
         if (recording || playing || busy != null) return
-        val doc = document
-        if (doc.frames == 0L) return
+        val p = project
+        if (p.frames == 0L) return
+        val mix = p.mix(listening)
         val sel = selection
         var from = sel?.start ?: cursor
-        val to = sel?.end ?: doc.frames
+        val to = sel?.end ?: p.frames
         if (from >= to) from = 0
-        start(doc, doc.sampleRate, from, to, if (looping) sel?.start ?: 0 else null, offset = 0)
+        start(mix, p.sampleRate, from, to, if (looping) sel?.start ?: 0 else null, offset = 0)
     }
 
     /** Starts the player. The playhead shows frame [offset] plus the player's position. */
@@ -1069,7 +1094,7 @@ class Editor(
             val doc = l.base.replace(l.a, l.b, listOf(Piece(source, 0, source.frames)))
             // The take, selected: play hears it, and recording again re-takes it.
             val take = Selection(l.a, l.a + source.frames)
-            history = history.push(State(Labels.RECORD, doc, history.current.name, l.a, take))
+            history = history.push(State(Labels.RECORD, project.replace(laneIndex, doc), history.current.name, l.a, take))
             restore(history.current)
             viewport = if (doc.frames == source.frames) viewport.fit() else viewport.showing(take.start, take.end)
             save()
@@ -1267,7 +1292,8 @@ class Editor(
         val session = Session(
             history.amend(history.current.copy(cursor = cursor, selection = selection)),
             clipboard,
-            l?.let { PendingRecording(it.source.id, it.a, it.b) },
+            l?.let { PendingRecording(it.source.id, it.a, it.b, project.tracks[laneIndex].id) },
+            listening,
         )
         scope.launch(saver) {
             try {

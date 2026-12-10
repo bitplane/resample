@@ -71,7 +71,7 @@ class AudioService : Service() {
                     MediaMetadata.Builder()
                         .putString(MediaMetadata.METADATA_KEY_TITLE, e.title)
                         .putString(MediaMetadata.METADATA_KEY_ARTIST, getString(R.string.app_name))
-                        .putLong(MediaMetadata.METADATA_KEY_DURATION, millis(e, e.document.frames))
+                        .putLong(MediaMetadata.METADATA_KEY_DURATION, millis(e, e.project.frames))
                         .build(),
                 )
                 session.setPlaybackState(state(PlaybackState.STATE_PLAYING, millis(e, e.playhead)))
@@ -80,7 +80,7 @@ class AudioService : Service() {
             else -> {
                 hold(false)
                 session.setPlaybackState(state(PlaybackState.STATE_PAUSED, millis(e, e.cursor)))
-                if (!e.visible && e.document.frames > 0) {
+                if (!e.visible && e.project.frames > 0) {
                     // Paused from the background: leave the notification, so it can be resumed.
                     getSystemService(NotificationManager::class.java).notify(ID, playingNotification(e, playing = false))
                     stopForeground(STOP_FOREGROUND_DETACH)
@@ -106,7 +106,7 @@ class AudioService : Service() {
         }
     }
 
-    private fun millis(e: Editor, frames: Long) = maxOf(0L, frames) * 1000 / e.document.sampleRate
+    private fun millis(e: Editor, frames: Long) = maxOf(0L, frames) * 1000 / e.project.sampleRate
 
     /** Playing or paused at [position] ms; the system's controls run the progress bar on from there. */
     private fun state(s: Int, position: Long) = PlaybackState.Builder()

@@ -15,12 +15,12 @@ data class Selection(val start: Long, val end: Long) {
 }
 
 /**
- * A point in the undo history: the document as an edit left it, what it's called, and where the
+ * A point in the undo history: the tracks as an edit left them, what it's called, and where the
  * cursor and selection were, so undoing puts you back where you were.
  */
 data class State(
     val label: String,
-    val document: Document,
+    val project: Project,
     val name: String?,
     val cursor: Long,
     val selection: Selection?,
@@ -49,7 +49,7 @@ class History(val states: List<State>, val index: Int) {
     fun jump(to: Int) = History(states, to.coerceIn(states.indices))
 
     /** Every source any step uses. */
-    val sources get() = states.flatMap { it.document.sources }.toSet()
+    val sources get() = states.flatMap { it.project.sources }.toSet()
 
     companion object {
         const val LIMIT = 200

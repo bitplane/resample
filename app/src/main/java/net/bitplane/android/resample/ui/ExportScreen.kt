@@ -51,7 +51,8 @@ private fun safeName(s: String) = s.replace(Regex("[\\\\/:*?\"<>|\\x00-\\x1F]"),
 @Composable
 fun ExportScreen(editor: Editor, settings: Settings, onSave: (name: String, mime: String, selectionOnly: Boolean) -> Unit, onBack: () -> Unit) {
     BackHandler(onBack = onBack)
-    val doc = editor.document
+    // What's exported is the mix of every track.
+    val project = editor.project
     var options by remember { mutableStateOf(settings.export) }
     val sel = editor.selection
     var selectionOnly by rememberSaveable { mutableStateOf(sel != null) }
@@ -105,7 +106,7 @@ fun ExportScreen(editor: Editor, settings: Settings, onSave: (name: String, mime
             if (options.format != ExportFormat.Opus) {
                 Pick(
                     stringResource(R.string.s_sample_rate),
-                    listOf(0 to stringResource(R.string.same_as_file, kiloHertz(doc.sampleRate) + " kHz")) +
+                    listOf(0 to stringResource(R.string.same_as_file, kiloHertz(project.sampleRate) + " kHz")) +
                         listOf(22050, 32000, 44100, 48000, 96000)
                             .filter { options.format != ExportFormat.M4a || it <= 48000 }
                             .map { it to stringResource(R.string.khz, kiloHertz(it)) },
@@ -115,7 +116,7 @@ fun ExportScreen(editor: Editor, settings: Settings, onSave: (name: String, mime
             Pick(
                 stringResource(R.string.s_channels),
                 listOf(
-                    0 to stringResource(R.string.same_as_file, editor.channelsName(doc.channels)),
+                    0 to stringResource(R.string.same_as_file, editor.channelsName(project.mixChannels)),
                     1 to stringResource(R.string.mono), 2 to stringResource(R.string.stereo),
                 ),
                 options.channels,
@@ -127,9 +128,9 @@ fun ExportScreen(editor: Editor, settings: Settings, onSave: (name: String, mime
                     selectionOnly,
                 ) { selectionOnly = it }
             }
-            val frames = if (selectionOnly && sel != null) sel.frames else doc.frames
+            val frames = if (selectionOnly && sel != null) sel.frames else project.frames
             Text(
-                stringResource(R.string.export_size, size(options.estimateBytes(frames, doc.sampleRate, doc.channels))),
+                stringResource(R.string.export_size, size(options.estimateBytes(frames, project.sampleRate, project.mixChannels))),
                 Modifier.padding(vertical = 12.dp), color = Studio.dim, fontSize = 13.sp,
             )
         }
@@ -141,10 +142,10 @@ fun ExportScreen(editor: Editor, settings: Settings, onSave: (name: String, mime
             }
         } else {
             Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedButton({ editor.export(options, name, selectionOnly, null) }, Modifier.weight(1f), enabled = doc.frames > 0) {
+                OutlinedButton({ editor.export(options, name, selectionOnly, null) }, Modifier.weight(1f), enabled = project.frames > 0) {
                     Text(stringResource(R.string.share))
                 }
-                Button({ onSave(name, options.format.mime, selectionOnly) }, Modifier.weight(1f), enabled = doc.frames > 0) {
+                Button({ onSave(name, options.format.mime, selectionOnly) }, Modifier.weight(1f), enabled = project.frames > 0) {
                     Text(stringResource(R.string.save))
                 }
             }

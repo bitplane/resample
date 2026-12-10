@@ -287,7 +287,7 @@ private fun HistoryDialog(editor: Editor, onDismiss: () -> Unit) {
                             fontWeight = if (current) FontWeight.Bold else FontWeight.Normal,
                         )
                         Text(
-                            Times.format(state.document.frames / state.document.sampleRate.toDouble(), 1),
+                            Times.format(state.project.frames / state.project.sampleRate.toDouble(), 1),
                             color = Studio.dim, fontFamily = FontFamily.Monospace, fontSize = 13.sp,
                         )
                     }

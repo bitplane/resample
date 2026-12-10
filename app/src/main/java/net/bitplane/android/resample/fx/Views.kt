@@ -21,6 +21,15 @@ class Range(val doc: Document, val a: Long, val b: Long) : Samples {
     }
 }
 
+/** Frames [a, b) of any samples, such as the mix, as samples of their own. */
+class Cropped(private val input: Samples, private val a: Long, private val b: Long) : Samples {
+    override val channels = input.channels
+    override val frames = b - a
+
+    override fun read(start: Long, count: Int, out: FloatArray, offset: Int) =
+        readClipped(start, count, out, offset) { from, n, at -> input.read(a + from, n, out, at) }
+}
+
 /** No audio, [channels] wide: the input to generators. */
 class Empty(override val channels: Int) : Samples {
     override val frames = 0L
