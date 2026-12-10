@@ -3,6 +3,16 @@ package net.bitplane.android.resample.ui
 import android.graphics.Paint
 import android.graphics.Path
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -102,13 +112,13 @@ private class WaveRenderer {
         color = Studio.playhead.copy(alpha = 0.55f).toArgb()
     }
 
-    /** The open effect's output, drawn faintly over the waveform. */
-    fun ghost(canvas: android.graphics.Canvas, g: Ghost, height: Float) {
+    /** The open effect's output, drawn faintly over the waveform at [top], [height] high. */
+    fun ghost(canvas: android.graphics.Canvas, g: Ghost, top: Float, height: Float) {
         val lane = height / g.columns.size
         for ((c, cols) in g.columns.withIndex()) {
             val n = cols.size / 2
             if (lines.size < n * 4) lines = FloatArray(n * 4)
-            val mid = lane * (c + 0.5f)
+            val mid = top + lane * (c + 0.5f)
             val amp = lane * 0.46f
             var k = 0
             for (i in 0 until n) {
@@ -188,8 +198,8 @@ private class WaveRenderer {
 
 private enum class Mode { Pending, Select, Transform }
 
-/** Where the magnifier is: over [x], showing around [frame]. */
-private data class Loupe(val frame: Long, val x: Float)
+/** Where the magnifier is: over [x], showing around [frame] of track [lane]. */
+private data class Loupe(val frame: Long, val x: Float, val lane: Int)
 
 private class Taps {
     var time = 0L
@@ -197,146 +207,212 @@ private class Taps {
 }
 
 /**
- * The waveform. One finger selects (or drags a selection handle); two fingers scroll and zoom;
- * a tap places the cursor, and a double-tap selects the stretch of sound under it.
+ * Where the lanes are in a waveform [area] pixels high: each track's [header] (when there are
+ * several) above its waveform, sharing the height down to [minLane], then scrolling.
+ */
+private class Lanes(val count: Int, val area: Float, header: Float, minLane: Float, scroll: Float) {
+    val header = if (count > 1) header else 0f
+    val lane = if (count > 1) max(minLane, area / count - this.header) else area
+    val stride = this.header + lane
+    val maxScroll = max(0f, stride * count - area)
+    val scroll = scroll.coerceIn(0f, maxScroll)
+
+    fun headerTop(i: Int) = i * stride - scroll
+    fun top(i: Int) = headerTop(i) + header
+    fun at(y: Float) = ((y + scroll) / stride).toInt().coerceIn(0, count - 1)
+}
+
+/**
+ * The tracks, a lane each. One finger selects (or drags a selection handle), across lanes if it
+ * moves up or down; two fingers scroll (both ways) and zoom; a tap places the cursor, and a
+ * double-tap selects the stretch of sound under it. With several tracks, each lane has a header:
+ * its name (tap to select the track), mute, solo, and its settings.
  */
 @Composable
-fun Waveform(editor: Editor, doc: Document, modifier: Modifier = Modifier) {
+fun Waveform(editor: Editor, modifier: Modifier = Modifier) {
     val density = LocalDensity.current
     val handleStrip = with(density) { 28.dp.toPx() }
+    val headerPx = with(density) { HEADER.toPx() }
+    val minLane = with(density) { 96.dp.toPx() }
     val renderer = remember { WaveRenderer() }
     val taps = remember { Taps() }
     var loupe by remember { mutableStateOf<Loupe?>(null) }
     var height by remember { mutableIntStateOf(0) }
-    var image by remember { mutableStateOf<SpectroImage?>(null) }
+    var scroll by remember { mutableFloatStateOf(0f) }
+    var images by remember { mutableStateOf<List<SpectroImage?>>(emptyList()) }
+    var sheet by remember { mutableStateOf<Int?>(null) }
     val measurer = rememberTextMeasurer()
     val spectrogram = editor.spectrogramView
+    val tracks = editor.shownTracks
+    val area = max(0f, height - handleStrip)
+    val lanes = Lanes(tracks.size, area, headerPx, minLane, scroll)
+    val layout by rememberUpdatedState(lanes)
 
     LaunchedEffect(editor.viewport, editor.effect) {
         if (editor.effect != null) editor.updateGhost()
     }
-    // The spectrogram for whatever's in view, made in the background: the latest view each time
-    // one's done, so it keeps up while recording or scrolling without falling behind.
-    LaunchedEffect(spectrogram, height) {
+    // Spectrograms for whatever's in view, made in the background: the latest view each time
+    // they're done, so they keep up while recording or scrolling without falling behind.
+    LaunchedEffect(spectrogram, lanes.lane.toInt()) {
         if (!spectrogram) {
-            image = null
+            images = emptyList()
             return@LaunchedEffect
         }
-        val lanes = (height - handleStrip).toInt()
-        snapshotFlow { editor.document to editor.viewport }.conflate().collect { (d, vp) ->
-            if (image?.let { it.doc === d && it.viewport == vp } == true) return@collect
-            image = withContext(Dispatchers.Default) { Spectrogram.make(d, vp, lanes) } ?: image
+        val h = layout.lane.toInt()
+        snapshotFlow { editor.shownTracks.map { it.document } to editor.viewport }.conflate().collect { (docs, vp) ->
+            val old = images
+            if (old.size == docs.size && old.withIndex().all { (i, im) -> im != null && im.doc === docs[i] && im.viewport == vp }) return@collect
+            images = withContext(Dispatchers.Default) {
+                docs.mapIndexed { i, d -> Spectrogram.make(d, vp, h) ?: old.getOrNull(i) }
+            }
         }
     }
-    Canvas(
-        modifier
-            .onSizeChanged {
-                height = it.height
-                editor.viewport = editor.viewport.resized(it.width, doc.frames)
-            }
-            .pointerInput(doc) { gestures(editor, doc, handleStrip, taps) { loupe = it } },
-    ) {
-        val vp = editor.viewport
-        if (vp.width <= 0) return@Canvas
-        val sel = editor.selection
-        val waveHeight = size.height - handleStrip
-        val d = density.density
+    Box(modifier.onSizeChanged {
+        height = it.height
+        editor.viewport = editor.viewport.resized(it.width, editor.shownTracks.maxOf { t -> t.document.frames })
+    }) {
+        Canvas(
+            Modifier.fillMaxSize().pointerInput(Unit) {
+                gestures(editor, handleStrip, taps, { layout }, { scroll = (scroll + it).coerceIn(0f, layout.maxScroll) }) { loupe = it }
+            },
+        ) {
+            val vp = editor.viewport
+            if (vp.width <= 0) return@Canvas
+            val sel = editor.selection
+            val selected = editor.lanes
+            val d = density.density
+            val ghosts = editor.ghosts
 
-        // Lanes and centre lines, or the spectrogram.
-        drawRect(Studio.lane, size = size.copy(height = waveHeight))
-        val img = image
-        if (spectrogram && img != null) {
-            // Last made for a slightly different view, perhaps: stretched and shifted to fit this one.
-            val x0 = vp.xOf(img.viewport.start)
-            val x1 = vp.xOf(img.viewport.end)
-            drawImage(
-                img.bitmap.asImageBitmap(),
-                dstOffset = IntOffset(x0.roundToInt(), 0),
-                dstSize = IntSize(maxOf(1, (x1 - x0).roundToInt()), waveHeight.roundToInt()),
-                filterQuality = FilterQuality.Low,
-            )
-            frequencyMarks(doc, waveHeight, measurer, d)
-        } else if (!spectrogram) {
-            for (c in 0 until doc.channels) {
-                val lane = waveHeight / doc.channels
-                val mid = lane * (c + 0.5f)
-                drawLine(Studio.grid, Offset(0f, mid), Offset(size.width, mid))
-                if (c > 0) drawLine(Studio.background, Offset(0f, lane * c), Offset(size.width, lane * c), 2 * d)
-            }
-        }
-        if (sel != null) {
-            val a = vp.xOf(sel.start).coerceIn(-1f, size.width + 1)
-            val b = vp.xOf(sel.end).coerceIn(-1f, size.width + 1)
-            drawRect(Studio.selection, Offset(a, 0f), size.copy(width = b - a, height = waveHeight))
-        }
-        editor.take?.let { t ->
-            val a = vp.xOf(t.start).coerceIn(-1f, size.width + 1)
-            val b = vp.xOf(t.end).coerceIn(-1f, size.width + 1)
-            drawRect(Studio.record.copy(alpha = 0.16f), Offset(a, 0f), size.copy(width = b - a, height = waveHeight))
-        }
-        if (!spectrogram) drawIntoCanvas {
-            renderer.draw(it.nativeCanvas, doc, vp, 0f, 0f, waveHeight, Studio.wave, Studio.waveSelected, sel, d)
-        }
-        // What the open effect will do, over the top, when it's been worked out for this view.
-        editor.ghost?.takeIf { it.viewport == vp && it.columns.size == doc.channels }?.let { g ->
-            drawIntoCanvas { renderer.ghost(it.nativeCanvas, g, waveHeight) }
-        }
-        if (sel == null) {
-            val x = vp.xOf(editor.cursor)
-            drawLine(Studio.cursor, Offset(x, 0f), Offset(x, waveHeight), 1.5f * d)
-        } else {
-            for (edge in listOf(sel.start, sel.end)) {
-                val x = vp.xOf(edge)
-                drawLine(Studio.accent, Offset(x, 0f), Offset(x, waveHeight + 6 * d), 1.5f * d)
-                drawCircle(Studio.accent, 9 * d, Offset(x, waveHeight + handleStrip / 2 + 2 * d))
-            }
-        }
-        if (editor.playhead >= 0) {
-            val x = vp.xOf(editor.playhead)
-            drawLine(Studio.playhead, Offset(x, 0f), Offset(x, waveHeight), 2 * d)
-        }
-
-        loupe?.let { l ->
-            // The magnifier: the waveform around the edge being dragged, 16 times closer.
-            val w = min(size.width * 0.6f, 280 * d).toInt()
-            val h = min(waveHeight * 0.4f, 120 * d)
-            val left = (l.x - w / 2f).coerceIn(4 * d, size.width - w - 4 * d)
-            val top = 8 * d
-            val per = max(Viewport.MIN_PER_PIXEL, vp.perPixel / 16)
-            val lvp = Viewport(start = l.frame - w / 2.0 * per, perPixel = per, width = w, total = doc.frames)
-            drawIntoCanvas { c ->
-                val nc = c.nativeCanvas
-                nc.withClip(left, top, left + w, top + h) {
-                    nc.drawColor(Studio.background.toArgb())
-                    if (sel != null) {
-                        val a = left + lvp.xOf(sel.start).coerceIn(-1f, w + 1f)
-                        val b = left + lvp.xOf(sel.end).coerceIn(-1f, w + 1f)
-                        nc.drawRect(a, top, b, top + h, Paint().apply { color = Studio.selection.toArgb() })
-                    }
-                    // Snapping: the zero lines the edge lands on.
-                    if (editor.snapToZero) {
-                        val zero = Paint().apply { color = Studio.accent.copy(alpha = 0.5f).toArgb(); strokeWidth = 1 * d }
+            clipRect(0f, 0f, size.width, area) {
+                for ((i, track) in tracks.withIndex()) {
+                    val top = lanes.top(i)
+                    val h = lanes.lane
+                    if (top > area || top + h < 0) continue
+                    val doc = track.document
+                    val on = i in selected
+                    drawRect(Studio.lane, Offset(0f, top), size.copy(height = h))
+                    val img = images.getOrNull(i)
+                    if (spectrogram && img != null) {
+                        // Last made for a slightly different view, perhaps: stretched and shifted to fit this one.
+                        val x0 = vp.xOf(img.viewport.start)
+                        val x1 = vp.xOf(img.viewport.end)
+                        drawImage(
+                            img.bitmap.asImageBitmap(),
+                            dstOffset = IntOffset(x0.roundToInt(), top.roundToInt()),
+                            dstSize = IntSize(maxOf(1, (x1 - x0).roundToInt()), h.roundToInt()),
+                            filterQuality = FilterQuality.Low,
+                        )
+                        frequencyMarks(doc, top, h, measurer, d)
+                    } else if (!spectrogram) {
                         for (c in 0 until doc.channels) {
-                            val y = top + h / doc.channels * (c + 0.5f)
-                            nc.drawLine(left, y, left + w, y, zero)
+                            val lane = h / doc.channels
+                            val mid = top + lane * (c + 0.5f)
+                            drawLine(Studio.grid, Offset(0f, mid), Offset(size.width, mid))
+                            if (c > 0) drawLine(Studio.background, Offset(0f, top + lane * c), Offset(size.width, top + lane * c), 2 * d)
                         }
                     }
-                    renderer.draw(nc, doc, lvp, left, top, h, Studio.wave, Studio.waveSelected, sel, d)
+                    if (sel != null && on) {
+                        val a = vp.xOf(sel.start).coerceIn(-1f, size.width + 1)
+                        val b = vp.xOf(sel.end).coerceIn(-1f, size.width + 1)
+                        drawRect(Studio.selection, Offset(a, top), Size(b - a, h))
+                    }
+                    if (i == editor.lane) editor.take?.let { t ->
+                        val a = vp.xOf(t.start).coerceIn(-1f, size.width + 1)
+                        val b = vp.xOf(t.end).coerceIn(-1f, size.width + 1)
+                        drawRect(Studio.record.copy(alpha = 0.16f), Offset(a, top), Size(b - a, h))
+                    }
+                    if (!spectrogram) drawIntoCanvas {
+                        renderer.draw(it.nativeCanvas, doc, vp, 0f, top, h, Studio.wave, Studio.waveSelected, if (on) sel else null, d)
+                    }
+                    // What the open effect will do, over the top, when it's been worked out for this view.
+                    ghosts[i]?.takeIf { it.viewport == vp && it.columns.size == doc.channels }?.let { g ->
+                        drawIntoCanvas { renderer.ghost(it.nativeCanvas, g, top, h) }
+                    }
+                    if (sel == null && on) {
+                        val x = vp.xOf(editor.cursor)
+                        drawLine(Studio.cursor, Offset(x, top), Offset(x, top + h), 1.5f * d)
+                    }
+                }
+                if (sel != null) {
+                    val y0 = lanes.top(selected.first.coerceAtMost(tracks.size - 1))
+                    val y1 = lanes.top(selected.last.coerceAtMost(tracks.size - 1)) + lanes.lane
+                    for (edge in listOf(sel.start, sel.end)) {
+                        val x = vp.xOf(edge)
+                        drawLine(Studio.accent, Offset(x, y0), Offset(x, y1), 1.5f * d)
+                    }
+                }
+                if (editor.playhead >= 0) {
+                    val x = vp.xOf(editor.playhead)
+                    drawLine(Studio.playhead, Offset(x, 0f), Offset(x, area), 2 * d)
                 }
             }
-            val cx = left + w / 2f
-            drawLine(Studio.accent, Offset(cx, top), Offset(cx, top + h), 1.5f * d)
-            drawRect(
-                Studio.dim, Offset(left, top), size.copy(width = w.toFloat(), height = h),
-                style = androidx.compose.ui.graphics.drawscope.Stroke(1 * d),
-            )
+            if (sel != null) {
+                for (edge in listOf(sel.start, sel.end)) {
+                    val x = vp.xOf(edge)
+                    drawLine(Studio.accent, Offset(x, area - 2 * d), Offset(x, area + 6 * d), 1.5f * d)
+                    drawCircle(Studio.accent, 9 * d, Offset(x, area + handleStrip / 2 + 2 * d))
+                }
+            }
+
+            loupe?.let { l ->
+                // The magnifier: the waveform around the edge being dragged, 16 times closer.
+                val doc = tracks.getOrNull(l.lane)?.document ?: return@let
+                val w = min(size.width * 0.6f, 280 * d).toInt()
+                val h = min(area * 0.4f, 120 * d)
+                val left = (l.x - w / 2f).coerceIn(4 * d, size.width - w - 4 * d)
+                val top = 8 * d
+                val per = max(Viewport.MIN_PER_PIXEL, vp.perPixel / 16)
+                val lvp = Viewport(start = l.frame - w / 2.0 * per, perPixel = per, width = w, total = doc.frames)
+                val shade = if (l.lane in selected) sel else null
+                drawIntoCanvas { c ->
+                    val nc = c.nativeCanvas
+                    nc.withClip(left, top, left + w, top + h) {
+                        nc.drawColor(Studio.background.toArgb())
+                        if (shade != null) {
+                            val a = left + lvp.xOf(shade.start).coerceIn(-1f, w + 1f)
+                            val b = left + lvp.xOf(shade.end).coerceIn(-1f, w + 1f)
+                            nc.drawRect(a, top, b, top + h, Paint().apply { color = Studio.selection.toArgb() })
+                        }
+                        // Snapping: the zero lines the edge lands on.
+                        if (editor.snapToZero) {
+                            val zero = Paint().apply { color = Studio.accent.copy(alpha = 0.5f).toArgb(); strokeWidth = 1 * d }
+                            for (c2 in 0 until doc.channels) {
+                                val y = top + h / doc.channels * (c2 + 0.5f)
+                                nc.drawLine(left, y, left + w, y, zero)
+                            }
+                        }
+                        renderer.draw(nc, doc, lvp, left, top, h, Studio.wave, Studio.waveSelected, shade, d)
+                    }
+                }
+                val cx = left + w / 2f
+                drawLine(Studio.accent, Offset(cx, top), Offset(cx, top + h), 1.5f * d)
+                drawRect(
+                    Studio.dim, Offset(left, top), size.copy(width = w.toFloat(), height = h),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(1 * d),
+                )
+            }
         }
+        if (tracks.size > 1) {
+            val areaDp = with(density) { area.toDp() }
+            Box(Modifier.fillMaxWidth().height(areaDp).clipToBounds()) {
+                for (i in tracks.indices) {
+                    val y = lanes.headerTop(i)
+                    if (y + lanes.header < 0 || y > area) continue
+                    TrackHeader(editor, i, Modifier.offset { IntOffset(0, y.roundToInt()) }.fillMaxWidth().height(HEADER)) { sheet = i }
+                }
+            }
+        }
+    }
+    sheet?.let { i ->
+        if (i < editor.project.tracks.size) TrackSheet(editor, i) { sheet = null } else sheet = null
     }
 }
 
-/** Faint lines and labels at 100 Hz, 1 kHz and 10 kHz on each spectrogram lane. */
+private val HEADER = 30.dp
+
+/** Faint lines and labels at 100 Hz, 1 kHz and 10 kHz on each of a spectrogram's lanes, from [top]. */
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.frequencyMarks(
-    doc: Document, height: Float, measurer: androidx.compose.ui.text.TextMeasurer, d: Float,
+    doc: Document, top: Float, height: Float, measurer: androidx.compose.ui.text.TextMeasurer, d: Float,
 ) {
     val lanes = if (doc.channels <= 2) doc.channels else 1
     val lane = height / lanes
@@ -344,16 +420,16 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.frequencyMarks(
     for (l in 0 until lanes) {
         for ((hz, label) in listOf(100.0 to "100", 1000.0 to "1k", 10000.0 to "10k")) {
             if (hz >= doc.sampleRate / 2.0) continue
-            val y = l * lane + Spectrogram.heightOf(hz, lane, doc.sampleRate)
+            val y = top + l * lane + Spectrogram.heightOf(hz, lane, doc.sampleRate)
             drawLine(Color.White.copy(alpha = 0.15f), Offset(0f, y), Offset(size.width, y), 1f)
             drawText(measurer, label, Offset(4 * d, y - 13 * d), style)
         }
-        if (l > 0) drawLine(Studio.background, Offset(0f, lane * l), Offset(size.width, lane * l), 2 * d)
+        if (l > 0) drawLine(Studio.background, Offset(0f, top + lane * l), Offset(size.width, top + lane * l), 2 * d)
     }
 }
 
 private suspend fun PointerInputScope.gestures(
-    editor: Editor, doc: Document, handleStrip: Float, taps: Taps, setLoupe: (Loupe?) -> Unit,
+    editor: Editor, handleStrip: Float, taps: Taps, layout: () -> Lanes, scrollBy: (Float) -> Unit, setLoupe: (Loupe?) -> Unit,
 ) {
     val slop = viewConfiguration.touchSlop
     val doubleTap = viewConfiguration.doubleTapTimeoutMillis
@@ -363,11 +439,15 @@ private suspend fun PointerInputScope.gestures(
         val down = awaitFirstDown(requireUnconsumed = false)
         val vp0 = editor.viewport
         val before = editor.selection
-        fun frameAt(x: Float) = vp0.frameAt(x).toLong().coerceIn(0, doc.frames)
+        val lanesBefore = editor.lanes
+        val frames = editor.shownTracks.maxOf { it.document.frames }
+        fun frameAt(x: Float) = vp0.frameAt(x).toLong().coerceIn(0, frames)
+        val downLane = layout().at(down.position.y)
 
         // A handle: the bottom strip (or just above it) near a selection edge.
         var anchor = frameAt(down.position.x)
         var mode = Mode.Pending
+        var handle = false
         if (before != null && down.position.y >= size.height - handleStrip - reach) {
             val toStart = abs(down.position.x - vp0.xOf(before.start))
             val toEnd = abs(down.position.x - vp0.xOf(before.end))
@@ -375,13 +455,14 @@ private suspend fun PointerInputScope.gestures(
                 // Dragging one edge is selecting from the other.
                 anchor = if (toStart <= toEnd) before.end else before.start
                 mode = Mode.Select
+                handle = true
             }
         }
         while (true) {
             val event = awaitPointerEvent()
             val pressed = event.changes.filter { it.pressed }
             if (pressed.size >= 2 && mode != Mode.Transform) {
-                if (mode == Mode.Select) editor.select(before)
+                if (mode == Mode.Select) editor.select(before, lanesBefore)
                 mode = Mode.Transform
                 setLoupe(null)
             }
@@ -389,10 +470,10 @@ private suspend fun PointerInputScope.gestures(
                 if (mode == Mode.Pending) {
                     val frame = frameAt(down.position.x)
                     if (down.uptimeMillis - taps.time < doubleTap && abs(down.position.x - taps.x) < tapRadius) {
-                        editor.selectStretch(frame)
+                        editor.selectStretch(frame, downLane)
                         taps.time = 0
                     } else {
-                        editor.placeCursor(editor.snapped(frame))
+                        editor.placeCursor(editor.snapped(frame, downLane), downLane)
                         taps.time = down.uptimeMillis
                         taps.x = down.position.x
                     }
@@ -406,6 +487,7 @@ private suspend fun PointerInputScope.gestures(
                     val pan = event.calculatePan()
                     val centre = event.calculateCentroid(useCurrent = true)
                     editor.viewport = editor.viewport.zoomed(zoom.toDouble(), centre.x).scrolled(-pan.x)
+                    scrollBy(-pan.y)
                     event.changes.forEach { it.consume() }
                 }
                 Mode.Pending -> {
@@ -413,7 +495,7 @@ private suspend fun PointerInputScope.gestures(
                     if (change != null && (change.position - down.position).getDistance() > slop) {
                         mode = Mode.Select
                         // A new selection: where the finger went down is one edge.
-                        anchor = editor.snapped(anchor)
+                        anchor = editor.snapped(anchor, downLane)
                     }
                 }
                 Mode.Select -> {}
@@ -421,9 +503,12 @@ private suspend fun PointerInputScope.gestures(
             if (mode == Mode.Select) {
                 val change = event.changes.firstOrNull { it.id == down.id && it.pressed } ?: pressed.first()
                 val x = change.position.x.coerceIn(0f, size.width.toFloat())
-                val frame = editor.snapped(editor.viewport.frameAt(x).toLong().coerceIn(0, doc.frames))
-                editor.select(Selection.between(anchor, frame))
-                setLoupe(Loupe(frame, x))
+                // A handle keeps the lanes; a new selection takes in those the finger has crossed.
+                val lanes = if (handle) lanesBefore else layout().at(change.position.y).let { min(it, downLane)..max(it, downLane) }
+                val under = if (handle) lanesBefore.first else layout().at(change.position.y)
+                val frame = editor.snapped(editor.viewport.frameAt(x).toLong().coerceIn(0, frames), under)
+                editor.select(Selection.between(anchor, frame), lanes)
+                setLoupe(Loupe(frame, x, under))
                 change.consume()
             }
         }
@@ -471,13 +556,15 @@ fun Ruler(editor: Editor, doc: Document, modifier: Modifier = Modifier) {
     }
 }
 
-/** The whole document, small, with the part in view boxed. Drag the box, or tap to jump. */
+/** Every track, small and together, with the part in view boxed. Drag the box, or tap to jump. */
 @Composable
-fun Overview(editor: Editor, doc: Document, modifier: Modifier = Modifier) {
-    val cache = remember(doc) { OverviewCache(doc) }
+fun Overview(editor: Editor, modifier: Modifier = Modifier) {
+    val docs = editor.shownTracks.map { it.document }
+    val cache = remember(docs) { OverviewCache(docs) }
+    val frames = cache.frames
     val scroll = rememberScrollableState { delta ->
         val vp = editor.viewport
-        val perPx = doc.frames.toDouble() / max(cache.width, 1)
+        val perPx = frames.toDouble() / max(cache.width, 1)
         val next = vp.scrolled((delta * perPx / vp.perPixel).toFloat())
         editor.viewport = next
         ((next.start - vp.start) / perPx).toFloat()
@@ -486,16 +573,16 @@ fun Overview(editor: Editor, doc: Document, modifier: Modifier = Modifier) {
         modifier
             .onSizeChanged { cache.width = it.width }
             .scrollable(scroll, Orientation.Horizontal)
-            .pointerInput(doc) {
+            .pointerInput(frames) {
                 detectTapGestures { p ->
                     val vp = editor.viewport
-                    val centre = p.x / size.width * doc.frames
+                    val centre = p.x / size.width * frames
                     editor.viewport = vp.copy(start = centre - vp.width * vp.perPixel / 2).clamped()
                 }
             },
     ) {
         val w = size.width.toInt()
-        if (w <= 0 || doc.frames == 0L) return@Canvas
+        if (w <= 0 || frames == 0L) return@Canvas
         drawRect(Studio.lane)
         val mid = size.height / 2
         val amp = size.height * 0.45f
@@ -509,7 +596,7 @@ fun Overview(editor: Editor, doc: Document, modifier: Modifier = Modifier) {
                 Offset(x + 0.5f, max(mid - lo.coerceIn(-1f, 1f) * amp, mid - cols[2 * x + 1] * amp + 1)),
             )
         }
-        val toX = size.width / doc.frames.toFloat()
+        val toX = size.width / frames.toFloat()
         editor.selection?.let {
             drawRect(Studio.selection, Offset(it.start * toX, 0f), size.copy(width = max(1f, it.frames * toX)))
         }
@@ -528,25 +615,29 @@ fun Overview(editor: Editor, doc: Document, modifier: Modifier = Modifier) {
     }
 }
 
-/** The overview's columns, all channels together, made once per document and width. */
-private class OverviewCache(private val doc: Document) {
+/** The overview's columns, every channel of every track together, made once per set of tracks and width. */
+private class OverviewCache(private val docs: List<Document>) {
     var width = 0
+    val frames = docs.maxOfOrNull { it.frames } ?: 0L
     private var cols = FloatArray(0)
     private var madeFor = -1
 
     fun columns(w: Int): FloatArray {
         if (w == madeFor) return cols
-        cols = FloatArray(2 * w)
+        cols = FloatArray(2 * w) { Float.NaN }
         val one = FloatArray(2 * w)
         val m = MinMax()
-        val per = doc.frames.toDouble() / w
-        for (c in 0 until doc.channels) {
-            doc.columns(c, 0.0, per, w, one, m)
-            for (i in 0 until 2 * w) {
-                cols[i] = when {
-                    c == 0 -> one[i]
-                    i % 2 == 0 -> min(cols[i], one[i])
-                    else -> max(cols[i], one[i])
+        val per = frames.toDouble() / w
+        for (doc in docs) {
+            for (c in 0 until doc.channels) {
+                doc.columns(c, 0.0, per, w, one, m)
+                for (i in 0 until 2 * w) {
+                    if (one[i].isNaN()) continue
+                    cols[i] = when {
+                        cols[i].isNaN() -> one[i]
+                        i % 2 == 0 -> min(cols[i], one[i])
+                        else -> max(cols[i], one[i])
+                    }
                 }
             }
         }

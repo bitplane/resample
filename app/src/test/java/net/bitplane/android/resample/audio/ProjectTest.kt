@@ -51,10 +51,10 @@ class ProjectTest {
 
     @Test fun mutedTracksAreSilentAndSoloWins() {
         val p = Project(listOf(Track(0, doc(1, 0.1f)), Track(1, doc(1, 0.2f)), Track(2, doc(1, 0.4f))))
-        assertArrayEquals(floatArrayOf(0.5f), p.mix(Listening(muted = setOf(1))).all(), 1e-6f)
-        assertArrayEquals(floatArrayOf(0.2f), p.mix(Listening(muted = setOf(1), soloed = setOf(1))).all(), 1e-6f)
+        assertArrayEquals(floatArrayOf(0.5f), p.mix { Listening(muted = setOf(1)) }.all(), 1e-6f)
+        assertArrayEquals(floatArrayOf(0.2f), p.mix { Listening(muted = setOf(1), soloed = setOf(1)) }.all(), 1e-6f)
         // Muting doesn't change the mix's shape.
-        assertEquals(1, p.mix(Listening(muted = setOf(0, 1, 2))).channels)
+        assertEquals(1, p.mix { Listening(muted = setOf(0, 1, 2)) }.channels)
     }
 
     @Test fun mixChannels() {
@@ -78,7 +78,7 @@ class ProjectTest {
         val b = doc(2, 0.5f, 0.6f)
         val p = Project(listOf(Track(3, a, "Left side", 0.5, -1.0), Track(7, b, null, 1.25, 0.25)))
         val file = File(tmp.root, "session")
-        Session(History.start(State("Split", p, "take.wav", 1, Selection(0, 2))), null, listening = Listening(setOf(7), emptySet())).save(file)
+        Session(History.start(State("Split", p, "take.wav", 1, Selection(0, 2))), listening = Listening(setOf(7), emptySet())).save(file)
 
         val back = Session.load(file, store)!!
         val tracks = back.history.current.project.tracks
@@ -116,7 +116,7 @@ class ProjectTest {
         assertEquals(44100, cut.project.sampleRate)
         assertEquals(Selection(10, 30), cut.selection)
         assertEquals(20L, cut.cursor)
-        assertEquals(20L, back.clipboard!!.frames)
+        assertEquals(20L, back.clipboard.single().frames)
         assertEquals(Listening.ALL, back.listening)
     }
 
@@ -125,10 +125,59 @@ class ProjectTest {
         val take = store.writer(1, 48000, Encoding.S16)
         take.write(FloatArray(4) { 0.5f }, 4)
         val file = File(tmp.root, "session")
-        Session(History.start(State("Open", p, null, 0, null)), null, PendingRecording(take.source.id, 2, 2, track = 5)).save(file)
+        Session(History.start(State("Open", p, null, 0, null)), emptyList(), PendingRecording(take.source.id, 2, 2, track = 5)).save(file)
 
         val back = Session.load(file, store)!!
         assertEquals(Session.RECOVERED, back.history.current.label)
         assertEquals(listOf(10L, 14L), back.history.current.project.tracks.map { it.document.frames })
+    }
+
+    /** [d] split as the editor does: two mono documents reading a channel each. */
+    private fun channel(d: Document, c: Int) = Document(d.sampleRate, 1, d.pieces.map { if (it.source == null) it else it.copy(channel = c) })
+
+    @Test fun aSplitStereoTrackMixesBackToTheOriginal() {
+        // An edited stereo document: pieces from two sources and a gap, so joins and crossfades are in play.
+        val a = doc(2, *FloatArray(400) { i -> if (i % 2 == 0) 0.25f else -0.5f })
+        val b = doc(2, *FloatArray(400) { i -> (i % 7) / 10f - 0.3f })
+        val d = Document(48000, 2, a.slice(0, 120) + Piece.silence(30) + b.slice(10, 190) + a.slice(150, 200))
+        val split = Project(listOf(Track(0, channel(d, 0), pan = -1.0), Track(1, channel(d, 1), pan = 1.0)))
+        assertEquals(2, split.mixChannels)
+        assertArrayEquals(d.all(), split.mix().all(), 1e-6f)
+        // Each half is the channel on its own.
+        val left = channel(d, 0).all()
+        val both = d.all()
+        for (f in 0 until d.frames.toInt()) assertEquals(both[2 * f], left[f], 1e-6f)
+    }
+
+    @Test fun aChannelPiecesPeaksAreItsChannels() {
+        val d = doc(2, *FloatArray(2000) { i -> if (i % 2 == 0) 0.2f else -0.9f })
+        val right = channel(d, 1)
+        val m = MinMax()
+        right.minMax(0, 0, right.frames, m)
+        assertEquals(-0.9f, m.min, 1e-3f)
+        assertEquals(-0.9f, m.max, 1e-3f)
+    }
+
+    @Test fun channelPiecesLanesAndSeveralClipsSurviveASession() {
+        val d = doc(2, 0.1f, 0.2f, 0.3f, 0.4f, 0.5f, 0.6f)
+        val p = Project(listOf(Track(0, channel(d, 0), pan = -1.0), Track(1, channel(d, 1), pan = 1.0)))
+        val file = File(tmp.root, "session")
+        Session(History.start(State("split", p, null, 1, Selection(1, 3), 0..1)), listOf(channel(d, 0).crop(0, 2), channel(d, 1).crop(1, 3))).save(file)
+
+        val back = Session.load(file, store)!!
+        val cur = back.history.current
+        assertEquals(0..1, cur.lanes)
+        assertEquals(listOf(0, 1), cur.project.tracks.map { it.document.pieces.single().channel })
+        assertArrayEquals(floatArrayOf(0.2f, 0.4f, 0.6f), cur.project.tracks[1].document.all(), 0f)
+        assertEquals(2, back.clipboard.size)
+        assertArrayEquals(floatArrayOf(0.4f, 0.6f), back.clipboard[1].all(), 0f)
+    }
+
+    @Test fun interleavedIsStereoAsLongAsTheLonger() {
+        val l = doc(1, 0.1f, 0.2f, 0.3f)
+        val r = doc(1, -0.1f)
+        val i = Interleaved(l, r)
+        assertEquals(3L, i.frames)
+        assertArrayEquals(floatArrayOf(0.1f, -0.1f, 0.2f, 0f, 0.3f, 0f), i.all(), 0f)
     }
 }

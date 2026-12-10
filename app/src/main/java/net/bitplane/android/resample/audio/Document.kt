@@ -6,24 +6,57 @@ import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.max
 
-/** [frames] frames of [source] from [start], or of silence if [source] is null. */
-data class Piece(val source: Source?, val start: Long, val frames: Long) {
+/**
+ * [frames] frames of [source] from [start], or of silence if [source] is null. All its channels, or
+ * just [channel] if that's 0 or more: how a stereo track split in two reads its sources.
+ */
+data class Piece(val source: Source?, val start: Long, val frames: Long, val channel: Int = ALL) {
     init {
         require(start >= 0 && frames >= 0 && (source == null || start + frames <= source.frames)) { "$this" }
+        require(channel == ALL || (source != null && channel < source.channels)) { "$this" }
     }
 
+    /** How many channels it gives. */
+    val channels get() = if (channel != ALL) 1 else source?.channels ?: 0
+
     /** Frames [from, to) of this piece, counted from its start. */
-    fun part(from: Long, to: Long) = Piece(source, if (source == null) 0 else start + from, to - from)
+    fun part(from: Long, to: Long) = Piece(source, if (source == null) 0 else start + from, to - from, channel)
 
     /** This and [next] as one piece, if they're contiguous parts of the same thing. */
     fun join(next: Piece): Piece? = when {
         source == null && next.source == null -> Piece(null, 0, frames + next.frames)
-        source != null && source === next.source && start + frames == next.start -> Piece(source, start, frames + next.frames)
+        source != null && source === next.source && channel == next.channel && start + frames == next.start ->
+            Piece(source, start, frames + next.frames, channel)
         else -> null
     }
 
+    /**
+     * Reads [count] of its frames, from [offset] on, into [out] at [at]: [channels] wide, or [width]
+     * wide of silence for a gap. [offset] may run off either end, into the rest of its source.
+     */
+    fun read(offset: Long, count: Int, out: FloatArray, at: Int, width: Int) {
+        val s = source
+        if (s == null) {
+            out.fill(0f, at, at + count * width)
+            return
+        }
+        if (channel == ALL) {
+            s.read(start + offset, count, out, at)
+            return
+        }
+        val sc = s.channels
+        val buf = scratch.get()!!.let { if (it.size >= count * sc) it else FloatArray(count * sc).also(scratch::set) }
+        s.read(start + offset, count, buf, 0)
+        for (f in 0 until count) out[at + f] = buf[f * sc + channel]
+    }
+
     companion object {
+        /** [channel] for a piece that reads all of its source's channels. */
+        const val ALL = -1
+
         fun silence(frames: Long) = Piece(null, 0, frames)
+
+        private val scratch = ThreadLocal.withInitial { FloatArray(0) }
     }
 }
 
@@ -52,7 +85,7 @@ class Document(val sampleRate: Int, override val channels: Int, pieces: List<Pie
     init {
         for (p in this.pieces) {
             val s = p.source ?: continue
-            require(s.channels == channels && s.sampleRate == sampleRate) { "$p in a $channels ch $sampleRate Hz document" }
+            require(p.channels == channels && s.sampleRate == sampleRate) { "$p in a $channels ch $sampleRate Hz document" }
         }
     }
 
@@ -79,9 +112,7 @@ class Document(val sampleRate: Int, override val channels: Int, pieces: List<Pie
                 val p = pieces[i]
                 val within = f - starts[i]
                 val m = minOf((n - done).toLong(), p.frames - within).toInt()
-                val o = at + done * channels
-                if (p.source == null) out.fill(0f, o, o + m * channels)
-                else p.source.read(p.start + within, m, out, o)
+                p.read(within, m, out, at + done * channels, channels)
                 done += m
                 f += m
                 i++
@@ -153,10 +184,7 @@ class Document(val sampleRate: Int, override val channels: Int, pieces: List<Pie
     }
 
     /** [n] frames of [p] from [offset] (which may run off either end) into [out]: its source's audio, or silence. */
-    private fun extended(p: Piece, offset: Long, n: Int, out: FloatArray) {
-        val s = p.source
-        if (s == null) out.fill(0f, 0, n * channels) else s.read(p.start + offset, n, out, 0)
-    }
+    private fun extended(p: Piece, offset: Long, n: Int, out: FloatArray) = p.read(offset, n, out, 0, channels)
 
     /** Widens [out] to cover frames [start, end) of [channel]. */
     fun minMax(channel: Int, start: Long, end: Long, out: MinMax) {
@@ -169,7 +197,7 @@ class Document(val sampleRate: Int, override val channels: Int, pieces: List<Pie
             val from = max(a, starts[i]) - starts[i]
             val to = minOf(b, starts[i + 1]) - starts[i]
             if (p.source == null) out.add(0f)
-            else p.source.peaks.minMax(channel, p.start + from, p.start + to, out)
+            else p.source.peaks.minMax(if (p.channel == Piece.ALL) channel else p.channel, p.start + from, p.start + to, out)
             i++
         }
     }
@@ -211,6 +239,9 @@ class Document(val sampleRate: Int, override val channels: Int, pieces: List<Pie
     fun delete(a: Long, b: Long) = replace(a, b, emptyList())
     fun insert(at: Long, with: List<Piece>) = replace(at, at, with)
     fun crop(a: Long, b: Long) = Document(sampleRate, channels, slice(a, b))
+
+    /** This, lengthened with silence to at least [to] frames. */
+    fun padded(to: Long) = if (frames >= to) this else Document(sampleRate, channels, pieces + Piece.silence(to - frames))
 
     /** The largest magnitude anywhere in the document. */
     val peak: Float by lazy {

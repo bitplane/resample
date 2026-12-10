@@ -96,20 +96,22 @@ fun EditorScreen(
                 }
             }
             val doc = editor.document
-            Overview(editor, doc, Modifier.fillMaxWidth().height(44.dp).padding(horizontal = 8.dp, vertical = 4.dp))
+            Overview(editor, Modifier.fillMaxWidth().height(44.dp).padding(horizontal = 8.dp, vertical = 4.dp))
             Ruler(editor, doc, Modifier.fillMaxWidth().height(26.dp))
             Box(Modifier.fillMaxWidth().weight(1f)) {
-                Waveform(editor, doc, Modifier.fillMaxSize())
-                if (doc.frames == 0L && !editor.recording && editor.busy == null) Blank(Modifier.align(Alignment.Center))
+                Waveform(editor, Modifier.fillMaxSize())
+                if (editor.shownFrames == 0L && editor.project.tracks.size == 1 && !editor.recording && editor.busy == null) {
+                    Blank(Modifier.align(Alignment.Center))
+                }
             }
             if (editor.recording) {
                 RecordingBar(editor, settings)
             } else if (editor.effectsOpen) {
-                Readout(editor, doc)
+                Readout(editor)
                 val height = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
                 EffectsSheet(editor, settings, Modifier.fillMaxWidth().height(height * 0.46f))
             } else {
-                Readout(editor, doc)
+                Readout(editor)
                 Transport(editor, onRecord)
                 BottomBar(editor, onInsert) { dialog = it }
             }
@@ -176,7 +178,7 @@ private fun TopBar(editor: Editor, onOpen: () -> Unit, onExport: () -> Unit, onS
                 val close = { menu = false }
                 MenuItem(stringResource(R.string.menu_new), idle, close, editor::newDocument)
                 MenuItem(stringResource(R.string.menu_open), idle, close, onOpen)
-                MenuItem(stringResource(R.string.menu_export), idle && editor.document.frames > 0, close, onExport)
+                MenuItem(stringResource(R.string.menu_export), idle && editor.project.frames > 0, close, onExport)
                 MenuItem(stringResource(R.string.menu_history), idle, close) { show(Dialog.History) }
                 MenuItem(stringResource(R.string.menu_settings), true, close, onSettings)
             }
@@ -186,8 +188,9 @@ private fun TopBar(editor: Editor, onOpen: () -> Unit, onExport: () -> Unit, onS
 
 /** The selection, or the cursor, as times you can tap to type. */
 @Composable
-private fun Readout(editor: Editor, doc: Document) {
+private fun Readout(editor: Editor) {
     var typing by remember { mutableStateOf<Field?>(null) }
+    val total = editor.shownFrames
     val sel = editor.selection
     val time = { frames: Long -> Times.format(editor.seconds(frames)) }
     Row(
@@ -197,7 +200,7 @@ private fun Readout(editor: Editor, doc: Document) {
         if (sel == null) {
             Value(stringResource(R.string.cursor), time(editor.cursor)) { typing = Field.Cursor }
             Spacer(Modifier.weight(1f))
-            Value(stringResource(R.string.length), time(doc.frames)) {}
+            Value(stringResource(R.string.length), time(total)) {}
         } else {
             Value(stringResource(R.string.start), time(sel.start)) { typing = Field.Start }
             Spacer(Modifier.weight(1f))
@@ -207,8 +210,8 @@ private fun Readout(editor: Editor, doc: Document) {
         }
     }
     typing?.let { field ->
-        TimeDialog(stringResource(field.label), time(field.get(editor, doc)), { typing = null }) { seconds ->
-            field.set(editor, doc, editor.frames(seconds).coerceIn(0, doc.frames))
+        TimeDialog(stringResource(field.label), time(field.get(editor, total)), { typing = null }) { seconds ->
+            field.set(editor, total, editor.frames(seconds).coerceIn(0, total))
             typing = null
         }
     }
@@ -217,20 +220,20 @@ private fun Readout(editor: Editor, doc: Document) {
 private enum class Field(@StringRes val label: Int) {
     Cursor(R.string.cursor), Start(R.string.selection_start), End(R.string.selection_end), Length(R.string.selection_length);
 
-    fun get(e: Editor, doc: Document): Long = when (this) {
+    fun get(e: Editor, total: Long): Long = when (this) {
         Cursor -> e.cursor
         Start -> e.selection?.start ?: 0
-        End -> e.selection?.end ?: doc.frames
+        End -> e.selection?.end ?: total
         Length -> e.selection?.frames ?: 0
     }
 
-    fun set(e: Editor, doc: Document, v: Long) {
+    fun set(e: Editor, total: Long, v: Long) {
         val s = e.selection
         when (this) {
             Cursor -> e.placeCursor(v)
-            Start -> e.select(Selection.between(v, s?.end ?: doc.frames))
+            Start -> e.select(Selection.between(v, s?.end ?: total))
             End -> e.select(Selection.between(s?.start ?: 0, v))
-            Length -> s?.let { e.select(Selection.between(it.start, minOf(doc.frames, it.start + v))) }
+            Length -> s?.let { e.select(Selection.between(it.start, minOf(total, it.start + v))) }
         }
         e.selection?.let { e.viewport = e.viewport.following(it.start) }
     }
@@ -413,14 +416,14 @@ private fun BottomBar(editor: Editor, onInsert: () -> Unit, show: (Dialog) -> Un
         var edit by remember { mutableStateOf(false) }
         var view by remember { mutableStateOf(false) }
         val sel = editor.selection != null
-        val any = editor.document.frames > 0
+        val any = editor.project.frames > 0
         Box(Modifier.weight(1f)) {
             Tab(R.drawable.ic_cut, stringResource(R.string.edit), enabled = editor.busy == null) { edit = true }
             DropdownMenu(edit, { edit = false }) {
                 val close = { edit = false }
                 MenuItem(stringResource(R.string.cut), sel, close, editor::cut)
                 MenuItem(stringResource(R.string.copy), sel, close, editor::copy)
-                MenuItem(stringResource(if (sel) R.string.paste_over else R.string.paste), editor.clipboard != null, close, editor::paste)
+                MenuItem(stringResource(if (sel) R.string.paste_over else R.string.paste), editor.clipboard.isNotEmpty(), close, editor::paste)
                 MenuItem(stringResource(R.string.delete), sel, close, editor::delete)
                 MenuItem(stringResource(R.string.trim), sel, close, editor::trim)
                 editor.lastApplied?.let { last ->
@@ -429,6 +432,10 @@ private fun BottomBar(editor: Editor, onInsert: () -> Unit, show: (Dialog) -> Un
                 MenuItem(stringResource(R.string.insert_file), true, close, onInsert)
                 MenuItem(stringResource(R.string.insert_silence_menu), true, close) { show(Dialog.Silence) }
                 MenuItem(stringResource(R.string.select_all), any, close, editor::selectAll)
+                if (editor.canSplit(editor.lane)) {
+                    MenuItem(stringResource(R.string.split_stereo), editor.busy == null, close) { editor.splitStereo(editor.lane) }
+                }
+                MenuItem(stringResource(R.string.duplicate_track), editor.busy == null, close) { editor.duplicateTrack(editor.lane) }
             }
         }
         Box(Modifier.weight(1f)) {
@@ -490,6 +497,7 @@ fun Tool(
 private fun historyLabel(key: String): String {
     val effect = if (key.startsWith(Labels.EFFECT)) Effects.byId(key.removePrefix(Labels.EFFECT)) else null
     if (effect != null) return stringResource(effect.name)
+    if (key.startsWith(Labels.TRACK)) return stringResource(R.string.track_settings)
     return stringResource(
         when (key) {
             Labels.NEW -> R.string.h_new
@@ -502,6 +510,11 @@ private fun historyLabel(key: String): String {
             Labels.RECORD -> R.string.record
             Labels.RECOVERED -> R.string.h_recovered
             Labels.INSERT -> R.string.h_insert
+            Labels.SPLIT -> R.string.split_stereo
+            Labels.JOIN -> R.string.h_join
+            Labels.DUPLICATE -> R.string.duplicate_track
+            Labels.DELETE_TRACK -> R.string.delete_track
+            Labels.MOVE_TRACK -> R.string.h_move_track
             else -> return key
         },
     )

@@ -779,4 +779,28 @@
         <item>zero crossing</item><item>snap</item><item>click</item><item>pop</item><item>precise</item><item>edge</item>
     </string-array>
     <string name="apply_again">Apply again: %1$s</string>
+    <!-- Tracks -->
+    <string name="track_n">Track %1$d</string>
+    <string name="track_left">Left</string>
+    <string name="track_right">Right</string>
+    <string name="track_settings">Track settings</string>
+    <string name="track_name">Name</string>
+    <string name="mute">Mute</string>
+    <!-- The one-letter label on a track's mute button. -->
+    <string name="mute_short">M</string>
+    <string name="solo">Solo</string>
+    <!-- The one-letter label on a track's solo button. -->
+    <string name="solo_short">S</string>
+    <string name="pan">Pan</string>
+    <string name="pan_centre">Centre</string>
+    <string name="pan_left">%1$d%% left</string>
+    <string name="pan_right">%1$d%% right</string>
+    <string name="split_stereo">Split stereo to mono</string>
+    <string name="join_stereo">Join with the track below as stereo</string>
+    <string name="h_join">Join to stereo</string>
+    <string name="duplicate_track">Duplicate track</string>
+    <string name="delete_track">Delete track</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+    <string name="h_move_track">Move track</string>
 </resources>

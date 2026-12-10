@@ -14,13 +14,14 @@ data class PendingRecording(val id: String, val a: Long, val b: Long, val track:
  */
 class Session(
     val history: History,
-    val clipboard: Document?,
+    /** What was copied: one document per track it came from. */
+    val clipboard: List<Document> = emptyList(),
     val recording: PendingRecording? = null,
     val listening: Listening = Listening.ALL,
 ) {
     /** Sources the current tracks, the clipboard and a recording under way need: the user's work. */
     val current get() = history.current.project.sources.map { it.id }.toSet() +
-        (clipboard?.sources?.map { it.id } ?: emptySet()) + listOfNotNull(recording?.id)
+        clipboard.flatMap { it.sources }.map { it.id } + listOfNotNull(recording?.id)
 
     /** Every source the session needs, the undo history's included. */
     val sources get() = current + history.sources.map { it.id }
@@ -32,16 +33,16 @@ class Session(
             line("listen", ids(listening.muted), ids(listening.soloed))
             for (s in history.states) {
                 val sel = s.selection
-                line("state", enc(s.label), enc(s.name ?: ""), s.cursor, sel?.start ?: -1, sel?.end ?: -1)
+                line("state", enc(s.label), enc(s.name ?: ""), s.cursor, sel?.start ?: -1, sel?.end ?: -1, s.lanes.first, s.lanes.last)
                 for (t in s.project.tracks) {
                     val d = t.document
                     line("track", t.id, d.sampleRate, d.channels, t.gain, t.pan, enc(t.name ?: ""))
                     pieces(d)
                 }
             }
-            clipboard?.let {
-                line("clipboard", it.sampleRate, it.channels)
-                pieces(it)
+            for (c in clipboard) {
+                line("clipboard", c.sampleRate, c.channels)
+                pieces(c)
             }
             recording?.let { line("recording", it.id, it.a, it.b, it.track) }
         }
@@ -54,7 +55,10 @@ class Session(
     }
 
     private fun StringBuilder.pieces(doc: Document) {
-        for (p in doc.pieces) line("piece", p.source?.id ?: "-", p.start, p.frames)
+        for (p in doc.pieces) {
+            if (p.channel == Piece.ALL) line("piece", p.source?.id ?: "-", p.start, p.frames)
+            else line("piece", p.source?.id ?: "-", p.start, p.frames, p.channel)
+        }
     }
 
     private fun StringBuilder.line(vararg parts: Any) {
@@ -91,7 +95,7 @@ class Session(
             var index = 0
             var listening = Listening.ALL
             val states = ArrayList<State>()
-            var clipboard: Document? = null
+            val clipboard = ArrayList<Document>()
             var recording: PendingRecording? = null
             /** Indexes of states with audio missing. A state's tracks and pieces come after its line. */
             val broken = HashSet<Int>()
@@ -132,7 +136,10 @@ class Session(
                         finishState = {
                             val project = Project(mine.toList())
                             val sel = if (selStart >= 0) Selection.between(selStart, selEnd.coerceAtMost(project.frames)) else null
-                            states += State(dec(f[1]), project, dec(f[2]).ifEmpty { null }, f[3].toLong().coerceIn(0, project.frames), sel)
+                            val last = project.tracks.size - 1
+                            val first = if (version == 1) 0 else f.getOrNull(6)?.toInt()?.coerceIn(0, last) ?: 0
+                            val lanes = first..(if (version == 1) 0 else f.getOrNull(7)?.toInt()?.coerceIn(first, last) ?: first)
+                            states += State(dec(f[1]), project, dec(f[2]).ifEmpty { null }, f[3].toLong().coerceIn(0, project.frames), sel, lanes)
                         }
                         // Version 1: the state's document follows directly, as its one track.
                         if (version == 1) track(0, f[6].toInt(), f[7].toInt(), 1.0, 0.0, null)
@@ -141,14 +148,16 @@ class Session(
                     "clipboard" -> {
                         closeState()
                         val mine = pieces
-                        finishPieces = { clipboard = Document(f[1].toInt(), f[2].toInt(), mine) }
+                        finishPieces = { clipboard += Document(f[1].toInt(), f[2].toInt(), mine) }
                     }
                     "piece" -> {
                         val start = f[2].toLong()
                         val frames = f[3].toLong()
                         val source = if (f[1] == "-") null else store.get(f[1])
-                        pieces += if (source != null && start + frames <= source.frames) Piece(source, start, frames)
-                        else {
+                        val channel = f.getOrNull(4)?.toInt() ?: Piece.ALL
+                        pieces += if (source != null && start + frames <= source.frames && channel < source.channels) {
+                            Piece(source, start, frames, channel)
+                        } else {
                             if (f[1] != "-") broken += states.size
                             Piece.silence(frames)
                         }
@@ -172,7 +181,7 @@ class Session(
                 val doc = cur.project.tracks[i].document
                 if (source != null && source.frames > 0 && source.channels == doc.channels && source.sampleRate == doc.sampleRate) {
                     val project = cur.project.replace(i, doc.replace(r.a, r.b, listOf(Piece(source, 0, source.frames))))
-                    history = history.push(State(RECOVERED, project, cur.name, r.a, Selection.between(r.a, r.a + source.frames)))
+                    history = history.push(State(RECOVERED, project, cur.name, r.a, Selection.between(r.a, r.a + source.frames), i..i))
                 }
             }
             return Session(history, clipboard, listening = listening)

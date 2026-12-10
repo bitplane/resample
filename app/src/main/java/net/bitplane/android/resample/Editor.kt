@@ -27,7 +27,9 @@ import kotlinx.coroutines.withContext
 import net.bitplane.android.resample.audio.Document
 import net.bitplane.android.resample.audio.Encoding
 import net.bitplane.android.resample.audio.History
+import net.bitplane.android.resample.audio.Interleaved
 import net.bitplane.android.resample.audio.Listening
+import net.bitplane.android.resample.audio.Part
 import net.bitplane.android.resample.audio.PendingRecording
 import net.bitplane.android.resample.audio.Piece
 import net.bitplane.android.resample.audio.Project
@@ -37,6 +39,8 @@ import net.bitplane.android.resample.audio.Session
 import net.bitplane.android.resample.audio.Source
 import net.bitplane.android.resample.audio.State
 import net.bitplane.android.resample.audio.Store
+import net.bitplane.android.resample.audio.Track
+import net.bitplane.android.resample.audio.mixOf
 import net.bitplane.android.resample.audio.zeroCrossingNear
 import net.bitplane.android.resample.fx.Cropped
 import net.bitplane.android.resample.fx.Effect
@@ -81,6 +85,13 @@ object Labels {
     const val INSERT = "insert"
     const val RECOVERED = Session.RECOVERED
     const val EFFECT = "fx:"
+    /** A track's name, gain or pan changed: followed by its id. */
+    const val TRACK = "track:"
+    const val SPLIT = "split"
+    const val JOIN = "join"
+    const val DUPLICATE = "duplicate"
+    const val DELETE_TRACK = "delete_track"
+    const val MOVE_TRACK = "move_track"
 }
 
 /** The effect panel's output for the waveform: min and max per pixel column, per channel. */
@@ -112,22 +123,47 @@ class Editor(
     /** The tracks as the current step left them. */
     val project: Project get() = history.current.project
 
-    /** The track the cursor is on: where edits, effects and recording go. */
-    private var lane = 0
-    private val laneIndex get() = lane.coerceIn(project.tracks.indices)
+    /**
+     * The tracks (by index) the selection covers, or the cursor is on: where edits, effects and
+     * recording go.
+     */
+    var lanes by mutableStateOf(0..0)
+        private set
+
+    /** [lanes], kept within the tracks there are. */
+    private val selectedLanes: IntRange
+        get() {
+            val last = project.tracks.size - 1
+            val a = lanes.first.coerceIn(0, last)
+            return a..lanes.last.coerceIn(a, last)
+        }
+
+    /** The cursor's track. */
+    val lane get() = selectedLanes.first
 
     /**
-     * The cursor's track's document as shown: the current step's, or while recording, that with
-     * the take so far.
+     * The tracks as shown: the current step's, with the take so far while recording, or just the
+     * file being opened.
      */
-    val document: Document get() = live?.document ?: opening?.document ?: project.tracks[laneIndex].document
+    val shownTracks: List<Track>
+        get() {
+            opening?.let { return listOf(Track(-1, it.document)) }
+            val tracks = project.tracks
+            val l = live ?: return tracks
+            return tracks.toMutableList().also { it[l.lane] = it[l.lane].copy(document = l.document) }
+        }
+
+    /** The cursor's track's document, as shown. */
+    val document: Document get() = shownTracks.let { it[lane.coerceAtMost(it.size - 1)].document }
 
     /** What's muted and soloed: not edits, so not in the history, but saved. */
     var listening by mutableStateOf(Listening.ALL)
         private set
+
     val title: String get() = history.current.name ?: text(R.string.untitled)
 
-    var clipboard by mutableStateOf<Document?>(null)
+    /** What was copied: one document per track it came from. */
+    var clipboard by mutableStateOf<List<Document>>(emptyList())
         private set
     var viewport by mutableStateOf(Viewport())
     var selection by mutableStateOf<Selection?>(null)
@@ -184,23 +220,32 @@ class Editor(
 
     // Editing
 
-    /** Records an edit to the cursor's track: [doc] becomes its document, with the cursor and selection as given. */
-    private fun edit(label: String, doc: Document, cursor: Long, selection: Selection?, name: String? = history.current.name) =
-        edit(label, project.replace(laneIndex, doc), cursor, selection, name)
-
-    /** Records an edit: [project] becomes current, with the cursor and selection as given. */
-    private fun edit(label: String, project: Project, cursor: Long, selection: Selection?, name: String? = history.current.name) {
+    /** Records an edit: [project] becomes current, with the cursor, selection and lanes as given. */
+    private fun edit(
+        label: String, project: Project, cursor: Long, selection: Selection?,
+        name: String? = history.current.name, lanes: IntRange = this.lanes,
+    ) {
         stop()
-        history = history.amend(history.current.copy(cursor = this.cursor, selection = this.selection))
-            .push(State(label, project, name, cursor, selection))
+        history = history.amend(here()).push(State(label, project, name, cursor, selection, lanes))
         restore(history.current)
         save()
     }
 
-    /** Shows [state]: its tracks, cursor and selection. */
+    /** The current step, with the cursor, selection and lanes as they are now. */
+    private fun here() = history.current.copy(cursor = cursor, selection = selection, lanes = lanes)
+
+    /** Records an edit to each selected track: [change] makes its new document from its old. */
+    private fun editLanes(label: String, cursor: Long, selection: Selection?, change: (Document) -> Document) {
+        var p = project
+        for (i in selectedLanes) p = p.replace(i, change(p.tracks[i].document))
+        edit(label, p, cursor, selection)
+    }
+
+    /** Shows [state]: its tracks, cursor, selection and lanes. */
     private fun restore(state: State) {
         selection = state.selection
         cursor = state.cursor
+        lanes = state.lanes
         viewport = viewport.resized(viewport.width, state.project.frames)
     }
 
@@ -214,14 +259,17 @@ class Editor(
     fun jump(index: Int) {
         if (recording || busy != null || index !in history.states.indices || index == history.index) return
         stop()
-        history = history.amend(history.current.copy(cursor = cursor, selection = selection)).jump(index)
+        history = history.amend(here()).jump(index)
         restore(history.current)
         save()
     }
 
+    /** The selected part of each selected track. */
+    private fun copied(sel: Selection) = selectedLanes.map { project.tracks[it].document.crop(sel.start, sel.end) }
+
     fun copy() {
         val sel = selection ?: return
-        clipboard = document.crop(sel.start, sel.end)
+        clipboard = copied(sel)
         note = text(R.string.note_copied)
         save()
     }
@@ -229,14 +277,14 @@ class Editor(
     fun cut() {
         if (busy != null) return
         val sel = selection ?: return
-        clipboard = document.crop(sel.start, sel.end)
-        edit(Labels.CUT, document.delete(sel.start, sel.end), sel.start, null)
+        clipboard = copied(sel)
+        editLanes(Labels.CUT, sel.start, null) { it.delete(sel.start, sel.end) }
     }
 
     fun delete() {
         if (busy != null) return
         val sel = selection ?: return
-        edit(Labels.DELETE, document.delete(sel.start, sel.end), sel.start, null)
+        editLanes(Labels.DELETE, sel.start, null) { it.delete(sel.start, sel.end) }
     }
 
     /**
@@ -244,27 +292,50 @@ class Editor(
      * What's copied from a file of another format is converted to this one first.
      */
     fun paste() {
-        if (busy != null) return
-        insert(clipboard ?: return, Labels.PASTE)
+        if (busy != null || clipboard.isEmpty()) return
+        insert(clipboard, Labels.PASTE)
     }
 
-    /** Puts [clip] over the selection or at the cursor, converting its format if it differs. */
-    private fun insert(clip: Document, label: String) {
-        val doc = document
-        if (doc.frames == 0L) {
+    /**
+     * Puts [clips] over the selection or at the cursor, and selects what went in. One clip goes
+     * into every selected track; several go into the cursor's track and those below it, one each.
+     * Each is converted to its track's format if that differs.
+     */
+    private fun insert(clips: List<Document>, label: String) {
+        val p = project
+        val first = clips.first()
+        if (p.tracks.size == 1 && p.tracks[0].document.frames == 0L) {
             // Nothing here yet: take the clip's format.
-            edit(label, Document(clip.sampleRate, clip.channels, clip.pieces), 0, Selection.between(0, clip.frames))
+            edit(label, p.replace(0, Document(first.sampleRate, first.channels, first.pieces)), 0, Selection.between(0, first.frames))
             return
         }
         val a = selection?.start ?: cursor
         val b = selection?.end ?: cursor
-        if (clip.sampleRate == doc.sampleRate && clip.channels == doc.channels) {
-            edit(label, doc.replace(a, b, clip.pieces), a, Selection.between(a, a + clip.frames))
-            return
+        val rate = p.sampleRate
+        val targets = if (clips.size == 1) selectedLanes.map { it to first }
+        else clips.mapIndexedNotNull { k, c -> (lane + k).takeIf { it < p.tracks.size }?.let { it to c } }
+        // Each track as the clip goes in: an empty one takes the clip's channels, and a shorter one
+        // is lengthened with silence to where it goes.
+        val into = targets.map { (i, c) ->
+            val d = p.tracks[i].document
+            (if (d.frames == 0L) Document.empty(rate, c.channels) else d).padded(a)
         }
-        render(convert(Range(clip, 0, clip.frames), clip.sampleRate, doc.sampleRate, doc.channels), doc.sampleRate) { source ->
-            note = text(R.string.note_converted, format(doc))
-            edit(label, doc.replace(a, b, listOf(Piece(source, 0, source.frames))), a, Selection.between(a, a + source.frames))
+        val converting = targets.indices.filter { k -> targets[k].second.let { it.sampleRate != rate || it.channels != into[k].channels } }
+        fun finish(converted: Map<Int, Source>) {
+            var q = p
+            var longest = 0L
+            for ((k, t) in targets.withIndex()) {
+                val pieces = converted[k]?.let { listOf(Piece(it, 0, it.frames)) } ?: t.second.pieces
+                q = q.replace(t.first, into[k].replace(a, b, pieces))
+                longest = maxOf(longest, pieces.sumOf { it.frames })
+            }
+            edit(label, q, a, Selection.between(a, a + longest), lanes = targets.first().first..targets.last().first)
+        }
+        if (converting.isEmpty()) return finish(emptyMap())
+        val inputs = converting.map { k -> targets[k].second.let { c -> convert(Range(c, 0, c.frames), c.sampleRate, rate, into[k].channels) } }
+        render(inputs, rate) { sources ->
+            note = text(R.string.note_converted, format(into[converting.first()]))
+            finish(converting.zip(sources).toMap())
         }
     }
 
@@ -278,24 +349,158 @@ class Editor(
         return s
     }
 
+    /**
+     * Keeps only the selection in the selected tracks. When that's every track, what's left starts
+     * at 0; otherwise those tracks keep their place against the others.
+     */
     fun trim() {
         if (busy != null) return
         val sel = selection ?: return
-        edit(Labels.TRIM, document.crop(sel.start, sel.end), 0, null)
+        if (selectedLanes == project.tracks.indices) {
+            editLanes(Labels.TRIM, 0, null) { it.crop(sel.start, sel.end) }
+        } else {
+            editLanes(Labels.TRIM, sel.start, sel) { Document(it.sampleRate, it.channels, listOf(Piece.silence(sel.start)) + it.slice(sel.start, sel.end)) }
+        }
     }
 
     fun insertSilence(frames: Long) {
         if (frames <= 0 || busy != null) return
         val a = selection?.start ?: cursor
         val b = selection?.end ?: cursor
-        edit(Labels.SILENCE, document.replace(a, b, listOf(Piece.silence(frames))), a, Selection.between(a, a + frames))
+        editLanes(Labels.SILENCE, a, Selection.between(a, a + frames)) { it.padded(a).replace(a, b, listOf(Piece.silence(frames))) }
     }
 
     /** A fresh, blank document, as a step that can be undone. */
     fun newDocument() {
         if (recording || busy != null) return
         val (rate, channels) = settings.newFormat()
-        edit(Labels.NEW, Project.of(Document.empty(rate, channels)), 0, null, name = null)
+        edit(Labels.NEW, Project.of(Document.empty(rate, channels)), 0, null, name = null, lanes = 0..0)
+    }
+
+    // Tracks
+
+    /** Track [i]'s name, or "Track 2" and so on. */
+    fun trackName(i: Int): String = project.tracks.getOrNull(i)?.name ?: text(R.string.track_n, i + 1)
+
+    /** Selects all of track [i]. */
+    fun selectTrack(i: Int) {
+        if (recording || i !in project.tracks.indices) return
+        val frames = project.tracks[i].document.frames
+        if (frames == 0L) placeCursor(cursor, i) else select(Selection(0, frames), i..i)
+    }
+
+    /**
+     * Changes track [i] to [t]: its name, gain or pan. Changes to one track in a row are one step,
+     * so dragging a slider doesn't fill the history. Playback carries on.
+     */
+    fun changeTrack(i: Int, t: Track) {
+        if (recording || busy != null || i !in project.tracks.indices) return
+        val p = project.with(i, t)
+        val cur = history.current
+        val label = Labels.TRACK + t.id
+        history = if (cur.label == label && !history.canRedo) history.amend(cur.copy(project = p))
+        else history.amend(here()).push(State(label, p, cur.name, cursor, selection, lanes))
+        save()
+    }
+
+    fun isMuted(i: Int) = project.tracks.getOrNull(i)?.let { it.id in listening.muted } == true
+    fun isSoloed(i: Int) = project.tracks.getOrNull(i)?.let { it.id in listening.soloed } == true
+
+    /** Mutes or unmutes track [i]: heard straight away, and not an undo step. */
+    fun toggleMute(i: Int) {
+        val id = project.tracks.getOrNull(i)?.id ?: return
+        listening = listening.copy(muted = listening.muted.toggled(id))
+        save()
+    }
+
+    /** Solos track [i], or stops soloing it. Several can be soloed. */
+    fun toggleSolo(i: Int) {
+        val id = project.tracks.getOrNull(i)?.id ?: return
+        listening = listening.copy(soloed = listening.soloed.toggled(id))
+        save()
+    }
+
+    private fun Set<Int>.toggled(id: Int) = if (id in this) this - id else this + id
+
+    /** A copy of track [i], below it. */
+    fun duplicateTrack(i: Int) {
+        if (recording || busy != null) return
+        val p = project
+        val t = p.tracks.getOrNull(i) ?: return
+        val tracks = p.tracks.toMutableList().apply { add(i + 1, t.copy(id = p.nextId)) }
+        edit(Labels.DUPLICATE, Project(tracks), cursor, selection, lanes = i + 1..i + 1)
+    }
+
+    fun deleteTrack(i: Int) {
+        if (recording || busy != null) return
+        val p = project
+        if (p.tracks.size < 2 || i !in p.tracks.indices) return
+        val next = Project(p.tracks.toMutableList().apply { removeAt(i) })
+        val at = minOf(i, next.tracks.size - 1)
+        edit(Labels.DELETE_TRACK, next, cursor.coerceAtMost(next.frames), null, lanes = at..at)
+    }
+
+    /** Moves track [i] up (-1) or down (1) a place. */
+    fun moveTrack(i: Int, by: Int) {
+        val p = project
+        val j = i + by
+        if (recording || busy != null || i !in p.tracks.indices || j !in p.tracks.indices) return
+        val tracks = p.tracks.toMutableList().apply { add(j, removeAt(i)) }
+        edit(Labels.MOVE_TRACK, Project(tracks), cursor, selection, lanes = j..j)
+    }
+
+    /** Whether track [i] is stereo, so can be split. */
+    fun canSplit(i: Int) = project.tracks.getOrNull(i)?.document?.channels == 2
+
+    /**
+     * Splits stereo track [i] into two mono tracks, its left and right channels, panned hard left
+     * and right so it sounds the same. Instant: they read the same audio, a channel each.
+     */
+    fun splitStereo(i: Int) {
+        if (recording || busy != null || !canSplit(i)) return
+        val p = project
+        val t = p.tracks[i]
+        val d = t.document
+        fun channel(c: Int) = Document(d.sampleRate, 1, d.pieces.map { if (it.source == null) it else it.copy(channel = c) })
+        val left = t.copy(document = channel(0), name = text(R.string.track_left), pan = -1.0)
+        val right = Track(p.nextId, channel(1), text(R.string.track_right), t.gain, 1.0)
+        val tracks = p.tracks.toMutableList().apply {
+            set(i, left)
+            add(i + 1, right)
+        }
+        edit(Labels.SPLIT, Project(tracks), cursor, selection, lanes = i..i + 1)
+    }
+
+    /** Whether track [i] and the one below are both mono, so can be joined. */
+    fun canJoin(i: Int) = project.tracks.let { i in 0 until it.size - 1 && it[i].document.channels == 1 && it[i + 1].document.channels == 1 }
+
+    /**
+     * Joins mono track [i] (as the left) and the one below (the right) into one stereo track.
+     * Instant if they're still the two channels of the same audio, piece for piece; else it's
+     * made once, like an effect.
+     */
+    fun joinStereo(i: Int) {
+        if (recording || busy != null || !canJoin(i)) return
+        val p = project
+        val l = p.tracks[i]
+        val r = p.tracks[i + 1]
+        fun finish(doc: Document) {
+            val gain = if (l.gain == r.gain) l.gain else 1.0
+            val tracks = p.tracks.toMutableList().apply {
+                set(i, Track(l.id, doc, null, gain))
+                removeAt(i + 1)
+            }
+            edit(Labels.JOIN, Project(tracks), cursor, selection, lanes = i..i)
+        }
+        val a = l.document.pieces
+        val b = r.document.pieces
+        val same = a.size == b.size && a.zip(b).all { (x, y) ->
+            if (x.source == null) y.source == null && x.frames == y.frames
+            else x.source === y.source && x.source.channels == 2 && x.start == y.start && x.frames == y.frames &&
+                x.channel == 0 && y.channel == 1
+        }
+        if (same) return finish(Document(p.sampleRate, 2, a.map { it.copy(channel = Piece.ALL) }))
+        render(listOf(Interleaved(l.document, r.document)), p.sampleRate) { (source) -> finish(Document.of(source)) }
     }
 
     fun format(d: Document) = text(R.string.format_line, net.bitplane.android.resample.ui.kiloHertz(d.sampleRate), channelsName(d.channels))
@@ -323,7 +528,7 @@ class Editor(
                     } to importer.name(uri)
                 }
                 opening = null
-                edit(Labels.OPEN, Project.of(Document.of(source)), 0, null, name = title)
+                edit(Labels.OPEN, Project.of(Document.of(source)), 0, null, name = title, lanes = 0..0)
                 store.unpin(source.id)
                 zoomToFit()
             } catch (e: CancellationException) {
@@ -369,7 +574,7 @@ class Editor(
             try {
                 val source = withContext(Dispatchers.IO) { importer.import(uri, progress(me), { !me.isActive }) }
                 busy = null
-                insert(Document.of(source), Labels.INSERT)
+                insert(listOf(Document.of(source)), Labels.INSERT)
                 store.unpin(source.id)
             } catch (e: CancellationException) {
                 throw e
@@ -395,7 +600,7 @@ class Editor(
         if (recording || busy != null) return
         stop()
         val p = project
-        val mix = p.mix(listening)
+        val mix = p.mix { listening }
         val sel = selection
         val (a, b) = if (selectionOnly && sel != null) sel.start to sel.end else 0L to p.frames
         if (b <= a) return
@@ -449,40 +654,46 @@ class Editor(
     }
 
     /**
-     * Writes [samples] to a new source in the background, with progress and cancel, then calls
-     * [done] with it on the main thread.
+     * Writes each of [inputs] to a new source in the background, with progress and cancel, then
+     * calls [done] with them, in order, on the main thread.
      */
-    private fun render(samples: Samples, rate: Int, effect: Boolean = false, done: (Source) -> Unit) {
+    private fun render(inputs: List<Samples>, rate: Int, effect: Boolean = false, done: (List<Source>) -> Unit) {
         stop()
         busy = 0f
         job = scope.launch {
             val me = coroutineContext[Job]!!
             val progress = progress(me)
+            val total = maxOf(1L, inputs.sumOf { it.frames })
+            val made = ArrayList<Source>()
             try {
-                val source = withContext(Dispatchers.Default) {
-                    store.writer(samples.channels, rate, Encoding.F32, effect).use { w ->
-                        val chunk = 8192
-                        val buffer = FloatArray(chunk * samples.channels)
-                        var at = 0L
-                        while (at < samples.frames) {
-                            ensureActive()
-                            val n = minOf(samples.frames - at, chunk.toLong()).toInt()
-                            samples.read(at, n, buffer)
-                            w.write(buffer, n)
-                            at += n
-                            progress(at.toFloat() / samples.frames)
+                withContext(Dispatchers.Default) {
+                    var before = 0L
+                    for (samples in inputs) {
+                        made += store.writer(samples.channels, rate, Encoding.F32, effect).use { w ->
+                            val chunk = 8192
+                            val buffer = FloatArray(chunk * samples.channels)
+                            var at = 0L
+                            while (at < samples.frames) {
+                                ensureActive()
+                                val n = minOf(samples.frames - at, chunk.toLong()).toInt()
+                                samples.read(at, n, buffer)
+                                w.write(buffer, n)
+                                at += n
+                                progress((before + at).toFloat() / total)
+                            }
+                            w.finish()
                         }
-                        w.finish()
+                        before += samples.frames
                     }
                 }
-                done(source)
-                store.unpin(source.id)
+                done(made)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Log.w(TAG, "Rendering", e)
                 error = e.message ?: e.javaClass.simpleName
             } finally {
+                for (source in made) store.unpin(source.id)
                 if (job === me) busy = null
             }
         }
@@ -499,7 +710,7 @@ class Editor(
         if (recording || playing || busy != null) return
         val p = project
         if (p.frames == 0L) return
-        val mix = p.mix(listening)
+        val mix = p.mix { listening }
         val sel = selection
         var from = sel?.start ?: cursor
         val to = sel?.end ?: p.frames
@@ -573,7 +784,8 @@ class Editor(
     /** A/B: hearing the original rather than the effect. */
     var bypass by mutableStateOf(false)
         private set
-    var ghost by mutableStateOf<Ghost?>(null)
+    /** What the open effect will do to the part in view, by track index. */
+    var ghosts by mutableStateOf<Map<Int, Ghost>>(emptyMap())
         private set
     private var previewSwitch: Switch? = null
     private var previewTail = 0L
@@ -608,13 +820,12 @@ class Editor(
         stop()
         effect = null
         values = null
-        ghost = null
+        ghosts = emptyMap()
         forgetAnalysis()
     }
 
-    /** What the open effect measured over its target, if it measures; null until done. */
-    var analysis by mutableStateOf<Any?>(null)
-        private set
+    /** What the open effect measured over each track it works on, by index; null until done. */
+    private var analyses by mutableStateOf<Map<Int, Any>?>(null)
     /** 0 to 1 while the open effect measures its target. */
     var measuring by mutableStateOf<Float?>(null)
         private set
@@ -629,24 +840,26 @@ class Editor(
         analysisJob?.cancel()
         analysisJob = null
         analysisKey = null
-        analysis = null
+        analyses = null
         measuring = null
     }
 
-    /** Whether the open effect has what it needs: its measurement, or what it learns. */
+    /** Whether the open effect has what it needs: its measurements, or what it learns. */
     val effectReady: Boolean
         get() {
             val e = effect ?: return false
             return when {
                 // Something learned is used as soon as it's there; else a measurement, if it measures.
                 e.learns && learned[e.id] != null -> true
-                e.analyses -> analysis != null && measuring == null
+                e.analyses -> analyses != null && measuring == null
                 e.learns -> false
                 else -> true
             }
         }
 
-    private fun analysisFor(e: Effect): Any? = (if (e.learns) learned[e.id] else null) ?: analysis
+    /** What [e] uses on track [lane]: what it learned, or what it [measured] there. */
+    private fun analysisFor(e: Effect, lane: Int, measured: Map<Int, Any>? = analyses): Any? =
+        (if (e.learns) learned[e.id] else null) ?: measured?.get(lane)
 
     /** Whether the open effect is using something learned rather than measured. */
     val usingLearned get() = effect?.let { it.learns && learned[it.id] != null } == true
@@ -658,56 +871,91 @@ class Editor(
         updateGhost()
     }
 
-    /** A line about the open effect's input, from what it measured or learned. */
+    /** A line about the open effect's input on the cursor's track, from what it measured or learned. */
     fun effectInfo(): Info? {
         val e = effect ?: return null
-        return e.info(analysisFor(e), document.sampleRate, document.channels)
+        val d = project.tracks[lane].document
+        return e.info(analysisFor(e, lane), d.sampleRate, d.channels)
     }
 
+    /** The tracks [e] works on: the selected ones, or all of them for a change of sample rate. */
+    private fun lanesFor(e: Effect, v: Values): IntRange =
+        if (e.kind == Kind.Format && e.outRate(project.sampleRate, v) != project.sampleRate) project.tracks.indices else selectedLanes
+
+    /** What [e] works on in track [lane]: frames [a, b) of its document. */
+    private fun target(e: Effect, lane: Int): Pair<Long, Long> {
+        val doc = project.tracks[lane].document
+        val sel = selection
+        return when (e.kind) {
+            Kind.Format -> 0L to doc.frames
+            Kind.Generate -> (sel?.start ?: cursor) to (sel?.end ?: cursor)
+            else -> if (sel != null) minOf(sel.start, doc.frames) to minOf(sel.end, doc.frames) else 0L to doc.frames
+        }
+    }
+
+    /** Each track [e] works on, with its target; tracks the selection is past the end of are left out. */
+    private fun targets(e: Effect, v: Values): List<Pair<Int, Pair<Long, Long>>> =
+        lanesFor(e, v).map { it to target(e, it) }.filter { (_, t) -> e.kind == Kind.Generate || e.kind == Kind.Format || t.second > t.first }
+
     /**
-     * Measures the open effect's target in the background, if it measures and anything it depends
+     * Measures the open effect's targets in the background, if it measures and anything it depends
      * on has changed. Waits a moment first, so dragging a slider doesn't start it over and over.
      */
     private fun measure() {
         val e = effect ?: return
         val v = values ?: return
         if (!e.analyses) return
-        val doc = document
-        val (a, b) = target(e)
-        val key = listOf(doc, a, b, e.id, e.analysisKey(v))
+        val p = project
+        val targets = targets(e, v)
+        val key = listOf(p, targets, e.id, e.analysisKey(v))
         if (key == analysisKey) return
         analysisJob?.cancel()
         analysisKey = key
-        analysis = null
+        analyses = null
         measuring = 0f
-        ghost = null
+        ghosts = emptyMap()
         if (previewing) stop()
         analysisJob = scope.launch {
             val me = coroutineContext[Job]!!
             delay(150)
-            var shown = 0f
             val result = withContext(Dispatchers.Default) {
-                e.analyse(Range(doc, a, b), doc.sampleRate, v, { p ->
-                    if (p - shown >= 0.02f) {
-                        shown = p
-                        scope.launch { if (analysisJob === me) measuring = p }
-                    }
-                }, { !me.isActive })
+                measureAll(e, v, p, targets, me) { pr -> scope.launch { if (analysisJob === me) measuring = pr } }
             }
             if (analysisJob === me && result != null) {
-                analysis = result
+                analyses = result
                 measuring = null
                 updateGhost()
             }
         }
     }
 
-    /** Learns from the selection, for effects that need a sample: noise reduction's noise. */
+    /** Measures [e]'s [targets] in [p], one track after another; null if cancelled. */
+    private fun measureAll(
+        e: Effect, v: Values, p: Project, targets: List<Pair<Int, Pair<Long, Long>>>, me: Job, progress: (Float) -> Unit,
+    ): Map<Int, Any>? {
+        val out = HashMap<Int, Any>()
+        var shown = 0f
+        for ((k, t) in targets.withIndex()) {
+            val (lane, ab) = t
+            val doc = p.tracks[lane].document
+            val r = e.analyse(Range(doc, ab.first, ab.second), doc.sampleRate, v, { pr ->
+                val all = (k + pr) / targets.size
+                if (all - shown >= 0.02f) {
+                    shown = all
+                    progress(all)
+                }
+            }, { !me.isActive }) ?: return null
+            out[lane] = r
+        }
+        return out
+    }
+
+    /** Learns from the selection on the cursor's track, for effects that need a sample: noise reduction's noise. */
     fun learn() {
         val e = effect ?: return
         val sel = selection ?: return
         if (!e.learns || learning) return
-        val doc = document
+        val doc = project.tracks[lane].document
         learning = true
         scope.launch {
             val result = withContext(Dispatchers.Default) { e.learn(Range(doc, sel.start, sel.end), doc.sampleRate) { false } }
@@ -755,18 +1003,7 @@ class Editor(
 
     private var restartJob: Job? = null
 
-    private fun tailOf(e: Effect, v: Values) = if (e.hasTail && v.toggle("ring")) e.tail(v, document.sampleRate) else 0L
-
-    /** What the open effect works on: frames [a, b) of the document. */
-    private fun target(e: Effect): Pair<Long, Long> {
-        val doc = document
-        val sel = selection
-        return when (e.kind) {
-            Kind.Format -> 0L to doc.frames
-            Kind.Generate -> (sel?.start ?: cursor) to (sel?.end ?: cursor)
-            else -> if (sel != null) sel.start to sel.end else 0L to doc.frames
-        }
-    }
+    private fun tailOf(e: Effect, v: Values) = if (e.hasTail && v.toggle("ring")) e.tail(v, project.sampleRate) else 0L
 
     /** What the panel says it'll work on. */
     fun targetDescription(): String {
@@ -788,13 +1025,16 @@ class Editor(
     private fun mixing(e: Effect, v: Values? = values) =
         selection != null && e.params.any { it.id == "how" } && v?.choice("how") == 1
 
-    private class Built(val output: Samples, val rate: Int, val a: Long, val b: Long)
+    /** The effect's output on track [lane], from frame [a] of it. */
+    private class Built(val lane: Int, val output: Samples, val rate: Int, val a: Long, val b: Long)
 
-    /** The open effect's output with its current [v]alues. */
-    private fun build(e: Effect, v: Values, analysis: Any? = analysisFor(e)): Built {
-        val doc = document
+    /** [e]'s output with [v]alues on each track it works on, using what it [measured]. */
+    private fun build(e: Effect, v: Values, measured: Map<Int, Any>? = analyses): List<Built> =
+        targets(e, v).map { (lane, t) -> build(e, v, lane, t.first, t.second, analysisFor(e, lane, measured)) }
+
+    private fun build(e: Effect, v: Values, lane: Int, a: Long, b: Long, analysis: Any?): Built {
+        val doc = project.tracks[lane].document
         val rate = doc.sampleRate
-        val (a, b) = target(e)
         val out = when (e.kind) {
             Kind.Process -> {
                 val tail = tailOf(e, v)
@@ -810,12 +1050,15 @@ class Editor(
             }
             Kind.Format -> e.output(Range(doc, 0, doc.frames), rate, v, 0)
         }
-        return Built(out, if (e.kind == Kind.Format) e.outRate(rate, v) else rate, a, b)
+        return Built(lane, out, if (e.kind == Kind.Format) e.outRate(rate, v) else rate, a, b)
     }
 
     fun togglePreview() = if (previewing) stop() else preview()
 
-    /** Loops the effect's output, live: slider changes are heard on the next block. */
+    /**
+     * Loops the effect's output, live: slider changes are heard on the next block. With several
+     * tracks selected, it's their outputs mixed.
+     */
     fun preview() {
         val e = effect ?: return
         val v = values ?: return
@@ -825,11 +1068,14 @@ class Editor(
             playing = false
         }
         val built = build(e, v)
-        if (built.output.frames == 0L) return
-        val dry = Range(document, built.a, built.a + built.output.frames)
-        val switch = Switch(built.output, dry).also { it.useDry = bypass && e.kind != Kind.Format }
+        if (built.isEmpty() || built.all { it.output.frames == 0L }) return
+        val p = project
+        fun part(b: Built, s: Samples) = p.tracks[b.lane].let { Part(s, it.gain, it.pan) }
+        val wet = mixOf(built.map { part(it, it.output) })
+        val dry = mixOf(built.map { part(it, Range(p.tracks[it.lane].document, it.a, it.a + it.output.frames)) })
+        val switch = Switch(wet, dry).also { it.useDry = bypass && e.kind != Kind.Format }
         previewTail = tailOf(e, v)
-        start(switch, built.rate, 0, built.output.frames, 0, offset = built.a)
+        start(switch, built[0].rate, 0, wet.frames, 0, offset = built[0].a)
         previewing = true
         previewSwitch = switch
     }
@@ -847,21 +1093,21 @@ class Editor(
         // Freeze the values: the sliders can move while it renders.
         val frozen = v.copy()
         lastApplied = frozen
-        apply(e, frozen, analysisFor(e))
+        apply(e, frozen, analyses)
     }
 
     /** The last effect applied and its settings, for Apply again; kept while the app runs. */
     var lastApplied by mutableStateOf<Values?>(null)
         private set
 
-    /** Whether Apply again can run on the document as it is. */
+    /** Whether Apply again can run on the tracks as they are. */
     val canApplyAgain: Boolean
         get() {
             val e = lastApplied?.effect ?: return false
             if (recording || busy != null || !ready) return false
             // Noise reduction and the like need what they learned; it's kept, but check.
             if (e.learns && !e.analyses && learned[e.id] == null) return false
-            return e.kind == Kind.Generate || document.frames > 0
+            return e.kind == Kind.Generate || project.frames > 0
         }
 
     /**
@@ -875,61 +1121,63 @@ class Editor(
         stop()
         val frozen = v.copy()
         val known = if (e.learns) learned[e.id] else null
-        if (known != null || !e.analyses) {
-            apply(e, frozen, known)
-            return
-        }
-        val doc = document
-        val (a, b) = target(e)
+        if (known != null || !e.analyses) return apply(e, frozen, null)
+        val p = project
+        val targets = targets(e, frozen)
         busy = 0f
         job = scope.launch {
             val me = coroutineContext[Job]!!
-            val progress = progress(me)
             val result = try {
-                withContext(Dispatchers.Default) {
-                    e.analyse(Range(doc, a, b), doc.sampleRate, frozen, progress) { !me.isActive }
-                }
+                withContext(Dispatchers.Default) { measureAll(e, frozen, p, targets, me, progress(me)) }
             } finally {
                 if (job === me) busy = null
             }
-            if (job === me && result != null && document === doc) apply(e, frozen, result)
+            if (job === me && result != null && project === p) apply(e, frozen, result)
         }
     }
 
-    /** Applies [e] with [v]alues, measured or learned [analysis], to its target. */
-    private fun apply(e: Effect, v: Values, analysis: Any?) {
+    /** Applies [e] with [v]alues, and what it [measured], to each track it works on. */
+    private fun apply(e: Effect, v: Values, measured: Map<Int, Any>?) {
         stop()
-        val doc = document
+        val p = project
         val label = Labels.EFFECT + e.id
         if (e === Silence) {
-            val (a, b) = target(e)
-            val frames = if (b > a) b - a else (v.number("duration") * doc.sampleRate).toLong()
-            edit(label, doc.replace(a, b, listOf(Piece.silence(frames))), a, Selection.between(a, a + frames))
+            val a = selection?.start ?: cursor
+            val b = selection?.end ?: cursor
+            val frames = if (b > a) b - a else (v.number("duration") * p.sampleRate).toLong()
+            editLanes(label, a, Selection.between(a, a + frames)) { it.padded(a).replace(a, b, listOf(Piece.silence(frames))) }
             return
         }
-        val built = build(e, v, analysis)
+        val built = build(e, v, measured)
+        if (built.isEmpty()) return
         // Generators make new audio rather than replace what's there, so their joins can blend.
-        render(built.output, built.rate, effect = e.kind != Kind.Generate) { source ->
-            val piece = listOf(Piece(source, 0, source.frames))
-            val a = built.a
-            val next = when (e.kind) {
-                Kind.Format -> Document.of(source)
-                Kind.Process -> doc.replace(a, minOf(a + source.frames, doc.frames), piece)
-                else -> doc.replace(a, built.b, piece)
+        render(built.map { it.output }, built[0].rate, effect = e.kind != Kind.Generate) { sources ->
+            val tracks = p.tracks.toMutableList()
+            for ((b, source) in built.zip(sources)) {
+                val piece = listOf(Piece(source, 0, source.frames))
+                val d = tracks[b.lane].document.padded(b.a)
+                val next = when (e.kind) {
+                    Kind.Format -> Document.of(source)
+                    Kind.Process -> d.replace(b.a, minOf(b.a + source.frames, d.frames), piece)
+                    else -> d.replace(b.a, b.b, piece)
+                }
+                tracks[b.lane] = tracks[b.lane].copy(document = next)
             }
-            val sel = if (e.kind == Kind.Format) null else Selection.between(a, a + source.frames)
-            edit(label, next, if (e.kind == Kind.Format) 0 else a, sel)
+            val format = e.kind == Kind.Format
+            val a = built[0].a
+            val sel = if (format) null else Selection.between(a, a + sources.maxOf { it.frames })
+            edit(label, Project(tracks), if (format) 0 else a, sel)
             updateGhost()
         }
     }
 
-    /** Recomputes the ghost for the current view, shortly, if it's cheap enough. */
+    /** Recomputes the ghosts for the current view, shortly, if they're cheap enough. */
     fun updateGhost() {
         ghostJob?.cancel()
         val e = effect
         val v = values
         if (e == null || v == null || e.kind == Kind.Format || !effectReady) {
-            ghost = null
+            ghosts = emptyMap()
             return
         }
         val vp = viewport
@@ -937,7 +1185,9 @@ class Editor(
         val built = build(e, v)
         ghostJob = scope.launch {
             delay(40)
-            ghost = withContext(Dispatchers.Default) { ghostOf(built, vp) }
+            ghosts = withContext(Dispatchers.Default) {
+                built.mapNotNull { b -> ghostOf(b, vp)?.let { b.lane to it } }.toMap()
+            }
         }
     }
 
@@ -980,7 +1230,8 @@ class Editor(
 
     // Recording
 
-    private class Live(val writer: Source.Writer, val recorder: Recorder, val base: Document, val a: Long, val b: Long) {
+    /** A recording under way into track [lane]: frames [a, b) of [base] are being replaced by the take. */
+    private class Live(val writer: Source.Writer, val recorder: Recorder, val base: Document, val a: Long, val b: Long, val lane: Int) {
         val source get() = writer.source
         var document by mutableStateOf(base)
     }
@@ -1024,13 +1275,18 @@ class Editor(
         if (recording || !ready || busy != null) return
         if (effectsOpen) closeEffects()
         stop()
-        var base = document
-        if (base.frames == 0L) {
+        val p = project
+        val lane = this.lane
+        var base = p.tracks[lane].document
+        if (base.frames == 0L && p.tracks.size == 1) {
+            // Nothing yet: record in the format the settings ask for.
             val (rate, channels) = settings.newFormat()
             base = Document.empty(rate, channels)
         }
-        val a = selection?.start ?: cursor.coerceIn(0, base.frames)
+        val a = selection?.start ?: cursor
         val b = selection?.end ?: a
+        // A track shorter than where the cursor is gets silence up to it.
+        base = base.padded(a)
         val writer = store.writer(base.channels, base.sampleRate, settings.encoding)
         val config = RecordConfig(
             settings.micMode.source, settings.inputDevice(), settings.noiseSuppression, settings.autoGain,
@@ -1043,8 +1299,8 @@ class Editor(
             error = text(R.string.error_record_start, e.message ?: "")
             return
         }
-        history = history.amend(history.current.copy(cursor = cursor, selection = selection))
-        live = Live(writer, recorder, base, a, b)
+        history = history.amend(here())
+        live = Live(writer, recorder, base, a, b, lane)
         recordingPaused = false
         clipped = false
         selection = null
@@ -1094,7 +1350,7 @@ class Editor(
             val doc = l.base.replace(l.a, l.b, listOf(Piece(source, 0, source.frames)))
             // The take, selected: play hears it, and recording again re-takes it.
             val take = Selection(l.a, l.a + source.frames)
-            history = history.push(State(Labels.RECORD, project.replace(laneIndex, doc), history.current.name, l.a, take))
+            history = history.push(State(Labels.RECORD, project.replace(l.lane, doc), history.current.name, l.a, take, l.lane..l.lane))
             restore(history.current)
             viewport = if (doc.frames == source.frames) viewport.fit() else viewport.showing(take.start, take.end)
             save()
@@ -1154,7 +1410,7 @@ class Editor(
         fun start(p: Double) = maxOf(0.0, a - width * p * 0.1)
         while (head > start(per) + width * per * 0.9) per *= 2
         val s = start(per)
-        return Viewport(s, per, vp.width, total = maxOf(live?.document?.frames ?: 0L, ceil(s + width * per).toLong()))
+        return Viewport(s, per, vp.width, total = maxOf(live?.document?.frames ?: 0L, project.frames, ceil(s + width * per).toLong()))
     }
 
     /** The take so far, while recording: shown as a growing region. */
@@ -1162,10 +1418,14 @@ class Editor(
 
     // Moving about
 
-    /** Puts the cursor at [frame], dropping the selection. Playback jumps there too. */
-    fun placeCursor(frame: Long) {
+    /** How long what's shown is: the longest track. */
+    val shownFrames get() = shownTracks.maxOf { it.document.frames }
+
+    /** Puts the cursor at [frame] on track [lane], dropping the selection. Playback jumps there too. */
+    fun placeCursor(frame: Long, lane: Int = this.lane) {
         if (recording) return
-        cursor = frame.coerceIn(0, document.frames)
+        cursor = frame.coerceIn(0, shownFrames)
+        lanes = lane..lane
         selection = null
         if (playing && !previewing) {
             player.stop()
@@ -1175,11 +1435,12 @@ class Editor(
         selectionMoved()
     }
 
-    /** Changes the selection. Playback of the old one stops. */
-    fun select(sel: Selection?) {
+    /** Changes the selection, on tracks [lanes]. Playback of the old one stops. */
+    fun select(sel: Selection?, lanes: IntRange = this.lanes) {
         if (recording) return
-        if (sel != selection && playing && (selection != null || previewing)) stop()
+        if ((sel != selection || lanes != this.lanes) && playing && (selection != null || previewing)) stop()
         selection = sel
+        this.lanes = lanes
         sel?.let { cursor = it.start }
         selectionMoved()
     }
@@ -1191,12 +1452,13 @@ class Editor(
         }
     }
 
-    /** Selects the stretch of sound, or silence, around [frame]. */
-    fun selectStretch(frame: Long) {
-        val doc = document
+    /** Selects the stretch of sound, or silence, around [frame] on track [lane]. */
+    fun selectStretch(frame: Long, lane: Int = this.lane) {
+        val p = project
+        val doc = p.tracks.getOrNull(lane)?.document ?: return
         scope.launch {
             val range = withContext(Dispatchers.Default) { doc.stretchAround(frame) }
-            if (document === doc && !range.isEmpty()) select(Selection(range.first, range.last + 1))
+            if (project === p && !range.isEmpty()) select(Selection(range.first, range.last + 1), lane..lane)
         }
     }
 
@@ -1206,7 +1468,8 @@ class Editor(
         viewport = viewport.following(target)
     }
 
-    fun selectAll() = select(Selection.between(0, document.frames))
+    /** Selects everything, on every track. */
+    fun selectAll() = select(Selection.between(0, project.frames), project.tracks.indices)
 
     fun zoomToSelection() {
         val sel = selection ?: return
@@ -1227,10 +1490,11 @@ class Editor(
             settings.snapToZero = v
         }
 
-    /** [frame], moved to the nearest zero crossing within 25 ms if snapping is on. */
-    fun snapped(frame: Long): Long {
+    /** [frame] on track [lane], moved to the nearest zero crossing within 25 ms if snapping is on. */
+    fun snapped(frame: Long, lane: Int = this.lane): Long {
         if (!snapToZero) return frame
-        return document.zeroCrossingNear(frame, (document.sampleRate * SNAP_SECONDS).toInt())
+        val doc = shownTracks.getOrNull(lane)?.document ?: return frame
+        return doc.zeroCrossingNear(frame, (doc.sampleRate * SNAP_SECONDS).toInt())
     }
 
     // Analysing
@@ -1290,9 +1554,9 @@ class Editor(
         if (!ready) return
         val l = live
         val session = Session(
-            history.amend(history.current.copy(cursor = cursor, selection = selection)),
+            history.amend(here()),
             clipboard,
-            l?.let { PendingRecording(it.source.id, it.a, it.b, project.tracks[laneIndex].id) },
+            l?.let { PendingRecording(it.source.id, it.a, it.b, project.tracks[it.lane].id) },
             listening,
         )
         scope.launch(saver) {

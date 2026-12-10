@@ -16,7 +16,8 @@ data class Selection(val start: Long, val end: Long) {
 
 /**
  * A point in the undo history: the tracks as an edit left them, what it's called, and where the
- * cursor and selection were, so undoing puts you back where you were.
+ * cursor and selection were, so undoing puts you back where you were. [lanes] are the tracks (by
+ * index) the selection covers, or the cursor is on.
  */
 data class State(
     val label: String,
@@ -24,6 +25,7 @@ data class State(
     val name: String?,
     val cursor: Long,
     val selection: Selection?,
+    val lanes: IntRange = 0..0,
 )
 
 /** The undo history: [states], of which [index] is the current one. */

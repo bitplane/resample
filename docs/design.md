@@ -182,12 +182,14 @@ track into two mono ones; other track types come after the foundation works.
 There's no separate multitrack mode. The editor always shows lanes; with one track there's one lane
 and no header, so it looks and works exactly as it does now. Lanes appear when a second track does.
 
-- Each lane has a slim header row above its waveform: name, mute, solo. Tapping it selects the whole
-  track; long-pressing opens the track sheet (gain, pan, rename, duplicate, delete, split, join).
+- Each lane has a slim header row above its waveform: name, mute (M), solo (S) and a settings
+  button. Tapping the name selects the whole track; long-pressing it, or the button, opens the
+  track sheet (name, gain, pan, mute, solo, split, join, duplicate, move, delete). Split and
+  Duplicate are in the Edit menu too, for when there's one track and so no header.
 - Lanes share the height down to a minimum, then the stack scrolls vertically: two fingers pan in
   both directions, pinch still zooms in time.
-- The overview, spectrogram, ghost, magnifier and clip marks work per lane. The overview shows the
-  mix.
+- The spectrogram, ghost, magnifier and clip marks work per lane. The overview shows every track
+  together. The Analyse sheet measures the cursor's track.
 
 ### Selecting and editing
 
@@ -195,12 +197,16 @@ and no header, so it looks and works exactly as it does now. Lanes appear when a
   dragging up or down takes in the neighbouring lanes. The cursor is a time on a lane: where paste
   and recording go.
 - Edits apply to the selected lanes only, and the others don't move, so lanes can drift out of
-  step (Audacity's way). Cutting a stretch from every lane keeps them aligned.
-- The clipboard holds one piece list per lane copied. Pasting fills lanes from the cursor's
-  downwards.
-- Effects run on each selected lane separately, measuring each on its own. Preview plays the mix
-  with the effect on the selected lanes. Channel changes are per track; sample rate is the
-  project's.
+  step (Audacity's way). Cutting a stretch from every lane keeps them aligned. Select all selects
+  every lane. Trim on every lane starts what's left at 0; on some, they keep their place.
+- A track shorter than where something goes in (a paste, silence, a recording, a generator) is
+  lengthened with silence up to it.
+- Gain, pan and name changes to one track in a row are one undo step, so a slider drag is one.
+- The clipboard holds one piece list per lane copied. Pasting several fills lanes from the
+  cursor's downwards; pasting one puts it in every selected lane.
+- Effects run on each selected lane separately, measuring each on its own. Preview plays the
+  selected lanes' outputs mixed (at their gain and pan), not the other lanes. Channel changes are
+  per track; a sample rate change applies to every track, as the rate is the project's.
 
 ### Split and join
 
@@ -215,8 +221,9 @@ and no header, so it looks and works exactly as it does now. Lanes appear when a
 - Playback, preview and export read the mix: each unmuted track (or the soloed ones) at its gain
   and pan, summed. Pan is a balance that leaves the centre at full level on both sides, so one
   track plays exactly as it does now, and a split pair panned hard left and right is the original.
-- Export writes the mix by default: stereo, unless every track is mono and centred. Or each track
-  as its own file, named after it. With one track it's the export there is now.
+- Export writes the mix of what's heard (muted tracks left out): stereo, unless every track is mono
+  and centred. With one track it's the export there is now. Exporting each track as its own file
+  needs a folder picker; later.
 - Recording goes into the cursor's lane, punching in as now. Recording a new track over the others
   (overdubbing) needs latency compensation; later.
 
@@ -227,11 +234,11 @@ any track refers to is kept, the rest deleted, as now.
 
 ### Build order
 
-1. Project and tracks inside the app, always one track: history, session, playback, export, effects
-   and the editor work on the track list. No visible change; every test still passes.
-2. Lanes: headers, selecting across lanes, mute, solo, gain, pan, the mix, the track sheet, export
-   each track.
-3. Split stereo and join to stereo.
+1. ~~Project and tracks inside the app, always one track: history, session, playback, export,
+   effects and the editor work on the track list. No visible change; every test still passes.~~
+2. ~~Lanes: headers, selecting across lanes, mute, solo, gain, pan, the mix, the track sheet.~~
+   Left: export each track; gain and pan heard live while playing (they apply from the next play).
+3. ~~Split stereo and join to stereo.~~
 4. Then other track types, each with its own design pass.
 
 ## Recording

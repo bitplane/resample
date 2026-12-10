@@ -92,7 +92,7 @@ class HistoryTest {
             .push(State("Edit", Project.of(b), "take 1 & 2.wav", 50, Selection(50, 75)))
             .jump(0)
         val file = File(tmp.root, "session")
-        Session(h, a.crop(0, 10)).save(file)
+        Session(h, listOf(a.crop(0, 10))).save(file)
 
         val back = Session.load(file, Store(tmp.root))!!
         assertEquals(0, back.history.index)
@@ -102,7 +102,7 @@ class HistoryTest {
         assertEquals(Selection(50, 75), e.selection)
         assertEquals(b.frames, e.project.tracks[0].document.frames)
         assertEquals(b.pieces.map { it.start to it.frames }, e.project.tracks[0].document.pieces.map { it.start to it.frames })
-        assertEquals(10L, back.clipboard!!.frames)
+        assertEquals(10L, back.clipboard.single().frames)
     }
 
     @Test fun aRecordingUnderWayIsRecoveredAsAStep() {
@@ -111,7 +111,7 @@ class HistoryTest {
         val take = store.writer(1, 48000, Encoding.S16)
         take.write(FloatArray(40) { 0.5f }, 40)
         val file = File(tmp.root, "session")
-        Session(History.start(State("Open", Project.of(base), null, 0, null)), null, PendingRecording(take.source.id, 10, 20)).save(file)
+        Session(History.start(State("Open", Project.of(base), null, 0, null)), emptyList(), PendingRecording(take.source.id, 10, 20)).save(file)
 
         val back = Session.load(file, Store(tmp.root))!!
         assertEquals(Session.RECOVERED, back.history.current.label)
@@ -134,12 +134,12 @@ class HistoryStorageTest {
         val a = store.make(100)
         val b = store.make(200)
         var h = History.start(State("open", Project.of(Document.of(a)), null, 0, null)).push(State("open", Project.of(Document.of(b)), null, 0, null))
-        store.arrange(Session(h, null).current, Session(h, null).sources)
+        store.arrange(Session(h).current, Session(h).sources)
         assertEquals("cache", where(store, a))
         assertEquals("data", where(store, b))
         // Undo: a is current again, so it's kept; b only the redo needs.
         h = h.jump(0)
-        store.arrange(Session(h, null).current, Session(h, null).sources)
+        store.arrange(Session(h).current, Session(h).sources)
         assertEquals("data", where(store, a))
         assertEquals("cache", where(store, b))
         // Still readable after the moves.
@@ -155,7 +155,7 @@ class HistoryStorageTest {
         val c = store.make(100)
         var h = History.start(State("open", Project.of(Document.of(a)), null, 0, null)).push(State("x", Project.of(Document.of(b)), null, 0, null))
         h = h.jump(0).push(State("y", Project.of(Document.of(c)), null, 0, null))
-        store.arrange(Session(h, null).current, Session(h, null).sources)
+        store.arrange(Session(h).current, Session(h).sources)
         assertEquals("gone", where(store, b))
         assertEquals("cache", where(store, a))
         assertEquals("data", where(store, c))
@@ -171,7 +171,7 @@ class HistoryStorageTest {
         val h = History.start(State("one", Project.of(Document.of(a)), null, 0, null))
             .push(State("two", Project.of(Document.of(b)), null, 0, null))
             .push(State("three", Project.of(Document.of(c)), null, 0, null))
-        val session = Session(h, null)
+        val session = Session(h)
         store.arrange(session.current, session.sources)
         val file = File(data, "session")
         session.save(file)
