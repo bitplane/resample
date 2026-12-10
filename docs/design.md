@@ -1,6 +1,6 @@
 # What Resample is for
 
-A single-track sample editor for phones that is quick to use: record or open something, zoom
+A sample editor for phones that is quick to use: record or open something, zoom
 straight to the bit you want, select it precisely, and run any of a lot of effects on it. As many
 effects as Audacity, but sorted so you can find them, and every one heard live before you apply it.
 
@@ -151,14 +151,88 @@ for Whisper specifically. None of them depend on Google; all mean adding the NDK
 
 ## The app's shape
 
-A single sample editor by default, and staying one. Multitrack comes later as its own editor
-pane, more like Audacity's several tracks in view at once, with track types (audio, and later
-others such as subtitles or notes) designed in properly: undo, saving, export and the UI reworked
-for it, not bolted on. So: no annotation layer alongside the audio in the meantime, which would be
-a second, parallel system. Vocal removal by cancelling the centre was tried and taken out: it hollows out everything else in
+A single sample editor by default, and staying one: one file, one track, nothing extra on screen.
+Tracks (below) are how it grows, with track types (audio, and later others such as subtitles or
+notes) designed in properly: undo, saving, export and the UI reworked for them, not bolted on. So:
+no annotation layer alongside the audio, which would be a second, parallel system. Vocal removal by cancelling the centre was tried and taken out: it hollows out everything else in
 the middle, leaves the vocal's reverb as a ghost, and collapses the stereo; Mid/side's "Remove the
-centre" does that trick under its own name. Features that need tracks (separation into stems, transcripts as
-subtitles, notes and pitch correction) wait for that pane.
+centre" does that trick under its own name. Features that need other track types (separation into stems, transcripts as
+subtitles, notes and pitch correction) wait for tracks.
+
+## Tracks
+
+Like Audacity: a stack of lanes on one timeline, each a track. The first use is splitting a stereo
+track into two mono ones; other track types come after the foundation works.
+
+### Model
+
+- A **project** is a list of **tracks** on one timeline, at one sample rate. A track is a document
+  (its pieces, mono or stereo) plus a stable id, a name, gain, pan, mute and solo. Audio added at
+  another rate is resampled, as pasting does now.
+- Tracks are immutable like documents, so an undo step is the whole track list and costs no more
+  than now. Adding, deleting, renaming, reordering, gain and pan are steps; mute and solo are for
+  listening and aren't, but they're saved.
+- A piece can read one channel of its source as well as all of them. That's what makes splitting
+  instant.
+- Later track types (subtitles, notes, speaker turns) describe an audio track and are linked to it,
+  following its edits (Audacity's sync-lock). Audio tracks aren't linked to each other.
+
+### One UI
+
+There's no separate multitrack mode. The editor always shows lanes; with one track there's one lane
+and no header, so it looks and works exactly as it does now. Lanes appear when a second track does.
+
+- Each lane has a slim header row above its waveform: name, mute, solo. Tapping it selects the whole
+  track; long-pressing opens the track sheet (gain, pan, rename, duplicate, delete, split, join).
+- Lanes share the height down to a minimum, then the stack scrolls vertically: two fingers pan in
+  both directions, pinch still zooms in time.
+- The overview, spectrogram, ghost, magnifier and clip marks work per lane. The overview shows the
+  mix.
+
+### Selecting and editing
+
+- A selection is a time range on a contiguous run of lanes. A drag selects in the lane it starts in;
+  dragging up or down takes in the neighbouring lanes. The cursor is a time on a lane: where paste
+  and recording go.
+- Edits apply to the selected lanes only, and the others don't move, so lanes can drift out of
+  step (Audacity's way). Cutting a stretch from every lane keeps them aligned.
+- The clipboard holds one piece list per lane copied. Pasting fills lanes from the cursor's
+  downwards.
+- Effects run on each selected lane separately, measuring each on its own. Preview plays the mix
+  with the effect on the selected lanes. Channel changes are per track; sample rate is the
+  project's.
+
+### Split and join
+
+- **Split stereo to mono** makes two mono tracks, "Name L" and "Name R", panned hard left and
+  right, so it sounds the same until something changes. Instant: each is the same pieces reading
+  one channel.
+- **Join to stereo** makes one stereo track from two mono ones: instant if they're still each
+  other's channels piece for piece, else rendered once like an effect.
+
+### Mixing
+
+- Playback, preview and export read the mix: each unmuted track (or the soloed ones) at its gain
+  and pan, summed. Pan is a balance that leaves the centre at full level on both sides, so one
+  track plays exactly as it does now, and a split pair panned hard left and right is the original.
+- Export writes the mix by default: stereo, unless every track is mono and centred. Or each track
+  as its own file, named after it. With one track it's the export there is now.
+- Recording goes into the cursor's lane, punching in as now. Recording a new track over the others
+  (overdubbing) needs latency compensation; later.
+
+### Saving
+
+The session file gains a version line and lists tracks; an old one loads as a single track. Audio
+any track refers to is kept, the rest deleted, as now.
+
+### Build order
+
+1. Project and tracks inside the app, always one track: history, session, playback, export, effects
+   and the editor work on the track list. No visible change; every test still passes.
+2. Lanes: headers, selecting across lanes, mute, solo, gain, pan, the mix, the track sheet, export
+   each track.
+3. Split stereo and join to stereo.
+4. Then other track types, each with its own design pass.
 
 ## Recording
 
@@ -231,8 +305,8 @@ noise suppression and automatic gain on/off, default export format, theme.
   as the audio after fades in. Nothing in the document changes, so undo, length and timings are
   untouched, and it applies everywhere audio is read: playback, effects, export. Joins next to an
   effect's output stay hard, since what carries on past them is the unprocessed audio. Snapping to
-  zero crossings was considered and not done: it can't suit both stereo channels, moves the edit,
-  and still leaves slope kinks.
+  zero crossings is an option for placing edges by hand, not the fix for clicks: it can't suit both
+  stereo channels, moves the edit, and still leaves slope kinks.
 - **Autosave.** The history, clipboard and any recording under way are saved as text after every
   change, and restored on launch. Audio nothing refers to is deleted. A recording cut off by a
   crash keeps every frame that reached the file and comes back as a step.
@@ -250,10 +324,12 @@ noise suppression and automatic gain on/off, default export format, theme.
    M4A and Opus export.~~
 6. ~~Effects batch 2: dynamics, loudness, EQ and filters, tempo and pitch, noise reduction.~~
 7. ~~Effects batch 3 (pass A of the Audacity survey).~~
-8. Features (pass B): markers and export each part, play-at-speed, snap to zero crossings, crossfades
-   at edits, clip marks, an Analyse sheet, apply again, sound-activated and timer recording, tags.
-9. Release pipeline and a first draft on Play. Translation checks and handoff.
-8. Later: spectrogram, MP3 and Vorbis export, the Smart category, user presets, effect chains.
+8. ~~Features (pass B): snap to zero crossings, crossfades at edits, clip marks, an Analyse sheet,
+   apply again, sound-activated recording.~~ Left: timer recording, tags. Markers wait for track
+   types; play-at-speed was dropped (preview covers it).
+9. ~~Release pipeline and a first draft on Play. Translation checks and handoff.~~
+10. Tracks: see Tracks above.
+11. Later: MP3 and Vorbis export, the Smart category, user presets, effect chains.
 
 ## Large files
 
@@ -266,4 +342,4 @@ What's done: 16-bit sources, peaks in files, recording straight to disk. Still t
 
 - Pitch shift and tempo are WSOLA: good on speech, can double attacks on very percussive music.
   A phase vocoder, SoundTouch (LGPL) or Rubber Band (GPL or paid) if it isn't good enough.
-- Stereo editing: select both channels always, or allow one channel at a time?
+- Stereo editing: both channels are always selected together; to work on one, split the track.
