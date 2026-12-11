@@ -43,6 +43,22 @@ object Times {
         return total
     }
 
+    /**
+     * A rough length of time, for estimates: "20 s" to the next 5 seconds under a minute, "3 min"
+     * under an hour, then "1 h 5 min". Symbols read the same in every language.
+     */
+    fun roughly(seconds: Double): String {
+        val s = seconds.coerceAtLeast(1.0)
+        return when {
+            s < 60 -> "${minOf(55L, ((s + 4.999) / 5).toLong() * 5).coerceAtLeast(5)} s"
+            s < 3600 -> "${((s + 30) / 60).toLong().coerceIn(1, 59)} min"
+            else -> {
+                val m = ((s + 30) / 60).toLong()
+                if (m % 60 == 0L) "${m / 60} h" else "${m / 60} h ${m % 60} min"
+            }
+        }
+    }
+
     /** A step between ruler marks, in seconds, that is at least [minSeconds]. */
     fun step(minSeconds: Double): Double = STEPS.firstOrNull { it >= minSeconds } ?: run {
         // Beyond an hour, whole hours.

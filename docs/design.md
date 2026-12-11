@@ -88,26 +88,28 @@ units, presets, and its output. The browser, search and panel are all made from 
 effect means writing its DSP and its declaration, never UI.
 
 An effect's output is a view of the selection, read on demand: gain and fades can be read from
-anywhere; echo, reverb and the like process from the start and keep state. Preview plays that view
-on a loop, reading the sliders' values as it goes, so changes are heard on the next block. A/B
-switches between it and the original without stopping. Apply reads the same view into a new
-source, so it matches what was previewed. The ghost waveform reads it for the part on screen (up to
-about 40 seconds' worth) and draws it faintly over the original.
+anywhere; echo, reverb and the like process from the start and keep state. Nothing reads it
+directly: a render does (see Rendering), and preview, the ghost and Apply all read the render.
+Preview plays it on a loop, reading the sliders' values as it goes. A/B switches between it and the
+original without stopping. Apply uses what preview made with the same settings and makes the rest,
+so it matches what was previewed. The ghost waveform draws what's made of the part on screen
+faintly over the original.
 
 - Effects that look ahead (limiter, gate, noise reduction) declare their latency; the output is
   run that far ahead and lines up with the input.
 - Effects that need to measure first (loudness, DC offset, pauses) do it in the background when
   chosen or when the selection moves, with progress in the panel; preview and Apply wait for it.
   Noise reduction learns a noise sample on request instead.
-- Every effect must make output at least 3x real time on a Pixel 8a, checked by an instrumented
-  benchmark; the slowest (robot voice, pitch shift) are about 5x.
+- Effects may be slower than real time: rendering handles it (see Rendering). The instrumented
+  speed test reports every effect's speed on the phone rather than holding them to a limit; on a
+  Pixel 8a the slowest ordinary ones (robot voice, pitch shift) were about 5x.
 - Clip fix, click removal and repair fill damaged samples by least-squares AR interpolation
   (Janssen): a predictor learned from both sides, then the gap that best fits it. Prototyped in
   Python first; extrapolating from each side and cross-fading lost a third of the peak height.
 - Clip fix's thorough method is A-SPADE (sparse declipping): per frame, the sparsest sound in
   frequency that matches the good samples and reaches past the clipped ones. Far better on heavy
-  clipping, much slower; frames without clipping cost nothing. It may break the 3x rule on badly
-  clipped audio: see slow effects, still to decide.
+  clipping, much slower; frames without clipping cost nothing. Slower than real time on badly
+  clipped audio, which rendering handles.
 - Reduce reverb is WPE (weighted prediction error): per frequency band, late reverb predicted from
   earlier frames, skipping the last 20 ms so the direct sound stays, and taken away. Learning the
   filters is an analysis over up to 10 s of the selection; applying them streams. On a synthetic
@@ -119,6 +121,46 @@ about 40 seconds' worth) and draws it faintly over the original.
 - Generators make audio at the cursor, or in place of the selection.
 - Channel and sample-rate changes apply to the whole file. Pasting between formats converts.
 - Apply is permanent; undo is the way back. Single effects; chains may come later as recipes.
+
+## Rendering
+
+Whether something is slow depends on the phone, how hot it is, the settings and the length, not on
+the effect, so nothing is designed around a speed limit. Instead, one layer (`render/`) makes all
+audio that isn't simply read from a file, and everything else reads what it made: playback,
+preview, the ghost, Apply, export, format changes and joins. It's mandatory, and checked:
+
+- **Renders.** A render makes an output in chunks of 8192 frames on threads of its own, in the
+  order they're wanted: a read that's waiting, then on from the player, then what's on screen, then
+  everything if asked. Output that can be read from anywhere is split across cores, each with its
+  own copy; anything with state is one stream from the start, started again when what's wanted is
+  behind it. Each chunk is marked with the settings it was made with. Memory up to 32 MB, then
+  storage; playback and export keep only a window around what's being read.
+- **Speed is measured, not declared.** Every render measures its speed as it goes and remembers it
+  per effect (and per choice, like Quick or Thorough) on this phone. A render at 1.5x real time or
+  better is fast; slower is slow. Before anything's measured, it's assumed fast and corrected by
+  the first chunk.
+- **One policy** (`Policy`), in one place: a fast render of changing settings stays a quarter of a
+  second ahead of playback, so slider changes are heard at once, and plays what it made with older
+  settings until it's redone. A slow one renders as far ahead as it can, and doesn't play anything
+  out of date. Playback starts when enough is ready that rendering the rest as it plays won't run
+  dry (ready ≥ rest × (1 − speed ÷ 1.25), and a chunk); if it runs dry anyway, it waits silently,
+  saying so, rather than stutter. A slow effect with state starts its preview again from the top
+  when a setting changes; one that can be read from anywhere carries on from where it was.
+- **The player plays only renders** (`Playable`), and the editor, UI and player never read samples
+  themselves (`ArchitectureTest`). The waveform and spectrogram read the document to draw it.
+- **What effects must do**, held by `EffectContractTest` for everything in `Effects.all`: read the
+  same however they're read (any sized pieces, independent copies); if they say they can be read
+  from anywhere, read the same in any order; be as long as they say and silent outside; and measure,
+  if they measure, cancellably, stopping within half a second, with progress that only goes up.
+  Effects don't make threads, cache or show progress (also checked). Heavy work that doesn't depend
+  on the sliders goes in the measuring step; the output should cost about the same per second.
+- **One way to show work** (`Working`): what's happening, a bar, time left once its pace shows it,
+  and Cancel. Opening, measuring, preparing, catching up, applying and exporting all use it. The
+  panel says how long applying would take when that's more than two seconds, and the browser marks
+  effects measured slower than real time as slow on this phone.
+
+Not done yet: long renders carrying on in the background with a notification. It needs a
+foreground service of the "media processing" type, which Play has to be told about.
 
 ## Words and search
 

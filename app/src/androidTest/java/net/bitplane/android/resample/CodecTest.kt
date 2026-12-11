@@ -12,6 +12,8 @@ import net.bitplane.android.resample.audio.Document
 import net.bitplane.android.resample.io.ExportFormat
 import net.bitplane.android.resample.io.ExportOptions
 import net.bitplane.android.resample.io.Exporter
+import net.bitplane.android.resample.render.Render
+import net.bitplane.android.resample.render.Speeds
 import net.bitplane.android.resample.io.Importer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -85,7 +87,7 @@ class CodecTest {
     private fun roundTrip(format: ExportFormat, options: ExportOptions): Source {
         val ref = reference()
         val file = File(dir, "out.${format.extension}")
-        Exporter.export(Range(Document.of(ref), 0, ref.frames), 48000, options, file, {}, { false })
+        Render("test", 48000, Speeds()) { Range(Document.of(ref), 0, ref.frames) }.use { Exporter.export(it, 48000, options, file, {}, { false }) }
         assertTrue(file.length() > 0)
         return import(file)
     }

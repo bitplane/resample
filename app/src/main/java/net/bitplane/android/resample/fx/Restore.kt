@@ -410,6 +410,7 @@ object Repair : Effect(
     override val analyses = true
 
     override fun analyse(input: Samples, rate: Int, values: Values, progress: (Float) -> Unit, cancelled: () -> Boolean): Any? {
+        if (cancelled()) return null
         val range = input as Range
         val len = range.frames.toInt()
         if (len > LONGEST_SECONDS * rate) return TooLong
@@ -421,6 +422,8 @@ object Repair : Effect(
         range.doc.read(range.b, context, after)
         val out = FloatArray(len * ch)
         for (c in 0 until ch) {
+            if (cancelled()) return null
+            progress(c.toFloat() / ch)
             val filled = fillGap(
                 DoubleArray(context) { before[it * ch + c].toDouble() },
                 DoubleArray(context) { after[it * ch + c].toDouble() },

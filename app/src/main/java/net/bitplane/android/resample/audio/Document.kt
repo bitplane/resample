@@ -65,7 +65,7 @@ data class Piece(val source: Source?, val start: Long, val frames: Long, val cha
  * rather than change this one, so the undo history is just a list of documents, and cutting or
  * pasting only rearranges pieces however long the audio is.
  */
-class Document(val sampleRate: Int, override val channels: Int, pieces: List<Piece>) : Samples {
+class Document(val sampleRate: Int, override val channels: Int, pieces: List<Piece>) : Samples, RandomAccess {
     /** The pieces, with empty ones dropped and neighbours that join up joined. */
     val pieces: List<Piece> = buildList {
         for (p in pieces) {

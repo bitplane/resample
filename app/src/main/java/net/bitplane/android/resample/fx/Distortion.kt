@@ -2,6 +2,7 @@ package net.bitplane.android.resample.fx
 
 import net.bitplane.android.resample.R
 import net.bitplane.android.resample.audio.Samples
+import net.bitplane.android.resample.audio.Wraps
 import net.bitplane.android.resample.audio.readClipped
 import kotlin.math.abs
 import kotlin.math.floor
@@ -61,8 +62,9 @@ object Distortion : Effect(
 }
 
 /** Fewer bits and a lower sample rate, held step by step: the sound of old samplers and games. */
-class Crushed(private val input: Samples, private val values: Values) : Samples, RandomAccess {
+class Crushed(private val input: Samples, private val values: Values) : Samples, Wraps {
     override val channels = input.channels
+    override val inputs get() = listOf(input)
     override val frames = input.frames
     private var buf = FloatArray(0)
 

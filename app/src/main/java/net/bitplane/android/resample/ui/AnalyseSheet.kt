@@ -53,9 +53,7 @@ fun AnalyseSheet(editor: Editor, onDismiss: () -> Unit) {
         text = {
             Column {
                 if (stats == null) {
-                    Text(stringResource(R.string.measuring), color = Studio.dim)
-                    Spacer(Modifier.height(8.dp))
-                    LinearProgressIndicator(progress = { progress ?: 0f }, Modifier.fillMaxWidth())
+                    Working(stringResource(R.string.measuring), progress ?: 0f, inset = 0.dp)
                 } else {
                     StatsTable(stats)
                     Spacer(Modifier.height(12.dp))

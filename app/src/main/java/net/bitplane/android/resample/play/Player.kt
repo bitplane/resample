@@ -5,18 +5,29 @@ import android.media.AudioFormat
 import android.media.AudioTimestamp
 import android.media.AudioTrack
 import android.os.Process
-import net.bitplane.android.resample.audio.Samples
+import net.bitplane.android.resample.render.Playable
 
 /**
- * Plays [Samples] from one frame to another, optionally looping, on a thread of its own. Knows
+ * Plays a [Playable] from one frame to another, optionally looping, on a thread of its own. Knows
  * which frame is being heard right now, for the playhead.
+ *
+ * Plays only what's ready: it waits to start until enough is rendered that it won't run dry (as
+ * the render's speed says), and if it does run dry, it waits again, silent, rather than stutter.
  */
 class Player {
     private class Segment(val written: Long, val frame: Long, val frames: Int)
 
-    private class Run(val track: AudioTrack, val rate: Int) {
+    private class Run(val track: AudioTrack, val rate: Int, val playable: Playable, val from: Long, val to: Long) {
         @Volatile var stopped = false
+        /** Waiting for rendering, silent. */
+        @Volatile var waiting = true
+        /** Whether anything has been played yet. */
+        @Volatile var started = false
+        /** The next frame to read. */
+        @Volatile var at = from
         val segments = ArrayDeque<Segment>()
+        /** Frames written to the track. */
+        @Volatile var written = 0L
         val timestamp = AudioTimestamp()
     }
 
@@ -24,11 +35,23 @@ class Player {
 
     val isPlaying get() = run != null
 
+    /** Whether it's waiting for rendering: before it starts, or having run dry. */
+    val waiting get() = run?.waiting == true
+
+    /** Whether it's started making sound, rather than waiting to. */
+    val started get() = run?.started == true
+
+    /** How near it is to playing on, 0 to 1, while [waiting]. */
+    fun readiness(): Float {
+        val r = run ?: return 1f
+        return r.playable.readiness(r.at, r.to)
+    }
+
     /**
      * Plays [samples] at [rate] from [from] to [to]. If [loopFrom] isn't null, carries on from
      * there each time it reaches [to]; otherwise stops and calls [onEnd] (on the player's thread).
      */
-    fun play(samples: Samples, rate: Int, from: Long, to: Long, loopFrom: Long?, onEnd: () -> Unit) {
+    fun play(samples: Playable, rate: Int, from: Long, to: Long, loopFrom: Long?, onEnd: () -> Unit) {
         stop()
         val out = minOf(samples.channels, 2)
         val track = AudioTrack.Builder()
@@ -48,7 +71,7 @@ class Player {
             .setTransferMode(AudioTrack.MODE_STREAM)
             .setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY)
             .build()
-        val r = Run(track, rate)
+        val r = Run(track, rate, samples, from, to)
         run = r
         Thread({ feed(r, samples, out, from, to, loopFrom, onEnd) }, "Player").start()
     }
@@ -66,26 +89,30 @@ class Player {
         val played = played(r)
         synchronized(r.segments) {
             for (s in r.segments) if (played < s.written + s.frames) return s.frame + maxOf(0, played - s.written)
-            return r.segments.lastOrNull()?.let { it.frame + it.frames } ?: -1
+            return r.segments.lastOrNull()?.let { it.frame + it.frames } ?: r.from
         }
     }
 
-    /** Frames that have reached the speaker, by the track's timestamp, extrapolated to now. */
+    /**
+     * Frames that have reached the speaker, by the track's timestamp, extrapolated to now: but no
+     * more than were written, so the playhead stops while waiting.
+     */
     private fun played(r: Run): Long = try {
         val t = r.track
-        if (t.getTimestamp(r.timestamp)) {
+        val p = if (t.getTimestamp(r.timestamp)) {
             val since = System.nanoTime() - r.timestamp.nanoTime
             r.timestamp.framePosition + since * r.rate / 1_000_000_000L
         } else {
             t.playbackHeadPosition.toLong() and 0xFFFFFFFFL
         }
+        minOf(p, r.written)
     } catch (_: IllegalStateException) {
         0 // Released while we asked.
     }
 
-    private fun feed(r: Run, samples: Samples, out: Int, from: Long, to: Long, loopFrom: Long?, onEnd: () -> Unit) {
+    private fun feed(r: Run, playable: Playable, out: Int, from: Long, to: Long, loopFrom: Long?, onEnd: () -> Unit) {
         Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO)
-        val channels = samples.channels
+        val channels = playable.channels
         val chunk = 1024
         val read = FloatArray(chunk * channels)
         val mixed = if (channels == out) read else FloatArray(chunk * out)
@@ -100,7 +127,17 @@ class Player {
                     at = loopFrom
                 }
                 val n = minOf(to - at, chunk.toLong()).toInt()
-                samples.read(at, n, read)
+                r.at = at
+                playable.follow(at, to, loopFrom)
+                // Waiting: until there's enough not to run dry again. Playing: while it's there.
+                if (if (r.waiting) !playable.canStart(at, to) else !playable.ready(at, n)) {
+                    r.waiting = true
+                    Thread.sleep(10)
+                    continue
+                }
+                r.waiting = false
+                r.started = true
+                playable.samples.read(at, n, read)
                 // More than two channels: play the first two.
                 if (mixed !== read) for (f in 0 until n) for (c in 0 until out) mixed[f * out + c] = read[f * channels + c]
                 synchronized(r.segments) {
@@ -114,6 +151,7 @@ class Player {
                     done += w
                 }
                 written += n
+                r.written = written
                 at += n
             }
             // Let the end play out before reporting it.
@@ -123,6 +161,7 @@ class Player {
                 while (!r.stopped && played(r) < written && System.nanoTime() < deadline) Thread.sleep(5)
             }
         } finally {
+            playable.stopped()
             val ended = !r.stopped
             if (run === r) run = null
             track.pause()

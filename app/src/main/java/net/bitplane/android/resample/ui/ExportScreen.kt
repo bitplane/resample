@@ -136,10 +136,7 @@ fun ExportScreen(editor: Editor, settings: Settings, onSave: (name: String, mime
         }
         val busy = editor.busy
         if (busy != null) {
-            Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                LinearProgressIndicator(progress = { busy }, Modifier.weight(1f))
-                TextButton(editor::cancel) { Text(stringResource(R.string.cancel)) }
-            }
+            Working(null, busy, Modifier.padding(vertical = 12.dp), onCancel = editor::cancel)
         } else {
             Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedButton({ editor.export(options, name, selectionOnly, null) }, Modifier.weight(1f), enabled = project.frames > 0) {

@@ -1,6 +1,7 @@
 package net.bitplane.android.resample.fx
 
 import net.bitplane.android.resample.audio.Samples
+import net.bitplane.android.resample.audio.Wraps
 import net.bitplane.android.resample.audio.readClipped
 import kotlin.math.PI
 import kotlin.math.ceil
@@ -13,8 +14,9 @@ import kotlin.math.sqrt
  * interpolation, low-passed when speeding up so nothing aliases. Also how sample rates change:
  * a ratio of from/to rate. Any part can be read directly.
  */
-class Resampled(private val input: Samples, private val ratio: Double) : Samples, RandomAccess {
+class Resampled(private val input: Samples, private val ratio: Double) : Samples, Wraps {
     override val channels = input.channels
+    override val inputs get() = listOf(input)
     override val frames = ceil(input.frames / ratio).toLong()
 
     /** Cut-off as a fraction of the input's Nyquist: below it when speeding up. */

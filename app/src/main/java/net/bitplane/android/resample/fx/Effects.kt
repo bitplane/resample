@@ -2,6 +2,7 @@ package net.bitplane.android.resample.fx
 
 import net.bitplane.android.resample.R
 import net.bitplane.android.resample.audio.Samples
+import net.bitplane.android.resample.audio.Wraps
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -315,7 +316,8 @@ object Silence : Generator(
 }
 
 /** [input] made [frames] long with silence. */
-class Padded(private val input: Samples, override val frames: Long) : Samples, RandomAccess {
+class Padded(private val input: Samples, override val frames: Long) : Samples, Wraps {
     override val channels = input.channels
+    override val inputs get() = listOf(input)
     override fun read(start: Long, count: Int, out: FloatArray, offset: Int) = input.read(start, count, out, offset)
 }

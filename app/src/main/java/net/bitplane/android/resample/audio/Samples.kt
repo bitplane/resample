@@ -12,8 +12,23 @@ interface Samples {
     fun read(start: Long, count: Int, out: FloatArray, offset: Int = 0)
 }
 
+/**
+ * Samples that can be read from anywhere at no extra cost, and read the same however they're read:
+ * in any order, in any sized pieces, by independent copies. So they can be rendered in pieces, in
+ * parallel. Anything else is read from the start, in order, as it keeps state.
+ */
+interface RandomAccess
+
+/** Samples made from others, which can be read from anywhere if all of those can. */
+interface Wraps {
+    val inputs: List<Samples>
+}
+
+/** Whether [s] can be read from anywhere: see [RandomAccess]. */
+fun readsAnywhere(s: Samples): Boolean = s is RandomAccess || (s is Wraps && s.inputs.all(::readsAnywhere))
+
 /** Samples held in memory. For tests, and for short things like the clipboard. */
-class ArraySamples(override val channels: Int, private val data: FloatArray) : Samples {
+class ArraySamples(override val channels: Int, private val data: FloatArray) : Samples, RandomAccess {
     override val frames = (data.size / channels).toLong()
 
     override fun read(start: Long, count: Int, out: FloatArray, offset: Int) =

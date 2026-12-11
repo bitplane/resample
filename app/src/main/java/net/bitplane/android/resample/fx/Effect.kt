@@ -104,6 +104,12 @@ class Values(val effect: Effect) {
 
     fun snapshot(): Map<String, Double> = HashMap(map)
 
+    /** Everything set, numbers and text, to compare. */
+    fun state(): Any = listOf(snapshot(), HashMap(texts))
+
+    /** Whether [other] has the same settings for the same effect. */
+    fun sameAs(other: Values) = effect === other.effect && state() == other.state()
+
     /** An independent copy, for rendering while the sliders keep moving. */
     fun copy() = Values(effect).also { c ->
         c.map.putAll(map)

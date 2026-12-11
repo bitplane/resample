@@ -50,7 +50,6 @@ import net.bitplane.android.resample.fx.Kind
 import net.bitplane.android.resample.fx.Mixed
 import net.bitplane.android.resample.fx.Padded
 import net.bitplane.android.resample.fx.Preset
-import net.bitplane.android.resample.fx.RandomAccess
 import net.bitplane.android.resample.fx.Range
 import net.bitplane.android.resample.fx.Resampled
 import net.bitplane.android.resample.fx.Silence
@@ -65,6 +64,12 @@ import net.bitplane.android.resample.io.Importer
 import net.bitplane.android.resample.io.RecordConfig
 import net.bitplane.android.resample.io.Recorder
 import net.bitplane.android.resample.play.Player
+import net.bitplane.android.resample.render.Playable
+import net.bitplane.android.resample.render.Policy
+import net.bitplane.android.resample.render.Render
+import net.bitplane.android.resample.render.StoredSpeeds
+import net.bitplane.android.resample.render.drain
+import net.bitplane.android.resample.fx.ChoiceParam
 import net.bitplane.android.resample.ui.Viewport
 import java.io.File
 import java.util.concurrent.CancellationException
@@ -113,6 +118,10 @@ class Editor(
     private val saver = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
     private val sessionFile = File(store.data, "session")
     private val player = Player()
+    /** How fast effects render on this phone, remembered. */
+    private val speeds = StoredSpeeds(context)
+    /** Where renders keep what doesn't fit in memory. Nothing in it outlives the process. */
+    private val spill = File(context.cacheDir, "render").apply { deleteRecursively() }
     private val audio = context.getSystemService(AudioManager::class.java)
 
     private fun text(@StringRes id: Int, vararg args: Any) = context.getString(id, *args)
@@ -179,6 +188,14 @@ class Editor(
     var playhead by mutableLongStateOf(-1L)
         private set
     var playing by mutableStateOf(false)
+        private set
+    /**
+     * While playing: how near it is to sound, 0 to 1, if it's waiting for rendering; null if it's
+     * playing. Before it's started that's preparing; after, catching up.
+     */
+    var playWaiting by mutableStateOf<Float?>(null)
+        private set
+    var playStarted by mutableStateOf(false)
         private set
     var looping by mutableStateOf(false)
 
@@ -332,7 +349,11 @@ class Editor(
             edit(label, q, a, Selection.between(a, a + longest), lanes = targets.first().first..targets.last().first)
         }
         if (converting.isEmpty()) return finish(emptyMap())
-        val inputs = converting.map { k -> targets[k].second.let { c -> convert(Range(c, 0, c.frames), c.sampleRate, rate, into[k].channels) } }
+        val inputs = converting.map { k ->
+            val c = targets[k].second
+            val channels = into[k].channels
+            renderOf("convert", rate) { convert(Range(c, 0, c.frames), c.sampleRate, rate, channels) }
+        }
         render(inputs, rate) { sources ->
             note = text(R.string.note_converted, format(into[converting.first()]))
             finish(converting.zip(sources).toMap())
@@ -500,7 +521,7 @@ class Editor(
                 x.channel == 0 && y.channel == 1
         }
         if (same) return finish(Document(p.sampleRate, 2, a.map { it.copy(channel = Piece.ALL) }))
-        render(listOf(Interleaved(l.document, r.document)), p.sampleRate) { (source) -> finish(Document.of(source)) }
+        render(listOf(renderOf("join", p.sampleRate) { Interleaved(l.document, r.document) }), p.sampleRate) { (source) -> finish(Document.of(source)) }
     }
 
     fun format(d: Document) = text(R.string.format_line, net.bitplane.android.resample.ui.kiloHertz(d.sampleRate), channelsName(d.channels))
@@ -600,15 +621,17 @@ class Editor(
         if (recording || busy != null) return
         stop()
         val p = project
-        val mix = p.mix { listening }
+        val heard = listening
+        val mixChannels = p.mix { heard }.channels
         val sel = selection
         val (a, b) = if (selectionOnly && sel != null) sel.start to sel.end else 0L to p.frames
         if (b <= a) return
         val rate = options.rateFor(p.sampleRate)
-        val samples = convert(Cropped(mix, a, b), p.sampleRate, rate, options.channelsFor(mix.channels))
+        val samples = renderOf("export", rate) { convert(Cropped(p.mix { heard }, a, b), p.sampleRate, rate, options.channelsFor(mixChannels)) }
         val file = File(File(context.cacheDir, "exports").apply { mkdirs() }, name)
         error = null
         busy = 0f
+        working = listOf(samples)
         job = scope.launch {
             val me = coroutineContext[Job]!!
             try {
@@ -630,6 +653,7 @@ class Editor(
                 Log.w(TAG, "Exporting", e)
                 error = text(R.string.error_export, e.message ?: e.javaClass.simpleName)
             } finally {
+                samples.close()
                 if (job === me) busy = null
             }
         }
@@ -646,44 +670,47 @@ class Editor(
         }
     }
 
-    /** Stops whatever is opening or applying. */
+    /** Stops whatever is opening, applying or exporting. */
     fun cancel() {
         job?.cancel()
         job = null
         busy = null
+        // Ends any wait for rendering at once, rather than after the chunk being made.
+        working.forEach { it.close() }
+        working = emptyList()
     }
 
+    /** Renders being written or exported, closed by [cancel]. */
+    private var working: List<Render> = emptyList()
+
+    /** A render of something that isn't an effect: the mix, a change of format, a join. Not kept. */
+    private fun renderOf(key: String, rate: Int, live: Boolean = false, make: () -> Samples) =
+        Render(key, rate, speeds, keep = false, live = live, spill = spill, make = make)
+
     /**
-     * Writes each of [inputs] to a new source in the background, with progress and cancel, then
-     * calls [done] with them, in order, on the main thread.
+     * Writes each of [renders] to a new source in the background, with progress and cancel, then
+     * calls [done] with them, in order, on the main thread. Closes the renders when it's done.
      */
-    private fun render(inputs: List<Samples>, rate: Int, effect: Boolean = false, done: (List<Source>) -> Unit) {
+    private fun render(renders: List<Render>, rate: Int, effect: Boolean = false, done: (List<Source>) -> Unit) {
         stop()
         busy = 0f
+        working = renders
         job = scope.launch {
             val me = coroutineContext[Job]!!
             val progress = progress(me)
-            val total = maxOf(1L, inputs.sumOf { it.frames })
+            val total = maxOf(1L, renders.sumOf { it.frames })
             val made = ArrayList<Source>()
             try {
                 withContext(Dispatchers.Default) {
                     var before = 0L
-                    for (samples in inputs) {
-                        made += store.writer(samples.channels, rate, Encoding.F32, effect).use { w ->
-                            val chunk = 8192
-                            val buffer = FloatArray(chunk * samples.channels)
-                            var at = 0L
-                            while (at < samples.frames) {
-                                ensureActive()
-                                val n = minOf(samples.frames - at, chunk.toLong()).toInt()
-                                samples.read(at, n, buffer)
-                                w.write(buffer, n)
-                                at += n
-                                progress((before + at).toFloat() / total)
-                            }
+                    for (r in renders) {
+                        made += store.writer(r.channels, rate, Encoding.F32, effect).use { w ->
+                            // One track at a time, each as fast as it can go.
+                            r.whole = true
+                            r.drain({ buffer, n -> w.write(buffer, n) }, { at -> progress((before + at).toFloat() / total) }, { !me.isActive })
                             w.finish()
                         }
-                        before += samples.frames
+                        before += r.frames
                     }
                 }
                 done(made)
@@ -693,6 +720,8 @@ class Editor(
                 Log.w(TAG, "Rendering", e)
                 error = e.message ?: e.javaClass.simpleName
             } finally {
+                renders.forEach { it.close() }
+                if (working === renders) working = emptyList()
                 for (source in made) store.unpin(source.id)
                 if (job === me) busy = null
             }
@@ -710,16 +739,22 @@ class Editor(
         if (recording || playing || busy != null) return
         val p = project
         if (p.frames == 0L) return
-        val mix = p.mix { listening }
         val sel = selection
         var from = sel?.start ?: cursor
         val to = sel?.end ?: p.frames
         if (from >= to) from = 0
-        start(mix, p.sampleRate, from, to, if (looping) sel?.start ?: 0 else null, offset = 0)
+        // Muting and soloing are heard as it plays.
+        val mix = renderOf("mix", p.sampleRate, live = true) { p.mix { listening } }
+        start(Playable.of(mix), p.sampleRate, from, to, if (looping) sel?.start ?: 0 else null, offset = 0)
+        playRender = mix
     }
 
+    /** The render of the mix being played, if that's what's playing. */
+    private var playRender: Render? = null
+
     /** Starts the player. The playhead shows frame [offset] plus the player's position. */
-    private fun start(samples: Samples, rate: Int, from: Long, to: Long, loopFrom: Long?, offset: Long) {
+    private fun start(samples: Playable, rate: Int, from: Long, to: Long, loopFrom: Long?, offset: Long) {
+        dropPlayRender()
         if (!requestFocus()) return
         playing = true
         playOffset = offset
@@ -741,11 +776,18 @@ class Editor(
         stopped()
     }
 
+    private fun dropPlayRender() {
+        playRender?.close()
+        playRender = null
+    }
+
     private fun stopped() {
+        dropPlayRender()
         playing = false
         previewing = false
         previewSwitch = null
         playhead = -1
+        playWaiting = null
         focus?.let { audio.abandonAudioFocusRequest(it) }
         focus = null
         updateService()
@@ -788,7 +830,6 @@ class Editor(
     var ghosts by mutableStateOf<Map<Int, Ghost>>(emptyMap())
         private set
     private var previewSwitch: Switch? = null
-    private var previewTail = 0L
     private var ghostJob: Job? = null
 
     fun openEffects() {
@@ -811,8 +852,10 @@ class Editor(
         bypass = false
         settings.used(e.id)
         forgetAnalysis()
+        dropRenders()
         measure()
         updateGhost()
+        watch()
     }
 
     /** Back from the panel to the browser. */
@@ -821,6 +864,9 @@ class Editor(
         effect = null
         values = null
         ghosts = emptyMap()
+        applyEstimate = null
+        watchJob?.cancel()
+        dropRenders()
         forgetAnalysis()
     }
 
@@ -989,9 +1035,11 @@ class Editor(
         val e = effect ?: return
         val v = values ?: return
         measure()
-        // Things that change the output's length need the preview started again: once the slider
-        // settles, not on every step of a drag.
-        if (previewing && (e.kind != Kind.Process || (e.hasTail && tailOf(e, v) != previewTail))) {
+        // Preview starts again, once the slider settles rather than on every step of a drag, when
+        // the output's length or make-up changed; or when it renders slowly from the start, as
+        // played on, the change would be heard late.
+        val reshaped = builtKey != null && shapeOf(e, v, analyses) != builtKey
+        if (previewing && (reshaped || built.any { !it.render.anywhere && !it.render.fast })) {
             restartJob?.cancel()
             restartJob = scope.launch {
                 delay(250)
@@ -1025,19 +1073,84 @@ class Editor(
     private fun mixing(e: Effect, v: Values? = values) =
         selection != null && e.params.any { it.id == "how" } && v?.choice("how") == 1
 
-    /** The effect's output on track [lane], from frame [a] of it. */
-    private class Built(val lane: Int, val output: Samples, val rate: Int, val a: Long, val b: Long)
+    /**
+     * The open effect's output on track [lane]: frames [a, b) of it, made into [render], at [rate]
+     * (which differs from the track's for a change of sample rate).
+     */
+    private class Built(val lane: Int, val rate: Int, val a: Long, val b: Long, val render: Render)
 
-    /** [e]'s output with [v]alues on each track it works on, using what it [measured]. */
-    private fun build(e: Effect, v: Values, measured: Map<Int, Any>? = analyses): List<Built> =
-        targets(e, v).map { (lane, t) -> build(e, v, lane, t.first, t.second, analysisFor(e, lane, measured)) }
+    /** The open effect's renders, following the sliders: what preview, the ghost and Apply use. */
+    private var built: List<Built> = emptyList()
+    /** What [built] was made from: see [shapeOf]. */
+    private var builtKey: Any? = null
 
-    private fun build(e: Effect, v: Values, lane: Int, a: Long, b: Long, analysis: Any?): Built {
-        val doc = project.tracks[lane].document
+    /**
+     * Everything [e]'s output is made from besides the settings it reads as it goes: the tracks,
+     * targets, what it measured, the tail, and for effects whose length or make-up follows their
+     * settings, the settings themselves.
+     */
+    private fun shapeOf(e: Effect, v: Values, measured: Map<Int, Any>?): List<Any?> {
+        val t = targets(e, v)
+        return listOf(
+            project, e, t, t.map { analysisFor(e, it.first, measured) }, tailOf(e, v), mixing(e, v),
+            if (e.kind == Kind.Process) null else v.state(),
+        )
+    }
+
+    /** The open effect's renders, made again if anything they're made from has changed. */
+    private fun renders(): List<Built> {
+        val e = effect
+        val v = values
+        if (e == null || v == null || !effectReady) return dropRenders()
+        val key = shapeOf(e, v, analyses)
+        if (key == builtKey) return built
+        dropRenders()
+        built = make(e, v, analyses, live = true)
+        builtKey = key
+        return built
+    }
+
+    private fun dropRenders(): List<Built> {
+        if (previewing) stop()
+        built.forEach { it.render.close() }
+        built = emptyList()
+        builtKey = null
+        return built
+    }
+
+    /** Whether [e], as it starts, has been measured slower than real time on this phone. */
+    fun slowHere(e: Effect): Boolean = speeds.get(speedKey(e, Values(e)))?.let { it < 1.0 } == true
+
+    /** Remembered speeds are per effect and per choice, as choices tend to pick the method: Quick or Thorough. */
+    private fun speedKey(e: Effect, v: Values) =
+        e.id + e.params.filterIsInstance<ChoiceParam>().joinToString("") { ":" + v.choice(it.id) }
+
+    /**
+     * Renders of [e] with [v]alues, using what it [measured], one for each track it works on. Live
+     * ones follow the sliders as they move; the others are for values that won't change.
+     */
+    private fun make(e: Effect, v: Values, measured: Map<Int, Any>?, live: Boolean): List<Built> {
+        val p = project
+        val tail = tailOf(e, v)
+        val mix = mixing(e, v)
+        val key = speedKey(e, v)
+        return targets(e, v).map { (lane, t) ->
+            val (a, b) = t
+            val doc = p.tracks[lane].document
+            val analysis = analysisFor(e, lane, measured)
+            val rate = if (e.kind == Kind.Format) e.outRate(doc.sampleRate, v) else doc.sampleRate
+            val r = Render(key, rate, speeds, keep = true, live = live, spill = spill, version = { v.version }) {
+                output(e, v, doc, a, b, analysis, tail, mix)
+            }
+            Built(lane, rate, a, b, r)
+        }
+    }
+
+    /** [e]'s output over frames [a, b) of [doc]. Made once for each worker rendering it. */
+    private fun output(e: Effect, v: Values, doc: Document, a: Long, b: Long, analysis: Any?, tail: Long, mix: Boolean): Samples {
         val rate = doc.sampleRate
-        val out = when (e.kind) {
+        return when (e.kind) {
             Kind.Process -> {
-                val tail = tailOf(e, v)
                 val wet = e.output(Range(doc, a, b), rate, v, tail, analysis)
                 if (tail > 0) TailMix(wet, doc, a, b - a) else wet
             }
@@ -1046,18 +1159,18 @@ class Editor(
                 // Its own length if it has one, else as long as the selection, or the Length setting.
                 val frames = e.fixedLength(v, rate) ?: if (b > a) b - a else (v.number("duration") * rate).toLong()
                 val made = e.output(Padded(Empty(doc.channels), frames), rate, v, 0)
-                if (b > a && mixing(e, v)) Mixed(Range(doc, a, b), made) else made
+                if (b > a && mix) Mixed(Range(doc, a, b), made) else made
             }
             Kind.Format -> e.output(Range(doc, 0, doc.frames), rate, v, 0)
         }
-        return Built(lane, out, if (e.kind == Kind.Format) e.outRate(rate, v) else rate, a, b)
     }
 
     fun togglePreview() = if (previewing) stop() else preview()
 
     /**
-     * Loops the effect's output, live: slider changes are heard on the next block. With several
-     * tracks selected, it's their outputs mixed.
+     * Loops the effect's output: live, so slider changes are heard as soon as they're rendered.
+     * With several tracks selected, it's their outputs mixed. Waits to start, and waits again
+     * rather than stutter, as rendering needs.
      */
     fun preview() {
         val e = effect ?: return
@@ -1067,15 +1180,14 @@ class Editor(
             player.stop()
             playing = false
         }
-        val built = build(e, v)
-        if (built.isEmpty() || built.all { it.output.frames == 0L }) return
+        val built = renders()
+        if (built.isEmpty() || built.all { it.render.frames == 0L }) return
         val p = project
         fun part(b: Built, s: Samples) = p.tracks[b.lane].let { Part(s, it.gain, it.pan) }
-        val wet = mixOf(built.map { part(it, it.output) })
-        val dry = mixOf(built.map { part(it, Range(p.tracks[it.lane].document, it.a, it.a + it.output.frames)) })
+        val wet = mixOf(built.map { part(it, it.render.now) })
+        val dry = mixOf(built.map { part(it, Range(p.tracks[it.lane].document, it.a, it.a + it.render.frames)) })
         val switch = Switch(wet, dry).also { it.useDry = bypass && e.kind != Kind.Format }
-        previewTail = tailOf(e, v)
-        start(switch, built[0].rate, 0, wet.frames, 0, offset = built[0].a)
+        start(Playable(switch, built.map { it.render }), built[0].rate, 0, wet.frames, 0, offset = built[0].a)
         previewing = true
         previewSwitch = switch
     }
@@ -1148,12 +1260,17 @@ class Editor(
             editLanes(label, a, Selection.between(a, a + frames)) { it.padded(a).replace(a, b, listOf(Piece.silence(frames))) }
             return
         }
-        val built = build(e, v, measured)
-        if (built.isEmpty()) return
+        val made = make(e, v, measured, live = false)
+        if (made.isEmpty()) return
+        // Whatever preview has already made with these same settings is used rather than made again.
+        val live = values
+        if (effect === e && live != null && live.sameAs(v) && builtKey == shapeOf(e, v, measured)) {
+            for ((m, b) in made.zip(built)) m.render.adopt(b.render)
+        }
         // Generators make new audio rather than replace what's there, so their joins can blend.
-        render(built.map { it.output }, built[0].rate, effect = e.kind != Kind.Generate) { sources ->
+        render(made.map { it.render }, made[0].rate, effect = e.kind != Kind.Generate) { sources ->
             val tracks = p.tracks.toMutableList()
-            for ((b, source) in built.zip(sources)) {
+            for ((b, source) in made.zip(sources)) {
                 val piece = listOf(Piece(source, 0, source.frames))
                 val d = tracks[b.lane].document.padded(b.a)
                 val next = when (e.kind) {
@@ -1164,57 +1281,84 @@ class Editor(
                 tracks[b.lane] = tracks[b.lane].copy(document = next)
             }
             val format = e.kind == Kind.Format
-            val a = built[0].a
+            val a = made[0].a
             val sel = if (format) null else Selection.between(a, a + sources.maxOf { it.frames })
             edit(label, Project(tracks), if (format) 0 else a, sel)
             updateGhost()
         }
     }
 
-    /** Recomputes the ghosts for the current view, shortly, if they're cheap enough. */
+    /**
+     * Seconds it would take to make the rest of the open effect's output, at this phone's speed for
+     * it, if that's known and long enough to mention; else null. Nothing once preview has made it all.
+     */
+    var applyEstimate by mutableStateOf<Double?>(null)
+        private set
+
+    /** Shows the renders what's on screen, and redraws the ghosts from what they've made, shortly. */
     fun updateGhost() {
         ghostJob?.cancel()
         val e = effect
-        val v = values
-        if (e == null || v == null || e.kind == Kind.Format || !effectReady) {
+        if (e == null || values == null || !effectReady) {
             ghosts = emptyMap()
+            dropRenders()
             return
         }
         val vp = viewport
         if (vp.width <= 0) return
-        val built = build(e, v)
         ghostJob = scope.launch {
             delay(40)
-            ghosts = withContext(Dispatchers.Default) {
-                built.mapNotNull { b -> ghostOf(b, vp)?.let { b.lane to it } }.toMap()
+            // While previewing, a change of shape waits for preview to start again.
+            val built = if (previewing) built else renders()
+            if (e.kind == Kind.Format) {
+                ghosts = emptyMap()
+                return@launch
+            }
+            for (b in built) b.render.show(floor(vp.start).toLong() - b.a, ceil(vp.end).toLong() - b.a)
+            ghosts = withContext(Dispatchers.Default) { built.mapNotNull { b -> ghostOf(b, vp)?.let { b.lane to it } }.toMap() }
+        }
+    }
+
+    /**
+     * While an effect is open: redraws the ghosts as its renders make more, and keeps the estimate
+     * up to date. Ten times a second, and only when something's changed.
+     */
+    private fun watch() {
+        watchJob?.cancel()
+        watchJob = scope.launch {
+            var seen = -1L
+            while (true) {
+                delay(100)
+                val b = built
+                val revision = b.sumOf { it.render.revision.toLong() } + b.size
+                applyEstimate = if (b.isEmpty() || b.any { !it.render.speedKnown }) null
+                else b.sumOf { it.render.secondsLeft() }.takeIf { it > Policy.NOTEWORTHY }
+                if (revision == seen || ghostJob?.isActive == true || effect?.kind == Kind.Format) continue
+                seen = revision
+                val vp = viewport
+                ghosts = withContext(Dispatchers.Default) { b.mapNotNull { x -> ghostOf(x, vp)?.let { x.lane to it } }.toMap() }
             }
         }
     }
 
-    private suspend fun ghostOf(built: Built, vp: Viewport): Ghost? = kotlinx.coroutines.coroutineScope {
-        val out = built.output
+    private var watchJob: Job? = null
+
+    /** The ghost of [built] over [vp], from what's been rendered so far; null if none of it is on screen. */
+    private fun ghostOf(built: Built, vp: Viewport): Ghost? {
+        val out = built.render
         val a = built.a
         val j0 = maxOf(0L, floor(vp.start).toLong() - a)
         val j1 = minOf(out.frames, ceil(vp.end).toLong() - a)
-        if (j1 <= j0) return@coroutineScope null
-        // Output with state has to be run from its start.
-        val from = if (out is RandomAccess) j0 else 0L
-        if (j1 - from > GHOST_LIMIT) return@coroutineScope null
+        if (j1 <= j0) return null
         val ch = out.channels
         val x0 = maxOf(0, floor(vp.xOf(a + j0)).toInt())
         val x1 = minOf(vp.width, ceil(vp.xOf(a + j1)).toInt())
-        if (x1 <= x0) return@coroutineScope null
+        if (x1 <= x0) return null
         val cols = Array(ch) { FloatArray((x1 - x0) * 2) { i -> if (i % 2 == 0) Float.POSITIVE_INFINITY else Float.NEGATIVE_INFINITY } }
-        val chunk = 4096
-        val buf = FloatArray(chunk * ch)
-        var at = from
-        while (at < j1) {
-            ensureActive()
-            val n = minOf(j1 - at, chunk.toLong()).toInt()
-            out.read(at, n, buf)
+        out.peek(j0, j1) { start, buf, n ->
             for (f in 0 until n) {
-                val j = at + f
-                if (j < j0) continue
+                val j = start + f
+                if (j < j0 || j >= j1) continue
                 val x = vp.xOf(a + j).toInt() - x0
                 if (x < 0 || x >= x1 - x0) continue
                 for (c in 0 until ch) {
@@ -1223,9 +1367,8 @@ class Editor(
                     if (s > cols[c][2 * x + 1]) cols[c][2 * x + 1] = s
                 }
             }
-            at += n
         }
-        Ghost(vp, x0, cols)
+        return Ghost(vp, x0, cols)
     }
 
     // Recording
@@ -1381,6 +1524,8 @@ class Editor(
                 playhead = playOffset + at
                 if (!previewing) viewport = viewport.following(playhead)
             }
+            playWaiting = if (player.waiting) player.readiness() else null
+            playStarted = player.started
         }
         val l = live ?: return
         val s = l.source
@@ -1579,8 +1724,6 @@ class Editor(
 
     private companion object {
         const val TAG = "Editor"
-        /** Frames the ghost will read: about 40 seconds at 48 kHz. */
-        const val GHOST_LIMIT = 2_000_000L
         /** How far snapping looks for a zero crossing: half a cycle at 20 Hz. */
         const val SNAP_SECONDS = 0.025
     }

@@ -33,4 +33,26 @@ class TimesTest {
         assertEquals(3, Times.decimals(0.001))
         assertEquals(0, Times.decimals(15.0))
     }
+
+    @Test fun roughTimesAreRoundedForReading() {
+        assertEquals("5 s", Times.roughly(0.2))
+        assertEquals("20 s", Times.roughly(17.0))
+        assertEquals("55 s", Times.roughly(59.0))
+        assertEquals("1 min", Times.roughly(61.0))
+        assertEquals("3 min", Times.roughly(170.0))
+        assertEquals("1 h", Times.roughly(3600.0))
+        assertEquals("1 h 5 min", Times.roughly(3900.0))
+    }
+
+    @Test fun timeLeftComesFromThePaceSoFar() {
+        var now = 1L
+        val pace = Pace { now }
+        assertEquals(null, pace.secondsLeft(0.1f))
+        now += 500_000_000L
+        // Too soon to tell.
+        assertEquals(null, pace.secondsLeft(0.15f))
+        now += 1_500_000_000L
+        // 0.2 in two seconds: 0.7 left takes seven.
+        assertEquals(7.0, pace.secondsLeft(0.3f)!!, 1e-3)
+    }
 }

@@ -21,10 +21,14 @@ import org.junit.runner.RunWith
 import java.io.File
 import kotlin.random.Random
 
-/** Every effect must run comfortably faster than real time on a phone, or preview stutters. */
+/**
+ * How fast things run on the phone, reported in the log ("SpeedTest") rather than held to a limit:
+ * rendering handles whatever speed a phone manages (docs/design.md, "Rendering"), so these are for
+ * spotting what got slower, and what's worth making faster.
+ */
 @RunWith(AndroidJUnit4::class)
 class SpeedTest {
-    @Test fun everyEffectIsFasterThanRealTime() {
+    @Test fun everyEffectsSpeedIsReported() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val dir = File(context.cacheDir, "speed-test").apply { deleteRecursively(); mkdirs() }
         val rate = 48000
@@ -33,7 +37,6 @@ class SpeedTest {
         val data = FloatArray(seconds * rate * 2) { (r.nextFloat() * 2 - 1) * 0.3f }
         val source = Store(dir).writer(2, rate, Encoding.F32).apply { write(data, seconds * rate) }.finish()
         val range = Range(Document.of(source), 0, source.frames)
-        val slow = ArrayList<String>()
         val buf = FloatArray(4096 * 2)
         for (e in Effects.all) {
             val v = Values(e)
@@ -58,18 +61,13 @@ class SpeedTest {
                 at += n
             }
             val took = (System.nanoTime() - t0) / 1e9
-            // Preview plays the output in real time: what matters is output made per second.
+            // What matters is output made per second, on one core: as rendering measures it.
             val factor = out.frames.toDouble() / rate / took
-            Log.i("SpeedTest", "%-18s %6.1fx real time".format(e.id, factor))
-            if (factor < 3) slow += "${e.id} ${"%.1f".format(factor)}x"
+            Log.i("SpeedTest", "%-18s %6.1fx real time%s".format(e.id, factor, if (factor < 1) "  (slow)" else ""))
         }
-        assertTrue("Too slow for live preview: $slow", slow.isEmpty())
     }
 
-    /**
-     * The slow paths that are allowed to be slow, measured but not held to real time: the thorough
-     * clip fix on heavily clipped audio, and learning a room for reverb reduction.
-     */
+    /** The slow paths: the thorough clip fix on heavily clipped audio, and learning a room for reverb reduction. */
     @Test fun slowPathsAreMeasured() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val dir = File(context.cacheDir, "slow-test").apply { deleteRecursively(); mkdirs() }

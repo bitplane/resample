@@ -3,10 +3,11 @@ package net.bitplane.android.resample.fx
 import net.bitplane.android.resample.audio.Document
 import net.bitplane.android.resample.audio.MinMax
 import net.bitplane.android.resample.audio.Samples
+import net.bitplane.android.resample.audio.Wraps
 import net.bitplane.android.resample.audio.readClipped
 
 /** Frames [a, b) of a document, as samples of their own. Reads past the end are silence. */
-class Range(val doc: Document, val a: Long, val b: Long) : Samples {
+class Range(val doc: Document, val a: Long, val b: Long) : Samples, RandomAccess {
     override val channels = doc.channels
     override val frames = b - a
 
@@ -22,8 +23,9 @@ class Range(val doc: Document, val a: Long, val b: Long) : Samples {
 }
 
 /** Frames [a, b) of any samples, such as the mix, as samples of their own. */
-class Cropped(private val input: Samples, private val a: Long, private val b: Long) : Samples {
+class Cropped(private val input: Samples, private val a: Long, private val b: Long) : Samples, Wraps {
     override val channels = input.channels
+    override val inputs get() = listOf(input)
     override val frames = b - a
 
     override fun read(start: Long, count: Int, out: FloatArray, offset: Int) =
@@ -31,13 +33,13 @@ class Cropped(private val input: Samples, private val a: Long, private val b: Lo
 }
 
 /** No audio, [channels] wide: the input to generators. */
-class Empty(override val channels: Int) : Samples {
+class Empty(override val channels: Int) : Samples, RandomAccess {
     override val frames = 0L
     override fun read(start: Long, count: Int, out: FloatArray, offset: Int) = out.fill(0f, offset, offset + count * channels)
 }
 
-/** Output that costs nothing extra to read from anywhere. */
-interface RandomAccess
+/** See [net.bitplane.android.resample.audio.RandomAccess]. */
+typealias RandomAccess = net.bitplane.android.resample.audio.RandomAccess
 
 /**
  * [input], changed sample by sample by [change], which is given the frames read, interleaved,
@@ -48,7 +50,8 @@ class Mapped(
     override val frames: Long = input.frames,
     override val channels: Int = input.channels,
     private val change: (buffer: FloatArray, offset: Int, start: Long, count: Int) -> Unit,
-) : Samples, RandomAccess {
+) : Samples, Wraps {
+    override val inputs get() = listOf(input)
     override fun read(start: Long, count: Int, out: FloatArray, offset: Int) =
         readClipped(start, count, out, offset) { from, n, at ->
             input.read(from, n, out, at)
@@ -133,8 +136,9 @@ class Streamed(
 }
 
 /** [input] backwards. */
-class Reversed(private val input: Samples) : Samples, RandomAccess {
+class Reversed(private val input: Samples) : Samples, Wraps {
     override val channels = input.channels
+    override val inputs get() = listOf(input)
     override val frames = input.frames
 
     override fun read(start: Long, count: Int, out: FloatArray, offset: Int) =
@@ -161,8 +165,9 @@ class Reversed(private val input: Samples) : Samples, RandomAccess {
  * [wet], with the document's own audio added from [length] on: a tail ringing on over what
  * follows the selection, rather than replacing it.
  */
-class TailMix(private val wet: Samples, private val doc: Document, private val a: Long, private val length: Long) : Samples {
+class TailMix(private val wet: Samples, private val doc: Document, private val a: Long, private val length: Long) : Samples, Wraps {
     override val channels = wet.channels
+    override val inputs get() = listOf(wet)
     override val frames = wet.frames
     private var dry = FloatArray(0)
 
@@ -183,8 +188,9 @@ class TailMix(private val wet: Samples, private val doc: Document, private val a
  * Plays [wet] or [dry] as [useDry] says, switchable while playing: the A/B button. Both are read
  * every time, so a stateful effect doesn't fall behind while not being heard.
  */
-class Switch(private val wet: Samples, private val dry: Samples) : Samples {
+class Switch(private val wet: Samples, private val dry: Samples) : Samples, Wraps {
     override val channels = wet.channels
+    override val inputs get() = listOf(wet, dry)
     override val frames = wet.frames
     @Volatile var useDry = false
     private var scratch = FloatArray(0)
@@ -199,8 +205,9 @@ class Switch(private val wet: Samples, private val dry: Samples) : Samples {
 }
 
 /** [a] and [b] added together: generated audio mixed into the selection. As long as [a]. */
-class Mixed(private val a: Samples, private val b: Samples) : Samples {
+class Mixed(private val a: Samples, private val b: Samples) : Samples, Wraps {
     override val channels = a.channels
+    override val inputs get() = listOf(a, b)
     override val frames = a.frames
     private var scratch = FloatArray(0)
 

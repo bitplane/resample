@@ -3,6 +3,7 @@ package net.bitplane.android.resample.fx
 import net.bitplane.android.resample.R
 import net.bitplane.android.resample.audio.MinMax
 import net.bitplane.android.resample.audio.Samples
+import net.bitplane.android.resample.audio.Wraps
 import net.bitplane.android.resample.audio.readClipped
 import kotlin.math.PI
 import kotlin.math.abs
@@ -305,8 +306,9 @@ class Splices(val keep: LongArray, val pauses: Int, val saved: Long) {
 }
 
 /** The kept parts of [input], one after another. Any part can be read directly. */
-class Spliced(private val input: Samples, private val splices: Splices) : Samples, RandomAccess {
+class Spliced(private val input: Samples, private val splices: Splices) : Samples, Wraps {
     override val channels = input.channels
+    override val inputs get() = listOf(input)
     override val frames = splices.frames
     /** Where each kept part starts in the output. */
     private val starts = LongArray(splices.keep.size / 2 + 1).also {

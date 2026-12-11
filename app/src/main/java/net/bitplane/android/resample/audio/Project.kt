@@ -95,8 +95,9 @@ fun mixOf(parts: List<Part>, frames: Long = parts.maxOfOrNull { it.samples.frame
  * Parts summed to [channels] channels, [frames] long. Reads keep a scratch buffer, so one reader
  * at a time, as with effects' outputs.
  */
-private class Mix(private val parts: List<Part>, override val channels: Int, override val frames: Long) : Samples {
+private class Mix(private val parts: List<Part>, override val channels: Int, override val frames: Long) : Samples, Wraps {
     private var scratch = FloatArray(0)
+    override val inputs get() = parts.map { it.samples }
 
     override fun read(start: Long, count: Int, out: FloatArray, offset: Int) {
         out.fill(0f, offset, offset + count * channels)
@@ -130,8 +131,9 @@ private class Mix(private val parts: List<Part>, override val channels: Int, ove
 }
 
 /** Mono [left] and [right] as one stereo, as long as the longer. One reader at a time. */
-class Interleaved(private val left: Samples, private val right: Samples) : Samples {
+class Interleaved(private val left: Samples, private val right: Samples) : Samples, Wraps {
     override val channels = 2
+    override val inputs get() = listOf(left, right)
     override val frames = maxOf(left.frames, right.frames)
     private var l = FloatArray(0)
     private var r = FloatArray(0)

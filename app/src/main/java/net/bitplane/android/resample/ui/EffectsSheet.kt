@@ -152,10 +152,10 @@ private fun Browser(editor: Editor, settings: Settings) {
             if (found.isEmpty()) {
                 Text(stringResource(R.string.no_effects_found), Modifier.padding(24.dp), color = Studio.dim)
             } else {
-                EffectList(found) { editor.choose(it) }
+                EffectList(found, editor::slowHere) { editor.choose(it) }
             }
         }
-        category != null -> EffectList(Effects.all.filter { it.category == category }) { editor.choose(it) }
+        category != null -> EffectList(Effects.all.filter { it.category == category }, editor::slowHere) { editor.choose(it) }
         else -> Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = 8.dp)) {
             Chips(stringResource(R.string.recent), recent.mapNotNull(Effects::byId)) { editor.choose(it) }
             Chips("★", starred.mapNotNull(Effects::byId)) { editor.choose(it) }
@@ -203,7 +203,7 @@ private fun Chips(label: String, effects: List<Effect>, onPick: (Effect) -> Unit
 }
 
 @Composable
-private fun EffectList(effects: List<Effect>, onPick: (Effect) -> Unit) {
+private fun EffectList(effects: List<Effect>, slow: (Effect) -> Boolean, onPick: (Effect) -> Unit) {
     // Back to the top whenever the results change, so the best match is in view as you type.
     val state = rememberLazyListState()
     LaunchedEffect(effects) { state.scrollToItem(0) }
@@ -212,6 +212,7 @@ private fun EffectList(effects: List<Effect>, onPick: (Effect) -> Unit) {
             Column(Modifier.fillMaxWidth().clickable { onPick(e) }.padding(horizontal = 20.dp, vertical = 10.dp)) {
                 Text(stringResource(e.name), color = Studio.text, fontSize = 16.sp)
                 Text(stringResource(e.about), color = Studio.dim, fontSize = 13.sp)
+                if (slow(e)) Text(stringResource(R.string.slow_here), color = Studio.playhead, fontSize = 12.sp)
             }
         }
     }
@@ -251,15 +252,15 @@ private fun ColumnScope.Panel(editor: Editor, settings: Settings, e: Effect) {
         // What it measured or learned, or that it's measuring.
         val measuring = editor.measuring
         if (measuring != null) {
-            Row(Modifier.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.measuring), color = Studio.dim, fontSize = 13.sp)
-                Spacer(Modifier.width(12.dp))
-                LinearProgressIndicator(progress = { measuring }, Modifier.weight(1f))
-            }
+            Working(stringResource(R.string.measuring), measuring, inset = 0.dp)
         } else {
             editor.effectInfo()?.let { info ->
                 Text(stringResource(info.format, *info.args), Modifier.padding(vertical = 6.dp), color = Studio.accent, fontSize = 14.sp)
             }
+        }
+        // How long it'd take to make, when that's worth knowing before starting.
+        editor.applyEstimate?.let { seconds ->
+            Text(stringResource(R.string.takes_about, Times.roughly(seconds)), Modifier.padding(vertical = 4.dp), color = Studio.dim, fontSize = 13.sp)
         }
         if (e.learns) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -289,11 +290,9 @@ private fun ColumnScope.Panel(editor: Editor, settings: Settings, e: Effect) {
 
     val busy = editor.busy
     if (busy != null) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            LinearProgressIndicator(progress = { busy }, Modifier.weight(1f))
-            TextButton(editor::cancel) { Text(stringResource(R.string.cancel)) }
-        }
+        Working(null, busy, onCancel = editor::cancel)
     } else {
+        PlayWaiting(editor)
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
@@ -312,6 +311,14 @@ private fun ColumnScope.Panel(editor: Editor, settings: Settings, e: Effect) {
             Button(editor::applyEffect, enabled = editor.effectReady) { Text(stringResource(R.string.apply)) }
         }
     }
+}
+
+/** Preview or playback waiting for rendering: preparing before it starts, catching up after. */
+@Composable
+fun PlayWaiting(editor: Editor) {
+    val waiting = editor.playWaiting ?: return
+    if (!editor.playing) return
+    Working(stringResource(if (editor.playStarted) R.string.catching_up else R.string.preparing), waiting)
 }
 
 @Composable

@@ -89,11 +89,8 @@ fun EditorScreen(
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
             TopBar(editor, onOpen, onExport, onSettings) { dialog = it }
             val busy = editor.busy
-            if (busy != null && !editor.effectsOpen) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    LinearProgressIndicator(progress = { busy }, Modifier.weight(1f).padding(start = 16.dp))
-                    TextButton(editor::cancel) { Text(stringResource(R.string.cancel)) }
-                }
+            if (!editor.effectsOpen) {
+                if (busy != null) Working(null, busy, onCancel = editor::cancel) else PlayWaiting(editor)
             }
             val doc = editor.document
             Overview(editor, Modifier.fillMaxWidth().height(44.dp).padding(horizontal = 8.dp, vertical = 4.dp))

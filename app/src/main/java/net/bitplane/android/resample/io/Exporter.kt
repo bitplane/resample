@@ -3,7 +3,8 @@ package net.bitplane.android.resample.io
 import android.os.Build
 import androidx.annotation.StringRes
 import net.bitplane.android.resample.R
-import net.bitplane.android.resample.audio.Samples
+import net.bitplane.android.resample.render.Render
+import net.bitplane.android.resample.render.drain
 import java.io.File
 import java.io.FileOutputStream
 import java.io.RandomAccessFile
@@ -75,7 +76,7 @@ object Exporter {
      * Writes [samples] (at [rate]) to [file] as [options] say, calling [progress] with 0 to 1.
      * Throws [CancellationException] once [cancelled] says so, leaving no file.
      */
-    fun export(samples: Samples, rate: Int, options: ExportOptions, file: File, progress: (Float) -> Unit, cancelled: () -> Boolean) {
+    fun export(samples: Render, rate: Int, options: ExportOptions, file: File, progress: (Float) -> Unit, cancelled: () -> Boolean) {
         file.parentFile?.mkdirs()
         file.delete()
         val channels = samples.channels
@@ -98,17 +99,7 @@ object Exporter {
                 }
             }
             writer.use { w ->
-                val chunk = 8192
-                val buffer = FloatArray(chunk * channels)
-                var at = 0L
-                while (at < samples.frames) {
-                    if (cancelled()) throw CancellationException()
-                    val n = minOf(samples.frames - at, chunk.toLong()).toInt()
-                    samples.read(at, n, buffer)
-                    w.write(buffer, n)
-                    at += n
-                    progress(at.toFloat() / samples.frames)
-                }
+                samples.drain({ buffer, n -> w.write(buffer, n) }, { at -> progress(at.toFloat() / maxOf(1L, samples.frames)) }, cancelled)
                 w.finish()
             }
             ok = true

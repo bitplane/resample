@@ -353,6 +353,11 @@
 
     <!-- Effects, second batch -->
     <string name="measuring">Measuring…</string>
+    <string name="preparing">Preparing…</string>
+    <string name="catching_up">Catching up…</string>
+    <string name="time_left">About %s left</string>
+    <string name="takes_about">Takes about %s on this phone</string>
+    <string name="slow_here">Slow on this phone</string>
     <string name="learn_from_selection">Learn the noise from the selection</string>
     <string name="note_learned">Learned</string>
     <string name="p_cutoff">Cut-off</string>
