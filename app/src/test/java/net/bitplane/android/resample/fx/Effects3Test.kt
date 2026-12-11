@@ -204,4 +204,54 @@ class Effects3Test {
         assertTrue(Chirp.shows(Chirp.params.first { it.id == "how" }, selection = true))
         assertTrue(!Chirp.shows(Chirp.params.first { it.id == "duration" }, selection = true))
     }
+
+    @Test fun thoroughClipFixRebuildsHeavyClippingAndLeavesTheRestAlone() {
+        val clean = FloatArray(rate / 2) { i ->
+            val t = i.toDouble() / rate
+            (0.4 * sin(2 * PI * 220 * t) + 0.3 * sin(2 * PI * 330 * t + 1) + 0.2 * sin(2 * PI * 550 * t + 2)).toFloat()
+        }
+        val clipped = FloatArray(clean.size) { clean[it].coerceIn(-0.55f, 0.55f) }
+        val v = values(ClipFix, "threshold" to 99.0, "reduce" to 0.0, "method" to 1.0)
+        val out = ClipFix.output(range(clipped), rate, v, 0).all()
+        val before = rms(FloatArray(clean.size) { clean[it] - clipped[it] })
+        val after = rms(FloatArray(clean.size) { clean[it] - out[it] })
+        assertTrue("error $before to $after", after < before / 3)
+        // What wasn't clipped is as it was.
+        val worst = clean.indices.filter { abs(clipped[it]) < 0.54f }.maxOf { abs(out[it] - clipped[it]) }
+        assertTrue("unclipped changed by $worst", worst < 1e-5f)
+    }
+
+    @Test fun reverbIsReducedAndTheDirectSoundKept() {
+        val r = 16000
+        val random = Random(3)
+        // Bursts of noise, 60 ms every half second, in a room ringing on for 0.4 s.
+        val dry = FloatArray(4 * r)
+        val burst = r * 60 / 1000
+        val starts = (0 until 8).map { it * r / 2 }
+        for (s in starts) for (i in 0 until burst) dry[s + i] = (random.nextDouble(-0.3, 0.3)).toFloat()
+        val decay = 6.9 / (0.4 * r)
+        val h = DoubleArray(r / 2)
+        h[0] = 1.0
+        for (n in r / 200 until h.size) h[n] = random.nextDouble(-1.0, 1.0) * kotlin.math.exp(-decay * n)
+        // As much reverb as direct sound.
+        val tailEnergy = (1 until h.size).sumOf { h[it] * h[it] }
+        for (n in 1 until h.size) h[n] /= sqrt(tailEnergy)
+        val wet = FloatArray(dry.size)
+        for (i in dry.indices) if (dry[i] != 0f) for (n in h.indices) if (i + n < wet.size) wet[i + n] += (dry[i] * h[n]).toFloat()
+
+        val d = Document.of(Store(tmp.root).writer(1, r, Encoding.F32).apply { write(wet, wet.size) }.finish())
+        val input = Range(d, 0, d.frames)
+        val v = Values(Dereverb)
+        val filters = Dereverb.analyse(input, r, v, {}, { false })
+        val out = Dereverb.output(input, r, v, 0, filters).all()
+        fun energy(x: FloatArray, ranges: List<IntRange>) = ranges.sumOf { range -> range.sumOf { x[it].toDouble() * x[it] } }
+        // Skip the first burst: there's nothing before it to learn the room from in the stream.
+        val later = starts.drop(1)
+        val tails = later.map { it + burst + r * 80 / 1000 until it + r * 2 / 5 }
+        val bursts = later.map { it + r / 100 until it + burst - r / 100 }
+        val tailDrop = 10 * log10(energy(out, tails) / energy(wet, tails))
+        val burstDrop = 10 * log10(energy(out, bursts) / energy(wet, bursts))
+        assertTrue("tails down $tailDrop dB", tailDrop < -10)
+        assertTrue("bursts down $burstDrop dB", burstDrop > -3)
+    }
 }

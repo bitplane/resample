@@ -7,6 +7,8 @@ import net.bitplane.android.resample.audio.Document
 import net.bitplane.android.resample.audio.Encoding
 import net.bitplane.android.resample.audio.Store
 import net.bitplane.android.resample.fx.Effects
+import net.bitplane.android.resample.fx.Dereverb
+import net.bitplane.android.resample.fx.ClipFix
 import net.bitplane.android.resample.fx.Kind
 import net.bitplane.android.resample.fx.NoiseReduction
 import net.bitplane.android.resample.fx.Padded
@@ -62,6 +64,36 @@ class SpeedTest {
             if (factor < 3) slow += "${e.id} ${"%.1f".format(factor)}x"
         }
         assertTrue("Too slow for live preview: $slow", slow.isEmpty())
+    }
+
+    /**
+     * The slow paths that are allowed to be slow, measured but not held to real time: the thorough
+     * clip fix on heavily clipped audio, and learning a room for reverb reduction.
+     */
+    @Test fun slowPathsAreMeasured() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val dir = File(context.cacheDir, "slow-test").apply { deleteRecursively(); mkdirs() }
+        val rate = 48000
+        val seconds = 10
+        val r = Random(3)
+        // Noise clipped hard: about half its samples flat.
+        val data = FloatArray(seconds * rate * 2) { ((r.nextFloat() * 2 - 1) * 0.3f).coerceIn(-0.15f, 0.15f) }
+        val source = Store(dir).writer(2, rate, Encoding.F32).apply { write(data, seconds * rate) }.finish()
+        val range = Range(Document.of(source), 0, source.frames)
+        val buf = FloatArray(4096 * 2)
+        val v = Values(ClipFix).also { it["method"] = 1.0 }
+        val out = ClipFix.output(Range(range.doc, 0, rate.toLong()), rate, v, 0)
+        var t0 = System.nanoTime()
+        var at = 0L
+        while (at < out.frames) {
+            val n = minOf(out.frames - at, 4096L).toInt()
+            out.read(at, n, buf)
+            at += n
+        }
+        Log.i("SpeedTest", "clip_fix thorough: %.2fx real time".format(1.0 / ((System.nanoTime() - t0) / 1e9)))
+        t0 = System.nanoTime()
+        Dereverb.analyse(range, rate, Values(Dereverb), {}, { false })
+        Log.i("SpeedTest", "dereverb learning %d s: %.1f s".format(seconds, (System.nanoTime() - t0) / 1e9))
     }
 
     @Test fun spectrogramDrawsQuickly() = kotlinx.coroutines.runBlocking {

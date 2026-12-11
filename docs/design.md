@@ -80,7 +80,8 @@ The browser is a sheet: a search box, then Recent and Favourites, then categorie
 | *(channels)* | Mono from both (with balance), left or right; Invert one channel or both; Mid/side; Pan; Subtract channels (auto-matched) |
 | *(third batch done)* | Chorus, Flanger, Phaser, Tremolo, Vibrato, Wah-wah, Ring modulator, Robot voice, Distortion, Bitcrush, Clip fix, Click removal, Repair, Repeat, Invert, Adjustable fade, Studio fade out, Paulstretch, Chirp, Phone tones, Metronome |
 | *(second batch done)* | Loudness normalise, Compressor, Limiter, Noise gate, Tempo, Pitch shift, Shorten pauses, Bass and treble, Graphic EQ, High/Low/Band-pass, Notch, Noise reduction, DC offset |
-| Smart | Later: small on-device models for splitting, voice cleaning and so on |
+| *(repair, more)* | Reduce reverb (WPE), Clip fix's thorough method (A-SPADE) |
+| Smart | Later: small on-device models for splitting, voice cleaning and so on; candidates in [models.md](models.md) |
 
 Each effect is declared once: name, description, keywords, category, parameters with ranges and
 units, presets, and its output. The browser, search and panel are all made from that. Adding an
@@ -103,6 +104,15 @@ about 40 seconds' worth) and draws it faintly over the original.
 - Clip fix, click removal and repair fill damaged samples by least-squares AR interpolation
   (Janssen): a predictor learned from both sides, then the gap that best fits it. Prototyped in
   Python first; extrapolating from each side and cross-fading lost a third of the peak height.
+- Clip fix's thorough method is A-SPADE (sparse declipping): per frame, the sparsest sound in
+  frequency that matches the good samples and reaches past the clipped ones. Far better on heavy
+  clipping, much slower; frames without clipping cost nothing. It may break the 3x rule on badly
+  clipped audio: see slow effects, still to decide.
+- Reduce reverb is WPE (weighted prediction error): per frequency band, late reverb predicted from
+  earlier frames, skipping the last 20 ms so the direct sound stays, and taken away. Learning the
+  filters is an analysis over up to 10 s of the selection; applying them streams. On a synthetic
+  room the tails dropped 16 dB with the direct sound down 1 dB, once the filter covered the ring
+  time and the weights were floored at 1% of average power. Meant for speech.
 - No selection means the whole file, and the panel says so.
 - Tails (echo, reverb) ring on over what follows the selection unless switched off.
 - Speed and the like change the selection's length; what follows moves along.

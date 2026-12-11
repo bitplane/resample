@@ -110,6 +110,9 @@ private abstract class Fixer(protected val input: Samples, private val margin: I
     override val frames = input.frames
     private var buf = FloatArray(0)
 
+    /** Where the samples given to [fix] start in the input, for anything that works in fixed frames. */
+    protected var origin = 0L
+
     /**
      * Fixes [x], channel [c]'s samples with the margins, in place. Only [lo] until [hi] is real
      * audio: outside it is past the ends of the document, and its edges aren't damage.
@@ -132,6 +135,7 @@ private abstract class Fixer(protected val input: Samples, private val margin: I
                     (-first).coerceIn(0, span.toLong()).toInt() to (input.frames - first).coerceIn(0, span.toLong()).toInt()
                 }
                 val x = DoubleArray(span)
+                origin = first
                 for (c in 0 until channels) {
                     for (i in 0 until span) x[i] = buf[i * channels + c].toDouble()
                     fix(x, c, lo, hi)
@@ -144,11 +148,147 @@ private abstract class Fixer(protected val input: Samples, private val margin: I
     open fun after(out: FloatArray, at: Int, n: Int) {}
 }
 
+/**
+ * A-SPADE, sparse declipping (Kitić, Bertin and Gribonval 2015; as evaluated by Záviška et al.
+ * 2020): in each frame, the sound that's sparsest in frequency while matching every sample that
+ * wasn't clipped and reaching at least as far as every one that was. It looks for the fewest
+ * frequencies that explain the frame, allowing a few more each round until the clipped samples
+ * can be met. Slower than interpolation but much better on heavy clipping, where whole cycles
+ * are flat-topped.
+ */
+internal class Spade(val size: Int) {
+    /** Twice-oversampled DFT: a tight frame, so going in then out gives back what went in. */
+    private val m = size * 2
+    private val bins = m / 2 + 1
+    private val fft = Fft(m)
+    private val scale = 1 / sqrt(m.toDouble())
+    /** A Hann window offset half a sample, so it's never zero inside the frame; sums to 2 at 75% overlap. */
+    val window = DoubleArray(size) { 0.5 - 0.5 * cos(2 * PI * (it + 0.5) / size) }
+    private val ar = DoubleArray(m)
+    private val ai = DoubleArray(m)
+    private val ur = DoubleArray(m)
+    private val ui = DoubleArray(m)
+    private val zr = DoubleArray(m)
+    private val zi = DoubleArray(m)
+    private val tr = DoubleArray(m)
+    private val ti = DoubleArray(m)
+    private val mags = DoubleArray(bins)
+
+    private fun analyse(x: DoubleArray) {
+        for (i in 0 until m) {
+            ar[i] = if (i < size) x[i] * scale else 0.0
+            ai[i] = 0.0
+        }
+        fft.transform(ar, ai)
+    }
+
+    /** Keeps the [k] largest frequencies of ([zr], [zi]), and their mirror images. */
+    private fun keepLargest(k: Int) {
+        if (k >= bins) return
+        for (b in 0 until bins) mags[b] = zr[b] * zr[b] + zi[b] * zi[b]
+        val sorted = mags.copyOf().also { it.sort() }
+        val least = sorted[bins - k]
+        for (b in 0 until bins) if (mags[b] < least) {
+            zr[b] = 0.0; zi[b] = 0.0
+            if (b in 1 until m / 2) {
+                zr[m - b] = 0.0; zi[m - b] = 0.0
+            }
+        }
+    }
+
+    /**
+     * Declips [y], a windowed frame: [clipped] is 0 where a sample is good, 1 where it was clipped
+     * at the top, -1 at the bottom. Stops when the sparse sound and one that meets the samples are
+     * within [tolerance] of each other, or after [rounds].
+     */
+    fun declip(y: DoubleArray, clipped: IntArray, tolerance: Double, rounds: Int): DoubleArray {
+        val x = y.copyOf()
+        analyse(x)
+        ur.fill(0.0)
+        ui.fill(0.0)
+        var k = 1
+        val step = maxOf(1, size / 1024)
+        for (round in 0 until rounds) {
+            for (i in 0 until m) {
+                zr[i] = ar[i] + ur[i]
+                zi[i] = ai[i] + ui[i]
+            }
+            keepLargest(k)
+            // Back to samples, then the nearest that agree with what was recorded.
+            for (i in 0 until m) {
+                tr[i] = zr[i] - ur[i]
+                ti[i] = zi[i] - ui[i]
+            }
+            fft.transform(tr, ti, inverse = true)
+            for (i in 0 until size) {
+                val v = tr[i] * scale
+                x[i] = when (clipped[i]) {
+                    0 -> y[i]
+                    1 -> maxOf(v, y[i])
+                    else -> minOf(v, y[i])
+                }
+            }
+            analyse(x)
+            var distance = 0.0
+            for (i in 0 until m) {
+                val dr = ar[i] - zr[i]
+                val di = ai[i] - zi[i]
+                distance += dr * dr + di * di
+            }
+            if (sqrt(distance) <= tolerance) break
+            for (i in 0 until m) {
+                ur[i] += ar[i] - zr[i]
+                ui[i] += ai[i] - zi[i]
+            }
+            k += step
+        }
+        return x
+    }
+
+    /**
+     * Declips channel samples [x] in place, between [lo] and [hi], where frames that start at
+     * multiples of a quarter frame from [origin] fit wholly; samples at or beyond [level] are clipped.
+     */
+    fun fix(x: DoubleArray, lo: Int, hi: Int, origin: Long, level: Double) {
+        val hop = size / 4
+        val out = DoubleArray(x.size)
+        val covered = IntArray(x.size)
+        var s = Math.floorMod(-origin, hop.toLong()).toInt()
+        val y = DoubleArray(size)
+        val clipped = IntArray(size)
+        while (s + size <= x.size) {
+            var any = false
+            for (i in 0 until size) {
+                val j = s + i
+                y[i] = x[j] * window[i]
+                clipped[i] = if (j in lo until hi && kotlin.math.abs(x[j]) >= level) (if (x[j] > 0) 1 else -1) else 0
+                if (clipped[i] != 0) any = true
+            }
+            val z = if (any) declip(y, clipped, TOLERANCE * level * sqrt(size / 1024.0), ROUNDS) else y
+            for (i in 0 until size) {
+                out[s + i] += z[i]
+                covered[s + i]++
+            }
+            s += hop
+        }
+        for (j in x.indices) if (covered[j] == 4) x[j] = out[j] / 2
+    }
+
+    companion object {
+        const val TOLERANCE = 0.1
+        const val ROUNDS = 300
+
+        /** Frames of about 20 ms. */
+        fun sizeFor(rate: Int) = Integer.highestOneBit(rate / 40).coerceIn(256, 4096)
+    }
+}
+
 object ClipFix : Effect(
     "clip_fix", R.string.fx_clip_fix, R.string.fx_clip_fix_about, R.array.fx_clip_fix_keywords, Category.Repair,
     listOf(
         NumberParam("threshold", R.string.p_clip_threshold, 70.0, 100.0, 97.0, Units.Percent, decimals = 0),
         NumberParam("reduce", R.string.p_make_room, 0.0, 12.0, 4.0, Units.Decibels),
+        ChoiceParam("method", R.string.p_method, listOf(R.string.o_quick, R.string.o_thorough), 0),
     ),
 ) {
     private const val LONGEST = 2048
@@ -160,10 +300,17 @@ object ClipFix : Effect(
         // Clipping is wherever samples sit at the extremes: measured from the peaks, so it works on
         // audio that was clipped and then turned down.
         val peaks = DoubleArray(input.channels) { range.peak(it).toDouble() }
-        return object : Fixer(input, LONGEST + CONTEXT) {
+        val spadeSize = Spade.sizeFor(rate)
+        return object : Fixer(input, maxOf(LONGEST + CONTEXT, spadeSize * 2)) {
+            private val spade by lazy { Spade(spadeSize) }
+
             override fun fix(x: DoubleArray, c: Int, lo: Int, hi: Int) {
                 val level = peaks[c] * values.number("threshold") / 100
                 if (level <= 0) return
+                if (values.choice("method") == 1) {
+                    spade.fix(x, lo, hi, origin, level)
+                    return
+                }
                 var i = lo + CONTEXT
                 // Where the last clipped run ended: before it, samples are rebuilt guesses, not clean.
                 var clean = lo

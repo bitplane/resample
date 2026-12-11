@@ -16,7 +16,7 @@ object Effects {
             Echo, Reverb,
             Chorus, Flanger, Phaser, Tremolo, Vibrato, WahWah, RingModulator, RobotVoice,
             Distortion, Bitcrush,
-            NoiseReduction, FindSpeech, ClickRemoval, ClipFix, Repair, DcOffset,
+            NoiseReduction, Dereverb, FindSpeech, ClickRemoval, ClipFix, Repair, DcOffset,
             MidSide, SubtractChannels, Pan, Invert, ToMono, ToStereo, ChangeRate,
             Tone, Chirp, Noise, Dtmf, Metronome, Silence,
         )

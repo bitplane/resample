@@ -656,6 +656,17 @@
     <string-array name="fx_clip_fix_keywords">
         <item>clipping</item><item>distorted</item><item>too loud</item><item>declip</item><item>flattened</item><item>overload</item><item>peak</item>
     </string-array>
+    <string name="fx_dereverb">Reduce reverb</string>
+    <string name="fx_dereverb_about">Dries out speech recorded in an echoey room</string>
+    <string-array name="fx_dereverb_keywords">
+        <item>dereverb</item><item>de-reverb</item><item>echo</item><item>echoey</item><item>room</item><item>boomy</item><item>bathroom</item><item>hall</item><item>dry</item>
+    </string-array>
+    <!-- How long the room's reverb rings on, which the effect learns to predict. -->
+    <string name="p_reverb_length">Reverb length</string>
+    <string name="p_method">Method</string>
+    <string name="o_quick">Quick</string>
+    <!-- A slower method that does better on heavily clipped audio. -->
+    <string name="o_thorough">Thorough (slow)</string>
     <string name="fx_repair">Repair</string>
     <string name="fx_repair_about">Fills in a short glitch from the sound either side</string>
     <string-array name="fx_repair_keywords">
